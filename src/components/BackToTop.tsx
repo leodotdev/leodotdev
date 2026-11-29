@@ -5,13 +5,16 @@ import { Button } from "@/components/ui/button"
 import { useToastShowing } from "@/components/ui/toast"
 import { glideTo } from "@/lib/glide"
 
-/** How far down the page, in px, the button comes up. */
-const AFTER = 2000
+/**
+ * How far down the page, in px, the button comes up: a window and a half or
+ * so (Leo, 2026-11-29: "a little sooner"; it was 2000).
+ */
+const AFTER = 1200
 
 /**
  * A pill at the bottom center of the window that takes the page back to its
  * top (Leo, 2026-11-20): it comes up once the page is scrolled down about
- * 2000px, and goes again near the top. It glides there as the docs'
+ * 1200px, and goes again near the top. It glides there as the docs'
  * chapter links do (`glideTo`), and hands keyboard focus to the top of the
  * page, since the button itself goes away. While a toast is showing in the
  * same place, the button rises above it. It stays away from /work/plasmic,
