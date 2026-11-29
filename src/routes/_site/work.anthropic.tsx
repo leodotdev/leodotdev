@@ -350,7 +350,7 @@ function AnthropicDocs() {
                 Overview, with no live figures, has neither; the Templates
                 have two of the themes. */}
             {figures && (
-              <div className="flex shrink-0 items-center gap-3 max-md:order-last">
+              <div className="flex shrink-0 items-center gap-6 max-md:order-last">
                 <ThemePicker pair={open === "templates"} />
                 <FigureSettings />
               </div>
