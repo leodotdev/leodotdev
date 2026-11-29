@@ -634,7 +634,7 @@ const TABLE_DEMO: Array<DemoStep> = [
       kind: "direction",
       title: "1 Topic Active",
       on: ".ads-filters-chips",
-      text: "The filters have six states, and each needed its colors on every theme. That part was mine.",
+      text: "The filters have six states, and each needed its colors on every theme. That part was ours.",
     },
   },
   { on: ".ads-chip", click: true, rest: 600 },

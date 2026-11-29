@@ -110,7 +110,7 @@ const HERO_DEMO: Array<DemoStep> = [
       kind: "direction",
       title: "Authors",
       on: ".ads-art-info .ads-meta-row:last-child",
-      text: "On narrower heroes the authors stop at two names and “See more….” Working out what gives way was my part.",
+      text: "On narrower heroes the authors stop at two names and “See more….” Working out what gives way was our part.",
     },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 640, rest: 1200 },

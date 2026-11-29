@@ -34,7 +34,7 @@ const INPUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Icon",
-      text: "Icons lead, trail, or both, or the trailing one is a button. The icons were supplied; the field’s layout was mine.",
+      text: "Icons lead, trail, or both, or the trailing one is a button. The icons were supplied; the field’s layout was ours.",
     },
   },
   { on: ".cds-input", nth: 4, type: "Thank-you note" },
@@ -134,7 +134,7 @@ const CHECK_THEMES_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Themes",
-      text: "The switch on every theme. Its on and off colors were mine to choose, and to contrast test.",
+      text: "The switch on every theme. Its on and off colors were ours to choose, and to contrast test.",
       on: "[data-figure]",
     },
   },

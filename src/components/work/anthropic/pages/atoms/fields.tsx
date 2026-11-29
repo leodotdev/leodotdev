@@ -62,7 +62,7 @@ const RADIO_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Hover",
-      text: "On hover the stroke and fill shift a step, lighter or darker by theme. Choosing those steps was my job.",
+      text: "On hover the stroke and fill shift a step, lighter or darker by theme. Choosing those steps was our job.",
     },
   },
   { on: '[data-live] input[name="radio-medium"]', nth: 1, click: true },

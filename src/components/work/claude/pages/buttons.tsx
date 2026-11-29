@@ -84,7 +84,7 @@ const STATES_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "At rest",
-      text: "At rest the button stays calm. The palette was the client’s; choosing from it for each theme was mine.",
+      text: "At rest the button stays calm. The palette was the client’s; choosing from it for each theme was ours.",
     },
   },
   {

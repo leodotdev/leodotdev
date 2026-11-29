@@ -276,7 +276,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
       kind: "direction",
       title: "Picture on top",
       on: ".ads-hero-carousel-media",
-      text: "From the laptop size down, the picture goes on top and the text under it. Finding where a layout turns was my work.",
+      text: "From the laptop size down, the picture goes on top and the text under it. Finding where a layout turns was our work.",
     },
   },
   { on: ".ads-hero-carousel-next", click: true, rest: 1400 },

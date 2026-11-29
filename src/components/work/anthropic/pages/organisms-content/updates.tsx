@@ -108,7 +108,7 @@ const UPDATES_DEMO: Array<DemoStep> = [
       kind: "direction",
       title: "Show New",
       on: ".ads-update-new",
-      text: "The New tag is a switch on the item. Its color on each theme was mine to choose and to contrast test.",
+      text: "The New tag is a switch on the item. Its color on each theme was ours to choose and to contrast test.",
     },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 560 },

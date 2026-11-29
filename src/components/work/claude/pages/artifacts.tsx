@@ -712,7 +712,7 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Mobile",
-      text: "On a phone three tabs stay, with More for the rest. Working out what stays was my device-size work.",
+      text: "On a phone three tabs stay, with More for the rest. Working out what stays was our device-size work.",
       on: ".cds-tabs",
     },
   },

@@ -189,7 +189,7 @@ const GROUP_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Icons",
-      text: "The icons were supplied. My part was the group itself, built once to take labels or icons.",
+      text: "The icons were supplied. Our part was the group itself, built once to take labels or icons.",
     },
   },
   { on: ".ads-btn-group .ads-btn", nth: 12, rest: 700 },
