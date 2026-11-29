@@ -1,5 +1,5 @@
 import { Menu } from "@base-ui/react/menu"
-import { TbCheck, TbSettings } from "react-icons/tb"
+import { TbAdjustmentsHorizontal, TbCheck, TbChevronDown } from "react-icons/tb"
 import {
   setFigurePref,
   useFigurePrefs,
@@ -14,7 +14,7 @@ import {
 import { notify } from "@/components/ui/toast"
 
 /**
- * The figures' settings, a gear at the end of the docs' bar (Leo,
+ * The figures' settings, at the end of the docs' bar (Leo,
  * 2026-11-29: "put the spacing view mode into a gear or settings dropdown
  * with the option to turn off annotations and demo cursors"). Its menu is
  * the site's own (the Contact menu's), with a switch a row: the annotations
@@ -50,7 +50,10 @@ export function FigureSettings({ spacing = true }: { spacing?: boolean }) {
     </DropdownMenuCheckboxItem>
   )
   return (
-    <DropdownMenu>
+    // Not modal: the page scrolls with the menu open, and the menu is placed
+    // in the window, as the bar it hangs from is once it is stuck. (Placed
+    // on the page, it opened a long way under its button for Leo.)
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger
         render={
           <button
@@ -58,15 +61,19 @@ export function FigureSettings({ spacing = true }: { spacing?: boolean }) {
             aria-label="Figure settings"
             data-wave-manual
             data-wave-hover="off"
-            // The same 20px mark with a 40px hit area as the switches in
-            // the page's header.
-            className="relative grid h-5 w-5 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground before:absolute before:-inset-2.5 before:content-[''] hover:text-foreground data-[popup-open]:text-foreground"
+            // Sliders, for what the figures show, and a chevron to say it
+            // opens (Leo, 2026-11-29: "a different settings icon, and also
+            // add a down chevron for affordance"; it was a gear alone). The
+            // same 20px mark as the dots beside it, with room round it to
+            // press.
+            className="relative flex h-5 shrink-0 cursor-pointer items-center gap-0.5 text-muted-foreground before:absolute before:-inset-2.5 before:content-[''] hover:text-foreground data-[popup-open]:text-foreground"
           />
         }
       >
-        <TbSettings className="h-5 w-5" />
+        <TbAdjustmentsHorizontal className="h-5 w-5" />
+        <TbChevronDown className="h-4 w-4" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={12}>
+      <DropdownMenuContent align="end" sideOffset={6} positionMethod="fixed">
         {row("Annotations", notes, (on) => setFigurePref("notes", on))}
         {row("Demo cursors", cursors, (on) => setFigurePref("cursors", on))}
         {spacing && row("Spacing view", spaced, setSpacing)}

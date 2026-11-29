@@ -36,6 +36,8 @@ type DropdownMenuContentProps = React.ComponentPropsWithoutRef<
   align?: "start" | "center" | "end";
   side?: "top" | "right" | "bottom" | "left";
   sideOffset?: number;
+  /** "fixed" for a menu whose trigger is held in the window (a sticky bar). */
+  positionMethod?: "absolute" | "fixed";
 };
 
 const DropdownMenuContent = React.forwardRef<
@@ -43,7 +45,14 @@ const DropdownMenuContent = React.forwardRef<
   DropdownMenuContentProps
 >(
   (
-    { className, align = "start", side, sideOffset = 4, ...props },
+    {
+      className,
+      align = "start",
+      side,
+      sideOffset = 4,
+      positionMethod,
+      ...props
+    },
     ref,
   ) => (
     <Menu.Portal>
@@ -54,6 +63,7 @@ const DropdownMenuContent = React.forwardRef<
         align={align}
         side={side}
         sideOffset={sideOffset}
+        positionMethod={positionMethod}
         className="z-50"
       >
         <Menu.Popup
