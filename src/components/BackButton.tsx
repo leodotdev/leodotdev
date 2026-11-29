@@ -8,6 +8,21 @@ import { cn } from "@/lib/utils"
 // next one reads it to know there is a pill to see off (BackButtonExit).
 let shown = false
 
+/**
+ * Whether this page is arriving in a wave over the whole page (a work row's
+ * click: `open` in src/components/projects/recent-work.tsx). The wave
+ * pictures the new page a frame after it is there and shows that picture
+ * until it ends, so a pill that slid in after the picture was taken was
+ * missing from it: the name stood at the page's left edge for the length of
+ * the wave, then jumped over when the page itself came back (Leo,
+ * 2026-11-28: "everything is wrongly left aligned, but then snaps into the
+ * right place"). There the pill is in place from the first frame; the wave
+ * is the arrival.
+ */
+const inPageWave = () =>
+  typeof document !== "undefined" &&
+  Boolean(document.getElementById("app")?.hasAttribute("data-waving"))
+
 const BOX =
   "-m-1 shrink-0 overflow-hidden p-1 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
 const OPEN = "max-w-xs opacity-100"
@@ -15,7 +30,8 @@ const CLOSED = "-mr-3 max-w-0 opacity-0 md:-mr-5"
 
 /**
  * The pill to the left of the name on a page under the home page; goes home
- * by default. It slides in, moving the name over. On a phone it is the same
+ * by default. It slides in, moving the name over (on a page arriving in a
+ * wave it is simply there: `inPageWave`). On a phone it is the same
  * pill without its label (a 40px circle), so the name and title, Contact and
  * the switchers still fit on one line; the label is then its accessible name.
  */
@@ -26,7 +42,7 @@ export function BackButton({
   to?: "/" | "/work"
   label?: string
 }) {
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(inPageWave)
 
   useEffect(() => {
     shown = true
