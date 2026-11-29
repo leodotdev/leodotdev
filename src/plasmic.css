@@ -514,7 +514,7 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
 }
 .fig-pin-box {
   position: absolute;
-  border-radius: 6px;
+  border-radius: 1px;
   outline: 1.5px solid var(--k);
   outline-offset: 3px;
 }
@@ -580,7 +580,9 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
    their parts. */
 .pl-note-box {
   position: absolute;
-  border-radius: 4px;
+  /* (The outline is drawn 3px out, so its corners are this much rounder:
+     about 4px, down from 7px. Leo, 2026-11-29: "lessen the radius".) */
+  border-radius: 1px;
   outline: 1.5px solid var(--pl-decision);
   outline-offset: 3px;
   transition:
