@@ -10,6 +10,7 @@ import { BackButton } from "@/components/BackButton"
 import { Navigation } from "@/components/Navigation"
 import { DESIGN } from "@/components/work/amo/docs"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
+import { FigureSettings } from "@/components/work/claude/figure-settings"
 import { NavLabel, NavRow } from "@/components/work/claude/nav-list"
 import { wave } from "@/lib/wave"
 
@@ -162,7 +163,7 @@ function AmoWork() {
             ref={bar}
             data-docs-bar
             data-stuck={stuck || undefined}
-            className="sticky top-0 z-20 bleed grid gap-x-6 gap-y-6 border-b border-transparent bg-background py-12 data-[stuck]:border-border"
+            className="sticky top-0 z-20 bleed grid gap-x-6 gap-y-6 border-b border-transparent bg-background py-12 data-[stuck]:border-border md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
           >
             <NavRow label="iOS Contacts, Reimagined" current={pathname}>
               <Link
@@ -181,10 +182,19 @@ function AmoWork() {
                 <NavLabel>Design</NavLabel>
               </Link>
             </NavRow>
+            {/* The figures' settings, where the other projects have them
+                after their theme dots: the annotations and the demo
+                cursors (the spacing view does not cover the phones). */}
+            {design && (
+              <div className="flex shrink-0 items-center max-md:order-last">
+                <FigureSettings spacing={false} />
+              </div>
+            )}
             {/* The overview, like the other projects', has no chapters. */}
             {design && (
               <ChapterNav
                 group={{ slug: "design", name: "Design", docs: DESIGN }}
+                className="max-md:order-last md:col-span-2"
               />
             )}
           </div>

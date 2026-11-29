@@ -47,7 +47,15 @@ const DropdownMenuContent = React.forwardRef<
     ref,
   ) => (
     <Menu.Portal>
-      <Menu.Positioner align={align} side={side} sideOffset={sideOffset}>
+      {/* The stacking order is the positioner's: the popup itself is not
+          positioned, so a z-index on it does nothing, and the menu opened
+          under anything stacked on the page (the docs' sticky bar). */}
+      <Menu.Positioner
+        align={align}
+        side={side}
+        sideOffset={sideOffset}
+        className="z-50"
+      >
         <Menu.Popup
           ref={ref}
           className={cn(

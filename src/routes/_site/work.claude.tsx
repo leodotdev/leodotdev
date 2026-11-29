@@ -11,7 +11,8 @@ import { Navigation } from "@/components/Navigation"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
 import { GROUPS, THEMES, findGroup } from "@/components/work/claude/docs"
 import { NavLabel, NavRow } from "@/components/work/claude/nav-list"
-import { SpacingOverlay, SpacingToggle } from "@/components/work/claude/spacing"
+import { FigureSettings } from "@/components/work/claude/figure-settings"
+import { SpacingOverlay } from "@/components/work/claude/spacing"
 import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
 import { notify } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
@@ -344,13 +345,14 @@ function ClaudeDocs() {
                 </Link>
               ))}
             </NavRow>
-            {/* For the figures: their theme, and the spacing view. The
+            {/* For the figures: their theme, and their settings (a gear:
+                annotations, demo cursors, and the spacing view). The
                 Overview, with no live figures, has neither; the Templates
                 have two of the themes. */}
             {figures && (
               <div className="flex shrink-0 items-center gap-3 max-md:order-last">
                 <ThemePicker pair={open === "templates"} />
-                <SpacingToggle />
+                <FigureSettings />
               </div>
             )}
             {group && (

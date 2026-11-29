@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { FigureNotes } from "@/components/work/claude/figure-notes"
+import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { useFrame } from "@/components/work/claude/frame"
 import type { FigureNote, Noted } from "@/components/work/claude/figure-notes"
 import { cn } from "@/lib/utils"
@@ -209,6 +210,9 @@ export function DemoCursor({
   const frame = useFrame().el
   // The notes showing beside the figure, set from the cursor's own loop.
   const [noted, setNoted] = useState<Noted | null>(null)
+  // What the visitor has switched off in the bar's settings: the cursors,
+  // the annotations, or both (figure-prefs.ts).
+  const { cursors, notes } = useFigurePrefs()
 
   useEffect(() => {
     const root = figure.current
@@ -233,9 +237,14 @@ export function DemoCursor({
     }
     const partOf = (note: FigureNote, el: Element) =>
       (note.on ? root.querySelector(note.on) : null) ?? el
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // No cursor: while the figure is on screen, the notes of what is in
-      // it as it stands.
+    if (
+      !cursors ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      // No cursor (reduced motion, or the cursors switched off): while the
+      // figure is on screen, the notes of what is in it as it stands,
+      // unless the annotations are switched off too.
+      if (!notes) return
       const still = new IntersectionObserver((entries) => {
         const entry = entries[entries.length - 1]
         if (!entry.isIntersecting) return hush()
@@ -557,7 +566,7 @@ export function DemoCursor({
 
     const play = async () => {
       playing = true
-      if (steps.some((step) => step.note)) tellers.add(root)
+      if (notes && steps.some((step) => step.note)) tellers.add(root)
       const mine = ++run
       const live = () => mine === run
       // Comes in from somewhere in the left half of the figure, within the
@@ -739,7 +748,7 @@ export function DemoCursor({
             await pressed
             if (!live()) return
           }
-          if (step.note && leads(root)) {
+          if (notes && step.note && leads(root)) {
             // What the step did is drawn; now what it shows is said, and
             // the cursor waits while it is read.
             await sleep(120)
@@ -859,7 +868,7 @@ export function DemoCursor({
       tip.style.transform = ""
       tip.style.opacity = ""
     }
-  }, [steps, frame])
+  }, [steps, frame, cursors, notes])
 
   const tip = (
     <span ref={cursor} aria-hidden className="cds-demo-cursor">

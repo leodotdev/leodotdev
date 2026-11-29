@@ -1,10 +1,4 @@
 import { useEffect, useRef, useSyncExternalStore } from "react"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { notify } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 
 // The docs' spacing view: in every figure (`[data-figure]`), the components'
@@ -18,52 +12,17 @@ const subscribe = (listener: () => void) => {
   listeners.add(listener)
   return () => void listeners.delete(listener)
 }
-const setOn = (next: boolean) => {
+/** Turns the spacing view on or off (the bar's settings menu, `FigureSettings`). */
+export const setSpacing = (next: boolean) => {
   on = next
   listeners.forEach((listener) => listener())
 }
-const useSpacing = () =>
+export const useSpacing = () =>
   useSyncExternalStore(
     subscribe,
     () => on,
     () => false
   )
-
-/**
- * The switch for the spacing view, beside the theme dots. It is the same 20px
- * dot with a 40px hit area as the site's grid switch (GridSwitcher), in the
- * same blue, filled with the diagonal lines the view draws.
- */
-export function SpacingToggle() {
-  const active = useSpacing()
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <button
-            type="button"
-            aria-label="Show spacing"
-            aria-pressed={active}
-            data-wave-manual
-            data-wave-hover="off"
-            onClick={() => {
-              setOn(!active)
-              notify(
-                active ? "Spacing view turned off" : "Spacing view turned on"
-              )
-            }}
-            className="relative h-5 w-5 shrink-0 rounded-full border-[1.5px] border-grid [corner-shape:round] before:absolute before:-inset-2.5 before:content-['']"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(135deg, var(--color-grid) 0 1.5px, transparent 1.5px 4.5px)",
-            }}
-          />
-        }
-      />
-      <TooltipContent>Spacing</TooltipContent>
-    </Tooltip>
-  )
-}
 
 type Box = {
   x: number
