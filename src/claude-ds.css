@@ -3091,8 +3091,25 @@
 /* Section header: an optional pictogram, a headline in one of five sizes
    (`data-size`, P1 to P5), an optional subtitle and up to two buttons,
    centered or set left. Narrow, the pictogram shrinks and the buttons stack. */
+/* The spaces are claude.com's own, read from the live site on 2026-11-29
+   (Leo: "are we sure on these gaps… check w/ live claude.com"): its section
+   header keeps one fluid space between a headline and its subtitle whatever
+   the headline's size (`--header-heading-space`, 32px on a phone to 40px at
+   1440px), and a smaller one over the buttons and under the pictogram
+   (`--header-space`, 28px to 32px). Before that day the subtitle sat 24px
+   under a P1, 16px under P2 to P4, and 12px under a P5, from the file. */
 .cds-header {
   container-type: inline-size;
+  --cds-header-heading-space: clamp(
+    2rem,
+    2rem + 8 * (var(--cds-vw, 100vw) - 20rem) / 1120,
+    2.5rem
+  );
+  --cds-header-space: clamp(
+    1.75rem,
+    1.75rem + 4 * (var(--cds-vw, 100vw) - 20rem) / 1120,
+    2rem
+  );
 }
 .cds-header-body {
   display: flex;
@@ -3108,7 +3125,7 @@
 .cds-header-body > img {
   width: 96px;
   height: 96px;
-  margin-bottom: 24px;
+  margin-bottom: var(--cds-header-space);
   filter: var(--cds-art-filter);
 }
 .cds-header[data-size="p5"] .cds-header-body > img {
@@ -3120,24 +3137,20 @@
 }
 .cds-header-body > p {
   max-width: 458px;
-  margin: 16px 0 0;
+  margin: var(--cds-header-heading-space) 0 0;
   color: var(--cds-fg-3);
 }
 .cds-header[data-size="p1"] .cds-header-body > p {
-  margin-top: 24px;
   /* Body Large 2 in its sans cut. */
   font-family: var(--cds-sans);
 }
 .cds-header:is([data-size="p1"], [data-size="p2"]) .cds-header-body > p {
   max-width: 704px;
 }
-.cds-header[data-size="p5"] .cds-header-body > p {
-  margin-top: 12px;
-}
 .cds-header-actions {
   display: flex;
   gap: 8px;
-  margin-top: 32px;
+  margin-top: var(--cds-header-space);
 }
 @container (max-width: 480px) {
   .cds-header-body > img {
