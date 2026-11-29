@@ -104,37 +104,17 @@ const TEMPLATES = [
     "Pricing",
   ],
   ["api", "API", "The API's page, on desktop and mobile.", "API"],
+  // The three plan pages are one chapter, and so are the six solution pages
+  // (Leo, 2026-11-29: "group all the plans templates… and group all the
+  // solutions ones"): a block each, named for its plan or its solution
+  // (pages/templates/groups.tsx).
+  ["plans", "Plans", "A page per plan: Max, Team, and Enterprise.", "Plans"],
   [
-    "plans-max",
-    "Plans: Max",
-    "The Max plan's page, on desktop and mobile.",
-    "Plans: Max",
+    "solutions",
+    "Solutions",
+    "A page per solution: AI Agents, Coding, Customer Support, Education, Financial Services, and Government.",
+    "Solutions",
   ],
-  [
-    "plans-team",
-    "Plans: Team",
-    "The Team plan's page, on desktop and mobile.",
-    "Plans: Team",
-  ],
-  [
-    "plans-enterprise",
-    "Plans: Enterprise",
-    "The Enterprise plan's page, on desktop and mobile.",
-    "Plans: Enterprise",
-  ],
-  ...[
-    "AI Agents",
-    "Coding",
-    "Customer Support",
-    "Education",
-    "Financial Services",
-    "Government",
-  ].map((name) => [
-    `solutions-${name.toLowerCase().replaceAll(" ", "-")}`,
-    `Solutions: ${name}`,
-    `The ${name} solution's page, on desktop and mobile.`,
-    `Solutions: ${name}`,
-  ]),
 ] as Array<[slug: string, title: string, summary: string, label: string]>
 
 // The templates built live so far (pages/templates/<slug>.tsx); the others
@@ -145,16 +125,9 @@ const BUILT = new Set([
   "customer-story-index",
   "contact-sales",
   "pricing",
-  "solutions-ai-agents",
-  "solutions-coding",
-  "solutions-customer-support",
-  "plans-max",
-  "plans-team",
-  "plans-enterprise",
   "claude-code",
-  "solutions-education",
-  "solutions-financial-services",
-  "solutions-government",
+  "plans",
+  "solutions",
 ])
 
 export const DOCS: Array<Doc> = [

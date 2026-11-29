@@ -377,7 +377,7 @@ const SOLUTIONS_EDUCATION_DEMO: Array<DemoStep> = [
 
 export function SolutionsEducationDoc() {
   return (
-    <Section>
+    <Section id="solutions-education" title="Education">
       <TemplateFigure steps={SOLUTIONS_EDUCATION_DEMO}>
         <SolutionsEducation />
       </TemplateFigure>

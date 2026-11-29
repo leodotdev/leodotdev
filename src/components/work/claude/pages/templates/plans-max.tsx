@@ -248,7 +248,7 @@ const PLANS_MAX_DEMO: Array<DemoStep> = [
 
 export function PlansMaxDoc() {
   return (
-    <Section>
+    <Section id="plans-max" title="Max">
       <TemplateFigure steps={PLANS_MAX_DEMO}>
         <PlansMax />
       </TemplateFigure>

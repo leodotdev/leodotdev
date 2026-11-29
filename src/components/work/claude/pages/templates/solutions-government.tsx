@@ -284,7 +284,7 @@ const SOLUTIONS_GOVERNMENT_DEMO: Array<DemoStep> = [
 
 export function SolutionsGovernmentDoc() {
   return (
-    <Section>
+    <Section id="solutions-government" title="Government">
       <TemplateFigure steps={SOLUTIONS_GOVERNMENT_DEMO}>
         <SolutionsGovernment />
       </TemplateFigure>

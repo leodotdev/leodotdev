@@ -284,7 +284,7 @@ const SOLUTIONS_AI_AGENTS_DEMO: Array<DemoStep> = [
 
 export function SolutionsAiAgentsDoc() {
   return (
-    <Section>
+    <Section id="solutions-ai-agents" title="AI Agents">
       <TemplateFigure steps={SOLUTIONS_AI_AGENTS_DEMO}>
         <SolutionsAiAgents />
       </TemplateFigure>

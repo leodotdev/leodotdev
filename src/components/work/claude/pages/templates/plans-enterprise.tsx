@@ -304,7 +304,7 @@ const PLANS_ENTERPRISE_DEMO: Array<DemoStep> = [
 
 export function PlansEnterpriseDoc() {
   return (
-    <Section>
+    <Section id="plans-enterprise" title="Enterprise">
       <TemplateFigure steps={PLANS_ENTERPRISE_DEMO}>
         <PlansEnterprise />
       </TemplateFigure>

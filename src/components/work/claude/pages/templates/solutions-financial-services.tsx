@@ -445,7 +445,7 @@ const SOLUTIONS_FINANCIAL_SERVICES_DEMO: Array<DemoStep> = [
 
 export function SolutionsFinancialServicesDoc() {
   return (
-    <Section>
+    <Section id="solutions-financial-services" title="Financial Services">
       <TemplateFigure steps={SOLUTIONS_FINANCIAL_SERVICES_DEMO}>
         <SolutionsFinancialServices />
       </TemplateFigure>

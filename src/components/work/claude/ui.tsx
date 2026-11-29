@@ -150,16 +150,22 @@ export const usePreviewTheme = () => useContext(ThemeContext)
  * chapter's own line, as a second line of it.
  */
 export function Section({
+  id,
   title,
   caption,
   children,
 }: {
+  /** An address of its own, for a block that can be gone to (a template in a chapter of several). */
+  id?: string
   title?: string
   caption?: React.ReactNode
   children: React.ReactNode
 }) {
   return (
-    <section className="flex flex-col gap-4 pb-12">
+    <section
+      id={id}
+      className="flex scroll-mt-[calc(var(--docs-bar)+24px)] flex-col gap-4 pb-12"
+    >
       {(title || caption) && (
         <div className={cn("flex flex-col gap-1", !title && "-mt-5")}>
           {title && <h3 className="font-medium">{title}</h3>}

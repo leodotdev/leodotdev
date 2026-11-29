@@ -254,7 +254,7 @@ const SOLUTIONS_CODING_DEMO: Array<DemoStep> = [
 
 export function SolutionsCodingDoc() {
   return (
-    <Section>
+    <Section id="solutions-coding" title="Coding">
       <TemplateFigure steps={SOLUTIONS_CODING_DEMO}>
         <SolutionsCoding />
       </TemplateFigure>

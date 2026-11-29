@@ -195,7 +195,7 @@ const SOLUTIONS_CUSTOMER_SUPPORT_DEMO: Array<DemoStep> = [
 
 export function SolutionsCustomerSupportDoc() {
   return (
-    <Section>
+    <Section id="solutions-customer-support" title="Customer Support">
       <TemplateFigure steps={SOLUTIONS_CUSTOMER_SUPPORT_DEMO}>
         <SolutionsCustomerSupport />
       </TemplateFigure>

@@ -22,16 +22,11 @@ import { ContactSalesDoc } from "@/components/work/claude/pages/templates/contac
 import { CustomerStoryDoc } from "@/components/work/claude/pages/templates/customer-story"
 import { CustomerStoryIndexDoc } from "@/components/work/claude/pages/templates/customer-story-index"
 import { ClaudeCodeDoc } from "@/components/work/claude/pages/templates/claude-code"
-import { PlansEnterpriseDoc } from "@/components/work/claude/pages/templates/plans-enterprise"
-import { PlansMaxDoc } from "@/components/work/claude/pages/templates/plans-max"
-import { PlansTeamDoc } from "@/components/work/claude/pages/templates/plans-team"
+import {
+  PlansDoc,
+  SolutionsDoc,
+} from "@/components/work/claude/pages/templates/groups"
 import { PricingDoc } from "@/components/work/claude/pages/templates/pricing"
-import { SolutionsAiAgentsDoc } from "@/components/work/claude/pages/templates/solutions-ai-agents"
-import { SolutionsCodingDoc } from "@/components/work/claude/pages/templates/solutions-coding"
-import { SolutionsCustomerSupportDoc } from "@/components/work/claude/pages/templates/solutions-customer-support"
-import { SolutionsEducationDoc } from "@/components/work/claude/pages/templates/solutions-education"
-import { SolutionsFinancialServicesDoc } from "@/components/work/claude/pages/templates/solutions-financial-services"
-import { SolutionsGovernmentDoc } from "@/components/work/claude/pages/templates/solutions-government"
 import { IconographyDoc } from "@/components/work/claude/pages/iconography"
 import { MediaDoc } from "@/components/work/claude/pages/media"
 import { NavigationDoc } from "@/components/work/claude/pages/navigation"
@@ -71,16 +66,9 @@ const LIVE: Record<string, () => React.ReactNode> = {
   "customer-story-index": CustomerStoryIndexDoc,
   "contact-sales": ContactSalesDoc,
   pricing: PricingDoc,
-  "plans-max": PlansMaxDoc,
-  "plans-team": PlansTeamDoc,
-  "plans-enterprise": PlansEnterpriseDoc,
   "claude-code": ClaudeCodeDoc,
-  "solutions-ai-agents": SolutionsAiAgentsDoc,
-  "solutions-coding": SolutionsCodingDoc,
-  "solutions-customer-support": SolutionsCustomerSupportDoc,
-  "solutions-education": SolutionsEducationDoc,
-  "solutions-financial-services": SolutionsFinancialServicesDoc,
-  "solutions-government": SolutionsGovernmentDoc,
+  plans: PlansDoc,
+  solutions: SolutionsDoc,
 }
 
 export const Route = createFileRoute("/_site/work/claude/$doc")({

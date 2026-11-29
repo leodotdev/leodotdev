@@ -172,7 +172,7 @@ const PLANS_TEAM_DEMO: Array<DemoStep> = [
 
 export function PlansTeamDoc() {
   return (
-    <Section>
+    <Section id="plans-team" title="Team">
       <TemplateFigure steps={PLANS_TEAM_DEMO}>
         <PlansTeam />
       </TemplateFigure>
