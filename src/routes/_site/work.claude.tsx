@@ -41,7 +41,8 @@ const PERSON =
 
 // Each fact's values, one per line.
 const FACTS: Array<[label: string, values: Array<React.ReactNode>]> = [
-  ["My Role", ["Design System Designer", "Web Designer"]],
+  // (QA is this project's only: Leo, 2026-11-29.)
+  ["My Role", ["Design System Designer", "Web Designer", "QA"]],
   [
     "Design Team",
     [

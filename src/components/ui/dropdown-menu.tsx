@@ -56,7 +56,9 @@ const DropdownMenuContent = React.forwardRef<
     ref,
   ) => (
     <Menu.Portal>
-      {/* The stacking order is the positioner's: the popup itself is not
+      {/* While the pointer is in the menu the rows it is not on dim, to
+          three quarters (Leo, 2026-11-29: "lessen the amount siblings dim";
+          it was to a half). The stacking order is the positioner's: the popup itself is not
           positioned, so a z-index on it does nothing, and the menu opened
           under anything stacked on the page (the docs' sticky bar). */}
       <Menu.Positioner
@@ -69,7 +71,7 @@ const DropdownMenuContent = React.forwardRef<
         <Menu.Popup
           ref={ref}
           className={cn(
-            "z-50 min-w-[8rem] overflow-hidden rounded-(--radius-menu) border bg-popover p-1 text-popover-foreground shadow-md outline-hidden [&:hover>*]:opacity-50 data-[starting-style]:animate-in data-[ending-style]:animate-out data-[ending-style]:fade-out-0 data-[starting-style]:fade-in-0 data-[ending-style]:zoom-out-95 data-[starting-style]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+            "z-50 min-w-[8rem] overflow-hidden rounded-(--radius-menu) border bg-popover p-1 text-popover-foreground shadow-md outline-hidden [&:hover>*]:opacity-75 data-[starting-style]:animate-in data-[ending-style]:animate-out data-[ending-style]:fade-out-0 data-[starting-style]:fade-in-0 data-[ending-style]:zoom-out-95 data-[starting-style]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
             className,
           )}
           {...props}
