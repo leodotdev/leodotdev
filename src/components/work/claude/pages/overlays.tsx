@@ -177,7 +177,7 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Webflow token",
-      text: "A short token writes a tooltip in Webflow. I did QA on the built site, so I saw the system from that side too.",
+      text: "A short token writes a tooltip in Webflow. I did quality assurance on the built site, so I saw the system from that side too.",
       on: ".cds-tip",
     },
   },

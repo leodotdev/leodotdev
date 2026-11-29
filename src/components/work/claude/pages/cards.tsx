@@ -153,7 +153,7 @@ const ADAPT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Container queries",
-      text: "The card answers its parent’s width, not the window’s. I checked behavior like this in QA on the built site.",
+      text: "The card answers its parent’s width, not the window’s. I checked behavior like this in quality assurance on the built site.",
       on: ".cds-card-link",
     },
   },
