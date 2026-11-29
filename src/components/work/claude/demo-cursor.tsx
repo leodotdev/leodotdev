@@ -217,9 +217,10 @@ export function DemoCursor({
   const frame = useFrame().el
   // The notes showing beside the figure, set from the cursor's own loop.
   const [noted, setNoted] = useState<Noted | null>(null)
-  // Not guided (the bar's settings, figure-prefs.ts), or under reduced
-  // motion: no cursor, and the notes all set out at once.
-  const { guided } = useFigurePrefs()
+  // The bar's settings (figure-prefs.ts): whether the cursor plays, and
+  // whether the notes show. Not guided, or under reduced motion: no cursor,
+  // and the notes of the figure being read all at once.
+  const { guided, notes } = useFigurePrefs()
   const [listed, setListed] = useState<Listed | null>(null)
 
   useEffect(() => {
@@ -249,34 +250,78 @@ export function DemoCursor({
       !guided ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      // No cursor: the figure's notes, all of them, numbered on the parts
-      // they are of and listed under the figure (`FigureNoteList`). A part
-      // that only shows once something is pressed has no number on the
-      // figure; its note is in the list all the same. The parts are looked
-      // for again whenever the figure comes on or goes off screen.
-      if (!host || !steps.some((step) => step.note)) return
-      const still = new IntersectionObserver(() => {
-        setListed({
-          host,
-          items: steps.flatMap((step) => {
-            if (!step.note) return []
-            const el = step.note.on
-              ? root.querySelector(step.note.on)
-              : Array.from(root.querySelectorAll(step.on))
-                  .filter(
-                    (found) =>
-                      !step.text ||
-                      found.textContent.trim().startsWith(step.text)
-                  )
-                  .at(step.nth ?? 0)
-            return [{ note: step.note, el: el ?? null }]
-          }),
+      // No cursor. With the annotations on, the figure's notes all show at
+      // once, as the cards they are when the cursor tells them: in the
+      // gutters with an arrow each where the window has gutters, beside
+      // their parts where it has not (Leo, 2026-11-29: "keep arrows and
+      // annotation cards in gutters or overlaid when guided tour is off").
+      // Only the figure being read shows its notes, the one nearest the
+      // middle of the window under the bar (`leads`), as only one speaks
+      // when guided: the cards of two figures at once lie over each other.
+      if (!notes || !host || !steps.some((step) => step.note)) return
+      // What is in the figure as it stands: a part that only shows once
+      // something is pressed has no card.
+      const found = () =>
+        steps.flatMap((step) => {
+          if (!step.note) return []
+          const el = step.note.on
+            ? root.querySelector(step.note.on)
+            : Array.from(root.querySelectorAll(step.on))
+                .filter(
+                  (match) =>
+                    !step.text || match.textContent.trim().startsWith(step.text)
+                )
+                .at(step.nth ?? 0)
+          return el ? [{ note: step.note, el }] : []
         })
+      // On a phone there is no room for several cards over a figure: there
+      // the notes are a numbered list under it (`FigureNoteList`).
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        const still = new IntersectionObserver(() => {
+          setListed({
+            host,
+            items: steps.flatMap((step) => {
+              if (!step.note) return []
+              const el = found().find((item) => item.note === step.note)?.el
+              return [{ note: step.note, el: el ?? null }]
+            }),
+          })
+        })
+        still.observe(root)
+        return () => {
+          still.disconnect()
+          setListed(null)
+        }
+      }
+      let showing = false
+      let queued = 0
+      const show = () => {
+        queued = 0
+        const want = tellers.has(root) && leads(root)
+        if (want === showing) return
+        showing = want
+        if (want) say(found())
+        else hush()
+      }
+      const queue = () => {
+        queued ||= requestAnimationFrame(show)
+      }
+      const still = new IntersectionObserver((entries) => {
+        if (entries[entries.length - 1].isIntersecting) tellers.add(root)
+        else tellers.delete(root)
+        queue()
       })
       still.observe(root)
+      window.addEventListener("scroll", queue, { passive: true })
+      window.addEventListener("resize", queue)
       return () => {
         still.disconnect()
-        setListed(null)
+        window.removeEventListener("scroll", queue)
+        window.removeEventListener("resize", queue)
+        cancelAnimationFrame(queued)
+        window.clearTimeout(fading)
+        tellers.delete(root)
+        setNoted(null)
       }
     }
     const arrow = tip.firstElementChild
@@ -574,7 +619,7 @@ export function DemoCursor({
 
     const play = async () => {
       playing = true
-      if (steps.some((step) => step.note)) tellers.add(root)
+      if (notes && steps.some((step) => step.note)) tellers.add(root)
       const mine = ++run
       const live = () => mine === run
       // Comes in from somewhere in the left half of the figure, within the
@@ -756,7 +801,7 @@ export function DemoCursor({
             await pressed
             if (!live()) return
           }
-          if (step.note && leads(root)) {
+          if (notes && step.note && leads(root)) {
             // What the step did is drawn; now what it shows is said, and
             // the cursor waits while it is read.
             await sleep(120)
@@ -876,7 +921,7 @@ export function DemoCursor({
       tip.style.transform = ""
       tip.style.opacity = ""
     }
-  }, [steps, frame, guided])
+  }, [steps, frame, guided, notes])
 
   const tip = (
     <span ref={cursor} aria-hidden className="cds-demo-cursor">

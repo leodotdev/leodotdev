@@ -2,23 +2,31 @@ import { useSyncExternalStore } from "react"
 
 /**
  * What a visitor has picked for the docs' figures (the menu in the bar,
- * `FigureSettings`): whether they are guided. Guided, which is how they
- * start, a demo cursor tries each figure out and its notes come up one at
- * a time as it goes. Not guided, there is no cursor and a figure's notes
- * are all set out at once, numbered on its parts and listed under it
- * (Leo, 2026-11-29: the cursors and the annotations "should be grouped
- * into 'animated' or 'guided' or something, 1 toggle, on by default,
- * toggled off should show all the notes at once neatly"; for a few hours
- * they were two switches). The pick is kept in the browser (`localStorage`
- * key `figures`), so it holds from page to page and visit to visit.
+ * `FigureSettings`), both on to start with:
+ *
+ * - the guided tour: a demo cursor tries each figure out, and its notes
+ *   come up one at a time as it goes. Off, there is no cursor, and the
+ *   notes of the figure being read all show at once;
+ * - the annotations: the notes themselves, cards with an arrow to their
+ *   part. Off, the cursor (if the tour is on) plays without stopping to
+ *   say anything.
+ *
+ * (Leo, 2026-11-29. They were two switches, then one, "Guided tour", whose
+ * off state set the notes out as a numbered list under each figure; then
+ * he asked to "keep arrows and annotation cards in gutters or overlaid
+ * when guided tour is off" and for "an annotations toggle".) The picks are
+ * kept in the browser (`localStorage` key `figures`), so they hold from
+ * page to page and visit to visit.
  */
 export type FigurePrefs = {
   /** The demo cursors play and tell the notes one at a time. */
   guided: boolean
+  /** The notes show. */
+  notes: boolean
 }
 
 const KEY = "figures"
-const DEFAULT: FigurePrefs = { guided: true }
+const DEFAULT: FigurePrefs = { guided: true, notes: true }
 
 let prefs = DEFAULT
 let loaded = false
@@ -30,7 +38,8 @@ function load() {
     const kept = JSON.parse(
       localStorage.getItem(KEY) ?? "null"
     ) as Partial<FigurePrefs> | null
-    if (kept?.guided === false) prefs = { guided: false }
+    if (kept)
+      prefs = { guided: kept.guided !== false, notes: kept.notes !== false }
   } catch {
     // Nothing kept, or storage is off: the default.
   }
@@ -41,9 +50,9 @@ const subscribe = (listener: () => void) => {
   return () => void listeners.delete(listener)
 }
 
-/** Turns the guided tour on or off, and keeps the pick. */
-export function setGuided(on: boolean) {
-  prefs = { guided: on }
+/** Switches one of them, and keeps the pick. */
+export function setFigurePref(key: keyof FigurePrefs, on: boolean) {
+  prefs = { ...prefs, [key]: on }
   try {
     localStorage.setItem(KEY, JSON.stringify(prefs))
   } catch {
@@ -52,7 +61,7 @@ export function setGuided(on: boolean) {
   listeners.forEach((listener) => listener())
 }
 
-/** The pick as it stands; the default on the server and until the page is running. */
+/** The picks as they stand; the default on the server and until the page is running. */
 export const useFigurePrefs = () =>
   useSyncExternalStore(
     subscribe,

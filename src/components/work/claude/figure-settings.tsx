@@ -1,7 +1,7 @@
 import { Menu } from "@base-ui/react/menu"
 import { TbAdjustmentsHorizontal, TbCheck, TbChevronDown } from "react-icons/tb"
 import {
-  setGuided,
+  setFigurePref,
   useFigurePrefs,
 } from "@/components/work/claude/figure-prefs"
 import { setSpacing, useSpacing } from "@/components/work/claude/spacing"
@@ -16,9 +16,10 @@ import { notify } from "@/components/ui/toast"
 /**
  * The figures' settings, at the end of the docs' bar (Leo, 2026-11-29: "put
  * the spacing view mode into a gear or settings dropdown"). Its menu is the
- * site's own (the Contact menu's), with a switch a row: the guided tour, on
- * to start with (figure-prefs.ts), and the spacing view, off to start with,
- * which used to be a dot of its own beside the theme dots. The menu stays
+ * site's own (the Contact menu's), with a switch a row: the guided tour and
+ * the annotations, both on to start with (figure-prefs.ts), and the spacing
+ * view, off to start with, which used to be a dot of its own beside the
+ * theme dots. The menu stays
  * open while its rows are switched, and each switch says what it did in a
  * toast, as the dot did.
  *
@@ -26,7 +27,7 @@ import { notify } from "@/components/ui/toast"
  * figures it does not cover (/work/amo's phones).
  */
 export function FigureSettings({ spacing = true }: { spacing?: boolean }) {
-  const { guided } = useFigurePrefs()
+  const { guided, notes } = useFigurePrefs()
   const spaced = useSpacing()
   const row = (label: string, checked: boolean, set: (on: boolean) => void) => (
     <DropdownMenuCheckboxItem
@@ -70,7 +71,8 @@ export function FigureSettings({ spacing = true }: { spacing?: boolean }) {
         <TbChevronDown className="h-4 w-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={6} positionMethod="fixed">
-        {row("Guided tour", guided, setGuided)}
+        {row("Guided tour", guided, (on) => setFigurePref("guided", on))}
+        {row("Annotations", notes, (on) => setFigurePref("notes", on))}
         {spacing && row("Spacing view", spaced, setSpacing)}
       </DropdownMenuContent>
     </DropdownMenu>
