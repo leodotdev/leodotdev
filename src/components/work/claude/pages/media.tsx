@@ -106,7 +106,7 @@ const LIGHTBOX_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Lightbox",
-      text: "A modal overlay that shows focused content “in an enlarged format.”",
+      text: "A modal that shows one thing large. I laid it out for a phone as well as a desktop.",
     },
   },
   { on: ".cds-lightbox-close", click: true, rest: 900 },
@@ -115,9 +115,9 @@ const LIGHTBOX_DEMO: Array<DemoStep> = [
     click: true,
     rest: 900,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Darkened background",
-      text: "It isolates “the user’s attention from the main page.”",
+      text: "The page behind goes dark so attention stays on the content. I checked the controls’ contrast over it.",
       on: ".cds-lightbox",
     },
   },
@@ -134,7 +134,7 @@ const REEL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Video: Playhead",
-      text: "A component of its own, with two states: Default and Hover.",
+      text: "The playhead has a rest and a hover state. I prototyped how it answers the pointer.",
     },
   },
   {
@@ -144,7 +144,7 @@ const REEL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Video: Reel",
-      text: "The file describes “integrated playback controls” and “external social media linking.”",
+      text: "Playback controls and links out to social. I assembled the reel from parts the system already had.",
     },
   },
 ]

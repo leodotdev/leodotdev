@@ -168,7 +168,7 @@ const PROOF_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Desktop carousel",
-      text: "“A carousel showing 3-4 Social Proof organisms at a time.”",
+      text: "Three or four proof cards at a time on a desktop. I gridded the row so the cards share its columns.",
       on: ".cds-proofs",
     },
   },
@@ -179,7 +179,7 @@ const PROOF_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Mobile carousel",
-      text: "One card “is highlighted at a time with the next item peeking”; a gradient fade softens the overflow.",
+      text: "On a phone one card shows with the next peeking in under a fade, so it is clear there is more.",
       on: ".cds-proofs",
     },
   },
@@ -190,7 +190,7 @@ const PROOF_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Controls",
-      text: "The Carousel organism’s own: “directional controls and pagination indicators.”",
+      text: "The carousel’s own arrows and bullets. I reused them wherever something pages.",
       on: ".cds-carousel-ui",
     },
   },
@@ -210,7 +210,7 @@ const TESTIMONIAL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Logo",
-      text: "The component has two switches: Show Logo and CTA.",
+      text: "Logo and call to action switch on and off. The logos were supplied; I built the card to hold with or without one.",
       on: ".cds-testimonial-logo",
     },
   },
@@ -221,7 +221,7 @@ const TESTIMONIAL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Mobile",
-      text: "The second of its two variants: a column, where Desktop is a row.",
+      text: "A row on desktop, a column on a phone. I laid out both.",
       on: ".cds-testimonial > div",
     },
   },

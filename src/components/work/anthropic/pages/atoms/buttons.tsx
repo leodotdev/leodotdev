@@ -56,7 +56,7 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Button",
-      text: "“An interactive component combining text, icons, and styling to trigger actions across multiple contexts.”",
+      text: "I joined as the third designer, to build and fine-tune the system. The button is where a system starts.",
     },
   },
   { on: variant("secondary"), nth: 5, click: true },
@@ -68,8 +68,8 @@ const GRID_DEMO: Array<DemoStep> = [
     rest: 500,
     note: {
       kind: "concept",
-      title: "96 variants",
-      text: "Four properties beside its label: Variant, Format, Corner, and Size.",
+      title: "Variants",
+      text: "One button, not many: variant, format, corner, and size are properties. Standardizing like this was most of my work.",
     },
   },
   {
@@ -79,7 +79,7 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Corner",
-      text: "A property of the button, so every variant comes with either corner.",
+      text: "Corner is a property too, so no variant needs a second component for it.",
     },
   },
   { on: variant("secondary"), nth: 2, click: true },
@@ -97,9 +97,9 @@ const STATES_DEMO: Array<DemoStep> = [
     nth: 0,
     rest: 900,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "At rest",
-      text: "“At rest, the button holds a calm, consistent tone.”",
+      text: "The palette was the client’s. Which of its colors each button takes on each theme was mine to decide.",
     },
   },
   {
@@ -109,7 +109,7 @@ const STATES_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "A shadow with no blur animates in. Secondary and tertiary foregrounds become primary.",
+      text: "I prototyped hovers like this one so the team could compare options. The final call was not mine.",
     },
   },
   { on: "[data-col='rest'] .ads-btn", nth: 2, rest: 900 },
@@ -121,10 +121,10 @@ const STATES_DEMO: Array<DemoStep> = [
     click: true,
     rest: 700,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Focus",
       on: "[data-col='focus']",
-      text: "An outline in Sky, set off from the button. Secondary and tertiary foregrounds become primary here too.",
+      text: "Focus has to show on every theme, so I contrast tested the outline against each background.",
     },
   },
 ]
@@ -140,7 +140,7 @@ const PLAY_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Play Button",
-      text: "Two variants by one property, Size: Small and Large.",
+      text: "Two sizes, and the Button’s own states. I kept components consistent with each other wherever I could.",
     },
   },
   {
@@ -152,7 +152,7 @@ const PLAY_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "States",
       on: "[data-col='hover']",
-      text: "The file’s “Play Button Interactive States” carry the Button’s own notes on rest, hover, and focus.",
+      text: "Rest, hover, and focus follow the Button’s, so the play button has no rules of its own to learn.",
     },
   },
 ]
@@ -165,9 +165,9 @@ const MORE_DEMO: Array<DemoStep> = [
     click: "open",
     rest: 1600,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "State",
-      text: "The component’s one property, with two values: Default and Active.",
+      text: "Default and Active. I chose the colors of both on each theme and checked their contrast.",
     },
   },
   { on: ".ads-more", click: "close", rest: 900 },

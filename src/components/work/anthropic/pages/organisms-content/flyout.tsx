@@ -149,7 +149,7 @@ const FLYOUT_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Fly-out",
       on: ".ads-flyout",
-      text: "Two parts in the file: a Header, with a label and the arrow back, and a Body.",
+      text: "A header with a label and the way back, over a body. I built it as a shell that other content drops into.",
     },
   },
   { on: ".ads-flyout-play", rest: 900 },
@@ -160,7 +160,7 @@ const FLYOUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Optional parts",
-      text: "The file’s sample names them: “Optional metadata,” “Optional headline,” and “Optional stat.”",
+      text: "Metadata, headline, and stat are optional. On auto layout the panel closes up around whatever is left out.",
     },
   },
   { on: ".ads-flyout-body", scroll: 100, rest: 1200 },

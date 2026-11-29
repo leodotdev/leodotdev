@@ -100,7 +100,7 @@ const EFFECTS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Secondary Hover",
-      text: "A shadow with no blur, its color bound to a variable. The buttons animate it in on hover.",
+      text: "A hard shadow, its color a variable. I explored hover effects like it in prototypes for the team to choose from.",
     },
   },
   { on: '[data-effect="tertiary-hover"]', nth: 0, rest: 1400 },
@@ -111,9 +111,9 @@ const EFFECTS_DEMO: Array<DemoStep> = [
     at: [0.5, 0.5],
     rest: 500,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Focus Outline Ring",
-      text: "Two shadows with no blur, one inside the other. Alt draws the pair closer in.",
+      text: "Two rings, one inside the other, so focus shows on light and dark alike. I contrast tested it on each theme.",
     },
   },
   {
@@ -124,7 +124,7 @@ const EFFECTS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Lift Small",
-      text: "A drop shadow, blurred and faint. The other four styles here have no blur.",
+      text: "The only soft shadow in the set, for things that lift. I tried effects like it in prototypes before the team settled.",
     },
   },
 ]

@@ -136,7 +136,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Pagination",
       on: ".ads-quote-pagination",
-      text: "An instance of the system’s Pagination under the row. The file’s count reads “01 / 12.”",
+      text: "The system’s own pagination, under the row. I reused it so every carousel pages the same way.",
     },
   },
   {
@@ -147,7 +147,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Quote Card",
       on: ".ads-quote-row",
-      text: "Each card has three text properties: Quote, Name, and “Title, Company.”",
+      text: "Quote, name, and title are text properties. On auto layout a long quote simply makes a taller card.",
     },
   },
   {
@@ -158,7 +158,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Device: Mobile",
       on: ".ads-quote-row",
-      text: "Device is the carousel’s one property. This is its second value.",
+      text: "On a phone the carousel shows one card at a time. Device is a property, so the layout is not a separate file.",
     },
   },
   { on: next, click: true, rest: 800 },

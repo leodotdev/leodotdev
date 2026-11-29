@@ -475,9 +475,9 @@ const PROMPT_DEMO: Array<DemoStep> = [
     text: "Write",
     click: true,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Examples",
-      text: "Three kinds, Write, Learn, and Code, each with three prompts.",
+      text: "This prompt input is my own design: three chips, each opening three example prompts where the chips were.",
       on: ".cds-footer-prompt .cds-menu",
     },
   },
@@ -489,7 +489,7 @@ const PROMPT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Two variants",
-      text: "The file has it as Default and as Bigger, which adds a fourth chip, More.",
+      text: "I made it in two sizes. The bigger one adds a fourth chip, More.",
       on: ".cds-footer-prompt",
     },
   },
@@ -517,7 +517,7 @@ const FOOTER_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Link groups",
-      text: "The file: “organized link groups, branding, and secondary actions” that anchor the page.",
+      text: "Link groups, branding, and secondary actions. I gridded the footer so its groups hold their columns.",
       on: ".cds-footer-links",
     },
   },
@@ -532,7 +532,7 @@ const FOOTER_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Mobile",
-      text: "Each footer is a pair of variants in the file, Desktop and Mobile.",
+      text: "On a phone the groups stack and the footer grows tall. I laid out both variants.",
       on: ".cds-footer",
     },
   },
@@ -556,7 +556,7 @@ const MINIMAL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Minimal",
-      text: "The Minimal variant keeps one group of links: Terms and policies.",
+      text: "The minimal footer keeps one group, terms and policies, for pages that should end quietly.",
       on: ".cds-footer-block",
     },
   },

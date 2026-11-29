@@ -50,7 +50,7 @@ const RADIO_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Radio button",
       on: ":scope > :nth-child(7)",
-      text: "Four properties: Label, Size, Selected, and State.",
+      text: "I built the form controls as one family: label, size, selected, and state, the same on each.",
     },
   },
   { on: '[data-live] input[name="radio-small"]', nth: 0, click: true },
@@ -60,9 +60,9 @@ const RADIO_DEMO: Array<DemoStep> = [
     at: [0.5, 0.5],
     rest: 400,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Hover",
-      text: "“Stroke and background shifts 350 steps either up or down depending on theme.”",
+      text: "On hover the stroke and fill shift a step, lighter or darker by theme. Choosing those steps was my job.",
     },
   },
   { on: '[data-live] input[name="radio-medium"]', nth: 1, click: true },
@@ -75,7 +75,7 @@ const RADIO_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Focus",
-      text: "An outline in the theme’s focus ring color, set a little off the control.",
+      text: "A ring set a little off the control, so someone on a keyboard can see where they are on any theme.",
     },
   },
   { on: '[data-live] input[name="radio-large"]', nth: 1, click: true },
@@ -92,7 +92,7 @@ const CHECK_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Selected",
       on: ":scope > :nth-child(7)",
-      text: "On the checkbox this property has three values: False, True, and Indeterminate.",
+      text: "Unselected, selected, and indeterminate. I checked each against every theme’s background for contrast.",
     },
   },
   { on: box, nth: 0, click: true, rest: 300 },
@@ -104,7 +104,7 @@ const CHECK_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "As on the radio: stroke and background shift, up or down by theme.",
+      text: "The radio’s hover rule again. One heuristic across the controls is easier to learn and to build.",
     },
   },
   { on: box, nth: 4, click: true },
@@ -227,7 +227,7 @@ const INPUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Focus",
-      text: "“Focus ring applied to field.”",
+      text: "The ring goes on the whole field, not on the text. I held focus to one treatment across the system.",
     },
   },
   { on: "[data-live] .ads-input", nth: 1, type: "Input value" },
@@ -239,9 +239,9 @@ const INPUT_DEMO: Array<DemoStep> = [
     at: [0.5, 0.5],
     rest: 400,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Hover",
-      text: "“On hover, border-color becomes primary.”",
+      text: "On hover the border takes the primary color. I picked which border each state gets, theme by theme.",
     },
   },
   {
@@ -250,9 +250,9 @@ const INPUT_DEMO: Array<DemoStep> = [
     at: [0.5, 0.5],
     rest: 400,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Filled",
-      text: "The file’s note for a field with a value: “Text becomes primary.”",
+      text: "Typed text takes the primary color, so it reads stronger than the placeholder. A contrast decision.",
     },
   },
 ]
@@ -268,7 +268,7 @@ const PARTS_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Toggles",
       on: ":scope > :nth-child(1)",
-      text: "On the component, “label / help text / message / icons are boolean toggles.”",
+      text: "Label, help text, message, and icons switch on and off. On auto layout the field closes up around what is left.",
     },
   },
   {
@@ -280,7 +280,7 @@ const PARTS_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Error",
       on: ":scope > :nth-child(2)",
-      text: "“Border becomes red and error message is displayed.”",
+      text: "The border turns red and a message appears, so the error does not rest on color alone.",
     },
   },
 ]
@@ -367,7 +367,7 @@ const SELECT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Caret",
-      text: "“The caret is always present and flips up when Open=Yes.”",
+      text: "The caret is always there and flips when the menu opens. A small signal I kept the same everywhere.",
     },
   },
   { on: "[data-live] [role='option']", nth: 2, click: true, rest: 1200 },
@@ -376,10 +376,10 @@ const SELECT_DEMO: Array<DemoStep> = [
     click: "open",
     rest: 900,
     note: {
-      kind: "direction",
+      kind: "concept",
       title: "Menu",
       on: "[data-live] .ads-select-list",
-      text: "In the file the component is the trigger only: “menu to follow,” its description says.",
+      text: "The file has the trigger only, its menu “to follow.” As third designer I worked in a system still being built.",
     },
   },
   { on: "[data-live] [role='option']", nth: 0, click: true, rest: 1200 },
@@ -445,9 +445,9 @@ const SLIDER_DEMO: Array<DemoStep> = [
     nth: 1,
     drag: 85,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Slider",
-      text: "Three properties: Variant, Size, and Type. Variant has one value, Tertiary.",
+      text: "One variant, in two sizes. I set its track and thumb colors for each theme and tested their contrast.",
     },
   },
   { on: "[role='slider']", nth: 1, drag: 40 },

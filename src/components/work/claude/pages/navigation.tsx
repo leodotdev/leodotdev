@@ -87,7 +87,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Menus",
-      text: "The file calls it site-wide wayfinding, with “hierarchical access to all major sections.”",
+      text: "Site-wide wayfinding. I laid the menus out on the page’s grid and standardized how each one is built.",
       on: ".cds-nav-links .cds-menu",
     },
   },
@@ -104,7 +104,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Sub-navigation",
-      text: "A bar the header can turn on or off, with types for a Solution page and an Article.",
+      text: "A bar the header can turn on, for a solution page or an article. I assembled templates with it and without.",
       on: ".cds-nav-sub",
     },
   },
@@ -120,7 +120,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Mobile menu",
-      text: "Mobile has a variant for the open menu, and one for each of its five groups opened.",
+      text: "On a phone the menu and each of its five groups have variants of their own. I drew every one.",
       on: ".cds-nav-panel",
     },
   },
@@ -149,7 +149,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Formats",
-      text: "Besides this Full Nav, the file has a Minimal header and, on Mobile, one with its CTAs only.",
+      text: "Full, minimal, and on a phone a header with its calls to action only. Picking one was part of assembling a template.",
       on: ".cds-nav-actions",
     },
   },

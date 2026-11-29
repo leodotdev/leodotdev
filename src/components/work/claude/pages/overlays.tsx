@@ -108,7 +108,7 @@ const MENU_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Navigation Menu",
-      text: "One of the Menu’s three types: “grouped lists of clickable options.”",
+      text: "One of three menu types: grouped lists of links. I built all three from one component.",
       on: '[aria-label="Navigation menu"]',
     },
   },
@@ -120,7 +120,7 @@ const MENU_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Prompt Suggestion Menu",
-      text: "The second type lists prompts under a header.",
+      text: "The second type lists prompts under a header. Same spacing, same type, a different job.",
       on: '[aria-label="Prompt suggestions"]',
     },
   },
@@ -131,7 +131,7 @@ const MENU_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "List Menu",
-      text: "The third type: each option leads with an icon.",
+      text: "The third leads each option with an icon. The icons were supplied; I set the row they sit in.",
       on: '[aria-label="Page actions"]',
     },
   },
@@ -153,9 +153,9 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     on: ".cds-tip",
     rest: 2800,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Tooltip",
-      text: "“They appear on demand and disappear when no longer needed.”",
+      text: "It appears when asked for and goes when it is not needed. I chose its colors per theme and tested the text.",
       on: ".cds-tooltip",
     },
   },
@@ -164,9 +164,9 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     at: [0.8, 0.9],
     rest: 1600,
     note: {
-      kind: "concept",
+      kind: "discovery",
       title: "On mobile",
-      text: "No hover there: “users tap the highlighted word or phrase.”",
+      text: "A phone has no hover, so the word is tapped. Accounting for touch was part of every component.",
       on: ".cds-tip",
     },
   },
@@ -177,7 +177,7 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Webflow token",
-      text: "The token “[[ url | tooltip headline | paragraph]]” writes one in Webflow.",
+      text: "A short token writes a tooltip in Webflow. I did QA on the built site, so I saw the system from that side too.",
       on: ".cds-tip",
     },
   },

@@ -29,7 +29,7 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "On hover, a shadow with no blur animates in.",
+      text: "I prototyped this hover: a hard shadow that slides in. I explored the options; the team chose.",
     },
   },
   {
@@ -37,9 +37,9 @@ const GRID_DEMO: Array<DemoStep> = [
     nth: 1,
     click: true,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Secondary & Tertiary",
-      text: "Their foreground darkens to the primary one as the shadow comes in.",
+      text: "Their text darkens as the shadow comes in. I set those colors on every theme and contrast tested each.",
     },
   },
   {
@@ -49,7 +49,7 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Label sizes",
-      text: "The file notes each as “updated”: Medium to Body 3, Large to Body 2.",
+      text: "The label sizes were revised onto the type ramp I helped build: Medium and Large each took a body size.",
     },
   },
   {
@@ -59,7 +59,7 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Clay",
-      text: "“No border on Primary / Clay.”",
+      text: "No border on the Clay button. I decided the borders and fills of each variant, theme by theme.",
     },
   },
   {
@@ -69,7 +69,7 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "One button",
-      text: "Four properties make its 48 variants: Text, Format, Size, and Variant.",
+      text: "I joined as the third designer, to build and fine-tune. One button with four properties, not dozens of buttons.",
     },
   },
 ]
@@ -82,9 +82,9 @@ const STATES_DEMO: Array<DemoStep> = [
     at: [0.5, 0.5],
     idle: true,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "At rest",
-      text: "“At rest, the button holds a calm, consistent tone.”",
+      text: "At rest the button stays calm. The palette was the client’s; choosing from it for each theme was mine.",
     },
   },
   {
@@ -92,9 +92,9 @@ const STATES_DEMO: Array<DemoStep> = [
     at: [0.5, 0.5],
     idle: true,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Focus",
-      text: "The button receives an outline, set off from it.",
+      text: "An outline set off from the button, so focus is clear on any theme. I checked its contrast on all five.",
     },
   },
 ]

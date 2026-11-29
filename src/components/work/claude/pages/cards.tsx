@@ -116,7 +116,7 @@ const LINKS_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Width limits",
-      text: "Without an image the card keeps one layout, held “never too wide, never too narrow.”",
+      text: "The card has width limits: never too wide, never too narrow. Heuristics like this are what I standardized.",
     },
   },
   {
@@ -126,7 +126,7 @@ const LINKS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "It takes the “Lift Small” shadow; the others change their fill to “Background Primary.”",
+      text: "The card under the pointer lifts while the others change fill. I prototyped it to see the emphasis in motion.",
     },
   },
   { on: ".cds-card-link", nth: 1, rest: 1000 },
@@ -142,7 +142,7 @@ const ADAPT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "With an image",
-      text: "“A column layout at smaller breakpoints and a row layout at larger ones.”",
+      text: "With an image it is a column on small screens and a row on large ones. I built both from the same parts.",
     },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 460 },
@@ -153,7 +153,7 @@ const ADAPT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Container queries",
-      text: "They trigger the shift, “allowing the component to respond to its parent’s width.”",
+      text: "The card answers its parent’s width, not the window’s. I checked behavior like this in QA on the built site.",
       on: ".cds-card-link",
     },
   },
@@ -170,7 +170,7 @@ const VIDEO_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Video card",
-      text: "It presents “video-based resources like webinars or presentations” with metadata and registration.",
+      text: "For webinars and talks, with their details and a way to register. I assembled it from the system’s atoms.",
       on: ".cds-card-video",
     },
   },
@@ -182,7 +182,7 @@ const VIDEO_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Two variants",
-      text: "Desktop, a row, and Mobile, a column.",
+      text: "A row on desktop, a column on a phone. I laid out both.",
       on: ".cds-card-video",
     },
   },
@@ -204,7 +204,7 @@ const PROMPTS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "“Text darkens, light shadow added, and button expands to reveal ‘Ask Claude’.”",
+      text: "The text darkens, a light shadow comes in, and the button opens to say Ask Claude. I prototyped the sequence.",
     },
   },
   {
@@ -215,7 +215,7 @@ const PROMPTS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Dimmed",
-      text: "“When another sibling is hovered, all others dim to create emphasis.”",
+      text: "When one prompt is hovered the others dim. I explored this in prototypes for the team.",
       on: ".cds-prompts > :nth-child(3)",
     },
   },
@@ -228,7 +228,7 @@ const PROMPTS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Editable",
-      text: "“Editable templates”: send a suggestion as written, or customize it before submission.",
+      text: "A prompt can be sent as written or edited first. I drew the states in between, so none was left to chance.",
     },
   },
   {
@@ -238,7 +238,7 @@ const PROMPTS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Clipboard copy",
-      text: "“On icon click. Hold for 3s.” Then: “Return to default.”",
+      text: "A click confirms the copy for three seconds, then returns. Small feedback like this is where I spent time.",
       on: ".cds-copy",
     },
   },

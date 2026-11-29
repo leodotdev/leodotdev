@@ -130,7 +130,7 @@ const MEDIA_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Play button",
-      text: "Two toggles on the Media component: Show XXL Play Button and Show LG Play Button.",
+      text: "Two sizes of play button, switched on the media itself. I planned each component for every device size.",
     },
   },
 ]

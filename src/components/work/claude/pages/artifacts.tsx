@@ -681,7 +681,7 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Tabs",
-      text: "It “uses tabs to house different examples of embedded content, showing what you can do with Claude.”",
+      text: "Tabs hold the examples. I built the artifact to fold them away as it narrows, across five device sizes.",
       on: ".cds-tabs",
     },
   },
@@ -696,7 +696,7 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Overflow",
-      text: "A tab picked from the overflow menu shows in its button: “Truncated option active” on the Tabs board.",
+      text: "A tab picked from the overflow shows in its button, so you still know where you are when the tabs are hidden.",
       on: ".cds-tab[aria-haspopup]",
     },
   },
@@ -705,9 +705,9 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     click: true,
     rest: 500,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "One side",
-      text: "Phablet and Mobile are each drawn twice, one side at a time: the result, then the prompt.",
+      text: "On the two smallest sizes the result and the prompt take turns. I laid out each size on its own, not by shrinking.",
     },
   },
   { on: ".cds-artifact-toggle", click: true, rest: 900 },
@@ -716,9 +716,9 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     nth: 1,
     drag: 340,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Mobile",
-      text: "The file’s Mobile keeps three tabs, with a More button for the rest.",
+      text: "On a phone three tabs stay, with More for the rest. Deciding what stays was the device-size work.",
       on: ".cds-tabs",
     },
   },
@@ -739,7 +739,7 @@ const MARGINALIA_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "One component",
-      text: "Two properties make its 23 variants: Type and Heading.",
+      text: "Type and heading make every variant. I kept marginalia one component, so its spacing and type stay the same.",
       on: ".cds-marginalia > :nth-child(1)",
     },
   },
@@ -753,7 +753,7 @@ const MARGINALIA_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Media",
-      text: "A component of its own, Marginalia Media: Image, Pictogram, Video, Graphic, and Logo.",
+      text: "Image, pictogram, video, graphic, or logo. The pictures were supplied; the frame they sit in, I built.",
       on: '.cds-margin-media[data-type="video"]',
     },
   },
@@ -766,7 +766,7 @@ const MARGINALIA_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Below card CTA",
-      text: "The type’s name in the file: its button sits under the card.",
+      text: "Here the button sits under the card. The variants are on auto layout, so moving it is a property.",
       on: ".cds-margin-below",
     },
   },
@@ -788,7 +788,7 @@ const GUTTERS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Desktop carousel",
-      text: "Several cards in one gutter are the file’s Marginalia Desktop Carousel: a stack over the carousel’s controls.",
+      text: "Several cards in one gutter become a stack over the carousel’s controls. I reused the controls, not new ones.",
       on: DECK,
     },
   },
@@ -800,7 +800,7 @@ const GUTTERS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Beside the text",
-      text: "“Alongside main content without interrupting the primary reading flow.”",
+      text: "Marginalia sits beside the main text without breaking the reading. I gridded the page so the gutters have room for it.",
       on: '.cds-margin[data-gutter="right"]',
     },
   },

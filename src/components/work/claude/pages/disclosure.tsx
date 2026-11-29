@@ -233,9 +233,9 @@ const TABS_DEMO: Array<DemoStep> = [
     text: "Code",
     click: true,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Tabs",
-      text: "They let users “switch between different views within the same interface area.”",
+      text: "Tabs switch views in place. I set their colors for all five themes and tested the active tab’s contrast.",
       on: ".cds-tabs",
     },
   },
@@ -250,7 +250,7 @@ const TABS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Overflow menu",
-      text: "A “Show overflow” property adds the button that opens it.",
+      text: "When the tabs run out of room, a button opens the rest. That is how they work on the narrow screens I planned for.",
       on: ".cds-menu",
     },
   },
@@ -262,7 +262,7 @@ const TABS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Truncated option",
-      text: "The file draws this state as “Truncated option active.”",
+      text: "A tab chosen from the overflow shows in the button, so the current view is always named.",
       on: '.cds-tab[aria-expanded][aria-selected="true"]',
     },
   },
@@ -309,7 +309,7 @@ const SELECT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Select Dropdown",
-      text: "“An interactive component revealed from the Select organism.”",
+      text: "The menu a select opens. On auto layout it fits two options or twenty.",
       on: ".cds-menu",
     },
   },
@@ -317,9 +317,9 @@ const SELECT_DEMO: Array<DemoStep> = [
     on: ".cds-menu-item",
     text: "Code",
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Hover",
-      text: "“Hover effects indicate selections.”",
+      text: "Hover marks the option you are on. I chose its color per theme and checked it against the menu’s own.",
     },
   },
   { on: ".cds-menu-item", text: "Research", click: true, rest: 500 },
@@ -339,7 +339,7 @@ const ACCORDION_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Accordion",
-      text: "A “space-efficient” component: collapsible question-and-answer pairs or content sections.",
+      text: "Questions that open in place, to save space. Its spacing comes from the scale I helped build.",
       on: ".cds-accordion",
     },
   },
@@ -351,7 +351,7 @@ const ACCORDION_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Active",
-      text: "One property, Active, makes its two variants: True and False.",
+      text: "Open or closed, by one property. I drew both, and the chevron that tells them apart.",
       on: ".cds-accordion-item",
     },
   },
@@ -370,7 +370,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Carousel: UI",
-      text: "One component holds the “directional controls and pagination indicators.”",
+      text: "Arrows and bullets in one component, so every carousel on the site is driven the same way.",
       on: ".cds-carousel-ui",
     },
   },
@@ -380,7 +380,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Marginalia",
-      text: "The file’s “Marginalia Desktop Carousel” pairs three cards with these controls.",
+      text: "Three margin cards stacked over the same controls. I reused the carousel here, not a new pattern.",
       on: ".cds-deck-cards",
     },
   },

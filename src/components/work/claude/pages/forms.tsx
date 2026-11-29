@@ -21,9 +21,9 @@ const INPUT_DEMO: Array<DemoStep> = [
     at: [0.5, 0.5],
     idle: true,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "At rest",
-      text: "“At rest, the text input holds a calm, consistent tone.”",
+      text: "At rest the field is quiet. I chose its fill and stroke from the client’s palette for each theme.",
     },
   },
   { on: ".cds-input", nth: 0, type: "A week in Lisbon" },
@@ -34,7 +34,7 @@ const INPUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Icon",
-      text: "One property places the icons: None, Leading, Trailing, Trailing & Leading, or Trailing Button.",
+      text: "Icons lead, trail, or both, or the trailing one is a button. The icons were supplied; the field’s layout was mine.",
     },
   },
   { on: ".cds-input", nth: 4, type: "Thank-you note" },
@@ -47,7 +47,7 @@ const INPUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Focus",
-      text: "The input receives an outline, set off from it.",
+      text: "An outline set off from the field. Focus states were part of the accessibility practice I worked to.",
     },
   },
   { on: ".cds-input", nth: 6, type: "A haiku about fog", rest: 600 },
@@ -59,9 +59,9 @@ const INPUT_THEMES_DEMO: Array<DemoStep> = [
     nth: 0,
     type: "Hello",
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Themes",
-      text: "The input changes its fill and stroke colors with the color theme.",
+      text: "The field on every theme. I decided its colors on each and contrast tested the text, placeholder, and stroke.",
       on: "[data-figure]",
     },
   },
@@ -83,7 +83,7 @@ const CHECK_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Selected",
-      text: "One property sets the checkbox: False, True, or Indeterminate.",
+      text: "Unselected, selected, or indeterminate. I drew every state, so none had to be guessed in the build.",
     },
   },
   { on: checkbox, nth: 0, click: true, rest: 300 },
@@ -93,9 +93,9 @@ const CHECK_DEMO: Array<DemoStep> = [
     on: '.cds-check:has(input[type="checkbox"][data-state="hover"])',
     idle: true,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Stroke",
-      text: "Its stroke is “Border/Secondary” at rest and “Border/Primary” on hover.",
+      text: "A quieter stroke at rest, a stronger one on hover. I picked both from the palette, per theme.",
       on: '.cds-check input[type="checkbox"][data-state="hover"]',
     },
   },
@@ -107,7 +107,7 @@ const CHECK_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Radio",
-      text: "Checkboxes take multiple selections; the Radio is “used for binary selections.”",
+      text: "Checkboxes take several answers, radios one. I kept the two looking like a pair.",
     },
   },
   {
@@ -117,7 +117,7 @@ const CHECK_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Switch",
-      text: "“A binary toggle component”: a sliding control with a descriptive label.",
+      text: "A sliding control with its label beside it. The label comes from the type ramp and the gap from the spacing scale.",
     },
   },
   { on: ".cds-switch input", nth: 0, click: true, rest: 300 },
@@ -132,9 +132,9 @@ const CHECK_THEMES_DEMO: Array<DemoStep> = [
     nth: 0,
     click: true,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Themes",
-      text: "The switch changes its fill and stroke colors with the color theme.",
+      text: "The switch on every theme. Its on and off colors were mine to choose, and to contrast test.",
       on: "[data-figure]",
     },
   },
