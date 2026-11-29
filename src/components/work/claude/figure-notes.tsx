@@ -59,13 +59,21 @@ function showing(
   el: Element,
   clips: Array<Element>,
   h: DOMRect,
-  x0: number
+  x0: number,
+  /**
+   * Whether the figure's own box cuts the part off. It does for a card's
+   * note; it does not for a pin: a figure dragged wider than the page's
+   * column reaches out of its `<figure>` on both sides, and an outline cut
+   * to that box stopped short of its part (Leo, 2026-11-29: "these outlines
+   * arent resizing exactly right").
+   */
+  boxed = true
 ): Rect | null {
   const p = el.getBoundingClientRect()
-  let l = Math.max(p.left, h.left)
-  let t = Math.max(p.top, h.top)
-  let r = Math.min(p.right, h.right)
-  let b = Math.min(p.bottom, h.bottom)
+  let l = boxed ? Math.max(p.left, h.left) : p.left
+  let t = boxed ? Math.max(p.top, h.top) : p.top
+  let r = boxed ? Math.min(p.right, h.right) : p.right
+  let b = boxed ? Math.min(p.bottom, h.bottom) : p.bottom
   for (const box of clips) {
     const c = box.getBoundingClientRect()
     l = Math.max(l, c.left)
@@ -202,7 +210,7 @@ export function FigureNoteList({ listed }: { listed: Listed }) {
       frame = requestAnimationFrame(measure)
       const h = host.getBoundingClientRect()
       const next = items.map(({ el }, i) =>
-        el ? showing(el, clips[i], h, h.left) : null
+        el ? showing(el, clips[i], h, h.left, false) : null
       )
       const key = JSON.stringify(next)
       if (key === last) return
