@@ -67,17 +67,6 @@ const RADIO_DEMO: Array<DemoStep> = [
   },
   { on: '[data-live] input[name="radio-medium"]', nth: 1, click: true },
   { on: '[data-live] input[name="radio-medium"]', nth: 0, click: true },
-  {
-    on: ":scope > :nth-child(14)",
-    idle: true,
-    at: [0.5, 0.5],
-    rest: 400,
-    note: {
-      kind: "concept",
-      title: "Focus",
-      text: "A ring set a little off the control, so someone on a keyboard can see where they are on any theme.",
-    },
-  },
   { on: '[data-live] input[name="radio-large"]', nth: 1, click: true },
   { on: '[data-live] input[name="radio-large"]', nth: 0, click: true },
 ]
@@ -96,17 +85,6 @@ const CHECK_DEMO: Array<DemoStep> = [
     },
   },
   { on: box, nth: 0, click: true, rest: 300 },
-  {
-    on: ":scope > :nth-child(8)",
-    idle: true,
-    at: [0.5, 0.5],
-    rest: 400,
-    note: {
-      kind: "concept",
-      title: "Hover",
-      text: "The radio’s hover rule again. One heuristic across the controls is easier to learn and to build.",
-    },
-  },
   { on: box, nth: 4, click: true },
   { on: box, nth: 4, click: true, rest: 300 },
   { on: box, nth: 8, click: true },
@@ -244,17 +222,6 @@ const INPUT_DEMO: Array<DemoStep> = [
       text: "On hover the border takes the primary color. I picked which border each state gets, theme by theme.",
     },
   },
-  {
-    on: ":scope > :nth-child(22)",
-    idle: true,
-    at: [0.5, 0.5],
-    rest: 400,
-    note: {
-      kind: "direction",
-      title: "Filled",
-      text: "Typed text takes the primary color, so it reads stronger than the placeholder. A contrast decision.",
-    },
-  },
 ]
 
 // The two fields with their other parts. The notes are the file's: the Text
@@ -264,24 +231,12 @@ const PARTS_DEMO: Array<DemoStep> = [
     on: ".ads-input",
     nth: 0,
     type: "Claude for Education",
-    note: {
-      kind: "concept",
-      title: "Toggles",
-      on: ":scope > :nth-child(1)",
-      text: "Label, help text, message, and icons switch on and off. On auto layout the field closes up around what is left.",
-    },
   },
   {
     on: ".ads-input",
     nth: 1,
     type: "hello@",
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Error",
-      on: ":scope > :nth-child(2)",
-      text: "The border turns red and a message appears, so the error does not rest on color alone.",
-    },
   },
 ]
 

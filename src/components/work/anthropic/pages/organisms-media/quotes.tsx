@@ -143,23 +143,11 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
     on: next,
     click: true,
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Quote Card",
-      on: ".ads-quote-row",
-      text: "Quote, name, and title are text properties. On auto layout a long quote simply makes a taller card.",
-    },
   },
   {
     on: ".cds-resize-grip",
     nth: 1,
     drag: 390,
-    note: {
-      kind: "concept",
-      title: "Device: Mobile",
-      on: ".ads-quote-row",
-      text: "On a phone the carousel shows one card at a time. Device is a property, so the layout is not a separate file.",
-    },
   },
   { on: next, click: true, rest: 800 },
   {

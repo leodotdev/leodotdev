@@ -133,7 +133,7 @@ const ITEMS_DEMO: Array<DemoStep> = [
       kind: "discovery",
       title: "Long titles",
       on: ".ads-accordion-item[data-open] .ads-accordion-title",
-      text: "The sample title is long on purpose, to show the item stacking on a phone. Planning for the awkward case is the job.",
+      text: "The sample title is long on purpose, to show the item stacking on a phone. I planned for the awkward case, not the tidy one.",
     },
   },
   { on: ".ads-accordion-item[data-open] p", rest: 1400 },

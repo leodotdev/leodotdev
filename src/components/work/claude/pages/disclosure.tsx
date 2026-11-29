@@ -259,12 +259,6 @@ const TABS_DEMO: Array<DemoStep> = [
     on: ".cds-menu-item",
     text: "Create",
     click: true,
-    note: {
-      kind: "concept",
-      title: "Truncated option",
-      text: "A tab chosen from the overflow shows in the button, so the current view is always named.",
-      on: '.cds-tab[aria-expanded][aria-selected="true"]',
-    },
   },
   { on: ".cds-tab", text: "Learn", nth: 4, click: true, rest: 600 },
   { on: ".cds-tab", text: "Learn", nth: 3, click: true },
@@ -306,12 +300,6 @@ const SELECT_DEMO: Array<DemoStep> = [
   {
     on: ".cds-select",
     click: "open",
-    note: {
-      kind: "concept",
-      title: "Select Dropdown",
-      text: "The menu a select opens. On auto layout it fits two options or twenty.",
-      on: ".cds-menu",
-    },
   },
   {
     on: ".cds-menu-item",
@@ -367,12 +355,6 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
     on: '[aria-label="Next"]',
     click: true,
     rest: 500,
-    note: {
-      kind: "concept",
-      title: "Carousel: UI",
-      text: "Arrows and bullets in one component, so every carousel on the site is driven the same way.",
-      on: ".cds-carousel-ui",
-    },
   },
   {
     on: ".cds-deck-slide[data-active] .cds-btn",

@@ -45,7 +45,7 @@ const GRID_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Mobile",
       on: ".ads-grid",
-      text: "Mobile, tablet, and desktop each have a grid. Accounting for device sizes started here.",
+      text: "Mobile, tablet, and desktop each have a grid. I accounted for device sizes from here up.",
     },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 390, rest: 1200 },

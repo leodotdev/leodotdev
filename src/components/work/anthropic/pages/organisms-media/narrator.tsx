@@ -177,23 +177,11 @@ const NARRATOR_DEMO: Array<DemoStep> = [
     on: ".ads-narrator-play",
     click: true,
     rest: 2600,
-    note: {
-      kind: "concept",
-      title: "Voice",
-      on: ".ads-narrator-bar",
-      text: "The voice is named beside the player. A small label, set from the caption sizes of the type ramp.",
-    },
   },
   {
     on: ".ads-narrator-thumb",
     drag: 200,
     rest: 1600,
-    note: {
-      kind: "concept",
-      title: "Audio Player",
-      on: ".ads-narrator-player",
-      text: "The player is a part inside the narrator. On auto layout the time and the bar share one row.",
-    },
   },
   { on: ".ads-narrator-play", click: true, rest: 900 },
   {

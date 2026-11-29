@@ -69,11 +69,6 @@ const NAV_DEMO: Array<DemoStep> = [
     on: ".ads-nav-field",
     type: "Project Fetch",
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Search Open",
-      text: "Search has a state of its own, on desktop and on a phone. Its switch is still marked “temp” in the file.",
-    },
   },
   { on: ".ads-nav-search-close", click: true, rest: 400 },
   {
@@ -177,12 +172,6 @@ const FOOTER_DEMO: Array<DemoStep> = [
     on: ".ads-prefooter .ads-btn",
     text: "Try Claude",
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Prefooter: Signoff",
-      on: ".ads-prefooter[data-variant='signoff']",
-      text: "The second button is a switch, so the sign-off works with one call to action or two.",
-    },
   },
   { on: ".ads-demo-window", scroll: 100, rest: 400 },
   { on: ".ads-footer-group-head", text: "Research", click: "close", rest: 200 },
@@ -203,12 +192,6 @@ const FOOTER_DEMO: Array<DemoStep> = [
     on: ".ads-footer-group-head",
     text: "Research",
     click: "open",
-    note: {
-      kind: "concept",
-      title: "Research Open",
-      on: ".ads-footer-group[data-open]",
-      text: "Each group opens, and Research is drawn open at all five widths. On a phone the footer is mostly these.",
-    },
   },
   { on: ".ads-footer-link", text: "Interpretability", rest: 700 },
   { on: ".ads-footer-group-head", text: "Research", click: "close" },
@@ -361,23 +344,11 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
   {
     on: ".ads-tip-anchor[data-type='footnote'] .ads-tip-trigger",
     rest: 1200,
-    note: {
-      kind: "discovery",
-      title: "Footnote",
-      on: ".ads-tip-anchor[data-type='footnote'] .ads-tip",
-      text: "A numbered note, with a close button that switches on. Where there is no hover, it needs one.",
-    },
   },
   { on: ".ads-tip-anchor[data-type='footnote'] .ads-tip-close", click: true },
   {
     on: ".ads-tip-anchor[data-type='label'] .ads-tip-trigger",
     rest: 1200,
-    note: {
-      kind: "concept",
-      title: "Type3",
-      on: ".ads-tip-label",
-      text: "The smallest type, still named only “Type3” in the file. The naming was not finished; the component was.",
-    },
   },
   { on: ".ads-demo-tip-figure", idle: true, at: [0.5, 0.9], rest: 800 },
 ]

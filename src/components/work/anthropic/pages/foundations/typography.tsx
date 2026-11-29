@@ -224,12 +224,6 @@ const CAP_DEMO: Array<DemoStep> = [
     text: "Drop Cap 3",
     click: true,
     rest: 1100,
-    note: {
-      kind: "concept",
-      title: "Small Caps",
-      on: "[class^='ads-small-caps-']",
-      text: "Small caps at the same three body sizes, so the editorial styles follow the ramp too.",
-    },
   },
   {
     on: ".cds-resize-grip",
@@ -319,7 +313,7 @@ const PAIRS_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Body sizes",
       on: ".ads-type-page",
-      text: "Each heading is shown with the body sizes that sit under it. Pairs like these kept type consistent across templates.",
+      text: "Each heading is shown with the body sizes that sit under it. I used pairs like these to keep type consistent across templates.",
     },
   },
   { on: ".ads-type-switch .ads-btn", text: "Heading 2", click: true },

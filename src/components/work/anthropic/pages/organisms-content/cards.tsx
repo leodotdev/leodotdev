@@ -160,12 +160,6 @@ const TOUT_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 360,
-    note: {
-      kind: "concept",
-      title: "Layout: Column",
-      on: ".ads-tout",
-      text: "As a column the picture sits over the headline. Both layouts are the same parts on auto layout.",
-    },
   },
   { on: ".ads-oc-text-link", rest: 900 },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },

@@ -338,23 +338,12 @@ const BLOCK_DEMO: Array<DemoStep> = [
     on: ".ads-code-body",
     scroll: 70,
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Two switches",
-      text: "Scrollbar and caption switch on and off. A long line of code scrolls in the block, not the page.",
-    },
   },
   { on: ".ads-code-body", scroll: 0, rest: 600 },
   {
     on: '[data-action="copy"]',
     click: true,
     rest: 1800,
-    note: {
-      kind: "concept",
-      title: "File name",
-      on: ".ads-code-name",
-      text: "The file name and the caption are optional. On auto layout the block closes up when they are off.",
-    },
   },
 ]
 const SNIPPET_DEMO: Array<DemoStep> = [
@@ -363,12 +352,6 @@ const SNIPPET_DEMO: Array<DemoStep> = [
     idle: true,
     at: [0.5, 0.5],
     rest: 1400,
-    note: {
-      kind: "concept",
-      title: "Code Snippet",
-      on: ".ads-code",
-      text: "A snippet is a type of the code block, not a component of its own. Fewer components, more properties.",
-    },
   },
   { on: '[data-action="copy"]', click: true, rest: 1800 },
 ]

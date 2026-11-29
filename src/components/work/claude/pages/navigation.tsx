@@ -149,7 +149,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Formats",
-      text: "Full, minimal, and on a phone a header with its calls to action only. Picking one was part of assembling a template.",
+      text: "Full, minimal, and on a phone a header with its calls to action only. I picked one for each template I assembled.",
       on: ".cds-nav-actions",
     },
   },

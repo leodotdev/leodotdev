@@ -117,7 +117,7 @@ const CHECK_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Switch",
-      text: "A sliding control with its label beside it. The label comes from the type ramp and the gap from the spacing scale.",
+      text: "A sliding control with its label beside it. I set the label from the type ramp and the gap from the spacing scale.",
     },
   },
   { on: ".cds-switch input", nth: 0, click: true, rest: 300 },

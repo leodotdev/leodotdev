@@ -176,12 +176,6 @@ const PROOF_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 390,
-    note: {
-      kind: "concept",
-      title: "Mobile carousel",
-      text: "On a phone one card shows with the next peeking in under a fade, so it is clear there is more.",
-      on: ".cds-proofs",
-    },
   },
   {
     on: next,

@@ -117,12 +117,6 @@ const MENU_DEMO: Array<DemoStep> = [
   {
     on: ".cds-menu-item",
     text: "Write grant proposals",
-    note: {
-      kind: "concept",
-      title: "Prompt Suggestion Menu",
-      text: "The second type lists prompts under a header. Same spacing, same type, a different job.",
-      on: '[aria-label="Prompt suggestions"]',
-    },
   },
   { on: ".cds-menu-item", text: "Write video scripts", click: true },
   {
@@ -166,7 +160,7 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     note: {
       kind: "discovery",
       title: "On mobile",
-      text: "A phone has no hover, so the word is tapped. Accounting for touch was part of every component.",
+      text: "A phone has no hover, so the word is tapped. I accounted for touch in every component.",
       on: ".cds-tip",
     },
   },

@@ -553,12 +553,6 @@ const MINIMAL_DEMO: Array<DemoStep> = [
     on: link,
     text: "Privacy policy",
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Minimal",
-      text: "The minimal footer keeps one group, terms and policies, for pages that should end quietly.",
-      on: ".cds-footer-block",
-    },
   },
   { on: link, text: "Terms of service", rest: 700 },
   { on: link, text: "Usage policy", rest: 700 },

@@ -693,12 +693,6 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     text: "Product Management",
     click: true,
     rest: 500,
-    note: {
-      kind: "concept",
-      title: "Overflow",
-      text: "A tab picked from the overflow shows in its button, so you still know where you are when the tabs are hidden.",
-      on: ".cds-tab[aria-haspopup]",
-    },
   },
   {
     on: ".cds-artifact-toggle",
@@ -718,7 +712,7 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Mobile",
-      text: "On a phone three tabs stay, with More for the rest. Deciding what stays was the device-size work.",
+      text: "On a phone three tabs stay, with More for the rest. Working out what stays was my device-size work.",
       on: ".cds-tabs",
     },
   },
@@ -763,12 +757,6 @@ const MARGINALIA_DEMO: Array<DemoStep> = [
     text: "Ask Claude",
     click: true,
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Below card CTA",
-      text: "Here the button sits under the card. The variants are on auto layout, so moving it is a property.",
-      on: ".cds-margin-below",
-    },
   },
 ]
 

@@ -76,11 +76,6 @@ const GRID_DEMO: Array<DemoStep> = [
     on: '[data-corner-pick="round"]',
     click: true,
     rest: 600,
-    note: {
-      kind: "concept",
-      title: "Corner",
-      text: "Corner is a property too, so no variant needs a second component for it.",
-    },
   },
   { on: variant("secondary"), nth: 2, click: true },
   { on: variant("tertiary"), nth: 7, click: true },
@@ -148,12 +143,6 @@ const PLAY_DEMO: Array<DemoStep> = [
     nth: 1,
     click: true,
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "States",
-      on: "[data-col='hover']",
-      text: "Rest, hover, and focus follow the Button’s, so the play button has no rules of its own to learn.",
-    },
   },
 ]
 

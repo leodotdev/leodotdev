@@ -273,12 +273,6 @@ const NEWS_DEMO: Array<DemoStep> = [
     on: ".ads-news-title",
     nth: 0,
     rest: 800,
-    note: {
-      kind: "concept",
-      title: "Flip",
-      on: ".ads-news[data-flip]",
-      text: "Flipped, the picture changes sides. One property, so a list can alternate without a second component.",
-    },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 800, rest: 1200 },
   {
@@ -314,12 +308,6 @@ const THUMB_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 380,
-    note: {
-      kind: "concept",
-      title: "Mobile styles",
-      on: ".ads-thumb[data-style='default']",
-      text: "The two phone styles put a small picture beside the headline, to save height where there is least of it.",
-    },
   },
   { on: ".ads-thumb-title", nth: 2, rest: 900 },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },

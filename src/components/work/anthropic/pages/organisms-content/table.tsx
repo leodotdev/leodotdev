@@ -695,12 +695,6 @@ const CARD_DEMO: Array<DemoStep> = [
   {
     on: ".ads-table-card .ads-btn",
     rest: 800,
-    note: {
-      kind: "concept",
-      title: "Table Card",
-      on: ".ads-table-card-box",
-      text: "Three layouts and three switches. On a phone a table cannot shrink forever, so the card takes over.",
-    },
   },
   {
     on: ".cds-resize-grip",

@@ -157,11 +157,6 @@ const FLYOUT_DEMO: Array<DemoStep> = [
     on: ".ads-flyout-body",
     scroll: 50,
     rest: 1200,
-    note: {
-      kind: "concept",
-      title: "Optional parts",
-      text: "Metadata, headline, and stat are optional. On auto layout the panel closes up around whatever is left out.",
-    },
   },
   { on: ".ads-flyout-body", scroll: 100, rest: 1200 },
   { on: ".ads-flyout-close", click: true, rest: 1200 },

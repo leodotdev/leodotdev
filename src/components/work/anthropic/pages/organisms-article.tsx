@@ -136,12 +136,6 @@ const TEAM_DEMO: Array<DemoStep> = [
     on: ".ads-art-ctas .ads-btn",
     nth: 1,
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Type: Team",
-      on: ".ads-art-info .ads-meta-row:nth-child(2)",
-      text: "A Team hero names the team where a News hero has its category. One layout, two uses, by a property.",
-    },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 800, rest: 1400 },
   { on: ".cds-resize-grip", nth: 1, drag: 640, rest: 1400 },
@@ -237,23 +231,11 @@ const META_DEMO: Array<DemoStep> = [
     on: ".ads-toc-row",
     text: "02",
     click: true,
-    note: {
-      kind: "concept",
-      title: "Table of contents",
-      on: ".ads-toc",
-      text: "Nine chapters, numbered. On auto layout a piece with three chapters or twelve needs no redraw.",
-    },
   },
   { on: ".ads-toc-row", text: "05", click: true },
   {
     on: ".ads-meta-info",
     rest: 2200,
-    note: {
-      kind: "concept",
-      title: "Metadata list",
-      on: ".ads-art-meta",
-      text: "Six lines of metadata, each a row of the same component, so they align without being placed by hand.",
-    },
   },
   { on: ".ads-meta-more", click: true, rest: 1200 },
   { on: ".ads-toc-row", text: "01", click: true, rest: 800 },
@@ -332,12 +314,6 @@ const CITE_DEMO: Array<DemoStep> = [
   {
     on: ".ads-lr-citation",
     rest: 2400,
-    note: {
-      kind: "concept",
-      title: "Citation",
-      on: ".ads-lr-card[data-kind='cite']",
-      text: "The citation card is the system’s tooltip again, in its smallest type. One tooltip serves every kind of note.",
-    },
   },
   { on: ".ads-lr-link:not(.ads-lr-citation)", rest: 600 },
   {
@@ -471,12 +447,6 @@ const STATS_DEMO: Array<DemoStep> = [
     nth: 1,
     click: true,
     rest: 600,
-    note: {
-      kind: "concept",
-      title: "Show Pagination",
-      on: ".ads-stats-pages",
-      text: "Pagination is a switch on the stats, so one component serves a single stat or a set.",
-    },
   },
   { on: ".ads-stats .ads-btn", nth: 1, click: true, rest: 900 },
   {
@@ -599,12 +569,6 @@ const FLYOUT_DEMO: Array<DemoStep> = [
     on: ".ads-form-flyout .ads-input:not(.ads-select)",
     nth: 0,
     type: "Ada",
-    note: {
-      kind: "concept",
-      title: "Flyout form",
-      on: ".ads-form-flyout",
-      text: "In the fly-out the form is shorter, with a field for the reader’s role. A narrow panel takes a layout of its own.",
-    },
   },
   {
     on: ".ads-form-flyout .ads-input:not(.ads-select)",
