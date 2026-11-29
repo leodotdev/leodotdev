@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef, useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import type { Note, Rect, Side } from "@/components/work/plasmic/types"
 
 /** A note's width, in the page's pixels. */
@@ -351,24 +351,79 @@ export function NoteLayer({
 }
 
 /**
- * How a note's words arrive. With this on (Leo, 2026-11-23, asked for
- * something "more mesmerizing, or asmr" to follow, then for it to be
- * "character driven, rather than whole word"): the whole note is laid out
- * at once, dim and out of focus, and it comes into focus a character at a
- * time, at an even, readable pace a little ahead of the eye, so a soft
- * edge of focus runs along the lines and the reader is led by it. Off, the
- * words rise in quickly, the whole note in about half a second, as they
- * did at first.
+ * How a note's words arrive: typed (Leo, 2026-11-29: "notes/annotations
+ * should look more like i'm typing them"). The note is laid out whole, so
+ * its card keeps its size, with nothing showing; its characters then appear
+ * one at a time behind a caret in the note's color, at a typist's uneven
+ * pace: quicker inside a word, a beat at a space, longer after a comma and
+ * longer still after a full stop, with a small hesitation now and then. The
+ * caret blinks a couple of times where the note ends, then goes.
+ *
+ * Before this the note came into focus a character at a time from a dim,
+ * soft start, with a glow at the edge (2026-11-23, "more mesmerizing, or
+ * asmr"); before that its words rose in.
  */
-const FOCUS = true as boolean
-/** The pace of the focus, in ms a character (a reader is given 42). */
-const PACE = 26
+const TYPE = {
+  /** A character, in ms; each varies by up to this share either way. */
+  key: 24,
+  sway: 0.45,
+  /** Added after a space, a comma or the like, and the end of a sentence. */
+  space: 14,
+  comma: 120,
+  stop: 220,
+  /** A hesitation, about one character in this many. */
+  pause: 60,
+  every: 14,
+  /** Between the title and the text. */
+  breath: 260,
+  /** How long the caret stays, blinking, where the note ends. */
+  caret: 1400,
+}
+
+/** The same unevenness every time a note is drawn: by the character's place. */
+const sway = (n: number) => {
+  const x = Math.sin(n * 12.9898) * 43758.5453
+  return (x - Math.floor(x)) * 2 - 1
+}
 
 /**
- * A note's words, the title first. In focus (see `FOCUS`) each character
- * is an element of its own, set inline so the words keep their spacing and
- * break where they would; the quick way, each word is a box that rises.
- * Screen readers get the words whole.
+ * When each character of the title and of the text is typed, from `wait`,
+ * and how long the caret stays behind it (until the next is).
+ */
+function typed(title: string, text: string, wait: number) {
+  let at = wait
+  let n = 0
+  const run = (line: string) => {
+    const out: Array<{ char: string; at: number; hold: number } | null> = []
+    for (const char of Array.from(line)) {
+      if (char === " ") {
+        at += TYPE.space
+        out.push(null)
+        continue
+      }
+      out.push({ char, at: Math.round(at), hold: 0 })
+      at += TYPE.key * (1 + sway(n) * TYPE.sway)
+      if (n % TYPE.every === TYPE.every - 1) at += TYPE.pause
+      if (",;:".includes(char)) at += TYPE.comma
+      if (".?!".includes(char)) at += TYPE.stop
+      n++
+    }
+    return out
+  }
+  const head = run(title)
+  at += TYPE.breath
+  const body = run(text)
+  // The caret stays behind a character until the next one is typed.
+  const all = [...head, ...body].filter((c) => c !== null)
+  for (const [i, c] of all.entries())
+    c.hold = i < all.length - 1 ? all[i + 1].at - c.at : TYPE.caret
+  return { head, body, last: all.at(-1) }
+}
+
+/**
+ * A note's words, the title first, typed (see `TYPE`). Each character is
+ * an element of its own, set inline so the words keep their spacing and
+ * break where they would. Screen readers get the words whole.
  */
 function Written({
   title,
@@ -377,53 +432,38 @@ function Written({
 }: {
   title: string
   text: string
-  /** How long before its first word, in ms. */
+  /** How long before its first character, in ms. */
   wait: number
 }) {
-  const head = title.split(" ")
-  const body = text.split(" ")
-  const step = Math.min(36, 560 / (head.length + body.length))
-  // When each word's turn comes: by the characters before it, with a breath
-  // after the title; or, the quick way, a fixed step a word.
-  const turns: Array<number> = []
-  let at = wait
-  for (const [i, word] of [...head, ...body].entries()) {
-    turns.push(Math.round(FOCUS ? at : wait + i * step))
-    at += (word.length + 1) * PACE + (i === head.length - 1 ? 180 : 0)
-  }
-  const words = (list: Array<string>, from: number) =>
-    list.map((word, i) => (
-      // (The space is outside the word, as plain text.)
-      <Fragment key={i}>
-        {FOCUS ? (
-          Array.from(word).map((char, c) => (
-            <i
-              key={c}
-              style={{ animationDelay: `${turns[from + i] + c * PACE}ms` }}
-            >
-              {char}
-            </i>
-          ))
-        ) : (
-          <i style={{ animationDelay: `${turns[from + i]}ms` }}>{word}</i>
-        )}
-        {i < list.length - 1 ? " " : ""}
-      </Fragment>
-    ))
+  const { head, body, last } = typed(title, text, wait)
+  const line = (chars: typeof head) =>
+    chars.map((c, i) =>
+      // (A space is plain text between the characters.)
+      c === null ? (
+        " "
+      ) : (
+        <i
+          key={i}
+          data-last={c === last || undefined}
+          style={{
+            animationDelay: `${c.at}ms`,
+            animationDuration: `${Math.round(c.hold)}ms`,
+          }}
+        >
+          {c.char}
+        </i>
+      )
+    )
   return (
     <>
       <span className="sr-only">
         {title}: {text}
       </span>
-      <span
-        aria-hidden
-        className="pl-note-kind"
-        data-focus={FOCUS || undefined}
-      >
-        {words(head, 0)}
+      <span aria-hidden className="pl-note-kind" data-typed>
+        {line(head)}
       </span>
-      <span aria-hidden data-focus={FOCUS || undefined}>
-        {words(body, head.length)}
+      <span aria-hidden data-typed>
+        {line(body)}
       </span>
     </>
   )

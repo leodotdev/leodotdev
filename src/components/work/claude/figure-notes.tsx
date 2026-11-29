@@ -30,6 +30,8 @@ export type Noted = {
   items: Array<{ note: FigureNote; el: Element }>
   /** Fading out, about to be taken away. */
   leaving?: boolean
+  /** Shown all at once with the guided tour off: there at once, not typed. */
+  still?: boolean
 }
 
 /**
@@ -161,6 +163,7 @@ export function FigureNotes({ noted }: { noted: Noted }) {
     <div
       className="fig-notes"
       data-leaving={noted.leaving || undefined}
+      data-still={noted.still || undefined}
       style={{
         left: geometry.left,
         width: geometry.width,

@@ -234,9 +234,9 @@ export function DemoCursor({
     // box, at the page's size.
     const host = root.closest("figure")
     let fading = 0
-    const say = (items: Noted["items"]) => {
+    const say = (items: Noted["items"], still = false) => {
       window.clearTimeout(fading)
-      if (host && items.length) setNoted({ host, items })
+      if (host && items.length) setNoted({ host, items, still })
     }
     // A note leaves with a short fade, then is taken away.
     const hush = () => {
@@ -300,7 +300,7 @@ export function DemoCursor({
         const want = tellers.has(root) && leads(root)
         if (want === showing) return
         showing = want
-        if (want) say(found())
+        if (want) say(found(), true)
         else hush()
       }
       const queue = () => {
