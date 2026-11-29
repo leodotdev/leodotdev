@@ -127,11 +127,6 @@ const MEDIA_DEMO: Array<DemoStep> = [
     on: ".ads-play",
     click: true,
     rest: 1600,
-    note: {
-      kind: "concept",
-      title: "Play button",
-      text: "Two sizes of play button, switched on the media itself. I planned each component for every device size.",
-    },
   },
 ]
 

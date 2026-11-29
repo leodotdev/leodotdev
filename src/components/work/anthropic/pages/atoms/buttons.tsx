@@ -53,11 +53,6 @@ const GRID_DEMO: Array<DemoStep> = [
     on: variant("primary"),
     nth: 0,
     click: true,
-    note: {
-      kind: "concept",
-      title: "Button",
-      text: "I joined as the third designer, to build and fine-tune the system. The button is where a system starts.",
-    },
   },
   { on: variant("secondary"), nth: 5, click: true },
   { on: variant("tertiary"), nth: 10, click: true },
@@ -69,7 +64,7 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Variants",
-      text: "One button, not many: variant, format, corner, and size are properties. Standardizing like this was most of my work.",
+      text: "I helped the team standardize the buttons, so one component covers every variant.",
     },
   },
   {
@@ -94,7 +89,7 @@ const STATES_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "At rest",
-      text: "The palette was the client’s. Which of its colors each button takes on each theme was ours to decide.",
+      text: "Working from the client’s palette, we decided which colors each button takes on each theme. I contrast tested them.",
     },
   },
   {
@@ -104,7 +99,7 @@ const STATES_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "I prototyped hovers like this one so the team could compare options. The final call was not mine.",
+      text: "I prototyped hover options for the team to compare. The final call was not mine.",
     },
   },
   { on: "[data-col='rest'] .ads-btn", nth: 2, rest: 900 },
@@ -116,10 +111,10 @@ const STATES_DEMO: Array<DemoStep> = [
     click: true,
     rest: 700,
     note: {
-      kind: "direction",
+      kind: "concept",
       title: "Focus",
       on: "[data-col='focus']",
-      text: "Focus has to show on every theme, so I contrast tested the outline against each background.",
+      text: "I contrast tested the focus outline on every theme, part of the accessibility best practices I worked to.",
     },
   },
 ]
@@ -132,11 +127,6 @@ const PLAY_DEMO: Array<DemoStep> = [
     nth: 0,
     click: true,
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Play Button",
-      text: "Two sizes, and the Button’s own states. I kept components consistent with each other wherever I could.",
-    },
   },
   {
     on: "[data-col='rest'] .ads-play",
@@ -153,11 +143,6 @@ const MORE_DEMO: Array<DemoStep> = [
     on: ".ads-more",
     click: "open",
     rest: 1600,
-    note: {
-      kind: "direction",
-      title: "State",
-      text: "Default and Active. I chose the colors of both on each theme and checked their contrast.",
-    },
   },
   { on: ".ads-more", click: "close", rest: 900 },
 ]

@@ -29,27 +29,22 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "I prototyped this hover: a hard shadow that slides in. I explored the options; the team chose.",
+      text: "I prototyped this hover for the team. I explored the options; they chose.",
     },
   },
   {
     on: variant("secondary"),
     nth: 1,
     click: true,
-    note: {
-      kind: "direction",
-      title: "Secondary & Tertiary",
-      text: "Their text darkens as the shadow comes in. I set those colors on every theme and contrast tested each.",
-    },
   },
   {
     on: variant("tertiary"),
     nth: 2,
     click: true,
     note: {
-      kind: "direction",
+      kind: "concept",
       title: "Label sizes",
-      text: "The label sizes were revised onto the type ramp I helped build: Medium and Large each took a body size.",
+      text: "The label sizes were revised onto the type ramp I helped the team build.",
     },
   },
   {
@@ -59,18 +54,13 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Clay",
-      text: "No border on the Clay button. I decided the borders and fills of each variant, theme by theme.",
+      text: "We decided each variant’s borders and fills, theme by theme.",
     },
   },
   {
     on: variant("clay"),
     nth: 4,
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "One button",
-      text: "I joined as the third designer, to build and fine-tune. One button with four properties, not dozens of buttons.",
-    },
   },
 ]
 
@@ -84,18 +74,13 @@ const STATES_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "At rest",
-      text: "At rest the button stays calm. The palette was the client’s; choosing from it for each theme was ours.",
+      text: "The palette was the client’s. Choosing from it for each theme was ours, and I contrast tested the results.",
     },
   },
   {
     on: ":scope > :nth-child(3)",
     at: [0.5, 0.5],
     idle: true,
-    note: {
-      kind: "direction",
-      title: "Focus",
-      text: "An outline set off from the button, so focus is clear on any theme. I checked its contrast on all five.",
-    },
   },
 ]
 

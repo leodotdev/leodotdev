@@ -132,12 +132,6 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
     on: next,
     click: true,
     rest: 800,
-    note: {
-      kind: "concept",
-      title: "Pagination",
-      on: ".ads-quote-pagination",
-      text: "The system’s own pagination, under the row. I reused it so every carousel pages the same way.",
-    },
   },
   {
     on: next,

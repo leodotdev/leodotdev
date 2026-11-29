@@ -99,25 +99,15 @@ export function Lightbox({
 // lightbox, only resting there. Both notes are from the description beside
 // the Lightbox in the file.
 const LIGHTBOX_DEMO: Array<DemoStep> = [
-  {
-    on: ".cds-lightbox .cds-video",
-    at: [0.5, 0.5],
-    idle: true,
-    note: {
-      kind: "concept",
-      title: "Lightbox",
-      text: "A modal that shows one thing large. I laid it out for a phone as well as a desktop.",
-    },
-  },
   { on: ".cds-lightbox-close", click: true, rest: 900 },
   {
     on: ".cds-playhead",
     click: true,
     rest: 900,
     note: {
-      kind: "direction",
+      kind: "concept",
       title: "Darkened background",
-      text: "The page behind goes dark so attention stays on the content. I checked the controls’ contrast over it.",
+      text: "I checked the controls’ contrast over the darkened page.",
       on: ".cds-lightbox",
     },
   },
@@ -134,18 +124,13 @@ const REEL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Video: Playhead",
-      text: "The playhead has a rest and a hover state. I prototyped how it answers the pointer.",
+      text: "I prototyped how the playhead answers the pointer.",
     },
   },
   {
     on: ".cds-reel",
     at: [0.5, 0.88],
     rest: 1800,
-    note: {
-      kind: "concept",
-      title: "Video: Reel",
-      text: "Playback controls and links out to social. I assembled the reel from parts the system already had.",
-    },
   },
 ]
 

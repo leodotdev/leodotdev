@@ -60,7 +60,7 @@ const NAV_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Open menus",
       on: ".ads-nav-menu",
-      text: "Five menus, each drawn open. I laid them out on the page’s grid so their columns line up with it.",
+      text: "I laid the menus out on the page’s grid and standardized them with the team.",
     },
   },
   { on: ".ads-nav-menu-item", text: "Console" },
@@ -75,23 +75,11 @@ const NAV_DEMO: Array<DemoStep> = [
     on: ".ads-nav-burger",
     click: "open",
     rest: 500,
-    note: {
-      kind: "concept",
-      title: "Expanded navigation",
-      on: ".ads-xnav-sections",
-      text: "The open navigation, drawn at five widths. I worked through each one, from the widest to a phone.",
-    },
   },
   {
     on: ".ads-xnav-link",
     text: "Company",
     click: "open",
-    note: {
-      kind: "concept",
-      title: "Company open",
-      on: ".ads-xnav-cards",
-      text: "Company opens to links over three cards. I standardized the menus so each follows the same layout.",
-    },
   },
   { on: ".ads-xnav-sub-link", text: "Careers" },
   { on: ".ads-contact", text: "Press" },
@@ -160,12 +148,6 @@ const FOOTER_DEMO: Array<DemoStep> = [
   {
     on: ".ads-contact",
     text: "Press",
-    note: {
-      kind: "concept",
-      title: "Prefooter: Media",
-      on: ".ads-prefooter[data-variant='media']",
-      text: "One of two calls set over the footer, each at three breakpoints. I assembled both from existing parts.",
-    },
   },
   { on: ".ads-contact", text: "Media assets" },
   {
@@ -184,7 +166,7 @@ const FOOTER_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Hover Sibling",
       on: ".ads-footer-groups",
-      text: "Hovering one group dims the others. I prototyped the footer’s hovers so the team could judge them in motion.",
+      text: "I prototyped the footer’s hovers so the team could judge them in motion.",
     },
   },
   { on: ".ads-footer-group-head", text: "Product", rest: 500 },
@@ -263,7 +245,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
       kind: "direction",
       title: "Two styles",
       on: ".ads-hero-carousel",
-      text: "Full bleed or inset: we explored both on a work page. I set them side by side so the choice was easy to see.",
+      text: "We explored full bleed and inset. I set the two side by side so the choice was easy to see.",
     },
   },
   { on: ".ads-hero-carousel-read", rest: 600 },
@@ -272,12 +254,6 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 760,
-    note: {
-      kind: "direction",
-      title: "Picture on top",
-      on: ".ads-hero-carousel-media",
-      text: "From the laptop size down, the picture goes on top and the text under it. Finding where a layout turns was our work.",
-    },
   },
   { on: ".ads-hero-carousel-next", click: true, rest: 1400 },
   { on: ".ads-hero-carousel-prev", click: true, rest: 1000 },
@@ -321,12 +297,6 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
   {
     on: ".ads-tip-anchor[data-type='max'] .ads-tip-trigger",
     rest: 1200,
-    note: {
-      kind: "concept",
-      title: "Max",
-      on: ".ads-tip-anchor[data-type='max'] .ads-tip",
-      text: "The largest tooltip: a summary, a diagram, and a related article. I built all six types as one component.",
-    },
   },
   { on: ".ads-tip-more", rest: 600 },
   { on: ".ads-tip-anchor[data-type='min'] .ads-tip-trigger", rest: 1200 },
@@ -338,7 +308,7 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Citation Inner Hover",
-      text: "A passage under the pointer has a state of its own. I drew the small states too; they are the ones that get missed.",
+      text: "I drew the small states too. They are the ones that get missed.",
     },
   },
   {

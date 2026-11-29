@@ -681,7 +681,7 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Tabs",
-      text: "Tabs hold the examples. I built the artifact to fold them away as it narrows, across five device sizes.",
+      text: "I laid the artifact out at five device sizes, each on its own, not by shrinking the largest.",
       on: ".cds-tabs",
     },
   },
@@ -698,23 +698,12 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     on: ".cds-artifact-toggle",
     click: true,
     rest: 500,
-    note: {
-      kind: "direction",
-      title: "One side",
-      text: "On the two smallest sizes the result and the prompt take turns. I laid out each size on its own, not by shrinking.",
-    },
   },
   { on: ".cds-artifact-toggle", click: true, rest: 900 },
   {
     on: ".cds-resize-grip",
     nth: 1,
     drag: 340,
-    note: {
-      kind: "direction",
-      title: "Mobile",
-      text: "On a phone three tabs stay, with More for the rest. Working out what stays was our device-size work.",
-      on: ".cds-tabs",
-    },
   },
   { on: ".cds-artifact-toggle", click: true, rest: 500 },
   { on: ".cds-artifact-toggle", click: true, rest: 900 },
@@ -733,7 +722,7 @@ const MARGINALIA_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "One component",
-      text: "Type and heading make every variant. I kept marginalia one component, so its spacing and type stay the same.",
+      text: "I kept marginalia one component, so its spacing and type stay consistent.",
       on: ".cds-marginalia > :nth-child(1)",
     },
   },
@@ -744,12 +733,6 @@ const MARGINALIA_DEMO: Array<DemoStep> = [
   {
     on: ".cds-margin .cds-play",
     click: true,
-    note: {
-      kind: "concept",
-      title: "Media",
-      text: "Image, pictogram, video, graphic, or logo. The pictures were supplied; the frame they sit in, I built.",
-      on: '.cds-margin-media[data-type="video"]',
-    },
   },
   { on: ".cds-margin .cds-btn", text: "Read more", click: true },
   {
@@ -773,12 +756,6 @@ const GUTTERS_DEMO: Array<DemoStep> = [
   {
     on: `${DECK} [aria-label="Next"]`,
     click: true,
-    note: {
-      kind: "concept",
-      title: "Desktop carousel",
-      text: "Several cards in one gutter become a stack over the carousel’s controls. I reused the controls, not new ones.",
-      on: DECK,
-    },
   },
   { on: `${DECK} [aria-label="Next"]`, click: true, rest: 500 },
   {
@@ -788,7 +765,7 @@ const GUTTERS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Beside the text",
-      text: "Marginalia sits beside the main text without breaking the reading. I gridded the page so the gutters have room for it.",
+      text: "I gridded the page so its gutters have room for cards like these.",
       on: '.cds-margin[data-gutter="right"]',
     },
   },

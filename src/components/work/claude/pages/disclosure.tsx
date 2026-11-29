@@ -233,9 +233,9 @@ const TABS_DEMO: Array<DemoStep> = [
     text: "Code",
     click: true,
     note: {
-      kind: "direction",
+      kind: "concept",
       title: "Tabs",
-      text: "Tabs switch views in place. I set their colors for all five themes and tested the active tab’s contrast.",
+      text: "I set the tabs’ colors for all five themes and contrast tested the active tab.",
       on: ".cds-tabs",
     },
   },
@@ -247,12 +247,6 @@ const TABS_DEMO: Array<DemoStep> = [
     on: ".cds-tab[aria-expanded]",
     nth: 3,
     click: "open",
-    note: {
-      kind: "concept",
-      title: "Overflow menu",
-      text: "When the tabs run out of room, a button opens the rest. That is how they work on the narrow screens I planned for.",
-      on: ".cds-menu",
-    },
   },
   { on: ".cds-menu-item", text: "Analyze" },
   {
@@ -304,11 +298,6 @@ const SELECT_DEMO: Array<DemoStep> = [
   {
     on: ".cds-menu-item",
     text: "Code",
-    note: {
-      kind: "direction",
-      title: "Hover",
-      text: "Hover marks the option you are on. I chose its color per theme and checked it against the menu’s own.",
-    },
   },
   { on: ".cds-menu-item", text: "Research", click: true, rest: 500 },
   { on: ".cds-select", click: "open", rest: 700 },
@@ -327,7 +316,7 @@ const ACCORDION_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Accordion",
-      text: "Questions that open in place, to save space. Its spacing comes from the scale I helped build.",
+      text: "Its spacing comes from the scale I helped the team build.",
       on: ".cds-accordion",
     },
   },
@@ -336,12 +325,6 @@ const ACCORDION_DEMO: Array<DemoStep> = [
     on: ".cds-accordion-head",
     nth: 0,
     click: "open",
-    note: {
-      kind: "concept",
-      title: "Active",
-      text: "Open or closed, by one property. I drew both, and the chevron that tells them apart.",
-      on: ".cds-accordion-item",
-    },
   },
   { on: ".cds-accordion-body", rest: 1600 },
 ]
@@ -362,7 +345,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Marginalia",
-      text: "Three margin cards stacked over the same controls. I reused the carousel here, not a new pattern.",
+      text: "I reused the carousel here instead of adding a new pattern.",
       on: ".cds-deck-cards",
     },
   },

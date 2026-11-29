@@ -168,7 +168,7 @@ const PROOF_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Desktop carousel",
-      text: "Three or four proof cards at a time on a desktop. I gridded the row so the cards share its columns.",
+      text: "I gridded the row so the cards share its columns.",
       on: ".cds-proofs",
     },
   },
@@ -181,12 +181,6 @@ const PROOF_DEMO: Array<DemoStep> = [
     on: next,
     click: true,
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Controls",
-      text: "The carousel’s own arrows and bullets. I reused them wherever something pages.",
-      on: ".cds-carousel-ui",
-    },
   },
   { on: next, click: true, rest: 700 },
   { on: next, click: true, rest: 900 },
@@ -204,7 +198,7 @@ const TESTIMONIAL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Logo",
-      text: "Logo and call to action switch on and off. The logos were supplied; I built the card to hold with or without one.",
+      text: "The logos were supplied. I built the card to hold with or without one.",
       on: ".cds-testimonial-logo",
     },
   },
@@ -212,12 +206,6 @@ const TESTIMONIAL_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 390,
-    note: {
-      kind: "concept",
-      title: "Mobile",
-      text: "A row on desktop, a column on a phone. I laid out both.",
-      on: ".cds-testimonial > div",
-    },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
 ]

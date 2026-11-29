@@ -149,7 +149,7 @@ const FLYOUT_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Fly-out",
       on: ".ads-flyout",
-      text: "A header with a label and the way back, over a body. I built it as a shell that other content drops into.",
+      text: "I built the fly-out as a shell that other content drops into.",
     },
   },
   { on: ".ads-flyout-play", rest: 900 },

@@ -33,7 +33,7 @@ const GRID_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Specs",
       on: ".ads-grid-specs",
-      text: "Columns, gutter, and margin. I laid every component and template out on these grids.",
+      text: "I laid every component and template out on these grids, at each device size.",
     },
   },
   {
@@ -41,12 +41,6 @@ const GRID_DEMO: Array<DemoStep> = [
     nth: 1,
     drag: 600,
     rest: 1200,
-    note: {
-      kind: "concept",
-      title: "Mobile",
-      on: ".ads-grid",
-      text: "Mobile, tablet, and desktop each have a grid. I accounted for device sizes from here up.",
-    },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 390, rest: 1200 },
   {
@@ -54,12 +48,6 @@ const GRID_DEMO: Array<DemoStep> = [
     nth: 1,
     drag: 4000,
     rest: 1400,
-    note: {
-      kind: "concept",
-      title: "Layout/Grid",
-      on: ".ads-grid",
-      text: "The grid’s numbers are variables with a mode per breakpoint, so a layout I built once follows the device.",
-    },
   },
 ]
 
@@ -138,11 +126,6 @@ const BREAKPOINT_DEMO: Array<DemoStep> = [
     nth: 3,
     click: true,
     rest: 1000,
-    note: {
-      kind: "concept",
-      title: "Desktop XL",
-      text: "Each breakpoint is a frame here and a mode of the variables. I checked layouts at every one.",
-    },
   },
   { on: ".ads-breakpoint", nth: 2, click: true, rest: 1000 },
   {
@@ -154,7 +137,7 @@ const BREAKPOINT_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Section spacing",
       on: ":scope > :nth-child(2)",
-      text: "I helped build the spacing scale and applied it: hero and section spacers that change with the breakpoint.",
+      text: "I helped the team build the spacing scale, then applied it across the system.",
     },
   },
   { on: ".ads-breakpoint", nth: 0, click: true, rest: 1200 },

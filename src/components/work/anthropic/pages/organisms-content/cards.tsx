@@ -148,12 +148,6 @@ const TOUT_DEMO: Array<DemoStep> = [
   {
     on: ".ads-oc-text-link",
     rest: 800,
-    note: {
-      kind: "concept",
-      title: "Layout: Row",
-      on: ".ads-tout",
-      text: "Layout is the card’s one property. As a row it runs from desktop down to a phone, and I checked each width.",
-    },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 560 },
   {
@@ -175,7 +169,7 @@ const CASE_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Case Study Card",
       on: ".ads-case",
-      text: "Logo, text, and button. The logos came from the client; the card around them, its spacing and type, I built.",
+      text: "The logos came from the client. I built the card around them, with its spacing and type.",
     },
   },
   { on: ".ads-case .ads-btn", nth: 1, rest: 900 },

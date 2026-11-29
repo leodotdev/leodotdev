@@ -100,33 +100,10 @@ const EFFECTS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Secondary Hover",
-      text: "A hard shadow, its color a variable. I explored hover effects like it in prototypes for the team to choose from.",
+      text: "I explored hover effects in prototypes so the team could choose. I did not lead the motion work.",
     },
   },
   { on: '[data-effect="tertiary-hover"]', nth: 0, rest: 1400 },
-  {
-    on: '[data-effect="focus"]',
-    nth: 1,
-    idle: true,
-    at: [0.5, 0.5],
-    rest: 500,
-    note: {
-      kind: "direction",
-      title: "Focus Outline Ring",
-      text: "Two rings, one inside the other, so focus shows on light and dark alike. I contrast tested it on each theme.",
-    },
-  },
-  {
-    on: ".ads-lift",
-    idle: true,
-    at: [0.5, 0.5],
-    rest: 500,
-    note: {
-      kind: "concept",
-      title: "Lift Small",
-      text: "The only soft shadow in the set, for things that lift. I tried effects like it in prototypes before the team settled.",
-    },
-  },
 ]
 
 export function EffectsDoc() {

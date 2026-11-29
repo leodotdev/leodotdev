@@ -477,7 +477,7 @@ const PROMPT_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Examples",
-      text: "This prompt input is my own design: three chips, each opening three example prompts where the chips were.",
+      text: "This prompt input is my own design, made in two sizes and refined with the team’s feedback.",
       on: ".cds-footer-prompt .cds-menu",
     },
   },
@@ -486,12 +486,6 @@ const PROMPT_DEMO: Array<DemoStep> = [
   {
     on: ".cds-input .cds-btn",
     click: true,
-    note: {
-      kind: "concept",
-      title: "Two variants",
-      text: "I made it in two sizes. The bigger one adds a fourth chip, More.",
-      on: ".cds-footer-prompt",
-    },
   },
   { on: ".cds-chip", text: "Learn", click: true },
   { on: ".cds-menu-item", nth: 2, rest: 700 },
@@ -517,7 +511,7 @@ const FOOTER_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Link groups",
-      text: "Link groups, branding, and secondary actions. I gridded the footer so its groups hold their columns.",
+      text: "I gridded the footer so its link groups hold their columns, on desktop and on a phone.",
       on: ".cds-footer-links",
     },
   },
@@ -529,12 +523,6 @@ const FOOTER_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 390,
-    note: {
-      kind: "concept",
-      title: "Mobile",
-      text: "On a phone the groups stack and the footer grows tall. I laid out both variants.",
-      on: ".cds-footer",
-    },
   },
   // Narrow, the footer is longer than its figure: down it, and back up.
   { on: ".cds-footer-window", scroll: 60 },

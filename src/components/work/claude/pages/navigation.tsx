@@ -87,7 +87,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Menus",
-      text: "Site-wide wayfinding. I laid the menus out on the page’s grid and standardized how each one is built.",
+      text: "I laid the menus out on the page’s grid and standardized how each is built.",
       on: ".cds-nav-links .cds-menu",
     },
   },
@@ -104,7 +104,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Sub-navigation",
-      text: "A bar the header can turn on, for a solution page or an article. I assembled templates with it and without.",
+      text: "I assembled templates with the sub-navigation and without it.",
       on: ".cds-nav-sub",
     },
   },
@@ -120,7 +120,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Mobile menu",
-      text: "On a phone the menu and each of its five groups have variants of their own. I drew every one.",
+      text: "I drew every variant of the mobile menu.",
       on: ".cds-nav-panel",
     },
   },

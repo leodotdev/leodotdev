@@ -364,10 +364,10 @@ const TERMINAL_DEMO: Array<DemoStep> = [
     at: [0.3, 0.5],
     rest: 600,
     note: {
-      kind: "direction",
+      kind: "concept",
       title: "Claude Terminal",
       on: ".ads-terminal",
-      text: "The terminal is a type of the code block too. I set its colors for each theme and tested the mono text for contrast.",
+      text: "I set the terminal’s colors for each theme and contrast tested the mono text.",
     },
   },
   { on: ".ads-code-body", idle: true, at: [0.6, 0.7], rest: 9000 },

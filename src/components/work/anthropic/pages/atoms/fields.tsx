@@ -50,21 +50,10 @@ const RADIO_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Radio button",
       on: ":scope > :nth-child(7)",
-      text: "I built the form controls as one family: label, size, selected, and state, the same on each.",
+      text: "I built the form controls as one family with the team, so they share the same states and properties.",
     },
   },
   { on: '[data-live] input[name="radio-small"]', nth: 0, click: true },
-  {
-    on: ":scope > :nth-child(8)",
-    idle: true,
-    at: [0.5, 0.5],
-    rest: 400,
-    note: {
-      kind: "direction",
-      title: "Hover",
-      text: "On hover the stroke and fill shift a step, lighter or darker by theme. Choosing those steps was our job.",
-    },
-  },
   { on: '[data-live] input[name="radio-medium"]', nth: 1, click: true },
   { on: '[data-live] input[name="radio-medium"]', nth: 0, click: true },
   { on: '[data-live] input[name="radio-large"]', nth: 1, click: true },
@@ -77,12 +66,6 @@ const CHECK_DEMO: Array<DemoStep> = [
     on: box,
     nth: 0,
     click: true,
-    note: {
-      kind: "concept",
-      title: "Selected",
-      on: ":scope > :nth-child(7)",
-      text: "Unselected, selected, and indeterminate. I checked each against every theme’s background for contrast.",
-    },
   },
   { on: box, nth: 0, click: true, rest: 300 },
   { on: box, nth: 4, click: true },
@@ -205,23 +188,12 @@ const INPUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Focus",
-      text: "The ring goes on the whole field, not on the text. I held focus to one treatment across the system.",
+      text: "I held focus to one treatment across the system, following accessibility best practices.",
     },
   },
   { on: "[data-live] .ads-input", nth: 1, type: "Input value" },
   { on: "[data-live] .ads-input", nth: 2, type: "Input value" },
   { on: "[data-live] .ads-input", nth: 3, type: "Input value", rest: 800 },
-  {
-    on: ":scope > :nth-child(12)",
-    idle: true,
-    at: [0.5, 0.5],
-    rest: 400,
-    note: {
-      kind: "direction",
-      title: "Hover",
-      text: "On hover the border takes the primary color. I picked which border each state gets, theme by theme.",
-    },
-  },
 ]
 
 // The two fields with their other parts. The notes are the file's: the Text
@@ -319,23 +291,12 @@ const SELECT_DEMO: Array<DemoStep> = [
     on: "[data-live] .ads-select",
     click: "open",
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Caret",
-      text: "The caret is always there and flips when the menu opens. A small signal I kept the same everywhere.",
-    },
   },
   { on: "[data-live] [role='option']", nth: 2, click: true, rest: 1200 },
   {
     on: "[data-live] .ads-select",
     click: "open",
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Menu",
-      on: "[data-live] .ads-select-list",
-      text: "The file has the trigger only, its menu “to follow.” As third designer I worked in a system still being built.",
-    },
   },
   { on: "[data-live] [role='option']", nth: 0, click: true, rest: 1200 },
 ]
@@ -399,11 +360,6 @@ const SLIDER_DEMO: Array<DemoStep> = [
     on: "[role='slider']",
     nth: 1,
     drag: 85,
-    note: {
-      kind: "direction",
-      title: "Slider",
-      text: "One variant, in two sizes. I set its track and thumb colors for each theme and tested their contrast.",
-    },
   },
   { on: "[role='slider']", nth: 1, drag: 40 },
   { on: "[role='slider']", nth: 5, drag: 10 },

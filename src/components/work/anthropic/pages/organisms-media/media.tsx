@@ -282,7 +282,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Tabs",
       on: ".ads-media-tabs",
-      text: "Five tabs over the media. I reused the system’s tabs, so the carousel adds nothing new to learn.",
+      text: "I reused the system’s tabs here, so the carousel adds nothing new to learn.",
     },
   },
   { on: tab, text: "Four", click: true, rest: 1400 },
@@ -291,12 +291,6 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
     text: "Tab One",
     click: true,
     rest: 1800,
-    note: {
-      kind: "concept",
-      title: "Caption Padding",
-      on: ".ads-fig-caption",
-      text: "The caption’s padding is a property. It draws from the spacing scale I helped build.",
-    },
   },
 ]
 
@@ -309,12 +303,6 @@ const PLAYLIST_DEMO: Array<DemoStep> = [
     on: ".ads-video-play",
     click: true,
     rest: 1400,
-    note: {
-      kind: "direction",
-      title: "Playlist Item",
-      on: ".ads-playlist-items",
-      text: "Active, hover, and inactive. I chose each state’s colors per theme and tested them against the playlist behind.",
-    },
   },
   { on: item, nth: 1, click: true, rest: 1400 },
   { on: item, nth: 1, click: true, rest: 1000 },
@@ -326,7 +314,7 @@ const PLAYLIST_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Two widths",
       on: ".ads-playlist",
-      text: "Desktop and phone. I laid the playlist out for both.",
+      text: "I laid the playlist out for desktop and for a phone.",
     },
   },
   { on: item, nth: 3, click: true, rest: 1400 },

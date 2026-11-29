@@ -114,20 +114,15 @@ const LINKS_DEMO: Array<DemoStep> = [
     idle: true,
     rest: 1200,
     note: {
-      kind: "direction",
+      kind: "concept",
       title: "Width limits",
-      text: "The card has width limits: never too wide, never too narrow. Heuristics like this are what I standardized.",
+      text: "I standardized heuristics like this card’s width limits.",
     },
   },
   {
     on: ".cds-card-link",
     nth: 0,
     rest: 1000,
-    note: {
-      kind: "concept",
-      title: "Hover",
-      text: "The card under the pointer lifts while the others change fill. I prototyped it to see the emphasis in motion.",
-    },
   },
   { on: ".cds-card-link", nth: 1, rest: 1000 },
   { on: ".cds-card-link", nth: 2, rest: 1000 },
@@ -139,11 +134,6 @@ const ADAPT_DEMO: Array<DemoStep> = [
   {
     on: ".cds-card-link",
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "With an image",
-      text: "With an image it is a column on small screens and a row on large ones. I built both from the same parts.",
-    },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 460 },
   {
@@ -153,7 +143,7 @@ const ADAPT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Container queries",
-      text: "The card answers its parent’s width, not the window’s. I checked behavior like this in quality assurance on the built site.",
+      text: "I checked behavior like this in quality assurance on the built site.",
       on: ".cds-card-link",
     },
   },
@@ -170,7 +160,7 @@ const VIDEO_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Video card",
-      text: "For webinars and talks, with their details and a way to register. I assembled it from the system’s atoms.",
+      text: "I assembled the video card from the system’s atoms.",
       on: ".cds-card-video",
     },
   },
@@ -179,12 +169,6 @@ const VIDEO_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 326,
-    note: {
-      kind: "concept",
-      title: "Two variants",
-      text: "A row on desktop, a column on a phone. I laid out both.",
-      on: ".cds-card-video",
-    },
   },
   { on: ".cds-play", click: true, rest: 700 },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
@@ -204,7 +188,7 @@ const PROMPTS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "The text darkens, a light shadow comes in, and the button opens to say Ask Claude. I prototyped the sequence.",
+      text: "I prototyped this hover sequence for the team.",
     },
   },
   {
@@ -212,12 +196,6 @@ const PROMPTS_DEMO: Array<DemoStep> = [
     nth: 1,
     at: [0.5, 0.3],
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Dimmed",
-      text: "When one prompt is hovered the others dim. I explored this in prototypes for the team.",
-      on: ".cds-prompts > :nth-child(3)",
-    },
   },
   { on: ".cds-prompt .cds-btn", nth: 1, click: true },
   {
@@ -228,19 +206,13 @@ const PROMPTS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Editable",
-      text: "A prompt can be sent as written or edited first. I drew the states in between, so none was left to chance.",
+      text: "I drew the in-between states, so none was left to chance.",
     },
   },
   {
     on: ".cds-copy button",
     click: true,
     rest: 500,
-    note: {
-      kind: "concept",
-      title: "Clipboard copy",
-      text: "A click confirms the copy for three seconds, then returns. Small feedback like this is where I spent time.",
-      on: ".cds-copy",
-    },
   },
   { on: ".cds-copy code", rest: 1800 },
 ]

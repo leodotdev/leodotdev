@@ -108,7 +108,7 @@ const MENU_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Navigation Menu",
-      text: "One of three menu types: grouped lists of links. I built all three from one component.",
+      text: "I built the three menu types from one component.",
       on: '[aria-label="Navigation menu"]',
     },
   },
@@ -122,12 +122,6 @@ const MENU_DEMO: Array<DemoStep> = [
   {
     on: ".cds-menu-item",
     text: "Download pitch-worthy PDF",
-    note: {
-      kind: "concept",
-      title: "List Menu",
-      text: "The third leads each option with an icon. The icons were supplied; I set the row they sit in.",
-      on: '[aria-label="Page actions"]',
-    },
   },
   { on: ".cds-menu-item", text: "View as markdown" },
   {
@@ -146,21 +140,15 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
   {
     on: ".cds-tip",
     rest: 2800,
-    note: {
-      kind: "direction",
-      title: "Tooltip",
-      text: "It appears when asked for and goes when it is not needed. I chose its colors per theme and tested the text.",
-      on: ".cds-tooltip",
-    },
   },
   {
     on: ".cds-tip-text",
     at: [0.8, 0.9],
     rest: 1600,
     note: {
-      kind: "discovery",
+      kind: "concept",
       title: "On mobile",
-      text: "A phone has no hover, so the word is tapped. I accounted for touch in every component.",
+      text: "I accounted for touch, where there is no hover, in every component.",
       on: ".cds-tip",
     },
   },
@@ -171,7 +159,7 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Webflow token",
-      text: "A short token writes a tooltip in Webflow. I did quality assurance on the built site, so I saw the system from that side too.",
+      text: "I did quality assurance on the built site, so I saw the system from the Webflow side too.",
       on: ".cds-tip",
     },
   },
