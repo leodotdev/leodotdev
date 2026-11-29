@@ -1,5 +1,5 @@
 diff --git a/dist/distortion-wave.js b/dist/distortion-wave.js
-index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa42c7d809 100644
+index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899dbe638c7 100644
 --- a/dist/distortion-wave.js
 +++ b/dist/distortion-wave.js
 @@ -50,7 +50,9 @@ function styleText(cs, def, parentCS, isRoot, onUrl) {
@@ -479,7 +479,20 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
  }
  var prepared = /* @__PURE__ */ new WeakMap();
  function prepareWave(target) {
-@@ -1172,6 +1397,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
+@@ -1150,8 +1375,10 @@ function prepareWave(target) {
+   const m = measure(target);
+   if (!m.visible) return Promise.resolve(null);
+   const entry = { dirty: false, m, dpr: pickDpr(m, 8192), at: performance.now() };
+-  entry.mo = new MutationObserver(() => {
+-    entry.dirty = true;
++  // (The mark a caller puts on the target as its wave starts, `data-waving`, is not a change to
++  // the picture: it arrives with the wave that is about to use this snapshot.)
++  entry.mo = new MutationObserver((list) => {
++    if (list.some((m) => !(m.type === "attributes" && m.attributeName === "data-waving" && m.target === target))) entry.dirty = true;
+   });
+   entry.mo.observe(target, { subtree: true, childList: true, attributes: true, characterData: true });
+   entry.pending = snapshotElement(target, { dpr: entry.dpr, clip: m.clip }).then((s) => entry.shot = s, () => null);
+@@ -1172,6 +1399,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
  var WaveTransition = class {
    constructor(target, update, opts) {
      this.target = target;
@@ -488,7 +501,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
      this.update = update || (() => {
      });
      this.o = { ...DEFAULTS, ...opts };
-@@ -1210,13 +1437,13 @@ var WaveTransition = class {
+@@ -1210,13 +1439,17 @@ var WaveTransition = class {
      }
      const o = this.o, target = this.target;
      const reduced = o.reducedMotion ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -500,11 +513,15 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
      const dpr = pickDpr(before, r.maxTex);
      let t0 = performance.now();
 -    const oldShot = takePrepared(target, before) || await snapshotElement(target, { dpr: Math.min(dpr, 2), clip: before.clip });
++    // A snapshot begun ahead of the wave (prepareWave, as the pointer went down) and not yet done
++    // is waited for, not thrown away and begun again: it is most of the way there.
++    const early = prepared.get(target);
++    if (early && !early.shot && !early.dirty && early.pending) await early.pending;
 +    const oldShot = takePrepared(target, before) || await snapshotElement(target, { dpr, clip: before.clip });
      this.metrics.captureBefore = Math.round(performance.now() - t0);
      if (this._skipped) return this._plain();
      const base = { ...PRESETS[this._variant(before)] || BASE };
-@@ -1231,7 +1458,7 @@ var WaveTransition = class {
+@@ -1231,7 +1464,7 @@ var WaveTransition = class {
      this.dots = new Float32Array(Math.max(this.particles.length, 1) * 4);
      this.origin = this._originPage(before);
      this.canvasPage = before.page;
@@ -513,7 +530,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
      t0 = performance.now();
      r.setLayer("old", oldShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.metrics.upload = Math.round(performance.now() - t0);
-@@ -1241,14 +1468,32 @@ var WaveTransition = class {
+@@ -1241,14 +1474,32 @@ var WaveTransition = class {
      this.fadeOnly = reduced;
      this._d.ready.res();
      this._startLoop();
@@ -550,7 +567,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
      this.metrics.captureAfter = Math.round(performance.now() - t0);
      if (this._done) return;
      if (!newShot) {
-@@ -1258,7 +1503,8 @@ var WaveTransition = class {
+@@ -1258,7 +1509,8 @@ var WaveTransition = class {
      r.setLayer("new", newShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.after = after;
      this.canvasPage = union(before.page, after.page);
@@ -560,7 +577,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
      this.shapes = { from: rel(before.shape, this.canvasPage), to: rel(after.shape, this.canvasPage), r0: before.shapeRadii, r1: after.shapeRadii };
      this._resizeCanvas();
      this.gateOpen = true;
-@@ -1266,6 +1512,8 @@ var WaveTransition = class {
+@@ -1266,6 +1518,8 @@ var WaveTransition = class {
        this.mode = 3;
        this.fadeStart = this.now;
      }
@@ -569,7 +586,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
    }
    _variant(m) {
      if (this.o.variant !== "auto") return this.o.variant;
-@@ -1296,8 +1544,16 @@ var WaveTransition = class {
+@@ -1296,8 +1550,16 @@ var WaveTransition = class {
      };
    }
    _mount() {
@@ -587,7 +604,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
      this._resizeCanvas();
    }
    _resizeCanvas() {
-@@ -1308,19 +1564,66 @@ var WaveTransition = class {
+@@ -1308,19 +1570,66 @@ var WaveTransition = class {
      c.style.height = p.h + "px";
      this._place();
    }
@@ -659,7 +676,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
        if (v) this.target.style.setProperty(k, v, pr);
        else this.target.style.removeProperty(k);
      }
-@@ -1332,8 +1635,10 @@ var WaveTransition = class {
+@@ -1332,8 +1641,10 @@ var WaveTransition = class {
      this.start = performance.now();
      this.now = this.start;
      this.last = this.start;
@@ -671,7 +688,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa
        const dt = Math.min(now - this.last, 100);
        this.last = now;
        this.now = now;
-@@ -1407,8 +1712,17 @@ var WaveTransition = class {
+@@ -1407,8 +1718,17 @@ var WaveTransition = class {
          this._finish();
          return;
        }

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { TbPlayerPauseFilled, TbPlayerPlayFilled } from "react-icons/tb"
+import { afterWave } from "@/lib/wave"
 
 // The film strip at the top of the Overview tab: short clips of the finished
 // site, streamed from Mux (HLS only: there are no MP4 files). Chrome and Safari
@@ -112,21 +113,30 @@ function ClipTile({ clip }: { clip: Clip }) {
       setMode("image")
       return
     }
-    video.src = stream(clip.id)
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-
-    // Play only while most of the clip is on screen.
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (held.current) return
-        if (entry.isIntersecting) video.play().catch(() => {})
-        else video.pause()
-      },
-      { threshold: 0.6 }
-    )
-    observer.observe(video)
-    return () => observer.disconnect()
+    // On a page arriving in a wave the stream waits for the wave to end
+    // (`afterWave`): several clips starting to load and decode at once took
+    // frames from the wave, which shows their posters meanwhile (Leo,
+    // 2026-11-29: the wave to a work page "isnt as smooth or performant as
+    // id expect").
+    let observer: IntersectionObserver | null = null
+    const stop = afterWave(video, () => {
+      video.src = stream(clip.id)
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+      // Play only while most of the clip is on screen.
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (held.current) return
+          if (entry.isIntersecting) video.play().catch(() => {})
+          else video.pause()
+        },
+        { threshold: 0.6 }
+      )
+      observer.observe(video)
+    })
+    return () => {
+      stop()
+      observer?.disconnect()
+    }
   }, [clip.id])
 
   const toggle = () => {
@@ -442,6 +452,22 @@ export function useDriftStrip<T>(all: Array<T>) {
  * clips are the studio's, from its own case study. It drifts, loops, and
  * takes a drag as `useDriftStrip` has it.
  */
+/**
+ * Fetches a strip's posters ahead of the page they are on (a work row does
+ * it once the pointer rests on it). A page arriving in a wave is pictured
+ * before the wave sets off, and the picture waits for whatever is in it: a
+ * poster still on its way from the clips' host held the wave at its start.
+ * The request is the one the picture makes (CORS, no credentials), so the
+ * browser's cache answers it.
+ */
+export function warmStrip(items: Array<StripItem> = CLIPS) {
+  for (const item of items) {
+    const poster = new Image()
+    poster.crossOrigin = "anonymous"
+    poster.src = "id" in item ? still(item.id) : item.src
+  }
+}
+
 export function MediaStrip({
   items = CLIPS,
 }: {

@@ -80,7 +80,7 @@ const FACTS: Array<[label: string, values: Array<React.ReactNode>]> = [
       </span>,
     ],
   ],
-  ["Year", ["2025–26"]],
+  ["Year", ["2025–'26"]],
 ]
 
 /**

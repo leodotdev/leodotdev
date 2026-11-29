@@ -196,6 +196,53 @@ export function endAllWaves() {
   for (const [el, t] of [...active]) if (!changing.has(el)) t.skip()
 }
 
+/**
+ * Takes the picture a wave of `target` will start from, ahead of the wave
+ * (a work row does it as the pointer goes down, so the page's picture is
+ * ready, or nearly, by the time the click arrives: taken at the click, it
+ * held the page still for a tenth of a second or more before anything
+ * moved; Leo, 2026-11-29). A wave on or inside the target ends first: it
+ * hides its element, and the picture would show the hole. The library
+ * throws the picture away if the page changes before it is used.
+ */
+export function prepare(target: Element | null) {
+  const w = lib
+  if (!target || !w || !wavesOn() || active.has(target)) return
+  const overlapping = [...active].filter(
+    ([el]) => el.contains(target) || target.contains(el)
+  )
+  for (const [, t] of overlapping) t.skip()
+  void Promise.allSettled(overlapping.map(([, t]) => t.finished)).then(() =>
+    // A frame on, so the ended waves have handed their elements back.
+    requestAnimationFrame(() => {
+      if (wavesOn() && !active.has(target)) void w.prepareWave(target)
+    })
+  )
+}
+
+/**
+ * Runs `fn` once no wave is carrying `el` (at once if none is), and returns
+ * a way to call it off. For work that would compete with a wave for the
+ * frame: a page arriving in one starts its videos after it.
+ */
+export function afterWave(el: Element, fn: () => void) {
+  const waving = el.closest("[data-waving]")
+  if (!waving) {
+    fn()
+    return () => {}
+  }
+  const watcher = new MutationObserver(() => {
+    if (waving.hasAttribute("data-waving")) return
+    watcher.disconnect()
+    fn()
+  })
+  watcher.observe(waving, {
+    attributes: true,
+    attributeFilter: ["data-waving"],
+  })
+  return () => watcher.disconnect()
+}
+
 /** Ends the wave playing on exactly this element, if any. */
 export const endWave = (el: Element) => active.get(el)?.skip()
 

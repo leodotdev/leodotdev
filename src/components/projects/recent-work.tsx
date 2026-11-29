@@ -1,8 +1,9 @@
+import { useRef } from "react"
 import { Link, useRouter } from "@tanstack/react-router"
 import { ROW, ROW_LINK, RowContent } from "@/components/projects/list-row"
 import { ShowMoreButton, useShowMore } from "@/components/projects/show-more"
 import { recentWork } from "@/lib/recent-work"
-import { wave } from "@/lib/wave"
+import { prepare, wave } from "@/lib/wave"
 import type { RecentWork } from "@/lib/recent-work"
 
 /**
@@ -34,6 +35,27 @@ export function RecentWorkSection() {
       },
       { source: e.currentTarget, focus: e.nativeEvent }
     )
+  }
+  // The page's picture is taken as the pointer goes down, not at the click
+  // (`prepare`), and the row's page is fetched as soon as the pointer is on
+  // the row (`preload="intent"`), so the click has less to wait for.
+  // And the posters of the clips its page opens with (`warmStrip`), which
+  // the wave's picture of that page waits for.
+  const warmed = useRef(new Set<string>())
+  const warm = (to: NonNullable<RecentWork["to"]>) => {
+    if (warmed.current.has(to)) return
+    warmed.current.add(to)
+    if (to === "/work/claude")
+      void import("@/components/work/claude/media").then((m) => m.warmStrip())
+    if (to === "/work/anthropic")
+      void Promise.all([
+        import("@/components/work/claude/media"),
+        import("@/components/work/anthropic/media"),
+      ]).then(([m, a]) => m.warmStrip(a.ANTHROPIC_MEDIA))
+  }
+  const ready = (e: React.PointerEvent) => {
+    if (e.button === 0 && e.pointerType === "mouse")
+      prepare(document.getElementById("app"))
   }
 
   // Like the page's other sections: its first rows, then Show more.
@@ -72,6 +94,9 @@ export function RecentWorkSection() {
               <Link
                 key={work.title}
                 to={work.to}
+                preload="intent"
+                onPointerEnter={() => warm(work.to!)}
+                onPointerDown={ready}
                 {...reveal(i)}
                 data-wave
                 // Its click is the page's wave, above, not a tap wave on
