@@ -1,5 +1,5 @@
 diff --git a/dist/distortion-wave.js b/dist/distortion-wave.js
-index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..4609824f75ea95ea0c063f311a15246582fa9347 100644
+index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225c79a7b64 100644
 --- a/dist/distortion-wave.js
 +++ b/dist/distortion-wave.js
 @@ -50,7 +50,9 @@ function styleText(cs, def, parentCS, isRoot, onUrl) {
@@ -487,7 +487,16 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..4609824f75ea95ea0c063f311a152465
      this.shapes = { from: rel(before.shape, this.canvasPage), to: rel(after.shape, this.canvasPage), r0: before.shapeRadii, r1: after.shapeRadii };
      this._resizeCanvas();
      this.gateOpen = true;
-@@ -1296,8 +1477,16 @@ var WaveTransition = class {
+@@ -1266,6 +1447,8 @@ var WaveTransition = class {
+       this.mode = 3;
+       this.fadeStart = this.now;
+     }
++    // (Resizing a canvas clears it: draw it again before this frame is painted.)
++    this._paint?.();
+   }
+   _variant(m) {
+     if (this.o.variant !== "auto") return this.o.variant;
+@@ -1296,8 +1479,16 @@ var WaveTransition = class {
      };
    }
    _mount() {
@@ -505,7 +514,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..4609824f75ea95ea0c063f311a152465
      this._resizeCanvas();
    }
    _resizeCanvas() {
-@@ -1308,19 +1497,66 @@ var WaveTransition = class {
+@@ -1308,19 +1499,66 @@ var WaveTransition = class {
      c.style.height = p.h + "px";
      this._place();
    }
@@ -577,6 +586,37 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..4609824f75ea95ea0c063f311a152465
        if (v) this.target.style.setProperty(k, v, pr);
        else this.target.style.removeProperty(k);
      }
+@@ -1332,8 +1570,10 @@ var WaveTransition = class {
+     this.start = performance.now();
+     this.now = this.start;
+     this.last = this.start;
+-    const tick = (now) => {
++    // `once`: draw this frame now and do not ask for the next (see `_paint`).
++    const tick = (now, once) => {
+       if (this._done) return;
++      now = Math.max(now, this.last);
+       const dt = Math.min(now - this.last, 100);
+       this.last = now;
+       this.now = now;
+@@ -1407,8 +1647,17 @@ var WaveTransition = class {
+         this._finish();
+         return;
+       }
+-      requestAnimationFrame(tick);
++      if (!once) requestAnimationFrame(tick);
+     };
++    // The canvas is drawn the moment it is on the page, and again the moment it is resized, not
++    // at the next animation frame. A snapshot can resolve inside a frame's animation callbacks
++    // (WebKit's waits two frames), and what follows it then runs in that same frame, after the
++    // callbacks: the canvas was put on the page, or resized, and that frame was painted before
++    // anything was drawn to it. The renderers are reused, so an undrawn canvas shows the last
++    // frame of the wave it served before, stretched to its new size: for one frame a row caught
++    // mid-wave filled the place of the next wave (a whole page, when a row was pressed).
++    this._paint = () => tick(performance.now(), true);
++    this._paint();
+     requestAnimationFrame(tick);
+   }
+   async _plain() {
 diff --git a/src/capture.js b/src/capture.js
 index 499226d28b9eb84c8d9bebc39119159be7c7e65e..43a4620d0276cb129e1b3319e8a44959c40006bc 100644
 --- a/src/capture.js
