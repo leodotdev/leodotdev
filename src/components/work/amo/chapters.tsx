@@ -33,7 +33,7 @@ export function Overview() {
           {DESIGN.map((doc) => (
             <li
               key={doc.slug}
-              className="border-b last:border-b-0 hover:border-transparent has-[+li:hover]:border-transparent"
+              className="border-b last:border-b-0 hover:border-transparent has-[+li:hover]:border-transparent has-[+li>[data-waving]]:border-transparent has-[>[data-waving]]:border-transparent"
             >
               <Link
                 to="/work/amo/design"

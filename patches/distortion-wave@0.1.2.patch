@@ -1,5 +1,5 @@
 diff --git a/dist/distortion-wave.js b/dist/distortion-wave.js
-index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225c79a7b64 100644
+index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..27a9bfeaf219f4f1a9b20c49752a6ffa42c7d809 100644
 --- a/dist/distortion-wave.js
 +++ b/dist/distortion-wave.js
 @@ -50,7 +50,9 @@ function styleText(cs, def, parentCS, isRoot, onUrl) {
@@ -46,7 +46,80 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
  }
  async function inlineImage(img, url) {
    try {
-@@ -194,16 +213,40 @@ function cloneTree(src, parentCS, isRoot, ctx) {
+@@ -187,23 +206,112 @@ function* composedChildren(node) {
+   }
+ }
+ var spanProbe = null;
++// Text set with `text-wrap: pretty` or `balance` keeps the line breaks it has on the page. The
++// copy is laid out again inside an SVG image, zoomed to the screen's pixel ratio, and WebKit does
++// not apply either value there: the copy wrapped greedily, so a paragraph whose last line the page
++// had evened out showed another break for the length of the wave and changed back at hand-back.
++// So the breaks are read from the page (where each word sits) and written into the copy as <br>.
++var lineRange = null;
++var newLine = (r, prev) => r.top + r.height / 2 > prev.bottom;
++// The last line box of the inline content just before `node` in its block, or null at its start.
++function inlineBefore(node) {
++  let n = node;
++  while (n) {
++    let p = n.previousSibling;
++    while (p && p.nodeType !== 1 && p.nodeType !== 3) p = p.previousSibling;
++    if (p) {
++      if (p.nodeType === 3) {
++        if (!p.data.trim()) {
++          n = p;
++          continue;
++        }
++        lineRange.selectNodeContents(p);
++        const rs = lineRange.getClientRects();
++        return rs[rs.length - 1] || null;
++      }
++      if (p.localName === "br" || !getComputedStyle(p).display.startsWith("inline")) return null;
++      const rs = p.getClientRects();
++      return rs[rs.length - 1] || null;
++    }
++    n = n.parentNode;
++    if (!n || n.nodeType !== 1 || getComputedStyle(n).display !== "inline") return null;
++  }
++  return null;
++}
++function frozenLines(node, pcs) {
++  const wrap = pcs.getPropertyValue("text-wrap-style");
++  if (wrap !== "pretty" && wrap !== "balance") return null;
++  const ws = pcs.getPropertyValue("white-space-collapse") || pcs.getPropertyValue("white-space");
++  if (ws !== "collapse" && ws !== "normal") return null;
++  const text = node.data;
++  if (!text.trim()) return null;
++  lineRange ??= document.createRange();
++  const rectAt = (i) => {
++    lineRange.setStart(node, i);
++    lineRange.setEnd(node, i + 1);
++    return lineRange.getClientRects()[0] || null;
++  };
++  const cuts = [];
++  let prev = null;
++  const word = /\S+/g;
++  for (let m; m = word.exec(text); ) {
++    const r = rectAt(m.index);
++    if (!r || !r.height) continue;
++    if (prev ? newLine(r, prev) : (prev = inlineBefore(node)) && newLine(r, prev)) cuts.push(m.index);
++    prev = r;
++  }
++  if (!cuts.length) return null;
++  const out = document.createDocumentFragment();
++  let from = 0;
++  for (const at of cuts) {
++    if (at > from) out.appendChild(document.createTextNode(text.slice(from, at)));
++    out.appendChild(document.createElement("br"));
++    from = at;
++  }
++  out.appendChild(document.createTextNode(text.slice(from)));
++  return out;
++}
+ function cloneTree(src, parentCS, isRoot, ctx) {
+-  if (src.nodeType === 3) return document.createTextNode(src.data);
++  if (src.nodeType === 3) return parentCS && frozenLines(src, parentCS) || document.createTextNode(src.data);
+   if (src.nodeType !== 1) return null;
+   const tag = src.localName;
    if (IGNORE_TAGS.has(tag) || src.hasAttribute("data-dw-ignore")) return null;
    const cs = getComputedStyle(src);
    if (cs.display === "none") return null;
@@ -92,7 +165,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    } else {
      clone = src.cloneNode(false);
    }
-@@ -211,7 +254,7 @@ function cloneTree(src, parentCS, isRoot, ctx) {
+@@ -211,7 +319,7 @@ function cloneTree(src, parentCS, isRoot, ctx) {
      const n = a.name.toLowerCase();
      if (n.startsWith("on") || n === "srcset" || n === "sizes" || n === "loading" || n === "style" || n === "class") clone.removeAttribute(a.name);
    }
@@ -101,7 +174,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      const url = src.currentSrc || src.src;
      clone.setAttribute("src", TRANSPARENT_PX);
      if (url) ctx.tasks.push(inlineImage(src, url).then((d) => clone.setAttribute("src", d)));
-@@ -226,10 +269,36 @@ function cloneTree(src, parentCS, isRoot, ctx) {
+@@ -226,10 +334,36 @@ function cloneTree(src, parentCS, isRoot, ctx) {
      }
    }
    const urlProps = [];
@@ -139,7 +212,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    for (const [p, v] of urlProps) ctx.tasks.push(inlineUrls(v).then((nv) => {
      if (nv !== v) clone.setAttribute("style", clone.getAttribute("style").replace(`${p}:${v};`, `${p}:${nv};`));
    }));
-@@ -256,9 +325,20 @@ function cloneTree(src, parentCS, isRoot, ctx) {
+@@ -256,9 +390,20 @@ function cloneTree(src, parentCS, isRoot, ctx) {
      return clone;
    }
    if (tag === "canvas" || tag === "video" || tag === "iframe" || tag === "embed" || tag === "object") return clone;
@@ -161,7 +234,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    }
    if (tag === "select") [...clone.querySelectorAll("option")].forEach((o, i) => {
      if (i === src.selectedIndex) o.setAttribute("selected", "");
-@@ -267,17 +347,24 @@ function cloneTree(src, parentCS, isRoot, ctx) {
+@@ -267,17 +412,24 @@ function cloneTree(src, parentCS, isRoot, ctx) {
    return clone;
  }
  var escapeXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -189,7 +262,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    };
    const clone = cloneTree(el, null, true, ctx);
    if (!clone) throw new Error("distortion-wave: element is not rendered (display:none?)");
-@@ -285,7 +372,17 @@ async function snapshotElement(el, { dpr = 1, clip = null, rootOpacity = null }
+@@ -285,7 +437,17 @@ async function snapshotElement(el, { dpr = 1, clip = null, rootOpacity = null }
    const fonts = await embeddedFonts();
    const xml = new XMLSerializer().serializeToString(clone);
    const cw = Math.max(1, Math.round(c.w)), ch = Math.max(1, Math.round(c.h));
@@ -208,7 +281,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    const img = new Image();
    img.decoding = "async";
    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-@@ -294,11 +391,21 @@ async function snapshotElement(el, { dpr = 1, clip = null, rootOpacity = null }
+@@ -294,11 +456,21 @@ async function snapshotElement(el, { dpr = 1, clip = null, rootOpacity = null }
    canvas.width = Math.max(1, Math.round(cw * dpr));
    canvas.height = Math.max(1, Math.round(ch * dpr));
    const g = canvas.getContext("2d", { willReadFrequently: false });
@@ -230,7 +303,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
  // src/core.js
  var TAU = Math.PI * 2;
  var clamp = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b);
-@@ -388,8 +495,18 @@ var BASE = {
+@@ -388,8 +560,18 @@ var BASE = {
    rimStrength: 0.85,
    uneven: 1,
    hairWidth: 1.5,
@@ -249,7 +322,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    seam: 48,
    particles: 64,
    particleSize: 1.8,
-@@ -522,12 +639,18 @@ function frameState(t, c, g) {
+@@ -522,12 +704,18 @@ function frameState(t, c, g) {
      radius,
      swell: c.swell * smooth(0, 0.3, e),
      energy,
@@ -272,7 +345,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      launched: fly > 0,
      covered,
      settled: covered && prog >= 0.55
-@@ -609,7 +732,8 @@ uniform bool uLaunched, uRing;
+@@ -609,7 +797,8 @@ uniform bool uLaunched, uRing;
  uniform vec2 uOrigin;
  uniform float uTilt, uSpine, uRadius, uSquash, uTime, uSwell, uEnergy, uPull, uGlow, uRim, uClear, uHairClear, uHold, uK, uSeam;
  uniform float uAmp, uLensW, uAberr, uBlurMax, uBlurNear, uBlurAhead, uBlurBehind;
@@ -282,7 +355,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
  uniform vec3 uPal[8]; uniform int uPalN;
  out vec4 outColor;
  const float TAU = 6.28318530718;
-@@ -620,7 +744,10 @@ float h11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+@@ -620,7 +809,10 @@ float h11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
  float vnoise(float x) { float i = floor(x), f = fract(x); return mix(h11(i), h11(i + 1.0), f * f * (3.0 - 2.0 * f)) * 2.0 - 1.0; }
  float sdRoundBox(vec2 p, vec2 b, vec4 r) {         // y-down space: r = (bottom-right, top-right, bottom-left, top-left)
    r.xy = (p.x > 0.0) ? r.xy : r.zw; r.x = (p.y > 0.0) ? r.x : r.y;
@@ -294,7 +367,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
  }
  struct Front { float d; vec2 n; vec2 q; float g; };
  Front front(vec2 p) {
-@@ -637,6 +764,12 @@ Front front(vec2 p) {
+@@ -637,6 +829,12 @@ Front front(vec2 p) {
  vec4 tap(sampler2D s, vec4 rect, vec2 p, vec2 sp) {
    vec2 q = (p - rect.xy) / rect.zw;
    if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) return vec4(0.0);
@@ -307,7 +380,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    return textureLod(s, clamp((sp - rect.xy) / rect.zw, 0.0, 1.0), 0.0);
  }
  vec4 fetch3(sampler2D s0, sampler2D s1, sampler2D s2, vec4 rect, vec2 p, vec2 sp, float tn, float tf) {
-@@ -725,10 +858,10 @@ void main() {
+@@ -725,10 +923,10 @@ void main() {
      float reached = 1.0 - smoothstep(-uLead * 0.6, uLead * 0.4, f.d);
      float kept = smoothstep(-uRimSoft, uRimSoft, f.d + (uRadius - uClear) / f.g);
      shimmer = 0.5 + 0.5 * sin(uTime * 3.2 - around * 4.0);
@@ -320,7 +393,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    }
    float a = (1.0 - (1.0 - bandA) * (1.0 - rimA)) * mask;
    hairA *= mask;
-@@ -743,7 +876,7 @@ void main() {
+@@ -743,7 +941,7 @@ void main() {
    float ea = clamp(a, 0.0, 1.0);
    vec4 o = vec4(oklabToSrgb(lab) * ea, ea) + col * (1.0 - ea);
    float ha = clamp(hairA, 0.0, 1.0);
@@ -329,7 +402,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    outColor = vec4(o.rgb + dn * 2.0 * o.a, o.a);
  }`;
  var VS_DOTS = `#version 300 es
-@@ -895,6 +1028,7 @@ var Renderer = class {
+@@ -895,6 +1093,7 @@ var Renderer = class {
      v4("uNewRect", R.new || R.old);
      v4("uShape", R.shape);
      gl.uniform4f(u("uRadii"), R.radii.br, R.radii.tr, R.radii.bl, R.radii.tl);
@@ -337,7 +410,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      gl.uniform1i(u("uMode"), f.mode);
      gl.uniform1f(u("uFade"), f.fade || 0);
      gl.uniform1f(u("uBoxless"), R.boxless ? 1 : 0);
-@@ -933,7 +1067,11 @@ var Renderer = class {
+@@ -933,7 +1132,11 @@ var Renderer = class {
          uRimW: c.rimWidth,
          uRimSoft: c.rimSoftness,
          uUneven: c.uneven,
@@ -350,7 +423,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
        };
        for (const k in fl) gl.uniform1f(u(k), fl[k]);
        const cols = Array.isArray(c.palette) ? c.palette : PALETTES[c.palette] || PALETTES.aurora;
-@@ -1095,6 +1233,14 @@ function clippedShape(el, rect, radii) {
+@@ -1095,6 +1298,14 @@ function clippedShape(el, rect, radii) {
    const f = Math.min(1, fit(w, r.tl, r.tr), fit(w, r.bl, r.br), fit(h, r.tl, r.bl), fit(h, r.tr, r.br));
    return { x: x0, y: y0, w, h, radii: { tl: r.tl * f, tr: r.tr * f, br: r.br * f, bl: r.bl * f }, clipped: changed };
  }
@@ -365,7 +438,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
  function isFixed(el) {
    for (let n = el; n && n !== document.documentElement; n = n.parentElement) if (getComputedStyle(n).position === "fixed") return true;
    return false;
-@@ -1104,14 +1250,21 @@ function measure(el) {
+@@ -1104,14 +1315,21 @@ function measure(el) {
    const w = el.offsetWidth ?? rect.width, h = el.offsetHeight ?? rect.height;
    const x0 = Math.max(rect.left, 0), y0 = Math.max(rect.top, 0), x1 = Math.min(rect.right, innerWidth), y1 = Math.min(rect.bottom, innerHeight);
    const fixed = isFixed(el), sx = fixed ? 0 : scrollX, sy = fixed ? 0 : scrollY;
@@ -388,7 +461,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      visible: x1 > x0 && y1 > y0,
      shape: { x: sh.x + sx, y: sh.y + sy, w: sh.w, h: sh.h },
      shapeRadii: sh.radii,
-@@ -1141,8 +1294,15 @@ function deferred() {
+@@ -1141,8 +1359,15 @@ function deferred() {
    return { p, res, rej };
  }
  function pickDpr(m, maxTex) {
@@ -406,7 +479,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
  }
  var prepared = /* @__PURE__ */ new WeakMap();
  function prepareWave(target) {
-@@ -1172,6 +1332,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
+@@ -1172,6 +1397,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
  var WaveTransition = class {
    constructor(target, update, opts) {
      this.target = target;
@@ -415,7 +488,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      this.update = update || (() => {
      });
      this.o = { ...DEFAULTS, ...opts };
-@@ -1210,13 +1372,13 @@ var WaveTransition = class {
+@@ -1210,13 +1437,13 @@ var WaveTransition = class {
      }
      const o = this.o, target = this.target;
      const reduced = o.reducedMotion ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -431,7 +504,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      this.metrics.captureBefore = Math.round(performance.now() - t0);
      if (this._skipped) return this._plain();
      const base = { ...PRESETS[this._variant(before)] || BASE };
-@@ -1231,7 +1393,7 @@ var WaveTransition = class {
+@@ -1231,7 +1458,7 @@ var WaveTransition = class {
      this.dots = new Float32Array(Math.max(this.particles.length, 1) * 4);
      this.origin = this._originPage(before);
      this.canvasPage = before.page;
@@ -440,7 +513,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      t0 = performance.now();
      r.setLayer("old", oldShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.metrics.upload = Math.round(performance.now() - t0);
-@@ -1241,14 +1403,32 @@ var WaveTransition = class {
+@@ -1241,14 +1468,32 @@ var WaveTransition = class {
      this.fadeOnly = reduced;
      this._d.ready.res();
      this._startLoop();
@@ -477,7 +550,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      this.metrics.captureAfter = Math.round(performance.now() - t0);
      if (this._done) return;
      if (!newShot) {
-@@ -1258,7 +1438,8 @@ var WaveTransition = class {
+@@ -1258,7 +1503,8 @@ var WaveTransition = class {
      r.setLayer("new", newShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.after = after;
      this.canvasPage = union(before.page, after.page);
@@ -487,7 +560,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      this.shapes = { from: rel(before.shape, this.canvasPage), to: rel(after.shape, this.canvasPage), r0: before.shapeRadii, r1: after.shapeRadii };
      this._resizeCanvas();
      this.gateOpen = true;
-@@ -1266,6 +1447,8 @@ var WaveTransition = class {
+@@ -1266,6 +1512,8 @@ var WaveTransition = class {
        this.mode = 3;
        this.fadeStart = this.now;
      }
@@ -496,7 +569,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
    }
    _variant(m) {
      if (this.o.variant !== "auto") return this.o.variant;
-@@ -1296,8 +1479,16 @@ var WaveTransition = class {
+@@ -1296,8 +1544,16 @@ var WaveTransition = class {
      };
    }
    _mount() {
@@ -514,7 +587,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
      this._resizeCanvas();
    }
    _resizeCanvas() {
-@@ -1308,19 +1499,66 @@ var WaveTransition = class {
+@@ -1308,19 +1564,66 @@ var WaveTransition = class {
      c.style.height = p.h + "px";
      this._place();
    }
@@ -586,7 +659,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
        if (v) this.target.style.setProperty(k, v, pr);
        else this.target.style.removeProperty(k);
      }
-@@ -1332,8 +1570,10 @@ var WaveTransition = class {
+@@ -1332,8 +1635,10 @@ var WaveTransition = class {
      this.start = performance.now();
      this.now = this.start;
      this.last = this.start;
@@ -598,7 +671,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..3f52ddcd0b3e7e88f526e3731d768225
        const dt = Math.min(now - this.last, 100);
        this.last = now;
        this.now = now;
-@@ -1407,8 +1647,17 @@ var WaveTransition = class {
+@@ -1407,8 +1712,17 @@ var WaveTransition = class {
          this._finish();
          return;
        }

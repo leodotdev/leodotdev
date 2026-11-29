@@ -22,13 +22,16 @@ export function OverviewDoc() {
               exception to the docs' no-wave rule). The panel's padding hangs
               outside the columns, so the text stays on them and the first
               title on the group's name. A line divides the rows; the lines
-              above and below a row's panel are hidden while it shows.
-              Narrower, the summary goes under the title. */}
+              above and below a row's panel are hidden while it shows, and
+              for as long as its wave's outline lingers after the pointer
+              has gone (`data-waving`; Leo, 2026-11-29: a line came back
+              under the outline of the row just left). Narrower, the summary
+              goes under the title. */}
           <ul className="-my-3 min-w-0 lg:col-span-9">
             {group.docs.map((doc) => (
               <li
                 key={doc.slug}
-                className="border-b last:border-b-0 hover:border-transparent has-[+li:hover]:border-transparent"
+                className="border-b last:border-b-0 hover:border-transparent has-[+li:hover]:border-transparent has-[+li>[data-waving]]:border-transparent has-[>[data-waving]]:border-transparent"
               >
                 <Link
                   to="/work/claude/$doc"
