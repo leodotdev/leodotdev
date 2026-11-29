@@ -3335,9 +3335,14 @@
   .cds-footer-top > svg {
     width: 144px;
   }
+  /* 16px between the columns, not 24: at the figure's own width a column
+     was exactly as wide as "Security and compliance" set on one line (both
+     143.42px), so the link flipped between one line and two with every
+     sub-pixel change as the figure was resized (Leo, 2026-11-29). At 16px
+     the nearest links clear their column by 3px or more, either way. */
   .cds-footer-links {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 24px;
+    column-gap: 16px;
   }
   .cds-footer[data-variant="minimal"] .cds-footer-links {
     grid-template-columns: 1fr;

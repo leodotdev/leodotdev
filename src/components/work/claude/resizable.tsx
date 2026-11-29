@@ -7,6 +7,11 @@ const STEP = 16
 // A grip dragged to within this of the figure's own width takes that width:
 // the figure snaps back to where it started, like a magnet.
 const SNAP = 28
+// Once pulled off its own width, the figure only takes it back within this
+// much: a pointer wobbling where the figure let go would otherwise jump it
+// between the two widths, and the layout between them flashed (the footer's
+// links, one line then two; Leo, 2026-11-29).
+const RESNAP = 8
 // The least a widened figure keeps clear of the window's edges, each side.
 const EDGE = 24
 
@@ -98,6 +103,8 @@ export function Resizable({
   // window has no more room than that.
   const [most, setMost] = useState(0)
   const [dragging, setDragging] = useState<string | null>(null)
+  // Whether the figure is at its own width (see RESNAP).
+  const held = useRef(true)
 
   useEffect(() => {
     const room = frame?.parentElement
@@ -145,8 +152,9 @@ export function Resizable({
     const room = frame?.parentElement
     const full = room ? room.clientWidth - around : max
     const own = magnet
-      ? Math.abs(next - full) <= SNAP
+      ? Math.abs(next - full) <= (held.current ? SNAP : RESNAP)
       : Math.abs(next - full) < 1
+    held.current = own
     const to = own ? null : Math.min(most, Math.max(min, Math.round(next)))
     setWidth(to)
     setFigureWidth(to === null ? null : settle(to + around))
