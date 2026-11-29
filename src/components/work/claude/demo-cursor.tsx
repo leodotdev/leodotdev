@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
-import { FigureNotes } from "@/components/work/claude/figure-notes"
+import {
+  FigureNoteList,
+  FigureNotes,
+} from "@/components/work/claude/figure-notes"
 import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { useFrame } from "@/components/work/claude/frame"
-import type { FigureNote, Noted } from "@/components/work/claude/figure-notes"
+import type {
+  FigureNote,
+  Listed,
+  Noted,
+} from "@/components/work/claude/figure-notes"
 import { cn } from "@/lib/utils"
 
 /**
@@ -210,9 +217,10 @@ export function DemoCursor({
   const frame = useFrame().el
   // The notes showing beside the figure, set from the cursor's own loop.
   const [noted, setNoted] = useState<Noted | null>(null)
-  // What the visitor has switched off in the bar's settings: the cursors,
-  // the annotations, or both (figure-prefs.ts).
-  const { cursors, notes } = useFigurePrefs()
+  // Not guided (the bar's settings, figure-prefs.ts), or under reduced
+  // motion: no cursor, and the notes all set out at once.
+  const { guided } = useFigurePrefs()
+  const [listed, setListed] = useState<Listed | null>(null)
 
   useEffect(() => {
     const root = figure.current
@@ -238,18 +246,19 @@ export function DemoCursor({
     const partOf = (note: FigureNote, el: Element) =>
       (note.on ? root.querySelector(note.on) : null) ?? el
     if (
-      !cursors ||
+      !guided ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      // No cursor (reduced motion, or the cursors switched off): while the
-      // figure is on screen, the notes of what is in it as it stands,
-      // unless the annotations are switched off too.
-      if (!notes) return
-      const still = new IntersectionObserver((entries) => {
-        const entry = entries[entries.length - 1]
-        if (!entry.isIntersecting) return hush()
-        say(
-          steps.flatMap((step) => {
+      // No cursor: the figure's notes, all of them, numbered on the parts
+      // they are of and listed under the figure (`FigureNoteList`). A part
+      // that only shows once something is pressed has no number on the
+      // figure; its note is in the list all the same. The parts are looked
+      // for again whenever the figure comes on or goes off screen.
+      if (!host || !steps.some((step) => step.note)) return
+      const still = new IntersectionObserver(() => {
+        setListed({
+          host,
+          items: steps.flatMap((step) => {
             if (!step.note) return []
             const el = step.note.on
               ? root.querySelector(step.note.on)
@@ -260,15 +269,14 @@ export function DemoCursor({
                       found.textContent.trim().startsWith(step.text)
                   )
                   .at(step.nth ?? 0)
-            return el ? [{ note: step.note, el }] : []
-          })
-        )
+            return [{ note: step.note, el: el ?? null }]
+          }),
+        })
       })
       still.observe(root)
       return () => {
         still.disconnect()
-        window.clearTimeout(fading)
-        setNoted(null)
+        setListed(null)
       }
     }
     const arrow = tip.firstElementChild
@@ -566,7 +574,7 @@ export function DemoCursor({
 
     const play = async () => {
       playing = true
-      if (notes && steps.some((step) => step.note)) tellers.add(root)
+      if (steps.some((step) => step.note)) tellers.add(root)
       const mine = ++run
       const live = () => mine === run
       // Comes in from somewhere in the left half of the figure, within the
@@ -748,7 +756,7 @@ export function DemoCursor({
             await pressed
             if (!live()) return
           }
-          if (notes && step.note && leads(root)) {
+          if (step.note && leads(root)) {
             // What the step did is drawn; now what it shows is said, and
             // the cursor waits while it is read.
             await sleep(120)
@@ -868,7 +876,7 @@ export function DemoCursor({
       tip.style.transform = ""
       tip.style.opacity = ""
     }
-  }, [steps, frame, cursors, notes])
+  }, [steps, frame, guided])
 
   const tip = (
     <span ref={cursor} aria-hidden className="cds-demo-cursor">
@@ -904,6 +912,7 @@ export function DemoCursor({
       {children}
       {frame ? createPortal(tip, frame) : tip}
       {noted && createPortal(<FigureNotes noted={noted} />, noted.host)}
+      {listed && createPortal(<FigureNoteList listed={listed} />, listed.host)}
     </div>
   )
 }

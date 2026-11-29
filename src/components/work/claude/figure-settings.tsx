@@ -1,7 +1,7 @@
 import { Menu } from "@base-ui/react/menu"
 import { TbAdjustmentsHorizontal, TbCheck, TbChevronDown } from "react-icons/tb"
 import {
-  setFigurePref,
+  setGuided,
   useFigurePrefs,
 } from "@/components/work/claude/figure-prefs"
 import { setSpacing, useSpacing } from "@/components/work/claude/spacing"
@@ -14,23 +14,19 @@ import {
 import { notify } from "@/components/ui/toast"
 
 /**
- * The figures' settings, at the end of the docs' bar (Leo,
- * 2026-11-29: "put the spacing view mode into a gear or settings dropdown
- * with the option to turn off annotations and demo cursors"). Its menu is
- * the site's own (the Contact menu's), with a switch a row: the annotations
- * and the demo cursors, both on to start with (figure-prefs.ts), and the
- * spacing view, off to start with, which used to be a dot of its own beside
- * the theme dots. The menu stays open while its rows are switched, and each
- * switch says what it did in a toast, as the dot did.
- *
- * With the cursors off and the annotations on, a figure's notes all show
- * while it is on screen, as they do under reduced motion.
+ * The figures' settings, at the end of the docs' bar (Leo, 2026-11-29: "put
+ * the spacing view mode into a gear or settings dropdown"). Its menu is the
+ * site's own (the Contact menu's), with a switch a row: the guided tour, on
+ * to start with (figure-prefs.ts), and the spacing view, off to start with,
+ * which used to be a dot of its own beside the theme dots. The menu stays
+ * open while its rows are switched, and each switch says what it did in a
+ * toast, as the dot did.
  *
  * `spacing={false}` leaves the spacing view out, for a project whose
  * figures it does not cover (/work/amo's phones).
  */
 export function FigureSettings({ spacing = true }: { spacing?: boolean }) {
-  const { cursors, notes } = useFigurePrefs()
+  const { guided } = useFigurePrefs()
   const spaced = useSpacing()
   const row = (label: string, checked: boolean, set: (on: boolean) => void) => (
     <DropdownMenuCheckboxItem
@@ -74,8 +70,7 @@ export function FigureSettings({ spacing = true }: { spacing?: boolean }) {
         <TbChevronDown className="h-4 w-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={6} positionMethod="fixed">
-        {row("Annotations", notes, (on) => setFigurePref("notes", on))}
-        {row("Demo cursors", cursors, (on) => setFigurePref("cursors", on))}
+        {row("Guided tour", guided, setGuided)}
         {spacing && row("Spacing view", spaced, setSpacing)}
       </DropdownMenuContent>
     </DropdownMenu>

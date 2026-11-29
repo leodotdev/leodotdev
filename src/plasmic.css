@@ -473,6 +473,96 @@ html:not(.dark) .fig-notes {
   opacity: 0;
 }
 
+/*
+ * A docs figure's notes with the guided tour off (`FigureNoteList` in
+ * src/components/work/claude/figure-notes.tsx): each part outlined on the
+ * figure under its note's number, and the notes a numbered list under the
+ * figure, in the page's flow. The outlines and the numbers are in the
+ * middle tones, which show on a figure of either theme; a note's title is
+ * in the tone that reads on the page.
+ */
+.fig-pins,
+.fig-list {
+  --k: #d64545;
+  --kt: #e86b6b;
+}
+.fig-pins [data-kind="concept"],
+.fig-list [data-kind="concept"] {
+  --k: #3d8bdc;
+  --kt: #90c3f6;
+}
+.fig-pins [data-kind="discovery"],
+.fig-list [data-kind="discovery"] {
+  --k: #3f9a7c;
+  --kt: #8fc4b2;
+}
+html:not(.dark) .fig-list {
+  --kt: #b53333;
+}
+html:not(.dark) .fig-list [data-kind="concept"] {
+  --kt: #154c92;
+}
+html:not(.dark) .fig-list [data-kind="discovery"] {
+  --kt: #3f7765;
+}
+.fig-pins {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.fig-pin-box {
+  position: absolute;
+  border-radius: 6px;
+  outline: 1.5px solid var(--k);
+  outline-offset: 3px;
+}
+.fig-pin {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--k);
+  color: #fff;
+  font: 600 12px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.fig-pin-box > .fig-pin {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+}
+.fig-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px 24px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fig-list > li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0 12px;
+  align-items: start;
+}
+.fig-list > li > .fig-pin {
+  margin-top: 2px;
+}
+.fig-list-title {
+  display: block;
+  color: var(--kt);
+  font-weight: 500;
+}
+.fig-list p {
+  margin: 0;
+  color: var(--color-muted-foreground);
+  text-wrap: pretty;
+}
+
 /* Notes: decisions in red, how it works in the accent blue. */
 .pl-notes {
   position: absolute;

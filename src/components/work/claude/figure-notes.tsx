@@ -32,6 +32,56 @@ export type Noted = {
   leaving?: boolean
 }
 
+/**
+ * What cuts a part off inside its figure (a phone's screen, a list that
+ * scrolls): its outline is drawn only where the part shows, and a part
+ * scrolled out of such a box takes its note with it.
+ */
+function clipsOf(el: Element, host: HTMLElement) {
+  const list: Array<Element> = []
+  for (
+    let box = el.parentElement;
+    box && box !== host && host.contains(box);
+    box = box.parentElement
+  ) {
+    const style = getComputedStyle(box)
+    if (style.overflowX !== "visible" || style.overflowY !== "visible")
+      list.push(box)
+  }
+  return list
+}
+
+/**
+ * The part of `el` that shows in its figure, measured from the figure's top
+ * and from `x0` in the window; null when none of it shows.
+ */
+function showing(
+  el: Element,
+  clips: Array<Element>,
+  h: DOMRect,
+  x0: number
+): Rect | null {
+  const p = el.getBoundingClientRect()
+  let l = Math.max(p.left, h.left)
+  let t = Math.max(p.top, h.top)
+  let r = Math.min(p.right, h.right)
+  let b = Math.min(p.bottom, h.bottom)
+  for (const box of clips) {
+    const c = box.getBoundingClientRect()
+    l = Math.max(l, c.left)
+    t = Math.max(t, c.top)
+    r = Math.min(r, c.right)
+    b = Math.min(b, c.bottom)
+  }
+  if (!el.isConnected || r - l < 4 || b - t < 4) return null
+  return [
+    Math.round(l - x0),
+    Math.round(t - h.top),
+    Math.round(r - l),
+    Math.round(b - t),
+  ]
+}
+
 /** A gutter this wide beside the figure takes the notes' cards. */
 const ROOM = 196
 /** How far under its figure a gutter's column of cards may run. */
@@ -62,22 +112,7 @@ export function FigureNotes({ noted }: { noted: Noted }) {
   useEffect(() => {
     let frame = 0
     let last = ""
-    // What cuts each part off inside the figure (a phone's screen, a list
-    // that scrolls): its outline is drawn only where the part shows, and a
-    // part scrolled out of such a box takes its note with it.
-    const clips = items.map(({ el }) => {
-      const list: Array<Element> = []
-      for (
-        let box = el.parentElement;
-        box && box !== host && host.contains(box);
-        box = box.parentElement
-      ) {
-        const style = getComputedStyle(box)
-        if (style.overflowX !== "visible" || style.overflowY !== "visible")
-          list.push(box)
-      }
-      return list
-    })
+    const clips = items.map(({ el }) => clipsOf(el, host))
     const measure = () => {
       frame = requestAnimationFrame(measure)
       const h = host.getBoundingClientRect()
@@ -85,27 +120,7 @@ export function FigureNotes({ noted }: { noted: Noted }) {
       const gutters = Math.max(h.left, window_ - h.right) >= ROOM
       // The layer's own left edge and top, in the window.
       const x0 = gutters ? 0 : h.left
-      const rects = items.map(({ el }, i): Rect | null => {
-        const p = el.getBoundingClientRect()
-        let l = Math.max(p.left, h.left)
-        let t = Math.max(p.top, h.top)
-        let r = Math.min(p.right, h.right)
-        let b = Math.min(p.bottom, h.bottom)
-        for (const box of clips[i]) {
-          const c = box.getBoundingClientRect()
-          l = Math.max(l, c.left)
-          t = Math.max(t, c.top)
-          r = Math.min(r, c.right)
-          b = Math.min(b, c.bottom)
-        }
-        if (!el.isConnected || r - l < 4 || b - t < 4) return null
-        return [
-          Math.round(l - x0),
-          Math.round(t - h.top),
-          Math.round(r - l),
-          Math.round(b - t),
-        ]
-      })
+      const rects = items.map(({ el }, i) => showing(el, clips[i], h, x0))
       const next: Geometry = gutters
         ? {
             left: -Math.round(h.left),
@@ -153,5 +168,96 @@ export function FigureNotes({ noted }: { noted: Noted }) {
         list={false}
       />
     </div>
+  )
+}
+
+/** A figure's notes, all of them, each with its part where that is there. */
+export type Listed = {
+  /** The `<figure>` they are set out in. */
+  host: HTMLElement
+  items: Array<{ note: FigureNote; el: Element | null }>
+}
+
+/**
+ * A figure's notes set out all at once, for a visitor who has the guided
+ * tour off, or asks for reduced motion (Leo, 2026-11-29: "toggled off
+ * should show all the notes at once neatly"): each part a note is of is
+ * outlined on the figure with the note's number, and the notes are a
+ * numbered list under the figure, in the page's own flow, so nothing lies
+ * over the figure or over the next one. (Before, the cards of every figure
+ * on screen were laid in the gutters together, their arrows crossing, and
+ * over the figures themselves where the window had no gutters.)
+ *
+ * The list is always there, on screen or off, so the page does not jump as
+ * it scrolls; the parts are measured only while the figure is on screen.
+ */
+export function FigureNoteList({ listed }: { listed: Listed }) {
+  const { host, items } = listed
+  const [rects, setRects] = useState<Array<Rect | null>>([])
+  useEffect(() => {
+    let frame = 0
+    let last = ""
+    const clips = items.map(({ el }) => (el ? clipsOf(el, host) : []))
+    const measure = () => {
+      frame = requestAnimationFrame(measure)
+      const h = host.getBoundingClientRect()
+      const next = items.map(({ el }, i) =>
+        el ? showing(el, clips[i], h, h.left) : null
+      )
+      const key = JSON.stringify(next)
+      if (key === last) return
+      last = key
+      setRects(next)
+    }
+    const watcher = new IntersectionObserver((entries) => {
+      cancelAnimationFrame(frame)
+      if (entries[entries.length - 1].isIntersecting)
+        frame = requestAnimationFrame(measure)
+    })
+    watcher.observe(host)
+    return () => {
+      watcher.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [host, items])
+
+  return (
+    <>
+      <div aria-hidden className="fig-pins">
+        {items.map(({ note }, i) => {
+          const rect = rects.at(i)
+          return (
+            rect && (
+              <span
+                key={i}
+                className="fig-pin-box"
+                data-kind={note.kind}
+                style={{
+                  left: rect[0],
+                  top: rect[1],
+                  width: rect[2],
+                  height: rect[3],
+                }}
+              >
+                <span className="fig-pin">{i + 1}</span>
+              </span>
+            )
+          )
+        })}
+      </div>
+      <ol className="fig-list">
+        {items.map(({ note }, i) => (
+          <li key={i} data-kind={note.kind}>
+            <span aria-hidden className="fig-pin">
+              {i + 1}
+            </span>
+            <div>
+              <span className="fig-list-title">{note.title}</span>
+              <p>{note.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </>
   )
 }
