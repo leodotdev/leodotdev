@@ -70,11 +70,17 @@ export function ExperienceClient({ experiences }: ExperienceClientProps) {
             slightly rounded one. The round end is half the pill's 38px
             height, written out: beside the pill's own endless radius the
             browser scales every corner down together, and the 6px one came
-            out square. */}
+            out square. The sides are padded by eye (Leo, 2026-11-30: "fix
+            the optical alignment"): a round end takes room from what is
+            beside it and a nearly square one does not, so the ink stops
+            18px short of each round end and 14px short of where the two
+            meet, measured to the letters and the icons' strokes (an icon's
+            own box is wider than its drawing, the arrow's more than the
+            download's). */}
         <div role="group" aria-label="Résumé" className="flex gap-0.5">
           <Button
             variant="pill"
-            className="rounded-l-[19px] rounded-r-[6px]"
+            className="rounded-l-[19px] rounded-r-[6px] pr-3"
             render={<a href="/resume" target="_blank" />}
           >
             View résumé
@@ -82,7 +88,7 @@ export function ExperienceClient({ experiences }: ExperienceClientProps) {
           </Button>
           <Button
             variant="pill"
-            className="rounded-l-[6px] rounded-r-[19px]"
+            className="rounded-l-[6px] rounded-r-[19px] pr-[19px] pl-3"
             data-wave-click
             render={
               <a
