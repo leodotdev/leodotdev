@@ -64,7 +64,7 @@ export function ResearchStrip() {
         ))}
       </ul>
       <figcaption className="text-xs text-muted-foreground">
-        Research, from the project’s FigJam board
+        Research from the project’s FigJam board
       </figcaption>
     </figure>
   )

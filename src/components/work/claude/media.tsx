@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import type { RefObject } from "react"
 import { TbPlayerPauseFilled, TbPlayerPlayFilled } from "react-icons/tb"
 import { cn } from "@/lib/utils"
 import { afterWave, inPageWave } from "@/lib/wave"
@@ -109,20 +110,16 @@ const loaded = (img: HTMLImageElement) =>
   })
 
 /**
- * Whether a tile's picture is there to show. `find` gives the picture to
- * wait for, asked again whenever `key` changes. On a page arriving in a wave
- * it is true from the start: the wave waits for the pictures itself and
- * shows the page as it was pictured, so a fade under it would be cut off
- * where the wave hands the page back.
+ * Whether a tile's picture is there to show; `key` says which picture the
+ * tile is drawing, so a change of it is waited for afresh. On a page
+ * arriving in a wave it is true from the start: the wave waits for the
+ * pictures itself and shows the page as it was pictured, so a fade under it
+ * would be cut off where the wave hands the page back.
  */
-function useArrived(find: () => HTMLImageElement | null, key: string) {
+function useArrived(picture: RefObject<HTMLImageElement | null>, key: string) {
   const [arrived, setArrived] = useState(inPageWave)
-  const picture = useRef(find)
   useEffect(() => {
-    picture.current = find
-  })
-  useEffect(() => {
-    const img = picture.current()
+    const img = picture.current
     if (!img) return
     let live = true
     void loaded(img).then(() => {
@@ -131,15 +128,15 @@ function useArrived(find: () => HTMLImageElement | null, key: string) {
     return () => {
       live = false
     }
-  }, [key])
-  return [arrived, setArrived] as const
+  }, [picture, key])
+  return arrived
 }
 
 /** A still picture, at the widths its tile can be drawn at. */
 function StillTile({ picture }: { picture: Still }) {
   const sized = (w: number) => `${picture.src}?w=${w}&auto=format`
   const img = useRef<HTMLImageElement>(null)
-  const [arrived] = useArrived(() => img.current, picture.src)
+  const arrived = useArrived(img, picture.src)
   return (
     <li
       className={TILE}
@@ -171,17 +168,10 @@ function ClipTile({ clip }: { clip: Clip }) {
   const [playing, setPlaying] = useState(false)
   // Set once the visitor uses the button, so scrolling no longer overrides them.
   const held = useRef(false)
-  // The fallback's picture; the video's poster has no element of its own, so
-  // a picture made for the purpose stands in for it (the same request, so
-  // the browser's cache answers the poster).
-  const fallback = useRef<HTMLImageElement>(null)
-  const [arrived, setArrived] = useArrived(() => {
-    if (fallback.current) return fallback.current
-    const poster = new Image()
-    poster.crossOrigin = "anonymous"
-    poster.src = still(clip.id)
-    return poster
-  }, `${clip.id} ${mode}`)
+  // The tile's picture: the clip's poster under the video, or the image a
+  // browser without HLS gets in its place.
+  const picture = useRef<HTMLImageElement>(null)
+  const arrived = useArrived(picture, `${clip.id} ${mode}`)
 
   useEffect(() => {
     const video = ref.current
@@ -231,6 +221,24 @@ function ClipTile({ clip }: { clip: Clip }) {
     >
       {mode === "video" ? (
         <>
+          {/* The poster as a picture of its own, under the video: WebKit
+              takes a video's poster away the moment the clip is told to
+              play and shows nothing until its first frame, so each tile
+              went back to its bare color after arriving, as if the strip
+              were loading a second time (Leo, 2026-11-30: "they flash to
+              solid colors and start loading in, almost like theyre being
+              refreshed"). The video keeps its own poster too: the wave
+              pictures a video by it. */}
+          <img
+            ref={picture}
+            src={still(clip.id)}
+            crossOrigin="anonymous"
+            alt=""
+            aria-hidden
+            decoding="async"
+            draggable={false}
+            className={cn("absolute inset-0", PICTURE, !arrived && "opacity-0")}
+          />
           <video
             ref={ref}
             aria-label={clip.label}
@@ -242,9 +250,7 @@ function ClipTile({ clip }: { clip: Clip }) {
             playsInline
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            // A poster that never came is no reason to hide the clip itself.
-            onLoadedData={() => setArrived(true)}
-            className={cn(PICTURE, !arrived && "opacity-0")}
+            className={cn("relative", PICTURE, !arrived && "opacity-0")}
           />
           <button
             type="button"
@@ -267,7 +273,7 @@ function ClipTile({ clip }: { clip: Clip }) {
             srcSet={still(clip.id)}
           />
           <img
-            ref={fallback}
+            ref={picture}
             src={animated(clip.id)}
             alt={clip.label}
             loading="lazy"
