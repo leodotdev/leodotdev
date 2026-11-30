@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import type { RefObject } from "react"
 import { TbPlayerPauseFilled, TbPlayerPlayFilled } from "react-icons/tb"
 import { cn } from "@/lib/utils"
 import { afterWave, inPageWave } from "@/lib/wave"
@@ -16,6 +15,13 @@ import { afterWave, inPageWave } from "@/lib/wave"
 // frame at one second, or the still itself), worked out once and written
 // here; the average, since the single commonest color was often a small
 // thing in the picture (a phone's dark screen in front of a shelf of books).
+//
+// A page arriving in a wave arrives as its colors, and its pictures load in
+// from there once the wave has ended (Leo, 2026-11-30: "i'd rather they're
+// just solid skeleton color when i arrive, and load from there"). Before,
+// the wave pictured the strip with its posters in place, and what came after
+// it (a clip starting, a picture decoding again) read as the strip loading
+// a second time.
 
 type Clip = {
   /** Mux playback id. */
@@ -110,17 +116,34 @@ const loaded = (img: HTMLImageElement) =>
   })
 
 /**
- * Whether a tile's picture is there to show; `key` says which picture the
- * tile is drawing, so a change of it is waited for afresh. On a page
- * arriving in a wave it is true from the start: the wave waits for the
- * pictures itself and shows the page as it was pictured, so a fade under it
- * would be cut off where the wave hands the page back.
+ * A tile's picture, in two steps. `landed`: the page is on screen and not
+ * being carried in by a wave, which is when the picture is given its
+ * address; until then it has none, so the wave neither shows it nor waits
+ * for it (it waits for every picture near the window). `arrived`: the
+ * picture has loaded, which is when it fades in. `key` says which picture
+ * the tile is drawing, so a change of it is waited for afresh. A picture
+ * named in `ahead` is fetched off the page while the wave plays, so it is
+ * in the browser's cache by the time it is asked for.
  */
-function useArrived(picture: RefObject<HTMLImageElement | null>, key: string) {
-  const [arrived, setArrived] = useState(inPageWave)
+function usePicture(key: string, ahead?: string) {
+  const picture = useRef<HTMLImageElement>(null)
+  const [landed, setLanded] = useState(() => !inPageWave())
+  const [arrived, setArrived] = useState(false)
+
   useEffect(() => {
     const img = picture.current
-    if (!img) return
+    if (landed || !img) return
+    if (ahead) {
+      const early = new Image()
+      early.crossOrigin = "anonymous"
+      early.src = ahead
+    }
+    return afterWave(img, () => setLanded(true))
+  }, [landed, ahead])
+
+  useEffect(() => {
+    const img = picture.current
+    if (!landed || !img) return
     let live = true
     void loaded(img).then(() => {
       if (live) setArrived(true)
@@ -128,15 +151,15 @@ function useArrived(picture: RefObject<HTMLImageElement | null>, key: string) {
     return () => {
       live = false
     }
-  }, [picture, key])
-  return arrived
+  }, [landed, key])
+
+  return { picture, landed, arrived }
 }
 
 /** A still picture, at the widths its tile can be drawn at. */
 function StillTile({ picture }: { picture: Still }) {
   const sized = (w: number) => `${picture.src}?w=${w}&auto=format`
-  const img = useRef<HTMLImageElement>(null)
-  const arrived = useArrived(img, picture.src)
+  const { picture: img, landed, arrived } = usePicture(picture.src)
   return (
     <li
       className={TILE}
@@ -144,8 +167,12 @@ function StillTile({ picture }: { picture: Still }) {
     >
       <img
         ref={img}
-        src={sized(1280)}
-        srcSet={[640, 1280, 1920].map((w) => `${sized(w)} ${w}w`).join(", ")}
+        src={landed ? sized(1280) : undefined}
+        srcSet={
+          landed
+            ? [640, 1280, 1920].map((w) => `${sized(w)} ${w}w`).join(", ")
+            : undefined
+        }
         // As wide as the tile: 384px tall from 768px, 256px below.
         sizes={`(min-width: 768px) ${Math.round(picture.ratio * 384)}px, ${Math.round(picture.ratio * 256)}px`}
         alt={picture.label}
@@ -170,8 +197,10 @@ function ClipTile({ clip }: { clip: Clip }) {
   const held = useRef(false)
   // The tile's picture: the clip's poster under the video, or the image a
   // browser without HLS gets in its place.
-  const picture = useRef<HTMLImageElement>(null)
-  const arrived = useArrived(picture, `${clip.id} ${mode}`)
+  const { picture, landed, arrived } = usePicture(
+    `${clip.id} ${mode}`,
+    still(clip.id)
+  )
 
   useEffect(() => {
     const video = ref.current
@@ -182,9 +211,8 @@ function ClipTile({ clip }: { clip: Clip }) {
     }
     // On a page arriving in a wave the stream waits for the wave to end
     // (`afterWave`): several clips starting to load and decode at once took
-    // frames from the wave, which shows their posters meanwhile (Leo,
-    // 2026-11-29: the wave to a work page "isnt as smooth or performant as
-    // id expect").
+    // frames from the wave (Leo, 2026-11-29: the wave to a work page "isnt
+    // as smooth or performant as id expect").
     let observer: IntersectionObserver | null = null
     const stop = afterWave(video, () => {
       video.src = stream(clip.id)
@@ -221,17 +249,17 @@ function ClipTile({ clip }: { clip: Clip }) {
     >
       {mode === "video" ? (
         <>
-          {/* The poster as a picture of its own, under the video: WebKit
-              takes a video's poster away the moment the clip is told to
-              play and shows nothing until its first frame, so each tile
-              went back to its bare color after arriving, as if the strip
-              were loading a second time (Leo, 2026-11-30: "they flash to
-              solid colors and start loading in, almost like theyre being
-              refreshed"). The video keeps its own poster too: the wave
-              pictures a video by it. */}
+          {/* The poster is a picture of its own under the video, and the
+              video has none: WebKit takes a video's poster away the moment
+              the clip is told to play and shows nothing until its first
+              frame, so each tile went back to its bare color, as if the
+              strip were loading a second time (Leo, 2026-11-30: "they
+              flash to solid colors and start loading in, almost like theyre
+              being refreshed"). A video with nothing to show is clear, so
+              the picture shows through it until the clip has a frame. */}
           <img
             ref={picture}
-            src={still(clip.id)}
+            src={landed ? still(clip.id) : undefined}
             crossOrigin="anonymous"
             alt=""
             aria-hidden
@@ -242,7 +270,6 @@ function ClipTile({ clip }: { clip: Clip }) {
           <video
             ref={ref}
             aria-label={clip.label}
-            poster={still(clip.id)}
             crossOrigin="anonymous"
             preload="none"
             muted
@@ -250,7 +277,7 @@ function ClipTile({ clip }: { clip: Clip }) {
             playsInline
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            className={cn("relative", PICTURE, !arrived && "opacity-0")}
+            className="relative size-full object-cover"
           />
           <button
             type="button"
@@ -268,13 +295,15 @@ function ClipTile({ clip }: { clip: Clip }) {
         </>
       ) : (
         <picture>
-          <source
-            media="(prefers-reduced-motion: reduce)"
-            srcSet={still(clip.id)}
-          />
+          {landed && (
+            <source
+              media="(prefers-reduced-motion: reduce)"
+              srcSet={still(clip.id)}
+            />
+          )}
           <img
             ref={picture}
-            src={animated(clip.id)}
+            src={landed ? animated(clip.id) : undefined}
             alt={clip.label}
             loading="lazy"
             draggable={false}
@@ -551,9 +580,13 @@ export function useDriftStrip<T>(all: Array<T>) {
  */
 export function warmStrip(items: Array<StripItem> = CLIPS) {
   for (const item of items) {
+    // Clips only. A still's host refuses this site's origin, so a request
+    // like the poster's fails there, and which width of it the page will
+    // ask for is the browser's choice.
+    if (!("id" in item)) continue
     const poster = new Image()
     poster.crossOrigin = "anonymous"
-    poster.src = "id" in item ? still(item.id) : item.src
+    poster.src = still(item.id)
   }
 }
 
