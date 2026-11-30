@@ -1,17 +1,28 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { TbPlayerPauseFilled, TbPlayerPlayFilled } from "react-icons/tb"
-import { afterWave } from "@/lib/wave"
+import { cn } from "@/lib/utils"
+import { afterWave, inPageWave } from "@/lib/wave"
 
 // The film strip at the top of the Overview tab: short clips of the finished
 // site, streamed from Mux (HLS only: there are no MP4 files). Chrome and Safari
 // play HLS natively; a browser that cannot gets Mux's animated WebP instead.
 // A strip can hold still pictures too (the Anthropic overview's), from a URL.
+//
+// A tile is filled with its picture's own color until the picture is there,
+// and the picture fades in over it (Leo, 2026-11-30: "go with the clip's own
+// color"), so a strip has its shape from the first frame and is not a band
+// of empty boxes. A tile's `tone` is the average color of its poster (Mux's
+// frame at one second, or the still itself), worked out once and written
+// here; the average, since the single commonest color was often a small
+// thing in the picture (a phone's dark screen in front of a shelf of books).
 
 type Clip = {
   /** Mux playback id. */
   id: string
   /** Width over height. */
   ratio: number
+  /** The picture's average color, which fills its tile until it arrives. */
+  tone: string
   label: string
 }
 
@@ -20,6 +31,8 @@ type Still = {
   src: string
   /** Width over height. */
   ratio: number
+  /** The picture's average color, which fills its tile until it arrives. */
+  tone: string
   label: string
 }
 
@@ -30,36 +43,43 @@ const CLIPS: Array<Clip> = [
   {
     id: "JH7L315NR8Mi6SR02ROb2ceyJ02IA1eiUN5MhZXPozKcQ",
     ratio: 1,
+    tone: "#ebeae1",
     label: "Animation of nodes orbiting the Claude logo",
   },
   {
     id: "HlqIABnn7Ep3C822n025ZWcch3xAELze02akBBHh2Z2OY",
     ratio: 205 / 256,
+    tone: "#705e43",
     label: "The Claude home page and Claude Code page on a phone",
   },
   {
     id: "3YSvLlMDelxWYozn2OCAimIRsiDQQesnkA2lO56zHnw",
     ratio: 4 / 5,
+    tone: "#726c5f",
     label: "Book pages with notes in their margins",
   },
   {
     id: "YKYyV7jlcmAyZxd2T00L7glvC0102mY6oBfemNFE4cR8DI",
     ratio: 9 / 16,
+    tone: "#6a5e53",
     label: "Marginalia layouts in the Figma file",
   },
   {
     id: "nDpPrhENdWP9gyxeApPK9wkA9yOEeSB02CQn73tXcaQk",
     ratio: 512 / 341,
+    tone: "#79866b",
     label: "The home page hero animation on a laptop",
   },
   {
     id: "i3xt2kiChcK7P9VPCXc00pyd6hLdHb48DjMtW2kKX8zg",
     ratio: 1,
+    tone: "#e6e6e5",
     label: "The prompt box, generated code and prompt carousels",
   },
   {
     id: "mkRZ00eREWJYkTL011m7PN1N7dW6SIGeCAN3ycjKfKkA00",
     ratio: 16 / 9,
+    tone: "#101110",
     label: "A scroll through the design system's Figma file",
   },
 ]
@@ -72,15 +92,61 @@ const animated = (id: string) =>
   `https://image.mux.com/${id}/animated.webp?width=640&fps=15`
 
 // The tile's own box, as tall as the strip, as wide as its ratio makes it.
+// Its background is its picture's tone, set on the tile.
 const TILE =
-  "relative h-64 shrink-0 overflow-hidden rounded-[20px] bg-card outline outline-1 -outline-offset-1 outline-border md:h-96"
+  "relative h-64 shrink-0 overflow-hidden rounded-[20px] outline outline-1 -outline-offset-1 outline-border md:h-96"
+
+// A tile's picture: clear until it has arrived, then faded in over the tone.
+const PICTURE =
+  "size-full object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none"
+
+/** Settles once a picture has loaded, or has failed to. */
+const loaded = (img: HTMLImageElement) =>
+  new Promise<void>((done) => {
+    if (img.complete) return done()
+    img.addEventListener("load", () => done(), { once: true })
+    img.addEventListener("error", () => done(), { once: true })
+  })
+
+/**
+ * Whether a tile's picture is there to show. `find` gives the picture to
+ * wait for, asked again whenever `key` changes. On a page arriving in a wave
+ * it is true from the start: the wave waits for the pictures itself and
+ * shows the page as it was pictured, so a fade under it would be cut off
+ * where the wave hands the page back.
+ */
+function useArrived(find: () => HTMLImageElement | null, key: string) {
+  const [arrived, setArrived] = useState(inPageWave)
+  const picture = useRef(find)
+  useEffect(() => {
+    picture.current = find
+  })
+  useEffect(() => {
+    const img = picture.current()
+    if (!img) return
+    let live = true
+    void loaded(img).then(() => {
+      if (live) setArrived(true)
+    })
+    return () => {
+      live = false
+    }
+  }, [key])
+  return [arrived, setArrived] as const
+}
 
 /** A still picture, at the widths its tile can be drawn at. */
 function StillTile({ picture }: { picture: Still }) {
   const sized = (w: number) => `${picture.src}?w=${w}&auto=format`
+  const img = useRef<HTMLImageElement>(null)
+  const [arrived] = useArrived(() => img.current, picture.src)
   return (
-    <li className={TILE} style={{ aspectRatio: picture.ratio }}>
+    <li
+      className={TILE}
+      style={{ aspectRatio: picture.ratio, backgroundColor: picture.tone }}
+    >
       <img
+        ref={img}
         src={sized(1280)}
         srcSet={[640, 1280, 1920].map((w) => `${sized(w)} ${w}w`).join(", ")}
         // As wide as the tile: 384px tall from 768px, 256px below.
@@ -89,7 +155,7 @@ function StillTile({ picture }: { picture: Still }) {
         loading="lazy"
         decoding="async"
         draggable={false}
-        className="size-full object-cover"
+        className={cn(PICTURE, !arrived && "opacity-0")}
       />
     </li>
   )
@@ -105,6 +171,17 @@ function ClipTile({ clip }: { clip: Clip }) {
   const [playing, setPlaying] = useState(false)
   // Set once the visitor uses the button, so scrolling no longer overrides them.
   const held = useRef(false)
+  // The fallback's picture; the video's poster has no element of its own, so
+  // a picture made for the purpose stands in for it (the same request, so
+  // the browser's cache answers the poster).
+  const fallback = useRef<HTMLImageElement>(null)
+  const [arrived, setArrived] = useArrived(() => {
+    if (fallback.current) return fallback.current
+    const poster = new Image()
+    poster.crossOrigin = "anonymous"
+    poster.src = still(clip.id)
+    return poster
+  }, `${clip.id} ${mode}`)
 
   useEffect(() => {
     const video = ref.current
@@ -148,7 +225,10 @@ function ClipTile({ clip }: { clip: Clip }) {
   }
 
   return (
-    <li className={TILE} style={{ aspectRatio: clip.ratio }}>
+    <li
+      className={TILE}
+      style={{ aspectRatio: clip.ratio, backgroundColor: clip.tone }}
+    >
       {mode === "video" ? (
         <>
           <video
@@ -162,7 +242,9 @@ function ClipTile({ clip }: { clip: Clip }) {
             playsInline
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            className="size-full object-cover"
+            // A poster that never came is no reason to hide the clip itself.
+            onLoadedData={() => setArrived(true)}
+            className={cn(PICTURE, !arrived && "opacity-0")}
           />
           <button
             type="button"
@@ -185,11 +267,12 @@ function ClipTile({ clip }: { clip: Clip }) {
             srcSet={still(clip.id)}
           />
           <img
+            ref={fallback}
             src={animated(clip.id)}
             alt={clip.label}
             loading="lazy"
             draggable={false}
-            className="size-full object-cover"
+            className={cn(PICTURE, !arrived && "opacity-0")}
           />
         </picture>
       )}

@@ -243,6 +243,17 @@ export function afterWave(el: Element, fn: () => void) {
   return () => watcher.disconnect()
 }
 
+/**
+ * Whether the page on screen is arriving in a wave over the whole page (a
+ * work row's click). The wave pictures the new page a frame after it is
+ * there and shows that picture until it ends, so whatever a page changes
+ * about itself just after it mounts (a pill sliding in, a picture fading
+ * in) must already be done on such a page: the wave is the arrival.
+ */
+export const inPageWave = () =>
+  typeof document !== "undefined" &&
+  Boolean(document.getElementById("app")?.hasAttribute("data-waving"))
+
 /** Ends the wave playing on exactly this element, if any. */
 export const endWave = (el: Element) => active.get(el)?.skip()
 
