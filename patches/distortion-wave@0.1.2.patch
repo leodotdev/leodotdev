@@ -1,5 +1,5 @@
 diff --git a/dist/distortion-wave.js b/dist/distortion-wave.js
-index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899dbe638c7 100644
+index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6678adbd9ee732a762d1b87a28c5b5593e4f04b4 100644
 --- a/dist/distortion-wave.js
 +++ b/dist/distortion-wave.js
 @@ -50,7 +50,9 @@ function styleText(cs, def, parentCS, isRoot, onUrl) {
@@ -351,23 +351,25 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
  uniform float uAmp, uLensW, uAberr, uBlurMax, uBlurNear, uBlurAhead, uBlurBehind;
 -uniform float uLead, uTail, uBand, uRimW, uRimSoft, uUneven, uHairW;
 +uniform float uLead, uTail, uBand, uRimW, uRimSoft, uUneven, uHairW, uHairTone, uHairLean, uRimKeep, uHairKeep;
-+uniform float uCornerN;                             // corner exponent: 2 = circular, 4 = CSS squircle
++uniform vec4 uCornerN;                              // corner exponents (br, tr, bl, tl): 2 = circular, 4 = CSS squircle
  uniform vec3 uPal[8]; uniform int uPalN;
  out vec4 outColor;
  const float TAU = 6.28318530718;
-@@ -620,7 +809,10 @@ float h11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+@@ -620,7 +809,12 @@ float h11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
  float vnoise(float x) { float i = floor(x), f = fract(x); return mix(h11(i), h11(i + 1.0), f * f * (3.0 - 2.0 * f)) * 2.0 - 1.0; }
  float sdRoundBox(vec2 p, vec2 b, vec4 r) {         // y-down space: r = (bottom-right, top-right, bottom-left, top-left)
    r.xy = (p.x > 0.0) ? r.xy : r.zw; r.x = (p.y > 0.0) ? r.x : r.y;
 -  vec2 q = abs(p) - b + r.x; return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r.x;
++  // each corner has its own shape, picked like its radius (a pill joined to another: round ends, squircle joins)
++  vec4 e = uCornerN; e.xy = (p.x > 0.0) ? e.xy : e.zw; float n = (p.y > 0.0) ? e.x : e.y;
 +  vec2 q = abs(p) - b + r.x; vec2 m = max(q, 0.0);
 +  // superellipse corners (corner-shape: squircle) use an L^n norm in place of the circle's L^2
-+  float l = uCornerN > 2.01 ? pow(pow(m.x, uCornerN) + pow(m.y, uCornerN), 1.0 / uCornerN) : length(m);
++  float l = n > 2.01 ? pow(pow(m.x, n) + pow(m.y, n), 1.0 / n) : length(m);
 +  return min(max(q.x, q.y), 0.0) + l - r.x;
  }
  struct Front { float d; vec2 n; vec2 q; float g; };
  Front front(vec2 p) {
-@@ -637,6 +829,12 @@ Front front(vec2 p) {
+@@ -637,6 +831,12 @@ Front front(vec2 p) {
  vec4 tap(sampler2D s, vec4 rect, vec2 p, vec2 sp) {
    vec2 q = (p - rect.xy) / rect.zw;
    if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) return vec4(0.0);
@@ -380,7 +382,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
    return textureLod(s, clamp((sp - rect.xy) / rect.zw, 0.0, 1.0), 0.0);
  }
  vec4 fetch3(sampler2D s0, sampler2D s1, sampler2D s2, vec4 rect, vec2 p, vec2 sp, float tn, float tf) {
-@@ -725,10 +923,10 @@ void main() {
+@@ -725,10 +925,10 @@ void main() {
      float reached = 1.0 - smoothstep(-uLead * 0.6, uLead * 0.4, f.d);
      float kept = smoothstep(-uRimSoft, uRimSoft, f.d + (uRadius - uClear) / f.g);
      shimmer = 0.5 + 0.5 * sin(uTime * 3.2 - around * 4.0);
@@ -393,7 +395,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
    }
    float a = (1.0 - (1.0 - bandA) * (1.0 - rimA)) * mask;
    hairA *= mask;
-@@ -743,7 +941,7 @@ void main() {
+@@ -743,7 +943,7 @@ void main() {
    float ea = clamp(a, 0.0, 1.0);
    vec4 o = vec4(oklabToSrgb(lab) * ea, ea) + col * (1.0 - ea);
    float ha = clamp(hairA, 0.0, 1.0);
@@ -402,15 +404,16 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
    outColor = vec4(o.rgb + dn * 2.0 * o.a, o.a);
  }`;
  var VS_DOTS = `#version 300 es
-@@ -895,6 +1093,7 @@ var Renderer = class {
+@@ -895,6 +1095,8 @@ var Renderer = class {
      v4("uNewRect", R.new || R.old);
      v4("uShape", R.shape);
      gl.uniform4f(u("uRadii"), R.radii.br, R.radii.tr, R.radii.bl, R.radii.tl);
-+    gl.uniform1f(u("uCornerN"), R.cornerN || 2);
++    const N = typeof R.cornerN === "object" && R.cornerN ? R.cornerN : { tl: R.cornerN || 2, tr: R.cornerN || 2, br: R.cornerN || 2, bl: R.cornerN || 2 };
++    gl.uniform4f(u("uCornerN"), N.br, N.tr, N.bl, N.tl);
      gl.uniform1i(u("uMode"), f.mode);
      gl.uniform1f(u("uFade"), f.fade || 0);
      gl.uniform1f(u("uBoxless"), R.boxless ? 1 : 0);
-@@ -933,7 +1132,11 @@ var Renderer = class {
+@@ -933,7 +1135,11 @@ var Renderer = class {
          uRimW: c.rimWidth,
          uRimSoft: c.rimSoftness,
          uUneven: c.uneven,
@@ -423,22 +426,26 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
        };
        for (const k in fl) gl.uniform1f(u(k), fl[k]);
        const cols = Array.isArray(c.palette) ? c.palette : PALETTES[c.palette] || PALETTES.aurora;
-@@ -1095,6 +1298,14 @@ function clippedShape(el, rect, radii) {
+@@ -1095,6 +1301,18 @@ function clippedShape(el, rect, radii) {
    const f = Math.min(1, fit(w, r.tl, r.tr), fit(w, r.bl, r.br), fit(h, r.tl, r.bl), fit(h, r.tr, r.br));
    return { x: x0, y: y0, w, h, radii: { tl: r.tl * f, tr: r.tr * f, br: r.br * f, bl: r.bl * f }, clipped: changed };
  }
 +// CSS corner-shape of the target: superellipse(k) draws |x|^(2^k) + |y|^(2^k) = 1, so `squircle`
 +// (k = 2) is exponent 4 and `round` is 2. Browsers without corner-shape report nothing: circular.
 +function cornerExponent(cs) {
-+  const v = String(cs.cornerTopLeftShape || cs.getPropertyValue("corner-top-left-shape") || "").trim();
-+  if (v === "squircle") return 4;
-+  const m = v.match(/^superellipse\(\s*([\d.]+)\s*\)$/);
-+  return m ? Math.min(Math.max(2 ** parseFloat(m[1]), 2), 16) : 2;
++  // One exponent per corner: a box may mix shapes (corner-shape: round squircle squircle round).
++  const one = (name, prop) => {
++    const v = String(cs[name] || cs.getPropertyValue(prop) || "").trim();
++    if (v === "squircle") return 4;
++    const m = v.match(/^superellipse\(\s*([\d.]+)\s*\)$/);
++    return m ? Math.min(Math.max(2 ** parseFloat(m[1]), 2), 16) : 2;
++  };
++  return { tl: one("cornerTopLeftShape", "corner-top-left-shape"), tr: one("cornerTopRightShape", "corner-top-right-shape"), br: one("cornerBottomRightShape", "corner-bottom-right-shape"), bl: one("cornerBottomLeftShape", "corner-bottom-left-shape") };
 +}
  function isFixed(el) {
    for (let n = el; n && n !== document.documentElement; n = n.parentElement) if (getComputedStyle(n).position === "fixed") return true;
    return false;
-@@ -1104,14 +1315,21 @@ function measure(el) {
+@@ -1104,14 +1322,21 @@ function measure(el) {
    const w = el.offsetWidth ?? rect.width, h = el.offsetHeight ?? rect.height;
    const x0 = Math.max(rect.left, 0), y0 = Math.max(rect.top, 0), x1 = Math.min(rect.right, innerWidth), y1 = Math.min(rect.bottom, innerHeight);
    const fixed = isFixed(el), sx = fixed ? 0 : scrollX, sy = fixed ? 0 : scrollY;
@@ -461,7 +468,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
      visible: x1 > x0 && y1 > y0,
      shape: { x: sh.x + sx, y: sh.y + sy, w: sh.w, h: sh.h },
      shapeRadii: sh.radii,
-@@ -1141,8 +1359,15 @@ function deferred() {
+@@ -1141,8 +1366,15 @@ function deferred() {
    return { p, res, rej };
  }
  function pickDpr(m, maxTex) {
@@ -479,7 +486,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
  }
  var prepared = /* @__PURE__ */ new WeakMap();
  function prepareWave(target) {
-@@ -1150,8 +1375,10 @@ function prepareWave(target) {
+@@ -1150,8 +1382,10 @@ function prepareWave(target) {
    const m = measure(target);
    if (!m.visible) return Promise.resolve(null);
    const entry = { dirty: false, m, dpr: pickDpr(m, 8192), at: performance.now() };
@@ -492,7 +499,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
    });
    entry.mo.observe(target, { subtree: true, childList: true, attributes: true, characterData: true });
    entry.pending = snapshotElement(target, { dpr: entry.dpr, clip: m.clip }).then((s) => entry.shot = s, () => null);
-@@ -1172,6 +1399,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
+@@ -1172,6 +1406,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
  var WaveTransition = class {
    constructor(target, update, opts) {
      this.target = target;
@@ -501,7 +508,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
      this.update = update || (() => {
      });
      this.o = { ...DEFAULTS, ...opts };
-@@ -1210,13 +1439,17 @@ var WaveTransition = class {
+@@ -1210,13 +1446,17 @@ var WaveTransition = class {
      }
      const o = this.o, target = this.target;
      const reduced = o.reducedMotion ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -521,7 +528,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
      this.metrics.captureBefore = Math.round(performance.now() - t0);
      if (this._skipped) return this._plain();
      const base = { ...PRESETS[this._variant(before)] || BASE };
-@@ -1231,7 +1464,7 @@ var WaveTransition = class {
+@@ -1231,7 +1471,7 @@ var WaveTransition = class {
      this.dots = new Float32Array(Math.max(this.particles.length, 1) * 4);
      this.origin = this._originPage(before);
      this.canvasPage = before.page;
@@ -530,7 +537,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
      t0 = performance.now();
      r.setLayer("old", oldShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.metrics.upload = Math.round(performance.now() - t0);
-@@ -1241,14 +1474,32 @@ var WaveTransition = class {
+@@ -1241,14 +1481,32 @@ var WaveTransition = class {
      this.fadeOnly = reduced;
      this._d.ready.res();
      this._startLoop();
@@ -567,7 +574,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
      this.metrics.captureAfter = Math.round(performance.now() - t0);
      if (this._done) return;
      if (!newShot) {
-@@ -1258,7 +1509,8 @@ var WaveTransition = class {
+@@ -1258,7 +1516,8 @@ var WaveTransition = class {
      r.setLayer("new", newShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.after = after;
      this.canvasPage = union(before.page, after.page);
@@ -577,7 +584,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
      this.shapes = { from: rel(before.shape, this.canvasPage), to: rel(after.shape, this.canvasPage), r0: before.shapeRadii, r1: after.shapeRadii };
      this._resizeCanvas();
      this.gateOpen = true;
-@@ -1266,6 +1518,8 @@ var WaveTransition = class {
+@@ -1266,6 +1525,8 @@ var WaveTransition = class {
        this.mode = 3;
        this.fadeStart = this.now;
      }
@@ -586,7 +593,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
    }
    _variant(m) {
      if (this.o.variant !== "auto") return this.o.variant;
-@@ -1296,8 +1550,16 @@ var WaveTransition = class {
+@@ -1296,8 +1557,16 @@ var WaveTransition = class {
      };
    }
    _mount() {
@@ -604,7 +611,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
      this._resizeCanvas();
    }
    _resizeCanvas() {
-@@ -1308,19 +1570,66 @@ var WaveTransition = class {
+@@ -1308,19 +1577,66 @@ var WaveTransition = class {
      c.style.height = p.h + "px";
      this._place();
    }
@@ -676,7 +683,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
        if (v) this.target.style.setProperty(k, v, pr);
        else this.target.style.removeProperty(k);
      }
-@@ -1332,8 +1641,10 @@ var WaveTransition = class {
+@@ -1332,8 +1648,10 @@ var WaveTransition = class {
      this.start = performance.now();
      this.now = this.start;
      this.last = this.start;
@@ -688,7 +695,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..ce68ae1622c991b7f9eb723be8af0899
        const dt = Math.min(now - this.last, 100);
        this.last = now;
        this.now = now;
-@@ -1407,8 +1718,17 @@ var WaveTransition = class {
+@@ -1407,8 +1725,17 @@ var WaveTransition = class {
          this._finish();
          return;
        }

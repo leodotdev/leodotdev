@@ -6,7 +6,7 @@ settings:
 
 patchedDependencies:
   distortion-wave@0.1.2:
-    hash: 641056df13a3ba64eacd80d611257b03509f94a8002eace564db7de390333f05
+    hash: ca7848313fa1d6c901c33dbaf6c9f1eaa86b75b5861bac57aa68ea94debe5e79
     path: patches/distortion-wave@0.1.2.patch
 
 importers:
@@ -39,7 +39,7 @@ importers:
         version: 2.1.1
       distortion-wave:
         specifier: 0.1.2
-        version: 0.1.2(patch_hash=641056df13a3ba64eacd80d611257b03509f94a8002eace564db7de390333f05)
+        version: 0.1.2(patch_hash=ca7848313fa1d6c901c33dbaf6c9f1eaa86b75b5861bac57aa68ea94debe5e79)
       drizzle-orm:
         specifier: 0.45.4
         version: 0.45.4
@@ -4110,7 +4110,7 @@ snapshots:
 
   diff@9.0.0: {}
 
-  distortion-wave@0.1.2(patch_hash=641056df13a3ba64eacd80d611257b03509f94a8002eace564db7de390333f05): {}
+  distortion-wave@0.1.2(patch_hash=ca7848313fa1d6c901c33dbaf6c9f1eaa86b75b5861bac57aa68ea94debe5e79): {}
 
   drizzle-kit@0.31.11:
     dependencies:
