@@ -76,11 +76,18 @@ export function ExperienceClient({ experiences }: ExperienceClientProps) {
             18px short of each round end and 14px short of where the two
             meet, measured to the letters and the icons' strokes (an icon's
             own box is wider than its drawing, the arrow's more than the
-            download's). */}
+            download's). The corners where they meet are squircles, like
+            every other corner on the site (the pill's own class makes all
+            four round, which is right only for its ends): 10px, and a
+            plain round 6px in a browser without `corner-shape` (Safari,
+            Firefox), where a round corner reads rounder than a squircle
+            of its radius, as the menu's 20px is 12px there. */}
         <div role="group" aria-label="Résumé" className="flex gap-0.5">
           <Button
             variant="pill"
-            className="rounded-l-[19px] rounded-r-[6px] pr-3"
+            className={cn(
+              "rounded-l-[19px] rounded-r-[6px] pr-3 [corner-shape:round_squircle_squircle_round] supports-[corner-shape:squircle]:rounded-r-[10px]"
+            )}
             render={<a href="/resume" target="_blank" />}
           >
             View résumé
@@ -88,7 +95,9 @@ export function ExperienceClient({ experiences }: ExperienceClientProps) {
           </Button>
           <Button
             variant="pill"
-            className="rounded-l-[6px] rounded-r-[19px] pr-[19px] pl-3"
+            className={cn(
+              "rounded-l-[6px] rounded-r-[19px] pr-[19px] pl-3 [corner-shape:squircle_round_round_squircle] supports-[corner-shape:squircle]:rounded-l-[10px]"
+            )}
             data-wave-click
             render={
               <a
