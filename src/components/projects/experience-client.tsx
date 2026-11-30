@@ -65,13 +65,24 @@ export function ExperienceClient({ experiences }: ExperienceClientProps) {
     <div id="experience" ref={sectionRef}>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pb-6 md:px-12">
         <div className="font-semibold">Experience</div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="pill" render={<a href="/resume" target="_blank" />}>
+        {/* One grouped button (Leo, 2026-11-30): the two pills 2px apart,
+            each keeping its round outer end and meeting the other with a
+            slightly rounded one. The round end is half the pill's 38px
+            height, written out: beside the pill's own endless radius the
+            browser scales every corner down together, and the 6px one came
+            out square. */}
+        <div role="group" aria-label="Résumé" className="flex gap-0.5">
+          <Button
+            variant="pill"
+            className="rounded-l-[19px] rounded-r-[6px]"
+            render={<a href="/resume" target="_blank" />}
+          >
             View résumé
             <TbArrowUpRight className="-mr-1 ml-1 h-4 w-4 text-muted-foreground" />
           </Button>
           <Button
             variant="pill"
+            className="rounded-l-[6px] rounded-r-[19px]"
             data-wave-click
             render={
               <a
