@@ -223,9 +223,23 @@ export function prepare(target: Element | null) {
 /**
  * Runs `fn` once no wave is carrying `el` (at once if none is), and returns
  * a way to call it off. For work that would compete with a wave for the
- * frame: a page arriving in one starts its videos after it.
+ * frame: a page arriving in one starts its videos after it. A page waiting
+ * for the first visit's wave (`arrive`) counts as carried from the start.
  */
 export function afterWave(el: Element, fn: () => void) {
+  const html = document.documentElement
+  if (!html.hasAttribute(ARRIVAL)) return afterPlaying(el, fn)
+  let stop = () => watcher.disconnect()
+  const watcher = new MutationObserver(() => {
+    if (html.hasAttribute(ARRIVAL)) return
+    watcher.disconnect()
+    stop = afterPlaying(el, fn)
+  })
+  watcher.observe(html, { attributes: true, attributeFilter: [ARRIVAL] })
+  return () => stop()
+}
+
+function afterPlaying(el: Element, fn: () => void) {
   const waving = el.closest("[data-waving]")
   if (!waving) {
     fn()
@@ -241,6 +255,70 @@ export function afterWave(el: Element, fn: () => void) {
     attributeFilter: ["data-waving"],
   })
   return () => watcher.disconnect()
+}
+
+/*
+ * The first visit's wave (Leo, 2026-11-30: "can loading on to the site the
+ * 1st time have the wave effect too, like when transitioning between work
+ * routes"; once per visit, his pick over every load). The first page of a
+ * visit arrives as a work row's page does: the window starts as the bare
+ * background, and a wave from its middle carries the page in.
+ *
+ * It takes three parts. A script in the head (`ARRIVE_SCRIPT`) decides,
+ * before anything is painted, whether this is such a load, and if so marks
+ * the document twice: the first page this tab has opened (the tab's session
+ * storage remembers), with waves on, and not the admin. The class `arriving`
+ * keeps the page's contents out of sight (a rule in src/styles.css) until
+ * the wave's change takes it away; the attribute `data-arrival` stays until
+ * the wave is over, for whatever must be settled under it (`arriving`,
+ * `afterWave`, the Back pill's rule in src/styles.css). And `arrive`, called
+ * once the page is running, plays the wave.
+ *
+ * Nothing here may leave the page blank: with no script the marks are never
+ * set; with the script but no app (a bundle that failed) the same rule
+ * shows the page after three seconds; and `arrive` takes the marks away
+ * whatever happens to the wave. A page that took too long to start running
+ * is simply shown, since a wave then would arrive after the visitor has
+ * waited for nothing.
+ */
+const ARRIVING = "arriving"
+const ARRIVAL = "data-arrival"
+const ARRIVED_KEY = "arrived"
+/** How long after the page was asked for a first wave is still worth playing, in milliseconds. */
+const ARRIVE_BY = 2500
+
+export const ARRIVE_SCRIPT = `(function(){try{if(sessionStorage.getItem("${ARRIVED_KEY}"))return;sessionStorage.setItem("${ARRIVED_KEY}","1");if(location.pathname.indexOf("/admin")===0)return;var w=localStorage.getItem("${WAVES_KEY}");if(w==="off"||(w!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var e=document.documentElement;e.classList.add("${ARRIVING}");e.setAttribute("${ARRIVAL}","")}catch(_){}})()`
+
+let arrivalStarted = false
+
+/** Whether the page is waiting for, or in, the first visit's wave. For effects only: the server never is. */
+export const arriving = () => document.documentElement.hasAttribute(ARRIVAL)
+
+/** Plays the first visit's wave if this load was marked for one. */
+export function arrive() {
+  const html = document.documentElement
+  // Once: in development React runs the effect that calls this twice, and a
+  // second wave on the page would end the first.
+  if (arrivalStarted || !html.hasAttribute(ARRIVAL)) return
+  arrivalStarted = true
+  const show = () => html.classList.remove(ARRIVING)
+  const over = () => {
+    show()
+    html.removeAttribute(ARRIVAL)
+  }
+  const app = document.getElementById("app")
+  if (!app || !wavesOn() || performance.now() > ARRIVE_BY) return over()
+  void loadWave()
+    .then(() => {
+      if (performance.now() > ARRIVE_BY) return
+      // From a point, so nothing gathers on it first (as the light switch's).
+      return wave(app, show, {
+        source: { x: innerWidth / 2, y: innerHeight / 3 },
+        gatherGlow: 0,
+        gatherDots: 0,
+      })
+    })
+    .finally(over)
 }
 
 /**

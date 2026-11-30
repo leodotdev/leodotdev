@@ -584,6 +584,30 @@ html:has([data-claude-page]) {
 }
 
 /*
+ * The first page of a visit waits out of sight for the wave that carries it in
+ * (`arrive` in src/lib/wave.ts, which takes the mark away): the window shows
+ * the page's bare background meanwhile. If nothing has taken the mark away
+ * after three seconds (the app never started), the page shows itself.
+ */
+html.arriving #app > * {
+  visibility: hidden;
+  animation: arrive-anyway 0s linear 3s forwards;
+}
+@keyframes arrive-anyway {
+  to {
+    visibility: visible;
+  }
+}
+/* Until that wave is over the Back pill is held open, as the page will have
+   it: the wave pictures the page before the pill's own code may have run. */
+html[data-arrival] [data-back-pill] {
+  max-width: 20rem !important;
+  margin-right: -0.25rem !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+/*
  * While a distortion wave plays on an element (src/lib/wave.ts), nothing in it
  * transitions: the wave captures the element right after it changes, and a
  * color still easing to its new value would be captured mid-way.

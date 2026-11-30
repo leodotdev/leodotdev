@@ -6,6 +6,7 @@ import {
   isTap,
   isWaving,
   linger,
+  arrive,
   loadWave,
   pointer,
   subscribeWaves,
@@ -69,6 +70,8 @@ export function WaveEffects() {
       if (wavesOn()) void loadWave()
     }
     load()
+    // The first page of a visit comes in on a wave of its own.
+    arrive()
     const unsubscribe = subscribeWaves(load)
     const off = () => !wavesOn() || location.pathname.startsWith("/admin")
     // Menu items (the Contact menu) are left out: no wave on hover or tap.

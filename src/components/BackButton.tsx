@@ -2,8 +2,9 @@ import { TbArrowLeft } from "react-icons/tb"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { useHydrating } from "@/lib/hydrating"
 import { cn } from "@/lib/utils"
-import { inPageWave } from "@/lib/wave"
+import { arriving, inPageWave } from "@/lib/wave"
 
 // Whether the page on screen has the Back button. It outlives the page: the
 // next one reads it to know there is a pill to see off (BackButtonExit).
@@ -36,7 +37,9 @@ export function BackButton({
   to?: "/" | "/work"
   label?: string
 }) {
-  const [isVisible, setIsVisible] = useState(inPageWave)
+  // Taking over the server's HTML, the pill is as the server drew it, shut.
+  const hydrating = useHydrating()
+  const [isVisible, setIsVisible] = useState(() => !hydrating && inPageWave())
 
   useEffect(() => {
     shown = true
@@ -50,7 +53,11 @@ export function BackButton({
     // Clear the flag
     sessionStorage.removeItem("navigation-source")
 
-    if (isFromProjectPage) {
+    // The first page of a visit is carried in by a wave too (`arrive`): the
+    // pill is in place under it, as on a page arriving from a work row. A
+    // rule in src/styles.css holds it open meanwhile (`data-back-pill`),
+    // since this may run after that wave has pictured the page.
+    if (isFromProjectPage || arriving()) {
       // Show immediately without animation
       setIsVisible(true)
     } else {
@@ -68,7 +75,10 @@ export function BackButton({
     // (and the same negative margin) for the pill's focus outline. While it is
     // closed it also gives back the gap that follows it, so the name starts
     // on the page's left edge and moves over as the pill arrives.
-    <div className={cn(BOX, "hover:!opacity-100", isVisible ? OPEN : CLOSED)}>
+    <div
+      data-back-pill
+      className={cn(BOX, "hover:!opacity-100", isVisible ? OPEN : CLOSED)}
+    >
       <Button
         variant="pill"
         className="max-md:w-10 max-md:px-0"

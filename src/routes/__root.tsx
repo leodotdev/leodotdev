@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router"
 import { DEFAULT, THEME_COLOR, THEME_SCRIPT, ThemeProvider } from "@/lib/theme"
 import { WaveEffects } from "@/components/WaveEffects"
+import { ARRIVE_SCRIPT } from "@/lib/wave"
 import { Button } from "@/components/ui/button"
 
 import appCss from "../styles.css?url"
@@ -61,6 +62,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* Marks the first page of a visit for its wave (src/lib/wave.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: ARRIVE_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

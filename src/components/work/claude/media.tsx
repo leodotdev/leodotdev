@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { TbPlayerPauseFilled, TbPlayerPlayFilled } from "react-icons/tb"
+import { useHydrating } from "@/lib/hydrating"
 import { cn } from "@/lib/utils"
 import { afterWave, inPageWave } from "@/lib/wave"
 
@@ -127,7 +128,10 @@ const loaded = (img: HTMLImageElement) =>
  */
 function usePicture(key: string, ahead?: string) {
   const picture = useRef<HTMLImageElement>(null)
-  const [landed, setLanded] = useState(() => !inPageWave())
+  // Taking over the server's HTML, the picture has the address the server
+  // wrote, whatever is playing by then.
+  const hydrating = useHydrating()
+  const [landed, setLanded] = useState(() => hydrating || !inPageWave())
   const [arrived, setArrived] = useState(false)
 
   useEffect(() => {
@@ -145,11 +149,16 @@ function usePicture(key: string, ahead?: string) {
     const img = picture.current
     if (!landed || !img) return
     let live = true
+    let stop = () => {}
     void loaded(img).then(() => {
-      if (live) setArrived(true)
+      // Not under a wave still playing: the first visit's wave pictures a
+      // page whose pictures already have their addresses (the server wrote
+      // them), and they come in after it like any other arrival's.
+      if (live) stop = afterWave(img, () => setArrived(true))
     })
     return () => {
       live = false
+      stop()
     }
   }, [landed, key])
 
@@ -179,6 +188,10 @@ function StillTile({ picture }: { picture: Still }) {
         loading="lazy"
         decoding="async"
         draggable={false}
+        // Left out of a wave's copy of the page: the host refuses this
+        // site's origin, so the copy cannot have the picture and only
+        // logged an error for trying. The tile shows its color there.
+        data-dw-ignore
         className={cn(PICTURE, !arrived && "opacity-0")}
       />
     </li>
