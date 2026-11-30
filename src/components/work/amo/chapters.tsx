@@ -39,7 +39,7 @@ export function Overview() {
                 to="/work/amo/design"
                 hash={doc.slug}
                 data-wave
-                className="group/item -mx-4 grid gap-x-6 gap-y-1 rounded-2xl bg-background px-4 py-3 hover:bg-row lg:grid-cols-9 lg:items-baseline"
+                className="group/item -mx-4 grid gap-x-6 gap-y-1 rounded-2xl bg-background px-4 py-3 hover:bg-card lg:grid-cols-9 lg:items-baseline"
               >
                 <span className="py-0.5 leading-5 group-hover/item:text-tint group-hover/item:underline lg:col-span-3">
                   {doc.title}

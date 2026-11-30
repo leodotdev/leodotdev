@@ -21,7 +21,7 @@ export function ReferencesScroll({ references }: ReferencesScrollProps) {
             key={reference.id}
             {...reveal(i)}
             data-wave
-            className="group/item cursor-pointer rounded-[20px] border border-transparent bg-background hover:bg-row md:mx-6"
+            className="group/item cursor-pointer rounded-[20px] border border-transparent bg-background hover:bg-card md:mx-6"
             onClick={() => window.open(reference.linkedinUrl, "_blank")}
           >
             <div className="p-6">

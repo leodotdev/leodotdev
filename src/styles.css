@@ -117,8 +117,6 @@
   --color-background: var(--bg-grouped);
   --color-foreground: var(--label);
   --color-card: var(--bg-grouped-secondary);
-  /* A list row under the pointer (`hover:bg-row`). */
-  --color-row: var(--bg-row);
   --color-card-foreground: var(--label);
   --color-popover: var(--bg-elevated);
   --color-popover-foreground: var(--label);
@@ -185,9 +183,6 @@
   --bg-grouped: var(--ads-bg);
   --bg-grouped-secondary: var(--ads-bg-3);
   --bg-grouped-tertiary: var(--ads-bg-2);
-  /* A list row under the pointer: the card's color, a step darker on the
-     dark theme (below). */
-  --bg-row: var(--bg-grouped-secondary);
 
   --label: var(--ads-fg);
   --label-secondary: var(--ads-fg-3);
@@ -210,15 +205,18 @@
 }
 
 /* On the dark theme Clay is the system's own, not its pressed shade. The
-   lines and the fill of a list row under the pointer are each a step down
-   the grays from Slate's own (Leo, 2026-11-30: "a little darker"): lines in
-   Slate's second border (they were its first), a row in the gray between
-   its card and its second background. Buttons keep the card's color. */
+   lines and the raised surface (a list row under the pointer, a button, a
+   card) are each a step down the grays from Slate's own (Leo, 2026-11-30:
+   "go down a step on divider colors and listitem hovers, a little darker",
+   then the buttons too): lines in Slate's second border, where they were
+   its first, and the surface in the gray between its card and its second
+   background. The two move together: a line is one step lighter than the
+   surface, so it still shows where it edges one. */
 .dark {
   --clay: var(--ads-clay);
   --overlay: rgb(0 0 0 / 0.48);
   --separator-opaque: var(--ads-gray-750);
-  --bg-row: var(--ads-gray-800);
+  --bg-grouped-secondary: var(--ads-gray-800);
 }
 
 /* The Claude.com design system's pages (/work/claude) keep that system's own

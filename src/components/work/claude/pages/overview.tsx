@@ -38,7 +38,7 @@ export function OverviewDoc() {
                   params={{ doc: group.slug }}
                   hash={doc.slug}
                   data-wave
-                  className="group/item -mx-4 grid gap-x-6 gap-y-1 rounded-2xl bg-background px-4 py-3 hover:bg-row lg:grid-cols-9 lg:items-baseline"
+                  className="group/item -mx-4 grid gap-x-6 gap-y-1 rounded-2xl bg-background px-4 py-3 hover:bg-card lg:grid-cols-9 lg:items-baseline"
                 >
                   {/* A title that wraps sets tight, 20px a line; the 2px above
                       and below keep a one-line title 24px tall, on the same
