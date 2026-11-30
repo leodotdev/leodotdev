@@ -66,7 +66,7 @@ function YearList() {
             to="/work/plasmic/$year"
             params={{ year: year.slug }}
             data-wave
-            className="rule-t flex items-center gap-6 py-6 hover:bg-card"
+            className="rule-t flex items-center gap-6 py-6 hover:bg-row"
           >
             {row}
           </Link>

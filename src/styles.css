@@ -117,6 +117,8 @@
   --color-background: var(--bg-grouped);
   --color-foreground: var(--label);
   --color-card: var(--bg-grouped-secondary);
+  /* A list row under the pointer (`hover:bg-row`). */
+  --color-row: var(--bg-row);
   --color-card-foreground: var(--label);
   --color-popover: var(--bg-elevated);
   --color-popover-foreground: var(--label);
@@ -183,6 +185,9 @@
   --bg-grouped: var(--ads-bg);
   --bg-grouped-secondary: var(--ads-bg-3);
   --bg-grouped-tertiary: var(--ads-bg-2);
+  /* A list row under the pointer: the card's color, a step darker on the
+     dark theme (below). */
+  --bg-row: var(--bg-grouped-secondary);
 
   --label: var(--ads-fg);
   --label-secondary: var(--ads-fg-3);
@@ -195,7 +200,6 @@
   --fill-quaternary: color-mix(in srgb, var(--ads-fg) 8%, transparent);
 
   --separator: color-mix(in srgb, var(--ads-fg) 12%, transparent);
-  /* Slate's second border is its card's color, so lines are its first. */
   --separator-opaque: var(--ads-border);
   --overlay: rgb(0 0 0 / 0.2);
 
@@ -205,10 +209,16 @@
   --radius-menu-item: 16px;
 }
 
-/* On the dark theme Clay is the system's own, not its pressed shade. */
+/* On the dark theme Clay is the system's own, not its pressed shade. The
+   lines and the fill of a list row under the pointer are each a step down
+   the grays from Slate's own (Leo, 2026-11-30: "a little darker"): lines in
+   Slate's second border (they were its first), a row in the gray between
+   its card and its second background. Buttons keep the card's color. */
 .dark {
   --clay: var(--ads-clay);
   --overlay: rgb(0 0 0 / 0.48);
+  --separator-opaque: var(--ads-gray-750);
+  --bg-row: var(--ads-gray-800);
 }
 
 /* The Claude.com design system's pages (/work/claude) keep that system's own

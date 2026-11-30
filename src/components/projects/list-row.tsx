@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 /** The row's box: any element (a link, a plain div) that holds a `RowContent`. */
 export const ROW =
-  "group/item block rounded-[20px] border border-transparent bg-background hover:bg-card md:mx-6"
+  "group/item block rounded-[20px] border border-transparent bg-background hover:bg-row md:mx-6"
 
 /** For the name on the right when the row goes somewhere: it reads as the link while the row is hovered. */
 export const ROW_LINK = "group-hover/item:text-tint group-hover/item:underline"
