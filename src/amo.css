@@ -1242,7 +1242,7 @@
 /* What people asked of the Contacts app, as cards. */
 .amor-wishes {
   display: grid;
-  grid-template-columns: repeat(3, 240px);
+  grid-template-columns: repeat(4, 240px);
   gap: 16px;
 }
 .amor-wish {
@@ -1259,6 +1259,20 @@
   margin-top: 8px;
   color: #8c8c8c;
   font-size: 13px;
+}
+/* The post itself, behind its author's handle. */
+.amor-wish a {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #c4c4c4;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .amor-wish a:hover {
+    color: #1e1e1e;
+    text-decoration-color: currentColor;
+  }
 }
 /* The sketches: black lines, drawn by hand on the board. */
 .amor-sketch {

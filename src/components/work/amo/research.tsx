@@ -7,8 +7,8 @@ import { useDriftStrip } from "@/components/work/claude/media"
 // where the videos would be, all one h section"; it was a tab of chapters
 // for an hour). The words on the notes and beside the drawings are the
 // board's own, Leo's. The board's "Inspiration" is other people's posts
-// about the Contacts app; they are retold here by what each wished for,
-// without their names or their words.
+// about the Contacts app: each is retold here by what it wished for, not in
+// its own words, under its author's handle and a link to the post itself.
 
 /** A piece of the board: a tile of the strip, on FigJam's white. */
 function Board({
@@ -595,28 +595,90 @@ function Sketch() {
   )
 }
 
-// What people asked of the Contacts app, in the posts the board collects:
-// each retold by its wish, with where it was posted.
-const WISHES: Array<[wish: string, where: string]> = [
-  ["A list of the numbers saved most recently.", "Twitter"],
-  ["Contacts sorted by when each was last used.", "Twitter"],
-  ["An easy way to add a note to a contact.", "Twitter"],
-  ["Making a contact by pasting in all of its details at once.", "Twitter"],
-  ["Profile pictures in the list itself.", "Mastodon"],
-  ["Links from a contact to all of their other accounts.", "Twitter"],
-  ["Help with texting people back, and keeping up relationships.", "Twitter"],
-  ["Products that stop assuming every contact is a friend.", "Mastodon"],
-]
+// What people asked of the Contacts app, in the posts the board collects
+// (Leo sent their addresses on 2026-12-01: "can we update these to their
+// real posts"; until then the cards named nobody). Each card is the post's
+// wish retold, with its author's handle, its year, and a link to it, in the
+// order he listed them. The posts' own words are theirs and are not copied
+// here. Two can no longer be read: one account is suspended and the other
+// has made its posts private, so those two cards name nobody and link
+// nowhere, and which of the two is which is a guess.
+const POSTS: Array<{ wish: string; by?: string; id?: string; year?: number }> =
+  [
+    {
+      wish: "Messages organized so that texting back, and keeping up relationships, comes easier.",
+      by: "jimmykwonx",
+      id: "1729909577578152258",
+      year: 2023,
+    },
+    {
+      wish: "Apps that stop taking a phone's contacts for a list of friends.",
+      by: "mollymorphic",
+      id: "1110972851165773825",
+      year: 2019,
+    },
+    {
+      wish: "An easy note on a contact: how, where, and when you met.",
+      by: "mayli",
+      id: "1411576988175720456",
+      year: 2021,
+    },
+    { wish: "Making a contact by pasting in all of its details at once." },
+    {
+      wish: "A list of the numbers saved most recently.",
+      by: "iam_olet",
+      id: "1475087888459223040",
+      year: 2021,
+    },
+    {
+      wish: "Apple starting over on how contacts work, on iOS and the Mac.",
+      by: "surfinsev",
+      id: "1401544995509788680",
+      year: 2021,
+    },
+    {
+      wish: "Contacts sorted by when each was last used, for clearing out the old ones.",
+      by: "RainnLaurenPolo",
+      id: "1395234210143772677",
+      year: 2021,
+    },
+    {
+      wish: "Calls and messages only from people already saved as contacts.",
+      by: "EtoileLoba",
+      id: "1143537268545732608",
+      year: 2019,
+    },
+    { wish: "Profile pictures in the list itself." },
+    {
+      wish: "Links from a contact to every messaging app they are on.",
+      by: "juhani",
+      id: "1544394997448990723",
+      year: 2022,
+    },
+  ]
 
 /** Inspiration: what people wished the Contacts app did. */
 function Wishes() {
   return (
     <Board name="Inspiration">
       <div className="amor-wishes">
-        {WISHES.map(([wish, where]) => (
+        {POSTS.map(({ wish, by, id, year }) => (
           <div key={wish} className="amor-wish">
             {wish}
-            <small>A wish posted on {where}</small>
+            {by && id ? (
+              <small>
+                <a
+                  href={`https://x.com/${by}/status/${id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  @{by}
+                </a>
+                , {year}
+              </small>
+            ) : (
+              <small>A post that is no longer public</small>
+            )}
           </div>
         ))}
       </div>
