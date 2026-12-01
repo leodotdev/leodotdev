@@ -25,7 +25,11 @@ export function NextProject({
   const to = next?.to
   if (!next || !to) return null
   return (
-    <div className="rule-t pt-6">
+    // 48px under the row, on top of the page's own 48px: at the end of the
+    // page the row then rests clear above the back-to-top pill (Leo,
+    // 2026-12-01: "colliding"), which also keeps out of the row's way as
+    // it passes (`data-clear-pill`).
+    <div className="rule-t pt-6 pb-12">
       <div className="text-xs text-muted-foreground">Next project</div>
       {/* The row's own padding hangs outside the columns, so its mark and
           words stay on them. */}
@@ -36,6 +40,7 @@ export function NextProject({
         onPointerDown={ready}
         data-wave
         data-wave-manual
+        data-clear-pill
         className="group/item -mx-6 mt-2 block rounded-[20px] bg-background hover:bg-card"
         onClick={(e) => open(e, to)}
       >
