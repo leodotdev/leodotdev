@@ -265,13 +265,19 @@ html:has([data-claude-page]) {
 }
 
 /*
- * The docs' navigation at /work/claude (NavList): a plain list of names, used
- * across the page as the tabs and down the side as a page's chapters. The
- * current name is in the text color and heavier; the rest are muted.
+ * The docs' navigation (NavList): the tabs across the top of a work
+ * project's page. They are a button group, the site's pills joined as the
+ * résumé buttons are (2px apart, the group's two ends round, the corners
+ * between them slight squircles), except the current tab, which is a ghost:
+ * no fill, only its name, as every tab was until then (Leo, 2026-12-01:
+ * "make tabs like button groups, except the active tab is like a ghost
+ * button, like today"). A tab's sides are padded as the résumé buttons'
+ * are: 18px to a round end, 14px to a join.
  *
  * Horizontal, the list scrolls sideways when it runs out of room. It clips,
  * so it keeps 4px of padding (and the same negative margin) for a focus
- * outline. Vertical, it is a column from 1024px and a wrapping row below.
+ * outline. Vertical (not used at present), it is a plain column of names
+ * from 1024px and a wrapping row below.
  */
 .nav-list {
   display: flex;
@@ -279,7 +285,7 @@ html:has([data-claude-page]) {
 }
 .nav-list[data-orientation="horizontal"] {
   position: relative;
-  gap: 24px;
+  gap: 2px;
   margin: -4px;
   padding: 4px;
   overflow-x: auto;
@@ -307,6 +313,48 @@ html:has([data-claude-page]) {
 .nav-link[aria-current] {
   color: var(--color-foreground);
   font-weight: 600;
+}
+.nav-list[data-orientation="horizontal"] .nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  /* Where there is no `corner-shape` (Safari, Firefox), a plain round 6px
+     reads as the squircle's 10px does. */
+  border-radius: 6px;
+  corner-shape: round;
+  background: var(--color-card);
+  color: var(--color-secondary-foreground);
+  font-weight: 600;
+}
+@supports (corner-shape: squircle) {
+  .nav-list[data-orientation="horizontal"] .nav-link {
+    border-radius: 10px;
+    corner-shape: squircle;
+  }
+}
+.nav-list[data-orientation="horizontal"] .nav-link:first-child {
+  padding-left: 18px;
+  border-top-left-radius: 19px;
+  border-bottom-left-radius: 19px;
+  corner-top-left-shape: round;
+  corner-bottom-left-shape: round;
+}
+.nav-list[data-orientation="horizontal"] .nav-link:last-child {
+  padding-right: 18px;
+  border-top-right-radius: 19px;
+  border-bottom-right-radius: 19px;
+  corner-top-right-shape: round;
+  corner-bottom-right-shape: round;
+}
+@media (hover: hover) {
+  .nav-list[data-orientation="horizontal"] .nav-link:hover {
+    background: color-mix(in oklab, var(--color-card) 80%, transparent);
+  }
+}
+.nav-list[data-orientation="horizontal"] .nav-link[aria-current] {
+  background: transparent;
+  color: var(--color-foreground);
 }
 /* A name holds the width of its heavier, current form, so the list does not
    shift when the current entry changes. */
