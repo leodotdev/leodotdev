@@ -591,6 +591,63 @@ html:has([data-claude-page]) {
 }
 
 /*
+ * The Back button's box (src/components/BackButton.tsx), which opens and
+ * closes on the same spring: from nothing to the pill's width (`--back-w`,
+ * set while it moves; its own width otherwise), the pill held to its right
+ * so it slides in from under the box's left edge. The box clips, so it
+ * keeps 4px of padding (and the same negative margin) for the pill's focus
+ * outline. Closed, it has no width or side padding, and gives back the gap
+ * that follows it (16px, 8px on a phone, where the header's gaps are
+ * tighter beside a Back button), so the name starts on the page's left
+ * edge. There is no fade.
+ */
+.back-box {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  width: var(--back-w, auto);
+  margin: -4px;
+  padding: 4px;
+  overflow: hidden;
+  transition:
+    width var(--spring-time) var(--ease-spring),
+    margin var(--spring-time) var(--ease-spring),
+    padding var(--spring-time) var(--ease-spring);
+}
+.back-box[data-closed] {
+  width: 0;
+  margin-inline: 0 -8px;
+  padding-inline: 0;
+  transition:
+    width 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    margin 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    padding 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (min-width: 768px) {
+  .back-box[data-closed] {
+    margin-inline: 0 -16px;
+  }
+}
+/* The pill of the page just left (`BackButtonExit`) is on a page whose
+   header has no Back button, so on a phone the gap after it is the full
+   16px: it starts 8px tighter, where the name stood on the page before,
+   and gives back all 16px as it closes. */
+@media (max-width: 767.98px) {
+  .back-box[data-exit] {
+    margin-right: -12px;
+  }
+  .back-box[data-exit][data-closed] {
+    margin-inline: 0 -16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-box,
+  .back-box[data-closed] {
+    transition: none;
+  }
+}
+
+/*
  * The first page of a visit waits out of sight for the wave that carries it in
  * (`arrive` in src/lib/wave.ts, which takes the mark away): the window shows
  * the page's bare background meanwhile. If nothing has taken the mark away
@@ -608,9 +665,9 @@ html.arriving #app > * {
 /* Until that wave is over the Back pill is held open, as the page will have
    it: the wave pictures the page before the pill's own code may have run. */
 html[data-arrival] [data-back-pill] {
-  max-width: 20rem !important;
-  margin-right: -0.25rem !important;
-  opacity: 1 !important;
+  width: auto !important;
+  margin: -4px !important;
+  padding: 4px !important;
   transition: none !important;
 }
 

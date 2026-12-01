@@ -1,9 +1,8 @@
 import { TbArrowLeft } from "react-icons/tb"
 import { Link } from "@tanstack/react-router"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { useHydrating } from "@/lib/hydrating"
-import { cn } from "@/lib/utils"
 import { arriving, inPageWave } from "@/lib/wave"
 
 // Whether the page on screen has the Back button. It outlives the page: the
@@ -18,14 +17,32 @@ let shown = false
 // came back (Leo, 2026-11-28: "everything is wrongly left aligned, but then
 // snaps into the right place").
 
-const BOX =
-  "-m-1 shrink-0 overflow-hidden p-1 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-const OPEN = "max-w-xs opacity-100"
-const CLOSED = "-mr-3 max-w-0 opacity-0 md:-mr-5"
+// The pill comes and goes on the spring the toasts and the back-to-top pill
+// use, with no fade (Leo, 2026-12-01: "back button arrival and departure
+// should be the same spring as toasts, i don't love the fade"; until then
+// it eased in over 0.7s, fading). Its box opens from nothing to the pill's
+// width and the pill, held to the box's right, slides in from under the
+// box's left edge, pushing the name over; the spring carries both a fifth
+// too far and brings them back. It leaves the quick way, with no bounce.
+// The styles are `.back-box` in src/styles.css.
+//
+// A width can only be sprung between two lengths, so the open box is given
+// the pill's measured width (`--back-w`) for as long as it is moving, and
+// is its own width again once it has settled (the pill is narrower on a
+// phone, and the window can change).
+const SETTLE = 1100
+
+/** Gives the box the pill's width to move to or from; returns how to drop it. */
+function hold(box: HTMLElement | null) {
+  const pill = box?.firstElementChild
+  if (!box || !(pill instanceof HTMLElement)) return () => {}
+  box.style.setProperty("--back-w", `${pill.offsetWidth + 8}px`)
+  return () => box.style.removeProperty("--back-w")
+}
 
 /**
  * The pill to the left of the name on a page under the home page; goes home
- * by default. It slides in, moving the name over (on a page arriving in a
+ * by default. It springs in, moving the name over (on a page arriving in a
  * wave it is simply there: `inPageWave`). On a phone it is the same
  * pill without its label (a 40px circle), so the name and title, Contact and
  * the switchers still fit on one line; the label is then its accessible name.
@@ -45,6 +62,7 @@ export function BackButton({
     shown = true
   }, [])
 
+  const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     // Check sessionStorage for navigation context
     const navigationSource = sessionStorage.getItem("navigation-source")
@@ -60,13 +78,16 @@ export function BackButton({
     if (isFromProjectPage || arriving()) {
       // Show immediately without animation
       setIsVisible(true)
-    } else {
-      // Show with animation after delay
-      const timer = setTimeout(() => {
-        setIsVisible(true)
-      }, 100)
-
-      return () => clearTimeout(timer)
+      return
+    }
+    // Spring in after a moment.
+    const drop = hold(box.current)
+    const timer = setTimeout(() => setIsVisible(true), 100)
+    const settled = setTimeout(drop, 100 + SETTLE)
+    return () => {
+      clearTimeout(timer)
+      clearTimeout(settled)
+      drop()
     }
   }, [])
 
@@ -76,12 +97,14 @@ export function BackButton({
     // closed it also gives back the gap that follows it, so the name starts
     // on the page's left edge and moves over as the pill arrives.
     <div
+      ref={box}
       data-back-pill
-      className={cn(BOX, "hover:!opacity-100", isVisible ? OPEN : CLOSED)}
+      className="back-box"
+      data-closed={!isVisible || undefined}
     >
       <Button
         variant="pill"
-        className="max-md:w-10 max-md:px-0"
+        className="shrink-0 max-md:w-10 max-md:px-0"
         render={
           <Link
             to={to}
@@ -102,7 +125,7 @@ export function BackButton({
 
 /**
  * On a page without the Back button, the pill of the page just left: it
- * starts where that one stood and slides shut, so the name travels back to
+ * starts where that one stood and closes, so the name travels back to
  * the page's left edge the way it was moved over on the way in. It is only
  * a picture of the button (hidden from assistive technology, not focusable),
  * and is gone once it has closed. On a first visit there is nothing to show.
@@ -111,13 +134,16 @@ export function BackButtonExit() {
   const [stage, setStage] = useState<"open" | "closing" | "gone">(() =>
     shown ? "open" : "gone"
   )
+  const box = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     shown = false
     if (stage !== "open") return
-    // A moment open, so the closing has something to move from.
+    // The width it closes from, then a moment open, so the closing has
+    // something to move from.
+    hold(box.current)
     const start = window.setTimeout(() => setStage("closing"), 30)
-    const end = window.setTimeout(() => setStage("gone"), 830)
+    const end = window.setTimeout(() => setStage("gone"), 330)
     return () => {
       window.clearTimeout(start)
       window.clearTimeout(end)
@@ -129,15 +155,18 @@ export function BackButtonExit() {
   if (stage === "gone") return null
   return (
     <div
+      ref={box}
       aria-hidden
       inert
-      className={cn(
-        BOX,
-        "pointer-events-none",
-        stage === "open" ? OPEN : CLOSED
-      )}
+      className="back-box pointer-events-none"
+      data-exit
+      data-closed={stage !== "open" || undefined}
     >
-      <Button variant="pill" tabIndex={-1} className="max-md:w-10 max-md:px-0">
+      <Button
+        variant="pill"
+        tabIndex={-1}
+        className="shrink-0 max-md:w-10 max-md:px-0"
+      >
         <TbArrowLeft className="h-4 w-4 text-muted-foreground md:mr-1 md:-ml-1" />
         <span className="max-md:hidden">Back</span>
       </Button>
