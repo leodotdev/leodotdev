@@ -28,13 +28,9 @@ export const PAGE_SIZE = 3
  * hour that day; he did not like the fade and blur). With waves off, the
  * list simply changes.
  *
- * The section must be one sheet for the wave to cross it whole, as a docs
- * tab's wave does its section: a box with no background of its own is
- * loose content to the wave, which then plays on each thing inside it
- * (Leo, 2026-12-01: "should be on the section, like tabs, not on each
- * element in the section"). So each section has the page's background, is
- * as wide as the window (`bleed`), and reaches from the line above it to
- * the line below (`-my-12 py-12` takes in the 48px either side).
+ * The wave plays on the sheet the section sits in (`Sheet` in
+ * home-page.tsx: the section and everything after it, to the end of the
+ * page), which says why it is not the section alone.
  */
 export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
   const [count, setCount] = useState(pageSize)
@@ -44,7 +40,9 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
     // The button's own hover wave is ended first: its picture would
     // otherwise sit where the button used to be.
     stopWaves(e.currentTarget)
-    void wave(sectionRef.current, () => flushSync(() => setCount(next)), {
+    const section = sectionRef.current
+    const sheet = section?.closest("[data-wave-sheet]") ?? section ?? null
+    void wave(sheet, () => flushSync(() => setCount(next)), {
       source: e.currentTarget,
       focus: e.nativeEvent,
     })
