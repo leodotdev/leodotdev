@@ -93,8 +93,8 @@ export function TemplateSection({
  * `TemplateFigure` pins the figure under the docs' bar (`.tpl-pin`) at the
  * head of a run of empty page as long as the page has left to scroll
  * (`.tpl-run`), all in `.tpl-track`. While the figure is pinned, each pixel
- * the docs scroll moves the page a pixel as drawn (the figure is drawn at
- * four fifths, so a little more in the page's own pixels), and once the
+ * the docs scroll moves the page `SPEED` pixels as drawn (the figure is
+ * drawn at four fifths, so a little more in the page's own pixels), and once the
  * page has reached its end the figure moves on with the docs. The window
  * itself takes no wheel or touch (`overflow: hidden`), so nothing is
  * nested. The run only ever grows: a page narrowed by its grips is longer,
@@ -106,6 +106,15 @@ export function TemplateSection({
  * in any case). What moves the page from inside (the keyboard reaching a
  * link out of sight) is passed on to the docs, which scroll to match.
  */
+/**
+ * How fast the docs' scroll moves a template's page: this many pixels of
+ * the page, as drawn, for each pixel of the docs (Leo, 2026-12-01: "can the
+ * velocity of the nested scrolls go faster than normal?"; it was one for
+ * one for an hour). A template's run is that much shorter, and the
+ * Templates tab with it.
+ */
+const SPEED = 2
+
 function TemplateWindow({ children }: { children: React.ReactNode }) {
   const win = useRef<HTMLDivElement>(null)
   // How much of the page shows, and how far down it is, both from 0 to 1.
@@ -140,19 +149,22 @@ function TemplateWindow({ children }: { children: React.ReactNode }) {
       if (!run) return
       const k = scale()
       const most = el.scrollHeight - el.clientHeight
-      const need = Math.ceil(most * k)
+      const need = Math.ceil((most * k) / SPEED)
       if (need > extra) {
         extra = need
         run.style.height = `${extra}px`
       }
-      const to = Math.max(0, Math.min(most, along() / k))
+      const to = Math.max(0, Math.min(most, (along() * SPEED) / k))
       if (Math.abs(el.scrollTop - to) > 0.5) {
         ours = to
         el.scrollTop = to
       }
     }
     go.current = (top) =>
-      window.scrollBy({ top: top * scale() - along(), behavior: "instant" })
+      window.scrollBy({
+        top: (top * scale()) / SPEED - along(),
+        behavior: "instant",
+      })
 
     let frame = 0
     const measure = () => {
