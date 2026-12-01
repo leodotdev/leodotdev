@@ -1830,9 +1830,20 @@
      section header) that must still ask about the page's width. */
   container: tpl / inline-size;
   height: 100%;
-  overflow-y: auto;
-  overscroll-behavior: auto;
+  /* Moved by the docs' scroll, not by a wheel or a touch of its own
+     (`TemplateWindow`): hidden overflow can still be scrolled from script. */
+  overflow-y: hidden;
   scrollbar-width: none;
+}
+/* A template's figure is pinned under the docs' bar at the head of a run of
+   empty page, which the docs scroll through to move the page inside it
+   (`TemplateFigure`, `TemplateWindow`). */
+.tpl-pin {
+  position: sticky;
+  top: calc(var(--docs-bar, 196px) + 24px);
+}
+.tpl-run {
+  height: 0;
 }
 .cds-tpl-window::-webkit-scrollbar {
   display: none;
@@ -1895,8 +1906,7 @@
   border: 0;
   border-radius: 999px;
   background: rgb(128 128 128 / 0.6);
-  cursor: default;
-  touch-action: none;
+  pointer-events: none;
 }
 .cds-tpl-thumb:hover,
 .cds-tpl-thumb[data-state="hover"],
