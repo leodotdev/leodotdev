@@ -348,32 +348,17 @@ html:has([data-claude-page]) {
 }
 /* Every tab is a ghost at rest (Leo, 2026-12-01: "make in active tabs
    ghosts also, but still have hover and wave effects"; for an hour the
-   others were filled pills). Under the pointer a tab that can be gone to
-   fills as a pill of the group, in its place and shape, and takes the
-   hover wave. */
+   others were filled pills). While the pointer is on the group, the tabs
+   that can be gone to are its pills again ("when hovering over the tab
+   group… unghost inactive tabs… while hovering"; for a few minutes they
+   only showed for a moment as the pointer came on), the one under the
+   pointer in the pill's hover tone and taking the hover wave. */
 @media (hover: hover) {
+  .nav-list[data-orientation="horizontal"]:hover .nav-link:not([aria-current]) {
+    background: var(--color-card);
+  }
   .nav-list[data-orientation="horizontal"] .nav-link:not([aria-current]):hover {
-    background: var(--color-card);
-  }
-}
-/* As the pointer comes onto the group, the tabs that can be gone to show
-   their pills for a moment, then go back to ghosts (Leo, 2026-12-01: "when
-   hovering over the tab group, briefly unghost inactive tabs"): it says
-   the names are buttons, and which is which. The one under the pointer
-   keeps its fill; one the pointer has just left fades out the same way. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .nav-list[data-orientation="horizontal"]:hover
-    .nav-link:not([aria-current], :hover) {
-    animation: tab-unghost 0.9s ease-out;
-  }
-}
-@keyframes tab-unghost {
-  from,
-  40% {
-    background: var(--color-card);
-  }
-  to {
-    background: transparent;
+    background: color-mix(in oklab, var(--color-card) 80%, transparent);
   }
 }
 /* Only the current tab is heavier, as before the tabs were buttons (Leo,
