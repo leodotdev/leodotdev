@@ -478,115 +478,114 @@ html:has([data-claude-page]) {
 
 /*
  * What comes up from the bottom of the window springs up, with a bounce
- * (Leo, 2026-11-23: the toasts, "even the back to top"): it starts below
- * the window's edge and overshoots where it rests before settling. The
- * curve is a real spring, sampled (0.5s, bounce 0.4: a damping ratio of
- * 0.6, which runs about a tenth past and takes 0.85s to settle); a browser
- * without `linear()` gets easeOutBack, one overshoot. Leaving, it drops
- * back the way it came, quickly and with no bounce.
+ * (Leo, 2026-11-23: the toasts, "even the back to top"; 2026-12-01: both
+ * "should be springier"): it starts below the window's edge, a little
+ * small, and runs well past where it rests before settling. The curve is a
+ * real spring, sampled (0.5s, bounce 0.55: a damping ratio of 0.45, which
+ * runs a fifth past and takes a second to settle; until 2026-12-01 it was
+ * bounce 0.4, a tenth past, 0.85s); a browser without `linear()` gets
+ * easeOutBack, one overshoot. Leaving, it drops back the way it came,
+ * quickly and with no bounce.
  */
 :root {
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --spring-time: 0.5s;
+  --ease-spring: cubic-bezier(0.34, 1.8, 0.64, 1);
+  --spring-time: 0.55s;
 }
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
     --ease-spring: linear(
       0,
-      0.0433,
-      0.1511,
-      0.2942,
-      0.45,
-      0.6016,
-      0.7382,
-      0.8532,
-      0.944,
-      1.0109,
-      1.0559,
-      1.0822,
-      1.0935,
-      1.0937,
-      1.0861,
-      1.0739,
-      1.0596,
-      1.0448,
-      1.0311,
-      1.0191,
-      1.0093,
-      1.0019,
+      0.0446,
+      0.1598,
+      0.3182,
+      0.4957,
+      0.6725,
+      0.8337,
+      0.9694,
+      1.0742,
+      1.1469,
+      1.1892,
+      1.2049,
+      1.1993,
+      1.1781,
+      1.1469,
+      1.1109,
+      1.0743,
+      1.0403,
+      1.0113,
+      0.9885,
+      0.9723,
+      0.9624,
+      0.9582,
+      0.9585,
+      0.9624,
+      0.9685,
+      0.9757,
+      0.9833,
+      0.9904,
       0.9966,
-      0.9933,
-      0.9915,
-      0.991,
-      0.9914,
-      0.9924,
-      0.9937,
-      0.9951,
-      0.9964,
-      0.9976,
-      0.9987,
-      0.9995,
+      1.0015,
+      1.0051,
+      1.0074,
+      1.0085,
+      1.0086,
+      1.0079,
+      1.0068,
+      1.0053,
+      1.0037,
+      1.0022,
       1
     );
-    --spring-time: 0.85s;
+    --spring-time: 1s;
   }
 }
 
 /*
- * A toast (src/components/ui/toast.tsx) springs up from under the window
- * and fades in as it comes, and drops back out. Swiped down, it follows the
- * finger.
+ * The pill that pops up at the bottom center of the window (`.pop`): a
+ * toast (src/components/ui/toast.tsx) and the back-to-top button
+ * (src/components/BackToTop.tsx) are the same thing in two uses, placed
+ * and shaped by the same classes (src/components/ui/pop.ts) and moved by
+ * these rules. It springs up from under the window, growing from nine
+ * tenths of its size and fading in as it comes, and drops back out. It is
+ * out of sight while a toast is starting or ending (Base UI's
+ * `data-starting-style` and `data-ending-style`) or while the button is
+ * marked `data-away`; `data-raised` lifts the button 46px, out of a
+ * toast's way, on the same spring. A toast swiped down follows the finger.
  */
-.toast {
+.pop {
   transform: translateY(var(--toast-swipe-movement-y, 0px));
+  transform-origin: 50% 100%;
   transition:
     opacity 0.15s ease-out,
-    translate var(--spring-time) var(--ease-spring);
+    translate var(--spring-time) var(--ease-spring),
+    scale var(--spring-time) var(--ease-spring);
 }
-.toast[data-starting-style],
-.toast[data-ending-style] {
+.pop[data-starting-style],
+.pop[data-ending-style],
+.pop[data-away] {
   opacity: 0;
   translate: 0 72px;
+  scale: 0.9;
 }
-.toast[data-ending-style] {
+.pop[data-ending-style],
+.pop[data-away] {
   transition:
     opacity 0.2s ease-out,
-    translate 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+    translate 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    scale 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 }
-
-/*
- * The back-to-top pill (src/components/BackToTop.tsx) comes up the same
- * way, and springs up out of a toast's way while one shows.
- */
-.pop-up {
-  opacity: 0;
-  translate: 0 72px;
-  transition:
-    opacity 0.2s ease-out,
-    translate 0.25s cubic-bezier(0.23, 1, 0.32, 1);
-}
-.pop-up[data-shown] {
-  opacity: 1;
-  translate: 0 0;
-  transition:
-    opacity 0.15s ease-out,
-    translate var(--spring-time) var(--ease-spring);
-}
-.pop-up[data-shown][data-raised] {
+.pop[data-raised]:not([data-away]) {
   translate: 0 -46px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .toast[data-starting-style],
-  .toast[data-ending-style] {
-    translate: none;
-  }
-  .pop-up,
-  .pop-up[data-shown] {
-    translate: none;
+  .pop {
     transition: opacity 0.2s ease-out;
   }
-  .pop-up[data-shown][data-raised] {
-    translate: 0 -46px;
+  .pop[data-starting-style],
+  .pop[data-ending-style],
+  .pop[data-away] {
+    translate: none;
+    scale: none;
   }
 }
 
@@ -627,67 +626,42 @@ html[data-arrival] [data-back-pill] {
 }
 
 /*
- * The waves switch (src/components/WaveSwitcher.tsx): a 20px ball of the
- * wave's own eight colors swept round in hue order, softened so they melt
- * into one another like the macOS beachball, under a gloss. Switching waves
- * on turns it once; off, it turns back and goes gray.
+ * The waves switch (src/components/WaveSwitcher.tsx): a 20px ball filled
+ * with a gradient mesh of the wave's own colors, soft patches of them
+ * laid over one another (yellow and red above, blue and purple below,
+ * pink through the middle), with no gloss and nothing that turns (Leo,
+ * 2026-12-01: "try a different gradient mesh effect here and the thing
+ * doesnt need to spin on click"; until then the colors were swept round
+ * like the macOS beachball, under a gloss, and the ball turned once when
+ * waves were switched on). With waves off it goes gray.
  */
 .wave-ball {
   position: relative;
   width: 20px;
   height: 20px;
   overflow: hidden;
-  isolation: isolate;
   border-radius: 9999px;
   corner-shape: round;
-  /* A plain circle like the light switch's dot: the clip also holds in
-     Safari, where a rounded overflow can let a blurred, turning layer (the
-     colors below) out square. */
+  /* A plain circle like the light switch's dot. */
   clip-path: circle(50%);
-  transition: filter 0.3s ease;
-}
-.wave-ball::before {
-  position: absolute;
-  inset: -4px;
-  background: conic-gradient(
-    from 200deg,
-    var(--ads-poppy),
-    var(--ads-clay),
-    var(--ads-pencil),
-    var(--ads-olive),
-    var(--ads-mineral),
-    var(--ads-sky),
-    var(--ads-plum),
-    var(--ads-fig),
-    var(--ads-poppy)
-  );
-  filter: blur(1.4px) saturate(1.35);
-  content: "";
-  transition: transform 0.9s cubic-bezier(0.2, 0, 0, 1);
-}
-.wave-ball[data-on]::before {
-  transform: rotate(1turn);
-}
-.wave-ball::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  corner-shape: round;
   background:
-    radial-gradient(
-      circle at 32% 26%,
-      rgb(255 255 255 / 0.5),
-      rgb(255 255 255 / 0) 38%
-    ),
-    radial-gradient(circle, rgb(0 0 0 / 0) 62%, rgb(0 0 0 / 0.2));
-  content: "";
+    radial-gradient(circle at 20% 22%, var(--ads-pencil), transparent 54%),
+    radial-gradient(circle at 84% 20%, var(--ads-poppy), transparent 56%),
+    radial-gradient(circle at 86% 82%, var(--ads-plum), transparent 56%),
+    radial-gradient(circle at 16% 84%, var(--ads-sky), transparent 56%),
+    radial-gradient(circle at 54% 56%, var(--ads-orchid), transparent 60%),
+    var(--ads-clay);
+  filter: saturate(1.25);
+  transition:
+    filter 0.3s ease,
+    opacity 0.3s ease;
 }
 .wave-ball:not([data-on]) {
   filter: grayscale(1);
   opacity: 0.7;
 }
 @media (prefers-reduced-motion: reduce) {
-  .wave-ball::before {
+  .wave-ball {
     transition: none;
   }
 }

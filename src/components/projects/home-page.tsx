@@ -1,4 +1,5 @@
 import { Separator } from "@/components/ui/separator"
+import { cn } from "@/lib/utils"
 import { ExperienceClient } from "@/components/projects/experience-client"
 import { HeroSection } from "@/components/projects/hero-section"
 import { ProjectsWrapper } from "@/components/projects/projects-wrapper"
@@ -25,11 +26,25 @@ type PageData = Awaited<ReturnType<typeof getHomePage>>
  * the window's bottom either way, like a docs tab's section. The sheets are
  * nested, each section's inside the one before it.
  */
-function Sheet({ children }: { children: React.ReactNode }) {
+function Sheet({
+  last,
+  children,
+}: {
+  /**
+   * The page's last sheet ends with 96px, not 48px: at the bottom of the
+   * page its Show more button then rests clear above the back-to-top pill
+   * (Leo, 2026-12-01: the two collided there).
+   */
+  last?: boolean
+  children: React.ReactNode
+}) {
   return (
     <div
       data-wave-sheet
-      className="bleed -my-12 flex flex-col gap-12 bg-background py-12"
+      className={cn(
+        "bleed -my-12 flex flex-col gap-12 bg-background pt-12",
+        last ? "pb-24" : "pb-12"
+      )}
     >
       {children}
     </div>
@@ -51,7 +66,7 @@ export function HomePage({
 
       <Separator bleed />
 
-      <Sheet>
+      <Sheet last>
         <ReferencesScroll references={references} />
       </Sheet>
     </Sheet>

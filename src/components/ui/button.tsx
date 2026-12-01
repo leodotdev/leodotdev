@@ -20,6 +20,9 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         // The site's one button and link style: a pill on the raised surface.
+        // No button has an edge of its own, the back-to-top pill included,
+        // which had a sliver of the line color until 2026-12-01 (Leo:
+        // "remove that sliver border on both buttons and toasts").
         // Pass `render` to draw it as a link. The border is kept but
         // invisible, so the box (and the wave drawn on it) is unchanged.
         // In the light theme the fill is the panel color, the same white a

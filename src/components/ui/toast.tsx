@@ -1,4 +1,6 @@
 import { Toast } from "@base-ui/react/toast"
+import { POP_PILL, POP_PLACE } from "@/components/ui/pop"
+import { cn } from "@/lib/utils"
 
 /**
  * The site's toasts: a short note at the bottom center of the window saying
@@ -12,8 +14,10 @@ import { Toast } from "@base-ui/react/toast"
  * `Toaster` (in the `_site` layout) draws what it holds, in a portal outside
  * `#app`, so a wave playing over the page never pictures it, and above the
  * wave's canvas (z-index 2147483000), so the note shows while the wave that
- * carries the change is still playing. The back-to-top
- * button reads the same manager (`useToastManager`) to rise above a note.
+ * carries the change is still playing. A note is the same pill as the
+ * back-to-top button (`POP_PLACE` and `POP_PILL` in ./pop.ts, `.pop` in
+ * src/styles.css), in the page's colors inverted; the button reads the
+ * same manager (`useToastManager`) to rise above a note.
  */
 export const toasts = Toast.createToastManager()
 
@@ -31,7 +35,7 @@ export function Toaster({ children }: { children?: React.ReactNode }) {
       <Toast.Portal>
         <Toast.Viewport
           data-no-wave
-          className="pointer-events-none fixed inset-x-0 bottom-[max(24px,env(safe-area-inset-bottom))] z-[2147483002] flex justify-center"
+          className={cn(POP_PLACE, "z-[2147483002]")}
         >
           <Notes />
         </Toast.Viewport>
@@ -47,9 +51,12 @@ function Notes() {
       key={toast.id}
       toast={toast}
       swipeDirection="down"
-      className="toast pointer-events-auto absolute bottom-0 flex h-[38px] items-center rounded-full bg-foreground px-4 text-background [corner-shape:round]"
+      className={cn(
+        POP_PILL,
+        "absolute bottom-0 bg-foreground text-background"
+      )}
     >
-      <Toast.Title className="text-base font-semibold whitespace-nowrap" />
+      <Toast.Title />
     </Toast.Root>
   ))
 }
