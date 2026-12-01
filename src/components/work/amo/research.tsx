@@ -365,9 +365,12 @@ function Degrees() {
           <circle key={`${x}-${y}`} cx={x} cy={y} r={r} strokeWidth="2.5" />
         ))}
         <g className="amor-ink" strokeWidth="3">
-          <path d="M100 176l-10-6m10 6l-4 10M192 176l10-8m-10 8l2 10" />
-          <path d="M92 206l-14 2m14-2l-8 10M198 206l14-4m-14 4l10 8" />
-          <path d="M84 244l-16-2m16 2l-10 8M204 244l16-6m-16 6l12 6" />
+          {/* An arrow at each ring, a pair to a ring, just outside it and
+              pointing in at the rings' middle: the sketch's own arrows, a
+              bowed line and an open head. */}
+          <path d="M91.5 197.5Q99.9 193.3 104.2 184.8M96.2 189L104.2 184.8L105.7 193.7M199.3 196.3Q190.8 192 186.6 183.6M185.1 192.4L186.6 183.6L194.5 187.7" />
+          <path d="M64.4 224.6Q72.8 220.4 77.1 211.9M69.1 216.1L77.1 211.9L78.6 220.8M225.6 222.6Q217.1 218.3 212.9 209.9M211.4 218.7L212.9 209.9L220.8 214" />
+          <path d="M31 258Q39.5 253.7 43.8 245.2M35.8 249.4L43.8 245.2L45.2 254.1M254.8 251.8Q246.3 247.6 242.1 239.1M240.6 248L242.1 239.1L250.1 243.3" />
         </g>
       </svg>
 
@@ -507,7 +510,7 @@ function Sketch() {
         <path d="M290 372c60-2 124-6 180-10" />
         {/* The next, cut off. */}
         <path d="M286 414c0-22 34-22 36 0" />
-        <circle cx="304" cy="400" r="5" />
+        <circle cx="304" cy="406" r="4" />
         <path d={squiggle(330, 392)} />
         <path d="M420 386h8v8h-8zM446 386h8v8h-8z" />
 
