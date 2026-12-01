@@ -591,15 +591,42 @@ html:has([data-claude-page]) {
 }
 
 /*
- * The Back button's box (src/components/BackButton.tsx), which opens and
- * closes on the same spring: from nothing to the pill's width (`--back-w`,
- * set while it moves; its own width otherwise), the pill held to its right
- * so it slides in from under the box's left edge. The box clips, so it
- * keeps 4px of padding (and the same negative margin) for the pill's focus
- * outline. Closed, it has no width or side padding, and gives back the gap
- * that follows it (16px, 8px on a phone, where the header's gaps are
- * tighter beside a Back button), so the name starts on the page's left
- * edge. There is no fade.
+ * A loading skeleton's bars and blocks (src/components/ui/skel.tsx): a
+ * faint tint of the text color, so it shows the same on either theme, that
+ * breathes slowly between itself and a little under half, every bar in
+ * step. Subtle on purpose (Leo, 2026-12-01: "subtle/gentle and accurate"):
+ * until then the skeletons pulsed in the muted gray, twice as fast.
+ */
+.skel {
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--color-foreground) 7%, transparent);
+  animation: skel-breathe 2.8s ease-in-out infinite;
+}
+@keyframes skel-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}
+
+/*
+ * The Back button's box (src/components/BackButton.tsx), which comes and
+ * goes as a toast does (Leo, 2026-12-01: "i dont like the hard clipping of
+ * the back button transition, fade is fine, but bring the spring of toasts
+ * please"; for an hour the box clipped the pill and nothing faded). The
+ * box opens on the spring from nothing to the pill's width (`--back-w`,
+ * set while it moves; its own width otherwise), pushing the name over a
+ * fifth too far and back. The pill, held to the box's right, rides in with
+ * the name from the left, fading in quickly and growing from nine tenths
+ * of its size on the same spring. Nothing is clipped. Leaving, it fades
+ * and the box closes the quick way, with no bounce. Closed, the box has no
+ * width or side padding, and gives back the gap that follows it (16px, 8px
+ * on a phone, where the header's gaps are tighter beside a Back button),
+ * so the name starts on the page's left edge.
  */
 .back-box {
   display: flex;
@@ -608,24 +635,48 @@ html:has([data-claude-page]) {
   width: var(--back-w, auto);
   margin: -4px;
   padding: 4px;
-  overflow: hidden;
   transition:
     width var(--spring-time) var(--ease-spring),
     margin var(--spring-time) var(--ease-spring),
     padding var(--spring-time) var(--ease-spring);
 }
+.back-box > * {
+  transform-origin: 100% 50%;
+  transition:
+    opacity 0.15s ease-out,
+    scale var(--spring-time) var(--ease-spring);
+}
 .back-box[data-closed] {
   width: 0;
   margin-inline: 0 -8px;
   padding-inline: 0;
+  pointer-events: none;
   transition:
     width 0.25s cubic-bezier(0.23, 1, 0.32, 1),
     margin 0.25s cubic-bezier(0.23, 1, 0.32, 1),
     padding 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 }
+.back-box[data-closed] > * {
+  opacity: 0;
+  scale: 0.9;
+  transition:
+    opacity 0.2s ease-out,
+    scale 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
 @media (min-width: 768px) {
   .back-box[data-closed] {
     margin-inline: 0 -16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-box,
+  .back-box[data-closed] {
+    transition: none;
+  }
+  .back-box > *,
+  .back-box[data-closed] > * {
+    scale: none;
+    transition: opacity 0.2s ease-out;
   }
 }
 /* The pill of the page just left (`BackButtonExit`) is on a page whose
@@ -668,6 +719,11 @@ html[data-arrival] [data-back-pill] {
   width: auto !important;
   margin: -4px !important;
   padding: 4px !important;
+  transition: none !important;
+}
+html[data-arrival] [data-back-pill] > * {
+  opacity: 1 !important;
+  scale: none !important;
   transition: none !important;
 }
 

@@ -17,14 +17,14 @@ let shown = false
 // came back (Leo, 2026-11-28: "everything is wrongly left aligned, but then
 // snaps into the right place").
 
-// The pill comes and goes on the spring the toasts and the back-to-top pill
-// use, with no fade (Leo, 2026-12-01: "back button arrival and departure
-// should be the same spring as toasts, i don't love the fade"; until then
-// it eased in over 0.7s, fading). Its box opens from nothing to the pill's
-// width and the pill, held to the box's right, slides in from under the
-// box's left edge, pushing the name over; the spring carries both a fifth
-// too far and brings them back. It leaves the quick way, with no bounce.
-// The styles are `.back-box` in src/styles.css.
+// The pill comes and goes as a toast does, on the same spring (Leo,
+// 2026-12-01: "bring the spring of toasts"; until then it eased in over
+// 0.7s). Its box opens from nothing to the pill's width, pushing the name
+// over a fifth too far and back, and the pill rides in with the name,
+// fading in quickly and growing from nine tenths of its size. Nothing is
+// clipped: he did not like the pill cut off at the box's edge, which an
+// hour's version without the fade had. It leaves the quick way, with no
+// bounce. The styles are `.back-box` in src/styles.css.
 //
 // A width can only be sprung between two lengths, so the open box is given
 // the pill's measured width (`--back-w`) for as long as it is moving, and
@@ -92,10 +92,9 @@ export function BackButton({
   }, [])
 
   return (
-    // The box clips the pill while it slides in, so it keeps 4px of padding
-    // (and the same negative margin) for the pill's focus outline. While it is
-    // closed it also gives back the gap that follows it, so the name starts
-    // on the page's left edge and moves over as the pill arrives.
+    // While the box is closed it also gives back the gap that follows it,
+    // so the name starts on the page's left edge and moves over as the
+    // pill arrives.
     <div
       ref={box}
       data-back-pill
@@ -162,6 +161,27 @@ export function BackButtonExit() {
       data-exit
       data-closed={stage !== "open" || undefined}
     >
+      <Button
+        variant="pill"
+        tabIndex={-1}
+        className="shrink-0 max-md:w-10 max-md:px-0"
+      >
+        <TbArrowLeft className="h-4 w-4 text-muted-foreground md:mr-1 md:-ml-1" />
+        <span className="max-md:hidden">Back</span>
+      </Button>
+    </div>
+  )
+}
+
+/**
+ * The Back button standing still, for a page's loading skeleton: the pill
+ * in its place with nothing to press and no arrival of its own, so the
+ * header is laid out as the page's will be (the page's own button comes in
+ * after it).
+ */
+export function BackButtonStill() {
+  return (
+    <div aria-hidden inert className="back-box pointer-events-none">
       <Button
         variant="pill"
         tabIndex={-1}
