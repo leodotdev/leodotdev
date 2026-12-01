@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils"
 
 /**
  * The docs' row of tabs (`NavRow`): each name swaps the whole page under
- * it. The names are muted except the current one, which is heavier and in
- * the text color (`aria-current`). The styles are `.nav-list` in
+ * it. The tabs are a button group; the names are muted except the current
+ * one, which is heavier and in the text color (`aria-current`). The styles are `.nav-list` in
  * src/styles.css. (The chapters under the tabs are a bar of their own,
  * `ChapterNav`.)
  *
@@ -156,8 +156,8 @@ export function NavRow({
  * hovers like on the home button groups"). The tabs sit in the docs'
  * no-wave area, so each asks for its wave with `data-wave`; its click is
  * its own (the wave that swaps the page), hence `data-wave-manual`. Spread
- * it on the link, with `activeProps={CURRENT_TAB}`: the current tab is a
- * ghost with nothing to wave, and takes none.
+ * it on the link, with `activeProps={CURRENT_TAB}`: the current tab goes
+ * nowhere, and takes none.
  */
 export const TAB = { "data-wave": "", "data-wave-manual": "" }
 export const CURRENT_TAB = { "data-wave-hover": "off" }
