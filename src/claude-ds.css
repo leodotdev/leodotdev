@@ -79,6 +79,12 @@
 }
 
 .cds {
+  /* A figure's ring is in its own theme's border color. The page's root
+     sets `--cds-ring` for the site's theme (src/anthropic-ds.css), which a
+     box here would otherwise inherit: a light figure on the dark page then
+     had a dark ring. */
+  --cds-ring: var(--cds-border-2);
+
   /* The fallbacks only show while the fonts above are loading. */
   --cds-serif:
     "Anthropic Serif", ui-serif, "New York", "Iowan Old Style", Georgia, serif;
@@ -170,8 +176,12 @@
   --cds-border-3: var(--cds-gray-750);
 }
 
-/* The system's corners are plain arcs, not the site's squircles. */
+/* The system's corners are plain arcs, not the site's squircles. The box's
+   own pseudo-elements too: its ring is one (`.cds-ring::after`), and as a
+   squircle in a round box it was cut away in the corners. */
 .cds,
+.cds::before,
+.cds::after,
 .cds *,
 .cds *::before,
 .cds *::after {
