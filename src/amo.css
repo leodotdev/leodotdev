@@ -1083,10 +1083,11 @@
   font: 400 16px/23px var(--font-sans);
   text-wrap: pretty;
 }
+/* The yellow note is set like the pink one (Leo, 2026-12-01: "keep these
+   font sizes all the same"; it was 20px). The notes, the maps' boxes, and
+   the maps' names are all 16px. */
 .amor-sticky[data-tone="yellow"] {
   --amor-sticky: #ffd966;
-  font-size: 20px;
-  line-height: 30px;
 }
 .amor-sticky p {
   margin: 0 0 16px;
@@ -1153,7 +1154,7 @@
   display: grid;
   grid-template-columns: 148px 148px;
   gap: 0 84px;
-  font: 400 14px/20px var(--font-sans);
+  font: 400 16px/23px var(--font-sans);
 }
 .amor-map > div {
   display: flex;
@@ -1226,13 +1227,11 @@
   display: flex;
   flex-direction: column;
   color: #8c8c8c;
-  font: 400 14px/20px var(--font-sans);
+  font: 400 16px/23px var(--font-sans);
 }
 .amor-maps figcaption b {
   color: #1e1e1e;
   font-weight: 600;
-  font-size: 20px;
-  line-height: 28px;
 }
 .amor-maps-to {
   align-self: center;
