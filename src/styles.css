@@ -325,7 +325,6 @@ html:has([data-claude-page]) {
   corner-shape: round;
   background: var(--color-card);
   color: var(--color-secondary-foreground);
-  font-weight: 600;
 }
 @supports (corner-shape: squircle) {
   .nav-list[data-orientation="horizontal"] .nav-link {
@@ -352,9 +351,13 @@ html:has([data-claude-page]) {
     background: color-mix(in oklab, var(--color-card) 80%, transparent);
   }
 }
+/* Only the current tab is heavier, as before the tabs were buttons (Leo,
+   2026-12-01: "go back on the font weight for inactive tabs"; for a few
+   minutes every tab was semibold, as a pill button is). */
 .nav-list[data-orientation="horizontal"] .nav-link[aria-current] {
   background: transparent;
   color: var(--color-foreground);
+  font-weight: 600;
 }
 /* A name holds the width of its heavier, current form, so the list does not
    shift when the current entry changes. */
