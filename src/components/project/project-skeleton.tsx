@@ -1,83 +1,64 @@
+import { BackButtonStill } from "@/components/BackButton"
+import { Navigation } from "@/components/Navigation"
+import { Skel, SkelLine } from "@/components/ui/skel"
+
+// A project's page (`/projects/$slug`) while it is fetched: the page as its
+// route lays it out, with the header drawn for real (its Back button
+// standing still: the page's own comes in after) and the project's parts as
+// quiet bars and blocks in their places: its name over its client, year,
+// and kind, the link to the next project, the description, the picture,
+// the grid of smaller pictures, the text, and the two links at the end.
+
+const PARAGRAPH = ["100%", "100%", "97%", "62%"]
+
 export function ProjectSkeleton() {
   return (
-    <div>
-      {/* Navigation skeleton */}
-      <div className="sticky top-0 right-0 left-0 z-50 border-b bg-background/80 backdrop-blur-md">
-        <div className="flex h-16 items-center justify-between px-6 md:px-12">
-          {/* Back button */}
-          <div className="flex items-center gap-4">
-            <div className="h-10 w-10 animate-pulse rounded-lg bg-muted" />
-            <div className="h-6 w-24 animate-pulse rounded bg-muted" />
-          </div>
-          {/* Theme toggle */}
-          <div className="h-10 w-10 animate-pulse rounded-lg bg-muted" />
-        </div>
-      </div>
+    <div aria-busy>
+      <Navigation className="rule-b pb-12">
+        <BackButtonStill />
+      </Navigation>
 
-      {/* Project Content */}
       <div className="mx-auto px-6 py-12 md:px-12">
-        {/* Header */}
         <div className="mb-8">
           <div className="flex items-start justify-between gap-12">
-            <div>
-              <div className="mb-2 h-[72px] w-[400px] animate-pulse rounded bg-muted" />
-              <div className="flex items-center gap-2">
-                <div className="h-5 w-32 animate-pulse rounded bg-muted/60" />
-                <div className="h-5 w-1 animate-pulse rounded bg-muted/60" />
-                <div className="h-5 w-16 animate-pulse rounded bg-muted/60" />
-                <div className="h-5 w-1 animate-pulse rounded bg-muted/60" />
-                <div className="h-5 w-24 animate-pulse rounded bg-muted/60" />
-              </div>
+            <div className="min-w-0">
+              <SkelLine width={176} className="mb-2" />
+              <SkelLine width={272} />
             </div>
-            {/* Next project card */}
-            <div className="hidden h-14 w-48 animate-pulse rounded-xl bg-muted md:block" />
+            {/* The next project: a 40px picture, two lines, and an arrow in
+                a card. */}
+            <Skel className="h-[58px] w-56 shrink-0 rounded-xl" />
           </div>
         </div>
 
-        {/* Description */}
-        <div className="mb-8 max-w-3xl space-y-2">
-          <div className="h-4 w-full animate-pulse rounded bg-muted" />
-          <div className="h-4 w-5/6 animate-pulse rounded bg-muted" />
-          <div className="h-4 w-3/6 animate-pulse rounded bg-muted" />
+        <div className="mb-8 max-w-3xl">
+          {PARAGRAPH.slice(0, 3).map((width, n) => (
+            <SkelLine key={n} width={n === 2 ? "70%" : width} />
+          ))}
         </div>
 
-        {/* Media Gallery - Hero Image and thumbnails */}
-        <div className="mb-12">
-          <div className="relative aspect-[16/10] animate-pulse overflow-hidden rounded-xl bg-muted" />
-          {/* Thumbnail strip */}
-          <div className="mt-4 flex gap-2 overflow-hidden">
-            {[...Array(4)].map((_, i) => (
-              <div
-                key={i}
-                className="h-20 w-20 animate-pulse rounded bg-muted/60"
-              />
-            ))}
-          </div>
+        <Skel className="mb-8 aspect-[16/10] w-full rounded-lg" />
+
+        <div className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          {[0, 1, 2].map((n) => (
+            <Skel key={n} className="aspect-[4/3] rounded-lg" />
+          ))}
         </div>
 
-        {/* Content blocks */}
-        <div className="mb-12 space-y-8">
-          <div className="space-y-2">
-            <div className="h-6 w-48 animate-pulse rounded bg-muted" />
-            <div className="h-4 w-full animate-pulse rounded bg-muted/60" />
-            <div className="h-4 w-5/6 animate-pulse rounded bg-muted/60" />
-            <div className="h-4 w-4/6 animate-pulse rounded bg-muted/60" />
-          </div>
-
-          <div className="space-y-2">
-            <div className="h-4 w-full animate-pulse rounded bg-muted/60" />
-            <div className="h-4 w-full animate-pulse rounded bg-muted/60" />
-            <div className="h-4 w-3/6 animate-pulse rounded bg-muted/60" />
-          </div>
+        <div className="mb-12 flex max-w-3xl flex-col gap-8">
+          {[0, 1].map((p) => (
+            <div key={p}>
+              {PARAGRAPH.map((width, n) => (
+                <SkelLine key={n} width={width} />
+              ))}
+            </div>
+          ))}
         </div>
 
-        {/* Navigation cards */}
         <div className="mt-16">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {/* Previous project */}
-            <div className="h-28 animate-pulse rounded-xl bg-muted" />
-            {/* Next project */}
-            <div className="h-28 animate-pulse rounded-xl bg-muted" />
+            <Skel className="h-[114px] rounded-xl" />
+            <Skel className="h-[114px] rounded-xl" />
           </div>
         </div>
       </div>

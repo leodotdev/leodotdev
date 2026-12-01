@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { HomePage } from "@/components/projects/home-page"
-import { ProjectsSkeleton } from "@/components/projects/projects-skeleton"
+import { WorkSkeleton } from "@/components/projects/projects-skeleton"
 import { getHomePage } from "@/server/content"
 
 // leo.dev/work: the home page plus the "Recent work" section, which shows
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_site/work/")({
     meta: [{ name: "robots", content: "noindex" }],
     links: [{ rel: "canonical", href: "https://leo.dev/" }],
   }),
-  pendingComponent: ProjectsSkeleton,
+  pendingComponent: WorkSkeleton,
   component: WorkPage,
 })
 
