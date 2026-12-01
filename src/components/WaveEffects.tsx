@@ -111,8 +111,20 @@ export function WaveEffects() {
       // Wait a beat, and only wave if the pointer is still there: sweeping
       // across the list would otherwise snapshot and animate every row.
       clearTimeout(hoverTimer)
-      hoverTimer = window.setTimeout(() => {
+      const start = () => {
         if (!el.isConnected || !el.matches(":hover") || isWaving(el)) return
+        // A row Show more is still bringing into its list (the one that
+        // lands under the pointer, where the button was) waves once it is
+        // there: a wave now would picture it half in focus. One on its way
+        // out does not wave at all.
+        if (el.matches("[data-leave]")) return
+        const coming = el.matches("[data-enter]")
+          ? el.getAnimations().filter((a) => a.playState === "running")
+          : []
+        if (coming.length) {
+          void Promise.allSettled(coming.map((a) => a.finished)).then(start)
+          return
+        }
         handedBack.delete(el)
         void wave(el, undefined, {
           ...QUIET,
@@ -120,7 +132,8 @@ export function WaveEffects() {
           focus: e,
           onSettled: () => handedBack.add(el),
         })
-      }, HOVER_DWELL_MS)
+      }
+      hoverTimer = window.setTimeout(start, HOVER_DWELL_MS)
     }
 
     // A click doesn't say what made it in every browser, so remember the

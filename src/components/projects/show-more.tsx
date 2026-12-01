@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import type { CSSProperties } from "react"
 import { flushSync } from "react-dom"
 import { Button } from "@/components/ui/button"
 import { isTap, stopWaves, wave, wavesOn } from "@/lib/wave"
@@ -15,82 +14,124 @@ type Toggle = {
  */
 export const PAGE_SIZE = 3
 
-/** The most rows that wait their turn; any more come with the last. */
-const STAGGER = 8
+/**
+ * How long a list takes to open or close by `rows` rows: a longer list
+ * takes longer, up to a limit, so its edge never has to hurry.
+ */
+const span = (rows: number, leaving: boolean) =>
+  leaving ? Math.min(900, 520 + rows * 35) : Math.min(1200, 640 + rows * 50)
+
+/** How a row comes into focus, and how long before the edge one lets go. */
+const FOCUS = {
+  time: 520,
+  blur: 6,
+  rise: 6,
+  ease: "cubic-bezier(0.33, 1, 0.68, 1)",
+}
+const FADE = { time: 260, lead: 140 }
 
 /**
- * The rows' own timing, as src/styles.css has it: a row coming in takes the
- * site's spring, a turn every 50ms; one leaving takes 220ms, a turn every
- * 30ms.
+ * The opening edge's curve: a spring with no bounce (critically damped).
+ * It sets off gently, is quickest early, and takes most of its time
+ * settling, so the rows further down are reached more and more slowly.
  */
-const IN = { time: 850, turn: 50 }
-const OUT = { time: 220, turn: 30 }
+const K = 6.5
+const settle = (x: number) =>
+  x <= 0
+    ? 0
+    : x >= 1
+      ? 1
+      : (1 - (1 + K * x) * Math.exp(-K * x)) / (1 - (1 + K) * Math.exp(-K))
 
-/**
- * The site's spring (`--ease-spring` in src/styles.css is this, sampled):
- * how far along it is at `x` of its time, running a little past 1 on the
- * way.
- */
-function spring(x: number) {
-  if (x <= 0) return 0
-  if (x >= 1) return 1
-  const t = x * 0.85
-  const w = (2 * Math.PI) / 0.5
-  return (
-    1 -
-    Math.exp(-0.6 * w * t) *
-      (Math.cos(0.8 * w * t) + 0.75 * Math.sin(0.8 * w * t))
-  )
+/** The closing edge's: slow away, slow home (a cubic ease-in-out). */
+const fold = (x: number) =>
+  x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2
+
+/** Where along its time a curve is `y` of the way (it only ever rises). */
+function when(curve: (x: number) => number, y: number) {
+  if (y <= 0) return 0
+  if (y >= 1) return 1
+  let low = 0
+  let high = 1
+  for (let n = 0; n < 24; n++) {
+    const mid = (low + high) / 2
+    if (curve(mid) < y) low = mid
+    else high = mid
+  }
+  return (low + high) / 2
 }
 
-/** A strong ease-out, close to the curve the leaving rows are on. */
-const easeOut = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - (1 - x) ** 5)
-
 /**
- * The list's height while its rows come or go (Leo, 2026-11-23: the
- * sections "close and open abruptly before and after show more/less
- * animations, they should be more fluid"). Before this the list took its
- * new height at once, the rows then coming into the room already made, and
- * kept its old one until the last row had left, then dropped.
+ * A list opening or closing (Leo, 2026-12-01: "something more asmr", after
+ * a week of rows springing down one by one with a bounce). It is one soft
+ * motion: the list's bottom edge glides down or up on a single curve,
+ * carrying the button and the sections under it, and cuts off what it has
+ * not reached. Each row comes into focus as the edge passes it (from
+ * clear, soft, and a few pixels up), so the rows resolve one after another
+ * at the edge's own pace, the later ones more slowly. Closing, each row
+ * goes soft just ahead of the edge coming back for it, the last first.
  *
- * The height is the rows' own motion added up: each row adds its height on
- * its own turn, on the curve it moves on, so the bottom of the list (and
- * the button and the sections under it) is carried by the rows, and what
- * a row has not yet made room for is cut off at that edge. Returns the
- * animation, held at its end, to be cancelled once the list's real height
- * is the one it ended on.
+ * `from` is the height a list sent back while still opening had got to,
+ * and `seen` how far into focus each row was. Returns the animations, the
+ * list's held at its end, to be cancelled once the list's real height is
+ * the one it ended on.
  */
-function glide(rows: Array<HTMLElement>, leaving: boolean, from: number) {
+function glide(
+  rows: Array<HTMLElement>,
+  leaving: boolean,
+  from: number,
+  seen: Array<number>
+) {
   const list = rows[0].parentElement
   if (!list) return null
-  // Heights from the layout (offsets), not from the rows as drawn: they
-  // are already moved by their own animation.
+  // Heights from the layout (offsets), which no animation moves.
   const bottom = (el: HTMLElement) => el.offsetTop + el.offsetHeight
   const before = rows[0].previousElementSibling
-  let edge = before instanceof HTMLElement ? bottom(before) : rows[0].offsetTop
-  const parts = rows.map((row) => {
-    const size = bottom(row) - edge
-    edge = bottom(row)
-    return { size, turn: Number(row.style.getPropertyValue("--i")) || 0 }
-  })
+  const start =
+    before instanceof HTMLElement ? bottom(before) : rows[0].offsetTop
   const full = list.getBoundingClientRect().height
-  const { time, turn } = leaving ? OUT : IN
-  const total = time + Math.max(...parts.map((part) => part.turn)) * turn
-  const rest = full - parts.reduce((sum, part) => sum + part.size, 0)
-  const steps = Math.ceil(total / 16)
+  const extra = bottom(rows[rows.length - 1]) - start
+  const rest = full - extra
+  // How much of the extra rows is showing to begin with.
+  const open = leaving ? Math.min(from, full) - rest : extra
+  if (open <= 0) return null
+  const time = span(rows.length, leaving)
+  const curve = leaving ? fold : settle
+  const steps = Math.ceil(time / 16)
   const frames = Array.from({ length: steps + 1 }, (_, n) => {
-    const at = (n / steps) * total
-    let height = rest
-    for (const part of parts) {
-      const x = (at - part.turn * turn) / time
-      height += part.size * (leaving ? 1 - easeOut(x) : spring(x))
-    }
-    // (A list sent back while still opening starts from where it had got.)
-    return { height: `${Math.min(height, leaving ? from : Infinity)}px` }
+    const x = curve(n / steps)
+    return { height: `${rest + open * (leaving ? 1 - x : x)}px` }
   })
   list.style.overflowY = "clip"
-  const motion = list.animate(frames, { duration: total, fill: "forwards" })
-  return { list, motion }
+  const motion = list.animate(frames, { duration: time, fill: "forwards" })
+  const soft = (much: number) => ({
+    opacity: 1 - much,
+    filter: `blur(${much * FOCUS.blur}px)`,
+    translate: `0 ${-much * FOCUS.rise}px`,
+  })
+  const parts = rows.map((row, k) => {
+    const top = row.offsetTop - start
+    const size = row.offsetHeight
+    if (leaving) {
+      // Soft by the time the edge is on it, a little ahead of it.
+      const reached = when(curve, 1 - Math.min(1, (top + size) / open)) * time
+      return row.animate([soft(1 - seen[k]), soft(1)], {
+        duration: FADE.time,
+        delay: Math.max(0, reached - FADE.lead),
+        easing: "ease-out",
+        fill: "both",
+      })
+    }
+    // In focus from when the edge has uncovered a third of it.
+    const reached = when(curve, (top + size * 0.35) / open) * time
+    return row.animate([soft(1), soft(0)], {
+      duration: FOCUS.time,
+      delay: reached,
+      easing: FOCUS.ease,
+      fill: "backwards",
+    })
+  })
+  return { list, motion, parts }
 }
 
 /**
@@ -99,13 +140,10 @@ function glide(rows: Array<HTMLElement>, leaving: boolean, from: number) {
  * sits in, spread `reveal(i)` on each row, and render
  * `<ShowMoreButton toggle={toggle} />` under the list.
  *
- * The rows let in come up one after another, each on the site's spring, and
- * the rows sent away drop out the same way, the last first, before the list
- * shortens (Leo, 2026-11-23: "staggered bouncy reveals/intros and outros";
- * `[data-enter]` and `[data-leave]` in src/styles.css). The list's own
- * height goes with them (`glide`, below), so what is under the list is
- * pushed down a row at a time and drawn back up the same way. Under reduced
- * motion the list simply changes.
+ * The list opens and closes in one soft motion (`glide`, above): its edge
+ * glides, and the rows marked `[data-enter]` or `[data-leave]` come into
+ * focus or go soft as it passes them. Under reduced motion the list simply
+ * changes.
  */
 export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
   const [count, setCount] = useState(pageSize)
@@ -117,39 +155,44 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
   const timer = useRef(0)
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  // The list's height, carried by its rows (`glide`). It is started before
-  // the first frame the rows are drawn in, and dropped once the list is at
-  // rest at the height it ended on: opened, when the last row has settled;
-  // closed, when the rows that left are gone from the list.
+  // The list's motion (`glide`). It is started before the first frame the
+  // rows are drawn in, and dropped once the list is at rest at the height
+  // it ended on: opened, when the edge has settled (the rows finish coming
+  // into focus by themselves); closed, when the rows that left are gone
+  // from the list.
   const gliding = useRef<ReturnType<typeof glide>>(null)
   useLayoutEffect(() => {
-    const drop = () => {
-      const was = gliding.current
-      gliding.current = null
-      if (!was) return Infinity
-      const height = was.list.getBoundingClientRect().height
-      was.motion.cancel()
-      was.list.style.overflowY = ""
-      return height
-    }
-    const from = drop()
     const rows = Array.from(
       sectionRef.current?.querySelectorAll<HTMLElement>(
         leaving ? "[data-leave]" : "[data-enter]"
       ) ?? []
     )
+    // How far into focus each row is, read before the last motion goes.
+    const seen = rows.map((row) => Number(getComputedStyle(row).opacity))
+    const drop = (rowsToo: boolean) => {
+      const was = gliding.current
+      gliding.current = null
+      if (!was) return Infinity
+      const height = was.list.getBoundingClientRect().height
+      was.motion.cancel()
+      if (rowsToo) for (const part of was.parts) part.cancel()
+      was.list.style.overflowY = ""
+      return height
+    }
+    const from = drop(true)
     if (!rows.length || (entered === null && !leaving)) return
-    const now = glide(rows, leaving, from)
+    const now = glide(rows, leaving, from, seen)
     gliding.current = now
     if (now && !leaving)
       now.motion.finished.then(
-        () => gliding.current === now && drop(),
+        () => gliding.current === now && drop(false),
         () => {}
       )
   }, [entered, leaving])
   useEffect(
     () => () => {
       gliding.current?.motion.cancel()
+      for (const part of gliding.current?.parts ?? []) part.cancel()
     },
     []
   )
@@ -181,7 +224,7 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
       setCount(next)
       return
     }
-    // The extra rows drop out, then the list is its first page again.
+    // The list closes over its extra rows, then is its first page again.
     setLeaving(true)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(
@@ -190,22 +233,16 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
         setEntered(null)
         setCount(next)
       },
-      200 + Math.min(count - next, STAGGER) * 30
+      span(count - next, true)
     )
   }
 
-  /** A row's part in the coming and going, by its place in the list. */
+  /** Marks the rows coming or going, for `glide` to find. */
   const reveal = (i: number) =>
     leaving && i >= pageSize
-      ? {
-          "data-leave": "",
-          style: { "--i": Math.min(count - 1 - i, STAGGER) } as CSSProperties,
-        }
+      ? { "data-leave": "" }
       : entered !== null && i >= entered
-        ? {
-            "data-enter": "",
-            style: { "--i": Math.min(i - entered, STAGGER) } as CSSProperties,
-          }
+        ? { "data-enter": "" }
         : {}
 
   const hasMore = count < items.length
