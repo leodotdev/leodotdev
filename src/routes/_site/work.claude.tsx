@@ -10,7 +10,12 @@ import { BackButton } from "@/components/BackButton"
 import { Navigation } from "@/components/Navigation"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
 import { GROUPS, THEMES, findGroup } from "@/components/work/claude/docs"
-import { NavLabel, NavRow } from "@/components/work/claude/nav-list"
+import {
+  CURRENT_TAB,
+  NavLabel,
+  NavRow,
+  TAB,
+} from "@/components/work/claude/nav-list"
 import { FigureSettings } from "@/components/work/claude/figure-settings"
 import { SpacingOverlay } from "@/components/work/claude/spacing"
 import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
@@ -316,6 +321,8 @@ function ClaudeDocs() {
                 to="/work/claude"
                 activeOptions={{ exact: true }}
                 className="nav-link"
+                {...TAB}
+                activeProps={CURRENT_TAB}
                 onClick={(e) =>
                   swap(e, () =>
                     router.navigate({
@@ -333,6 +340,8 @@ function ClaudeDocs() {
                   to="/work/claude/$doc"
                   params={{ doc: tab.slug }}
                   className="nav-link"
+                  {...TAB}
+                  activeProps={CURRENT_TAB}
                   onClick={(e) =>
                     swap(e, () =>
                       router.navigate({

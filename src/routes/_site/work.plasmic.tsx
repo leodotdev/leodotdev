@@ -11,7 +11,12 @@ import { TbArrowsMaximize } from "react-icons/tb"
 import { BackButton } from "@/components/BackButton"
 import { Navigation } from "@/components/Navigation"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
-import { NavLabel, NavRow } from "@/components/work/claude/nav-list"
+import {
+  CURRENT_TAB,
+  NavLabel,
+  NavRow,
+  TAB,
+} from "@/components/work/claude/nav-list"
 import { YEARS, findYear } from "@/components/work/plasmic/years"
 import { PK_THEMES, PkThemeContext } from "@/components/work/plasmic/theme"
 import type { PkTheme } from "@/components/work/plasmic/theme"
@@ -314,6 +319,8 @@ function PlasmicWork() {
                 to="/work/plasmic"
                 activeOptions={{ exact: true }}
                 className="nav-link"
+                {...TAB}
+                activeProps={CURRENT_TAB}
                 onClick={(e) =>
                   swap(e, () =>
                     router.navigate({ to: "/work/plasmic", resetScroll: false })
@@ -328,6 +335,8 @@ function PlasmicWork() {
                   to="/work/plasmic/$year"
                   params={{ year: y.slug }}
                   className="nav-link"
+                  {...TAB}
+                  activeProps={CURRENT_TAB}
                   onClick={(e) =>
                     swap(e, () =>
                       router.navigate({

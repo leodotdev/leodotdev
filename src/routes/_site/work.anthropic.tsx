@@ -10,7 +10,12 @@ import { BackButton } from "@/components/BackButton"
 import { Navigation } from "@/components/Navigation"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
 import { GROUPS, THEMES, findGroup } from "@/components/work/anthropic/docs"
-import { NavLabel, NavRow } from "@/components/work/claude/nav-list"
+import {
+  CURRENT_TAB,
+  NavLabel,
+  NavRow,
+  TAB,
+} from "@/components/work/claude/nav-list"
 import { FigureSettings } from "@/components/work/claude/figure-settings"
 import { SpacingOverlay } from "@/components/work/claude/spacing"
 import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
@@ -314,6 +319,8 @@ function AnthropicDocs() {
                 to="/work/anthropic"
                 activeOptions={{ exact: true }}
                 className="nav-link"
+                {...TAB}
+                activeProps={CURRENT_TAB}
                 onClick={(e) =>
                   swap(e, () =>
                     router.navigate({
@@ -331,6 +338,8 @@ function AnthropicDocs() {
                   to="/work/anthropic/$doc"
                   params={{ doc: tab.slug }}
                   className="nav-link"
+                  {...TAB}
+                  activeProps={CURRENT_TAB}
                   onClick={(e) =>
                     swap(e, () =>
                       router.navigate({

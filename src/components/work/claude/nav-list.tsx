@@ -151,6 +151,18 @@ export function NavRow({
 }
 
 /**
+ * What every tab link takes besides its class: the hover wave the site's
+ * other buttons have (Leo, 2026-12-01: "tabs button groups should have wave
+ * hovers like on the home button groups"). The tabs sit in the docs'
+ * no-wave area, so each asks for its wave with `data-wave`; its click is
+ * its own (the wave that swaps the page), hence `data-wave-manual`. Spread
+ * it on the link, with `activeProps={CURRENT_TAB}`: the current tab is a
+ * ghost with nothing to wave, and takes none.
+ */
+export const TAB = { "data-wave": "", "data-wave-manual": "" }
+export const CURRENT_TAB = { "data-wave-hover": "off" }
+
+/**
  * An entry's name. It reserves the width of its heavier, current form (a
  * hidden copy), so the list does not shift when the current entry changes.
  */

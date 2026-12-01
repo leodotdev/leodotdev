@@ -11,7 +11,12 @@ import { Navigation } from "@/components/Navigation"
 import { DESIGN } from "@/components/work/amo/docs"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
 import { FigureSettings } from "@/components/work/claude/figure-settings"
-import { NavLabel, NavRow } from "@/components/work/claude/nav-list"
+import {
+  CURRENT_TAB,
+  NavLabel,
+  NavRow,
+  TAB,
+} from "@/components/work/claude/nav-list"
 import { wave } from "@/lib/wave"
 
 // leo.dev/work/amo: "what if Apple made the Contacts app better, more
@@ -170,6 +175,8 @@ function AmoWork() {
                 to="/work/amo"
                 activeOptions={{ exact: true }}
                 className="nav-link"
+                {...TAB}
+                activeProps={CURRENT_TAB}
                 onClick={(e) => swap(e, "/work/amo")}
               >
                 <NavLabel>Overview</NavLabel>
@@ -177,6 +184,8 @@ function AmoWork() {
               <Link
                 to="/work/amo/design"
                 className="nav-link"
+                {...TAB}
+                activeProps={CURRENT_TAB}
                 onClick={(e) => swap(e, "/work/amo/design")}
               >
                 <NavLabel>Design</NavLabel>
