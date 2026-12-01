@@ -136,7 +136,9 @@ export function Navigation({ children, className }: NavigationProps) {
         {children ?? <BackButtonExit />}
         <div className="min-w-0">
           <div className="font-semibold">Leo Succar</div>
-          <div className="text-muted-foreground">Designer &amp; Developer</div>
+          <div className="text-xs text-muted-foreground">
+            Designer &amp; Developer
+          </div>
         </div>
       </div>
       <div
