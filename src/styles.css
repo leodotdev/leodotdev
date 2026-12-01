@@ -348,13 +348,14 @@ html:has([data-claude-page]) {
 }
 /* Every tab is a ghost at rest (Leo, 2026-12-01: "make in active tabs
    ghosts also, but still have hover and wave effects"; for an hour the
-   others were filled pills). While the pointer is on the group, the tabs
-   that can be gone to are its pills again ("when hovering over the tab
-   group… unghost inactive tabs… while hovering"; for a few minutes they
-   only showed for a moment as the pointer came on), the one under the
-   pointer in the pill's hover tone and taking the hover wave. */
+   others were filled pills). While the pointer is on the group, all of
+   its tabs are pills again, the current one too ("when hovering over the
+   tab group… unghost inactive tabs… while hovering", then "we can unghost
+   active too"; for a few minutes they only showed for a moment as the
+   pointer came on). One that can be gone to takes the pill's hover tone
+   and the hover wave under the pointer; the current one takes neither. */
 @media (hover: hover) {
-  .nav-list[data-orientation="horizontal"]:hover .nav-link:not([aria-current]) {
+  .nav-list[data-orientation="horizontal"]:hover .nav-link {
     background: var(--color-card);
   }
   .nav-list[data-orientation="horizontal"] .nav-link:not([aria-current]):hover {
@@ -365,7 +366,6 @@ html:has([data-claude-page]) {
    2026-12-01: "go back on the font weight for inactive tabs"; for a few
    minutes every tab was semibold, as a pill button is). */
 .nav-list[data-orientation="horizontal"] .nav-link[aria-current] {
-  background: transparent;
   color: var(--color-foreground);
   font-weight: 600;
 }
