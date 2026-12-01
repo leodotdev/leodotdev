@@ -266,13 +266,12 @@ html:has([data-claude-page]) {
 
 /*
  * The docs' navigation (NavList): the tabs across the top of a work
- * project's page. They are a button group, the site's pills joined as the
- * résumé buttons are (2px apart, the group's two ends round, the corners
- * between them slight squircles), except the current tab, which is a ghost:
- * no fill, only its name, as every tab was until then (Leo, 2026-12-01:
- * "make tabs like button groups, except the active tab is like a ghost
- * button, like today"). A tab's sides are padded as the résumé buttons'
- * are: 18px to a round end, 14px to a join.
+ * project's page. They are laid out as a button group, as the résumé
+ * buttons are (38px tall, 2px apart, the group's two ends round, the
+ * corners between them slight squircles, 18px of padding to a round end
+ * and 14px to a join), but every tab is a ghost: no fill, only its name,
+ * muted, the current one in the text color and heavier. A tab under the
+ * pointer fills as its pill of the group.
  *
  * Horizontal, the list scrolls sideways when it runs out of room. It clips,
  * so it keeps 4px of padding (and the same negative margin) for a focus
@@ -286,7 +285,10 @@ html:has([data-claude-page]) {
 .nav-list[data-orientation="horizontal"] {
   position: relative;
   gap: 2px;
-  margin: -4px;
+  /* The first tab's padding hangs outside the column (18px more to the
+     left), so its name stays on the column's edge now that it has no fill
+     at rest; its pill shows there under the pointer. */
+  margin: -4px -4px -4px -22px;
   padding: 4px;
   overflow-x: auto;
 }
@@ -323,8 +325,6 @@ html:has([data-claude-page]) {
      reads as the squircle's 10px does. */
   border-radius: 6px;
   corner-shape: round;
-  background: var(--color-card);
-  color: var(--color-secondary-foreground);
 }
 @supports (corner-shape: squircle) {
   .nav-list[data-orientation="horizontal"] .nav-link {
@@ -346,9 +346,34 @@ html:has([data-claude-page]) {
   corner-top-right-shape: round;
   corner-bottom-right-shape: round;
 }
+/* Every tab is a ghost at rest (Leo, 2026-12-01: "make in active tabs
+   ghosts also, but still have hover and wave effects"; for an hour the
+   others were filled pills). Under the pointer a tab that can be gone to
+   fills as a pill of the group, in its place and shape, and takes the
+   hover wave. */
 @media (hover: hover) {
-  .nav-list[data-orientation="horizontal"] .nav-link:hover {
-    background: color-mix(in oklab, var(--color-card) 80%, transparent);
+  .nav-list[data-orientation="horizontal"] .nav-link:not([aria-current]):hover {
+    background: var(--color-card);
+  }
+}
+/* As the pointer comes onto the group, the tabs that can be gone to show
+   their pills for a moment, then go back to ghosts (Leo, 2026-12-01: "when
+   hovering over the tab group, briefly unghost inactive tabs"): it says
+   the names are buttons, and which is which. The one under the pointer
+   keeps its fill; one the pointer has just left fades out the same way. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav-list[data-orientation="horizontal"]:hover
+    .nav-link:not([aria-current], :hover) {
+    animation: tab-unghost 0.9s ease-out;
+  }
+}
+@keyframes tab-unghost {
+  from,
+  40% {
+    background: var(--color-card);
+  }
+  to {
+    background: transparent;
   }
 }
 /* Only the current tab is heavier, as before the tabs were buttons (Leo,
