@@ -1,10 +1,8 @@
-import { useRef } from "react"
-import { Link, useRouter } from "@tanstack/react-router"
+import { Link } from "@tanstack/react-router"
 import { ROW, ROW_LINK, RowContent } from "@/components/projects/list-row"
+import { useOpenWork } from "@/components/projects/open-work"
 import { ShowMoreButton, useShowMore } from "@/components/projects/show-more"
 import { recentWork } from "@/lib/recent-work"
-import { prepare, wave } from "@/lib/wave"
-import type { RecentWork } from "@/lib/recent-work"
 
 /**
  * The hand-written "Recent work" list; only rendered at leo.dev/work. Its
@@ -13,50 +11,8 @@ import type { RecentWork } from "@/lib/recent-work"
  */
 export function RecentWorkSection() {
   // A work's own page arrives in a wave over the whole page, starting from
-  // its row: the wave plays on the page (`#app`, as the theme switch's does)
-  // while the router goes there, and the new page is taken from its top. A
-  // click with a modifier key keeps its browser meaning (a new tab, a new
-  // window).
-  const router = useRouter()
-  const open = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    to: NonNullable<RecentWork["to"]>
-  ) => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
-      return
-    e.preventDefault()
-    void wave(
-      document.getElementById("app"),
-      async () => {
-        await router.navigate({ to })
-        // A frame for the new page to be on screen before it is captured.
-        await new Promise((done) => requestAnimationFrame(done))
-        window.scrollTo({ top: 0, behavior: "instant" })
-      },
-      { source: e.currentTarget, focus: e.nativeEvent }
-    )
-  }
-  // The page's picture is taken as the pointer goes down, not at the click
-  // (`prepare`), and the row's page is fetched as soon as the pointer is on
-  // the row (`preload="intent"`), so the click has less to wait for.
-  // And the posters of the clips its page opens with (`warmStrip`), which
-  // the wave's picture of that page waits for.
-  const warmed = useRef(new Set<string>())
-  const warm = (to: NonNullable<RecentWork["to"]>) => {
-    if (warmed.current.has(to)) return
-    warmed.current.add(to)
-    if (to === "/work/claude")
-      void import("@/components/work/claude/media").then((m) => m.warmStrip())
-    if (to === "/work/anthropic")
-      void Promise.all([
-        import("@/components/work/claude/media"),
-        import("@/components/work/anthropic/media"),
-      ]).then(([m, a]) => m.warmStrip(a.ANTHROPIC_MEDIA))
-  }
-  const ready = (e: React.PointerEvent) => {
-    if (e.button === 0 && e.pointerType === "mouse")
-      prepare(document.getElementById("app"))
-  }
+  // its row (`useOpenWork`).
+  const { open, warm, ready } = useOpenWork()
 
   // Like the page's other sections: its first rows, then Show more.
   const { sectionRef, visible, toggle } = useShowMore(recentWork)

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router"
 import { DESIGN } from "@/components/work/amo/docs"
 import { ResearchStrip } from "@/components/work/amo/research"
 import { NextTab } from "@/components/work/claude/next-tab"
+import { NextProject } from "@/components/work/next-project"
 import {
   ContactDoc,
   HomeDoc,
@@ -116,6 +117,8 @@ export function Chapters() {
           </article>
         )
       })}
+      {/* The last tab: it ends by leading to the next project. */}
+      <NextProject after="/work/amo" />
     </div>
   )
 }

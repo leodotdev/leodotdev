@@ -71,3 +71,15 @@ export const recentWork: Array<RecentWork> = [
     to: "/work/amo",
   },
 ]
+
+/**
+ * The project suggested at the end of another (`NextProject`): the next of
+ * the listed ones that have a page, the last leading back to the first. A
+ * project that is not listed (Plasmic, while it is hidden) leads to the
+ * first.
+ */
+export function workAfter(to: NonNullable<RecentWork["to"]>) {
+  const pages = recentWork.filter((work) => work.to)
+  const at = pages.findIndex((work) => work.to === to)
+  return pages.at((at + 1) % pages.length)
+}

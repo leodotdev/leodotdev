@@ -5,7 +5,8 @@ import type { LinkProps } from "@tanstack/react-router"
  * The end of a tab's page: a link to the next tab, at the right under a
  * rule. A work project's tabs are a sequence, so each page leads to the
  * next, the overview included (Leo, 2026-11-23: "the bottom of overview
- * should offer next like other tabs"); the last tab has none.
+ * should offer next like other tabs"); the last tab leads to the next
+ * project instead (`NextProject`).
  */
 export function NextTab({ name, ...link }: LinkProps & { name: string }) {
   return (

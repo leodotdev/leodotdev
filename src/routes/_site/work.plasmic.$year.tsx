@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { useEffect } from "react"
 import { NextTab } from "@/components/work/claude/next-tab"
+import { NextProject } from "@/components/work/next-project"
 import { Stage } from "@/components/work/plasmic/stage"
 import { YEARS, findYear } from "@/components/work/plasmic/years"
 
@@ -21,18 +22,20 @@ function YearPage() {
   useArrival(slug)
   if (!year) return null
   // Like the docs' tabs, a year ends by leading to the next (Leo,
-  // 2026-11-23); the last has none.
+  // 2026-11-23); the last leads to the next project.
   const tabs = YEARS.filter((y) => y.dives.length)
   const next = tabs.at(tabs.indexOf(year) + 1)
   return (
     <>
       <Stage key={year.slug} year={year} />
-      {next && (
+      {next ? (
         <NextTab
           to="/work/plasmic/$year"
           params={{ year: next.slug }}
           name={next.name}
         />
+      ) : (
+        <NextProject after="/work/plasmic" />
       )}
     </>
   )
