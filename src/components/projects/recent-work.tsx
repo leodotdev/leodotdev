@@ -18,7 +18,12 @@ export function RecentWorkSection() {
   const { sectionRef, visible, toggle } = useShowMore(recentWork)
 
   return (
-    <div id="recent-work" ref={sectionRef}>
+    <div
+      id="recent-work"
+      ref={sectionRef}
+      // One sheet for the Show more wave: see `useShowMore`.
+      className="bleed -my-12 bg-background py-12"
+    >
       <div className="px-6 pb-6 md:px-12">
         <div className="font-semibold">Recent work</div>
       </div>

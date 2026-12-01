@@ -10,7 +10,12 @@ export function ReferencesScroll({ references }: ReferencesScrollProps) {
   const { sectionRef, visible, toggle } = useShowMore(references)
 
   return (
-    <div id="references" ref={sectionRef}>
+    <div
+      id="references"
+      ref={sectionRef}
+      // One sheet for the Show more wave: see `useShowMore`.
+      className="bleed -my-12 bg-background py-12"
+    >
       <div className="px-6 pb-6 md:px-12">
         <div className="font-semibold">References</div>
       </div>

@@ -27,6 +27,14 @@ export const PAGE_SIZE = 3
  * (2026-11-23), then coming into focus as the list's edge passed them (an
  * hour that day; he did not like the fade and blur). With waves off, the
  * list simply changes.
+ *
+ * The section must be one sheet for the wave to cross it whole, as a docs
+ * tab's wave does its section: a box with no background of its own is
+ * loose content to the wave, which then plays on each thing inside it
+ * (Leo, 2026-12-01: "should be on the section, like tabs, not on each
+ * element in the section"). So each section has the page's background, is
+ * as wide as the window (`bleed`), and reaches from the line above it to
+ * the line below (`-my-12 py-12` takes in the 48px either side).
  */
 export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
   const [count, setCount] = useState(pageSize)
