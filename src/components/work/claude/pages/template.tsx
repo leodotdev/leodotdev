@@ -84,92 +84,90 @@ export function TemplateSection({
 }
 
 /**
- * The window a template's page is seen through. The page is longer than
- * the window, and it is the docs page's own scroll that moves it (Leo,
- * 2026-12-01: "nest scrolling on templates are a bit of a bummer", then
- * "Tie to page scroll"; until then the window scrolled by itself, and a
- * wheel on its way down the docs was caught by each template in turn).
+ * The window a page scrolls in, with a scrollbar of its own, so it is plain
+ * that the page is longer than the figure and scrolls inside it. Like a
+ * system's it shows only while the page is scrolling, or under the pointer
+ * (Leo, 2026-11-19: "only show once the demo cursor starts actually
+ * scrolls"; for a few hours it always showed). The thumb can be dragged,
+ * and the demo cursor drags it too: it is a scrollbar whose value is how far
+ * down the page is, from 0 to 100, taken from the cursor's `demo-drag`
+ * events as a `Resizable`'s grip takes a width.
  *
- * `TemplateFigure` pins the figure under the docs' bar (`.tpl-pin`) at the
- * head of a run of empty page as long as the page has left to scroll
- * (`.tpl-run`), all in `.tpl-track`. While the figure is pinned, each pixel
- * the docs scroll moves the page `SPEED` pixels as drawn (the figure is
- * drawn at four fifths, so a little more in the page's own pixels), and once the
- * page has reached its end the figure moves on with the docs. The window
- * itself takes no wheel or touch (`overflow: hidden`), so nothing is
- * nested. The run only ever grows: a page narrowed by its grips is longer,
- * and a run that shrank again would move everything under it.
- *
- * It keeps its scrollbar, which shows while the page moves, as a system's
- * does: it only shows how far down the page is, and is not for dragging
- * (the docs' own scrollbar does that; the figure's right grip lay over it
- * in any case). What moves the page from inside (the keyboard reaching a
- * link out of sight) is passed on to the docs, which scroll to match.
+ * The window only scrolls for a visitor who has clicked into it (Leo,
+ * 2026-12-01: "nest scrolling on templates are a bit of a bummer"; a wheel
+ * on its way down the docs was caught by each template in turn). At rest
+ * its overflow is hidden, which the demo cursor and the scrollbar can
+ * still move from script, so a wheel or a touch over it scrolls the docs.
+ * A real click or tap inside makes it live (`data-live`: its overflow
+ * scrolls), until the pointer leaves the figure, something outside it is
+ * pressed, or Escape. A wheel turned over it while it is at rest brings up
+ * a note saying so ("Click to scroll") for a moment. For an hour that day
+ * the docs' own scroll moved the page through a pinned figure instead; he
+ * went with this.
  */
-/**
- * How fast the docs' scroll moves a template's page: this many pixels of
- * the page, as drawn, for each pixel of the docs (Leo, 2026-12-01: "can the
- * velocity of the nested scrolls go faster than normal?"; it was one for
- * one for an hour). A template's run is that much shorter, and the
- * Templates tab with it.
- */
-const SPEED = 2
-
 function TemplateWindow({ children }: { children: React.ReactNode }) {
   const win = useRef<HTMLDivElement>(null)
+  const thumb = useRef<HTMLButtonElement>(null)
   // How much of the page shows, and how far down it is, both from 0 to 1.
   const [bar, setBar] = useState({ size: 1, at: 0 })
   // Whether the page is scrolling, or was a moment ago.
   const [active, setActive] = useState(false)
-  // Scrolls the docs so that the page inside is this far down.
-  const go = useRef<(top: number) => void>(() => {})
+  // Whether the visitor has clicked in, so the wheel scrolls the page here;
+  // and whether the note about that is showing.
+  const [live, setLive] = useState(false)
+  const [hint, setHint] = useState(false)
+  useEffect(() => {
+    const el = win.current
+    const frame = el?.parentElement
+    if (!el || !frame) return
+    let note = 0
+    // The demo cursor's clicks are not a visitor's: only a real press counts.
+    const enter = (e: PointerEvent) => {
+      if (!e.isTrusted) return
+      setLive(true)
+      setHint(false)
+    }
+    // (A finger lifted "leaves" too: on touch only a press outside ends it.)
+    const leave = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") setLive(false)
+    }
+    const outside = (e: PointerEvent) => {
+      if (e.isTrusted && e.target instanceof Node && !frame.contains(e.target))
+        setLive(false)
+    }
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLive(false)
+    }
+    const wheel = () => {
+      if (el.hasAttribute("data-live")) return
+      setHint(true)
+      window.clearTimeout(note)
+      note = window.setTimeout(() => setHint(false), 1400)
+    }
+    el.addEventListener("pointerdown", enter)
+    frame.addEventListener("pointerleave", leave)
+    frame.addEventListener("wheel", wheel, { passive: true })
+    document.addEventListener("pointerdown", outside)
+    document.addEventListener("keydown", key)
+    return () => {
+      window.clearTimeout(note)
+      el.removeEventListener("pointerdown", enter)
+      frame.removeEventListener("pointerleave", leave)
+      frame.removeEventListener("wheel", wheel)
+      document.removeEventListener("pointerdown", outside)
+      document.removeEventListener("keydown", key)
+    }
+  }, [])
   // The page's parts come in as they are scrolled to, as the site's do.
   useReveals(() => win.current?.firstElementChild)
 
   useEffect(() => {
     const el = win.current
-    if (!el) return
-    const track = el.closest<HTMLElement>(".tpl-track")
-    const pin = track?.querySelector<HTMLElement>(".tpl-pin")
-    const run = track?.querySelector<HTMLElement>(".tpl-run")
-    // The figure's scale: the window as drawn over the window as laid out.
-    const scale = () =>
-      el.getBoundingClientRect().height / (el.offsetHeight || 1) || 1
-    // How far the docs have scrolled past the point the figure pins at, in
-    // the docs' pixels: under 0 before it pins, over the run after.
-    const along = () =>
-      pin && track
-        ? parseFloat(getComputedStyle(pin).top) -
-          track.getBoundingClientRect().top
-        : 0
-    let extra = 0
-    // Where this last put the page, to tell its own scrolls from others'.
-    let ours = 0
-    const tie = () => {
-      if (!run) return
-      const k = scale()
-      const most = el.scrollHeight - el.clientHeight
-      const need = Math.ceil((most * k) / SPEED)
-      if (need > extra) {
-        extra = need
-        run.style.height = `${extra}px`
-      }
-      const to = Math.max(0, Math.min(most, (along() * SPEED) / k))
-      if (Math.abs(el.scrollTop - to) > 0.5) {
-        ours = to
-        el.scrollTop = to
-      }
-    }
-    go.current = (top) =>
-      window.scrollBy({
-        top: (top * scale()) / SPEED - along(),
-        behavior: "instant",
-      })
-
+    const handle = thumb.current
+    if (!el || !handle) return
     let frame = 0
     const measure = () => {
       frame = 0
-      tie()
       const most = el.scrollHeight - el.clientHeight
       setBar({
         size: Math.min(1, el.clientHeight / (el.scrollHeight || 1)),
@@ -185,47 +183,91 @@ function TemplateWindow({ children }: { children: React.ReactNode }) {
     if (el.firstElementChild) observer.observe(el.firstElementChild)
     let idle = 0
     const onScroll = () => {
-      // Moved from inside (the keyboard brought a link into view, or the
-      // page got shorter and the browser pulled it up): the docs follow.
-      if (run && Math.abs(el.scrollTop - ours) > 1) {
-        ours = el.scrollTop
-        go.current(el.scrollTop)
-      }
       queue()
       setActive(true)
       clearTimeout(idle)
       idle = window.setTimeout(() => setActive(false), 900)
     }
     el.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("scroll", queue, { passive: true })
-    window.addEventListener("resize", queue)
+    // The demo cursor's drags: a value from 0 to 100. They are this
+    // scrollbar's alone, and go no further up (a `Resizable` listens for
+    // its grips' on the figure's frame).
+    const onDemo = (e: Event) => {
+      e.stopPropagation()
+      const value = (e as CustomEvent<number>).detail
+      if (typeof value !== "number") return
+      el.scrollTop = (value / 100) * (el.scrollHeight - el.clientHeight)
+    }
+    handle.addEventListener("demo-drag", onDemo)
     return () => {
       cancelAnimationFrame(frame)
       clearTimeout(idle)
       observer.disconnect()
       el.removeEventListener("scroll", onScroll)
-      window.removeEventListener("scroll", queue)
-      window.removeEventListener("resize", queue)
+      handle.removeEventListener("demo-drag", onDemo)
     }
   }, [])
 
   return (
     <div className="cds-tpl-frame">
-      <div ref={win} className="cds-tpl-window">
+      <div ref={win} className="cds-tpl-window" data-live={live || undefined}>
         {children}
+      </div>
+      <div
+        className="cds-tpl-hint"
+        aria-hidden
+        data-shown={(hint && !live) || undefined}
+      >
+        Click to scroll
       </div>
       <Edge win={win} />
       <div
         className="cds-tpl-scrollbar"
-        aria-hidden
         hidden={bar.size >= 1}
-        data-active={active || undefined}
+        data-active={active || live || undefined}
       >
-        <div
+        <button
+          ref={thumb}
+          type="button"
+          role="scrollbar"
+          aria-label="Scroll the page"
+          aria-orientation="vertical"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(bar.at * 100)}
           className="cds-tpl-thumb"
+          data-wave-hover="off"
+          data-wave-manual
           style={{
             height: `${bar.size * 100}%`,
             top: `${bar.at * (1 - bar.size) * 100}%`,
+          }}
+          onPointerDown={(e) => {
+            const el = win.current
+            const track = e.currentTarget.parentElement
+            if (!el || !track || e.button !== 0) return
+            e.preventDefault()
+            e.currentTarget.setPointerCapture(e.pointerId)
+            const target = e.currentTarget
+            // The thumb's travel, in the pixels the pointer moves in.
+            const travel =
+              track.getBoundingClientRect().height -
+              target.getBoundingClientRect().height
+            const most = el.scrollHeight - el.clientHeight
+            const from = el.scrollTop
+            const start = e.clientY
+            const move = (ev: PointerEvent) => {
+              if (travel > 0)
+                el.scrollTop = from + ((ev.clientY - start) / travel) * most
+            }
+            const end = () => {
+              target.removeEventListener("pointermove", move)
+              target.removeEventListener("pointerup", end)
+              target.removeEventListener("pointercancel", end)
+            }
+            target.addEventListener("pointermove", move)
+            target.addEventListener("pointerup", end)
+            target.addEventListener("pointercancel", end)
           }}
         />
       </div>
@@ -369,6 +411,7 @@ function Edge({ win }: { win: React.RefObject<HTMLDivElement | null> }) {
 }
 
 const GRIP = ".cds-resize-grip"
+const THUMB = ".cds-tpl-thumb"
 // Something on the page to rest on, wherever the page has been scrolled to:
 // the cursor takes the first link or button in sight.
 // (The Anthropic.com templates' header is `.ads-nav`.)
@@ -388,16 +431,13 @@ const DECK: Array<DemoStep> = [
 /**
  * What the demo cursor does on a template page, around the page's own
  * steps (Leo, 2026-11-19: "scroll down, resize, scroll up, while also
- * interacting with the page"). The scrolling is the visitor's now, since
- * the page moves with the docs (2026-12-01), so the cursor works on
- * whatever part of the page they have brought into sight: it tries the
- * page's own things that are showing, looks at what else is, goes through
- * a deck of marginalia that is, narrows the page to a tablet and a phone,
- * tries the page's things again at a phone's width, and lets the page out
- * again. (It used to pull the page's scrollbar down and back up itself.) A
- * page's steps are its own things only, the ones before its first grip
- * step for the wide page and the ones after for the narrow one; the grip
- * steps themselves are these.
+ * interacting with the page"). It tries the page's own things at the top;
+ * pulls the scrollbar down the page, stopping to look at what comes into
+ * sight and to go through a deck of marginalia that has; narrows the page to a tablet and a phone; pulls the scrollbar back
+ * up; tries the page's things again at a phone's width; and lets the page
+ * out again. A page's steps are its own things only, the ones before its
+ * first grip step for the wide page and the ones after for the narrow one;
+ * the grip steps themselves are these.
  */
 const around = (steps: Array<DemoStep>): Array<DemoStep> => {
   const own = steps.filter((step) => !inHeader(step))
@@ -406,26 +446,31 @@ const around = (steps: Array<DemoStep>): Array<DemoStep> => {
   const narrow =
     first < 0 ? [] : own.slice(first).filter((step) => step.on !== GRIP)
   return [
+    // Back to the top, if a visitor left the page part-way down.
+    { on: THUMB, drag: 0 },
     ...wide,
+    { on: THUMB, drag: 30 },
     { on: LOOK, rest: 800 },
     ...DECK,
+    { on: THUMB, drag: 65 },
     { on: LOOK, nth: 1, rest: 800 },
+    ...DECK,
     { on: GRIP, nth: 1, drag: 760 },
     { on: LOOK, rest: 700 },
     { on: GRIP, nth: 1, drag: 390 },
     { on: LOOK, nth: 1, rest: 700 },
+    { on: THUMB, drag: 30 },
+    { on: LOOK, rest: 800 },
+    { on: THUMB, drag: 0 },
     ...narrow,
     { on: GRIP, nth: 1, drag: 4000 },
   ]
 }
 
 /**
- * The figure a template page is shown in: resizable, and pinned under the
- * docs' bar while the docs scroll its page through it (`TemplateWindow`).
- * It is as tall as the window has room for under the bar, up to 900px of
- * the page, so the whole of it shows while it is pinned. `steps` are the
- * demo cursor's for this page's own things; the resizing around them is
- * `around`'s.
+ * The figure a template page is shown in: resizable, 900px tall, the page
+ * scrolling inside it. `steps` are the demo cursor's for this page's own
+ * things; the scrolling and the resizing around them are `around`'s.
  */
 export function TemplateFigure({
   steps,
@@ -438,40 +483,31 @@ export function TemplateFigure({
 }) {
   const sequence = useMemo(() => around(steps), [steps])
   return (
-    <div className="tpl-track">
-      <div className="tpl-pin">
-        <Specimen figure>
-          {/* The page fills the figure, edge to edge. */}
-          <DemoCursor steps={sequence}>
-            <Resizable
-              label="Page width"
-              min={390}
-              bleed
-              sizes={sizes}
-              // The room under the bar, less the figure's place there and
-              // the label under it, in the figure's own pixels.
-              className="h-[clamp(420px,calc((100svh-var(--docs-bar,196px)-88px)*var(--cds-unscale,1)),900px)]"
-            >
-              <TemplateWindow>
-                <RevealContext value>
-                  <div
-                    className="cds-tpl"
-                    // The links and buttons are for show: none goes anywhere.
-                    onClick={(e) => {
-                      if ((e.target as Element).closest("a")) e.preventDefault()
-                    }}
-                  >
-                    {children}
-                  </div>
-                </RevealContext>
-              </TemplateWindow>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-      </div>
-      {/* The page's run: as much empty docs page as the page inside has
-          left to scroll (set by `TemplateWindow`). */}
-      <div className="tpl-run" aria-hidden />
-    </div>
+    <Specimen figure>
+      {/* The page fills the figure, edge to edge. */}
+      <DemoCursor steps={sequence}>
+        <Resizable
+          label="Page width"
+          min={390}
+          bleed
+          sizes={sizes}
+          className="h-[900px]"
+        >
+          <TemplateWindow>
+            <RevealContext value>
+              <div
+                className="cds-tpl"
+                // The links and buttons are for show: none goes anywhere.
+                onClick={(e) => {
+                  if ((e.target as Element).closest("a")) e.preventDefault()
+                }}
+              >
+                {children}
+              </div>
+            </RevealContext>
+          </TemplateWindow>
+        </Resizable>
+      </DemoCursor>
+    </Specimen>
   )
 }
