@@ -346,7 +346,7 @@ function Degrees() {
       >
         <path d="M150 6c82 4 128 62 124 138-4 70-52 122-128 124C68 270 8 222 6 150 4 76 62 2 150 6Z" />
         <path d="M148 52c54 2 84 40 82 92-2 48-34 84-84 84-52 0-90-36-90-86 0-52 36-92 92-90Z" />
-        <path d="M146 96c30 0 50 22 48 50-2 28-22 44-50 44-28 0-48-18-48-46 0-28 20-48 50-48Z" />
+        <path d="M146 86c34 0 59 25 57 56-2 31-26 50-58 50-32 0-56-20-56-52 0-31 23-54 57-54Z" />
         <path d="M112 334V124c0-8 4-10 12-10h44c8 0 12 2 12 10v210" />
         <path d="M112 132h68" />
         {[
@@ -365,12 +365,14 @@ function Degrees() {
           <circle key={`${x}-${y}`} cx={x} cy={y} r={r} strokeWidth="2.5" />
         ))}
         <g className="amor-ink" strokeWidth="3">
-          {/* An arrow at each ring, a pair to a ring, just outside it and
-              pointing in at the rings' middle: the sketch's own arrows, a
-              bowed line and an open head. */}
-          <path d="M91.5 197.5Q99.9 193.3 104.2 184.8M96.2 189L104.2 184.8L105.7 193.7M199.3 196.3Q190.8 192 186.6 183.6M185.1 192.4L186.6 183.6L194.5 187.7" />
-          <path d="M64.4 224.6Q72.8 220.4 77.1 211.9M69.1 216.1L77.1 211.9L78.6 220.8M225.6 222.6Q217.1 218.3 212.9 209.9M211.4 218.7L212.9 209.9L220.8 214" />
-          <path d="M31 258Q39.5 253.7 43.8 245.2M35.8 249.4L43.8 245.2L45.2 254.1M254.8 251.8Q246.3 247.6 242.1 239.1M240.6 248L242.1 239.1L250.1 243.3" />
+          {/* The board's arrows: a pair in each band, beside the phone and
+              pointing out from it, the first up along its side, the last
+              almost level, each with a small solid head. */}
+          <path d="M106.5 170Q102 168 102.3 163.5M185.5 161Q190 157 190.4 153.5M102 193Q94.5 190 92 187.3M185 191Q194 186.5 196.8 182.6M99 226Q90 224.5 86.9 222.7M186 226Q195 224.5 198.6 222.3" />
+          <path
+            fill="currentColor"
+            d="M102.5 159L104.7 163.6L99.8 163.4ZM191 149L192.9 153.8L188 153.2ZM89 184L93.9 185.6L90.2 189ZM199.5 179L198.9 184.1L194.8 181.2ZM83 220.5L88.1 220.6L85.7 224.9ZM202.5 220L199.9 224.5L197.4 220.2Z"
+          />
         </g>
       </svg>
 
