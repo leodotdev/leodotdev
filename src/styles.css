@@ -621,8 +621,12 @@ html:has([data-claude-page]) {
  * box opens on the spring from nothing to the pill's width (`--back-w`,
  * set while it moves; its own width otherwise), pushing the name over a
  * fifth too far and back. The pill, held to the box's right, rides in with
- * the name from the left, fading in quickly and growing from nine tenths
- * of its size on the same spring. Nothing is clipped. Leaving, it fades
+ * the name from the left and pops as it comes: it grows from seven tenths
+ * of its size on the same spring, a little past full and back, and its
+ * fade is over in a tenth of a second, so it reads as arriving, not as
+ * fading in (he found the first version less springy than the toasts:
+ * "back button fades, toasts dont, maybe a touch of scaling in too").
+ * Nothing is clipped. Leaving, it fades
  * and the box closes the quick way, with no bounce. Closed, the box has no
  * width or side padding, and gives back the gap that follows it (16px, 8px
  * on a phone, where the header's gaps are tighter beside a Back button),
@@ -641,9 +645,8 @@ html:has([data-claude-page]) {
     padding var(--spring-time) var(--ease-spring);
 }
 .back-box > * {
-  transform-origin: 100% 50%;
   transition:
-    opacity 0.15s ease-out,
+    opacity 0.1s ease-out,
     scale var(--spring-time) var(--ease-spring);
 }
 .back-box[data-closed] {
@@ -658,9 +661,9 @@ html:has([data-claude-page]) {
 }
 .back-box[data-closed] > * {
   opacity: 0;
-  scale: 0.9;
+  scale: 0.7;
   transition:
-    opacity 0.2s ease-out,
+    opacity 0.15s ease-out,
     scale 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 }
 @media (min-width: 768px) {
