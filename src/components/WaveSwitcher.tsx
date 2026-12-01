@@ -13,8 +13,8 @@ import {
  * Switches the distortion wave on and off sitewide (`setWaves` in
  * src/lib/wave.ts): on unless the visitor turns it off, or starts off where
  * the system asks for reduced motion. A 20px ball beside the light switch,
- * with the same 40px hit area: the wave's own colors swept round like a
- * beachball (`.wave-ball` in src/styles.css), gray while waves are off.
+ * with the same 40px hit area: a gradient mesh of the wave's own colors
+ * (`.wave-ball` in src/styles.css), gray while waves are off.
  * Switched back on, it sends one wave across the page from the ball.
  */
 export function WaveSwitcher({ className }: { className?: string }) {
