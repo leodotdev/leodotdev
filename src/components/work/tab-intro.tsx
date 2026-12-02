@@ -12,7 +12,9 @@
  * device sizes and accessibility practice; that he helped build the type
  * ramps and spacing scales, and contrast tested the colors the team chose;
  * that he prototyped motion as options; that he addressed the clients'
- * comments; and, on Claude.com only, Quality Assurance. The palettes, the
+ * comments; and, on Claude.com only, Quality Assurance. (The Sticker Tool
+ * was a rapid design sprint: he was very briefly dispatched to an internal
+ * team that had no designer.) The palettes, the
  * typefaces, the icons, and the illustrations were not his. A choice is
  * "ours"; what he did himself is "I".
  */
@@ -67,11 +69,11 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "stickers/overview": {
     title: "Overview",
-    text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I arrived to help design. It follows the six steps it took to deploy one sticker, names five problems with the interface, and proposes what to build in their place. Under it, what the team’s engineer said of the result.",
+    text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I was dispatched to them, a team with no designer of its own. It follows the six steps it took to deploy one sticker, names five problems with the interface, and proposes what to build in their place. Under it, what the team’s engineer said of the result.",
   },
   "stickers/design": {
     title: "Design",
-    text: "The last of my three rounds of design, rebuilt here as one working tool. I volunteered for the redesign and worked from the team’s research: every sticker in one catalog, the tray shown as people will see it, and details, bulk edits, and uploads in the same place.",
+    text: "The last of my three rounds of design, rebuilt here as one working tool. It was a rapid sprint, worked from the team’s research: every sticker in one catalog, the tray shown as people will see it, and details, bulk edits, and uploads in the same place.",
   },
   "plasmic/overview": {
     title: "Overview",
