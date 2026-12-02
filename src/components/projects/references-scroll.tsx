@@ -1,5 +1,10 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { ShowMoreButton, useShowMore } from "@/components/projects/show-more"
+import {
+  SHEET,
+  ShowMoreButton,
+  useShowMore,
+} from "@/components/projects/show-more"
+import { cn } from "@/lib/utils"
 import type { Reference } from "@/server/db/schema"
 
 interface ReferencesScrollProps {
@@ -10,7 +15,7 @@ export function ReferencesScroll({ references }: ReferencesScrollProps) {
   const { sectionRef, visible, toggle } = useShowMore(references)
 
   return (
-    <div id="references" ref={sectionRef}>
+    <div id="references" ref={sectionRef} className={cn(SHEET, "pb-24")}>
       <div className="px-6 pb-6 md:px-12">
         <div className="font-semibold">References</div>
       </div>

@@ -1,5 +1,4 @@
 import { Separator } from "@/components/ui/separator"
-import { cn } from "@/lib/utils"
 import { ExperienceClient } from "@/components/projects/experience-client"
 import { HeroSection } from "@/components/projects/hero-section"
 import { ProjectsWrapper } from "@/components/projects/projects-wrapper"
@@ -11,47 +10,6 @@ import type { getHomePage } from "@/server/content"
 type PageData = Awaited<ReturnType<typeof getHomePage>>
 
 /**
- * A section of the home page together with everything after it, as one
- * sheet for the Show more wave (`useShowMore`): it has the page's
- * background, is as wide as the window (`bleed`), starts at the line above
- * its section, and runs to the end of the page.
- *
- * The wave needs a box with a background to cross it as one sheet (Leo,
- * 2026-12-01: "should be on the section, like tabs, not on each element"),
- * and one whose picture is the same size before and after: a list that
- * grows pushes down what is under it, and the wave's picture of a section
- * alone stayed as short as the section had been, so the wave was cut off
- * where the new rows began, over a blank ("almost there, the effect gets
- * clipped"). A sheet that runs on down the page is pictured from its top to
- * the window's bottom either way, like a docs tab's section. The sheets are
- * nested, each section's inside the one before it.
- */
-function Sheet({
-  last,
-  children,
-}: {
-  /**
-   * The page's last sheet ends with 96px, not 48px: at the bottom of the
-   * page its Show more button then rests clear above the back-to-top pill
-   * (Leo, 2026-12-01: the two collided there).
-   */
-  last?: boolean
-  children: React.ReactNode
-}) {
-  return (
-    <div
-      data-wave-sheet
-      className={cn(
-        "bleed -my-12 flex flex-col gap-12 bg-background pt-12",
-        last ? "pb-24" : "pb-12"
-      )}
-    >
-      {children}
-    </div>
-  )
-}
-
-/**
  * The home page, rendered at `/` and (for old links) at `/projects`. `/work`
  * renders it with `recentWork`, which adds the "Recent work" section.
  */
@@ -60,39 +18,29 @@ export function HomePage({
   references,
   recentWork = false,
 }: PageData & { recentWork?: boolean }) {
-  const rest = (
-    <Sheet>
-      <ExperienceClient experiences={experiences} />
-
-      <Separator bleed />
-
-      <Sheet last>
-        <ReferencesScroll references={references} />
-      </Sheet>
-    </Sheet>
-  )
   return (
     <ProjectsWrapper>
       <div className="flex flex-col">
-        {/* Top group: hero through references. Each section is in a sheet
-            with everything after it (`Sheet`, below), for the Show more
-            wave. */}
+        {/* Top group: hero through references. Each section is a sheet of
+            its own for the Show more wave (`SHEET` in show-more.tsx). */}
         <div className="flex flex-col gap-12 pb-12">
           <HeroSection />
 
           <Separator bleed />
 
-          {recentWork ? (
-            <Sheet>
+          {recentWork && (
+            <>
               <RecentWorkSection />
 
               <Separator bleed />
-
-              {rest}
-            </Sheet>
-          ) : (
-            rest
+            </>
           )}
+
+          <ExperienceClient experiences={experiences} />
+
+          <Separator bleed />
+
+          <ReferencesScroll references={references} />
         </div>
 
         {/* Book Shelf section hidden for now

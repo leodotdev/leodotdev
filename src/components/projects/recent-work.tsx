@@ -1,7 +1,11 @@
 import { Link } from "@tanstack/react-router"
 import { ROW, ROW_LINK, RowContent } from "@/components/projects/list-row"
 import { useOpenWork } from "@/components/projects/open-work"
-import { ShowMoreButton, useShowMore } from "@/components/projects/show-more"
+import {
+  SHEET,
+  ShowMoreButton,
+  useShowMore,
+} from "@/components/projects/show-more"
 import { recentWork } from "@/lib/recent-work"
 
 /**
@@ -18,7 +22,7 @@ export function RecentWorkSection() {
   const { sectionRef, visible, toggle } = useShowMore(recentWork)
 
   return (
-    <div id="recent-work" ref={sectionRef}>
+    <div id="recent-work" ref={sectionRef} className={SHEET}>
       <div className="px-6 pb-6 md:px-12">
         <div className="font-semibold">Recent work</div>
       </div>

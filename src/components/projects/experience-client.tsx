@@ -1,7 +1,11 @@
 import React from "react"
 import { Button } from "@/components/ui/button"
 import { ROW, ROW_LINK, RowContent } from "@/components/projects/list-row"
-import { ShowMoreButton, useShowMore } from "@/components/projects/show-more"
+import {
+  SHEET,
+  ShowMoreButton,
+  useShowMore,
+} from "@/components/projects/show-more"
 import { cn } from "@/lib/utils"
 import { TbArrowUpRight, TbDownload } from "react-icons/tb"
 import type { Experience } from "@/server/db/schema"
@@ -117,7 +121,7 @@ export function ExperienceClient({ experiences }: ExperienceClientProps) {
   const { sectionRef, visible, toggle } = useShowMore(experiences)
 
   return (
-    <div id="experience" ref={sectionRef}>
+    <div id="experience" ref={sectionRef} className={SHEET}>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pb-6 md:px-12">
         <div className="font-semibold">Experience</div>
         <ResumeButtons />
