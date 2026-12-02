@@ -1293,7 +1293,7 @@ img.stk-person {
   flex: none;
   flex-direction: column;
   gap: 8px;
-  /* As wide as its slide, so its name wraps under it. */
+  /* As wide as its slide, so its name wraps over it. */
   width: min-content;
 }
 .amor-tile.stka-slide {
@@ -1303,7 +1303,7 @@ img.stk-person {
   overflow: hidden;
   padding: 0;
 }
-/* A slide's number and name, under it. */
+/* A slide's number and name, over it. */
 .stka-name {
   padding: 0 4px;
   color: var(--color-muted-foreground);

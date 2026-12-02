@@ -149,6 +149,13 @@ function Slide({ n, name, alt, onOpen }: Slide & { onOpen: () => void }) {
   const file = `/work/stickers/deck/slide-${two(n)}`
   return (
     <li className="stka-item" aria-label={name}>
+      {/* A slide is small, so its number and name go over it, on a line
+          of their own (Leo, 2026-12-02: "overview slide captions should be
+          on top"; they were under it for a few hours), not over its corner
+          as on /work/amo's board. */}
+      <span aria-hidden className="stka-name">
+        {two(n)} / {two(SLIDES.length)}&ensp;{name}
+      </span>
       {/* A press opens the slide large (`Lightbox`). Not a `<button>`: the
           row is grabbed and thrown by its slides, and it leaves a press
           on a button alone; a click that ends a drag never gets here. */}
@@ -176,11 +183,6 @@ function Slide({ n, name, alt, onOpen }: Slide & { onOpen: () => void }) {
           draggable={false}
         />
       </div>
-      {/* A slide is small, so its number and name go under it, not over
-          its corner as on /work/amo's board. */}
-      <span aria-hidden className="stka-name">
-        {two(n)} / {two(SLIDES.length)}&ensp;{name}
-      </span>
     </li>
   )
 }
