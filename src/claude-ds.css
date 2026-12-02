@@ -3678,6 +3678,18 @@
   max-width: 100%;
   margin-inline: auto;
 }
+/* The grips' layer: over the box, the frame's size, in the figure's own
+   theme (it carries the system's class and the figure's `data-theme`), so
+   a grip's colors are its figure's and not the page's. It takes no clicks
+   itself; its grips do. */
+.cds-frame-chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cds-frame-chrome > * {
+  pointer-events: auto;
+}
 /* A figure's edge: a ring just inside its box, on a layer over what is in
    the box, so a figure whose contents fill it (a template's page) keeps its
    edge. It is inside, not a shadow outside, because the distortion wave
@@ -3752,7 +3764,11 @@
   width: calc(5 * var(--hair));
   height: calc(48 * var(--hair));
   border-radius: 999px;
-  background: var(--cds-border);
+  /* A tone between the figure's ground and its text, the same step on
+     every theme of either system (a theme's own border color was too pale
+     on some: Anthropic's White). Under the pointer it is the text color.
+     Both are the figure's, by the layer the grips are in. */
+  background: color-mix(in srgb, var(--cds-fg) 28%, var(--cds-bg));
   content: "";
   transition:
     background-color 0.15s ease,

@@ -353,7 +353,11 @@ export function Specimen({
   // A width of its own, when a `Resizable` inside has narrowed the figure.
   const [width, setWidth] = useState<number | null>(null)
   const [note, setNote] = useState<HTMLDivElement | null>(null)
-  const frame = useMemo(() => ({ el, setWidth, note }), [el, note])
+  const [chrome, setChrome] = useState<HTMLDivElement | null>(null)
+  const frame = useMemo(
+    () => ({ el, setWidth, note, chrome }),
+    [el, note, chrome]
+  )
   const box = (
     <div
       // "themed" figures take the picked theme; the wave looks for them.
@@ -390,6 +394,14 @@ export function Specimen({
         }
       >
         <FrameContext value={frame}>{box}</FrameContext>
+        {/* The grips' layer: in the frame, so they are not clipped, and in
+            the figure's own theme, so they wear its colors (`chrome` in
+            frame.ts). */}
+        <div
+          ref={setChrome}
+          data-theme={theme ?? current}
+          className={cn(scope, "cds-frame-chrome")}
+        />
       </div>
     </Figure>
   ) : (

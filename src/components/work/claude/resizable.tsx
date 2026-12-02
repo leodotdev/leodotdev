@@ -97,7 +97,12 @@ export function Resizable({
   const { chrome } = useFigurePrefs()
   const { scope } = usePreviewTheme()
 
-  const { el: frame, setWidth: setFigureWidth, note } = useFrame()
+  const {
+    el: frame,
+    setWidth: setFigureWidth,
+    note,
+    chrome: layer,
+  } = useFrame()
   const box = useRef<HTMLDivElement>(null)
   // The width asked for; null is "all the room there is".
   const [width, setWidth] = useState<number | null>(null)
@@ -303,7 +308,8 @@ export function Resizable({
             {grip("left")}
             {grip("right")}
           </>,
-          frame
+          // (In the layer that wears the figure's theme, once it is there.)
+          layer ?? frame
         )}
     </div>
   )

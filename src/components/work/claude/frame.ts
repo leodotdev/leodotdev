@@ -17,12 +17,22 @@ export type Frame = {
    * line about it: the name of the layout a `Resizable` is showing.
    */
   note: HTMLDivElement | null
+  /**
+   * A layer in the frame that wears the figure's own theme, for what sits
+   * on the figure's border and takes its colors from the theme: the grips.
+   * The frame itself is outside the themed box, so what is drawn straight
+   * in it wears the page's theme instead (Leo, 2026-12-02: the grips were
+   * "sometimes the wrong color and or hover color across subthemes", a
+   * dark page's grip on a light figure, and the other way round).
+   */
+  chrome: HTMLDivElement | null
 }
 
 export const FrameContext = createContext<Frame>({
   el: null,
   setWidth: () => {},
   note: null,
+  chrome: null,
 })
 
 export const useFrame = () => useContext(FrameContext)
