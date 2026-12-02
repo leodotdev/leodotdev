@@ -3682,10 +3682,16 @@
    theme (it carries the system's class and the figure's `data-theme`), so
    a grip's colors are its figure's and not the page's. It takes no clicks
    itself; its grips do. */
-.cds-frame-chrome {
+/* The layer carries a system's class for its theme's tokens, and that class
+   paints its box in the theme's ground: the layer must not, or it lies over
+   the whole figure as a flat, square sheet (every figure was blank under it
+   for a day, 2026-12-02). */
+.cds-frame > .cds-frame-chrome {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  background: none;
+  color: inherit;
 }
 .cds-frame-chrome > * {
   pointer-events: auto;
