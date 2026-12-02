@@ -20,7 +20,7 @@ import {
 import { YEARS, findYear } from "@/components/work/plasmic/years"
 import { PK_THEMES, PkThemeContext } from "@/components/work/plasmic/theme"
 import type { PkTheme } from "@/components/work/plasmic/theme"
-import { notify } from "@/components/ui/toast"
+import { StandingNote, notify } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import { wave } from "@/lib/wave"
 
@@ -268,6 +268,9 @@ function PlasmicWork() {
 
   return (
     <PkThemeContext.Provider value={{ theme, setTheme, full, setFull }}>
+      {/* For now (Leo, 2026-12-02): the projects say they are unfinished.
+          (Not over the stage at its full size, whose own pill is there.) */}
+      {!full && <StandingNote title="Work in progress" />}
       <Navigation className="rule-b pb-12">
         <BackButton to="/work" label="Back to work" />
       </Navigation>

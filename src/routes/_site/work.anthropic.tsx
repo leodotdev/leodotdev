@@ -19,7 +19,7 @@ import {
 import { FigureSettings } from "@/components/work/claude/figure-settings"
 import { SpacingOverlay } from "@/components/work/claude/spacing"
 import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
-import { notify } from "@/components/ui/toast"
+import { StandingNote, notify } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import { wave } from "@/lib/wave"
 
@@ -228,6 +228,8 @@ function AnthropicDocs() {
 
   return (
     <ThemeProvider scope="ads" themes={THEMES} accent="anthropic">
+      {/* For now (Leo, 2026-12-02): the projects say they are unfinished. */}
+      <StandingNote title="Work in progress" />
       <Navigation className="rule-b pb-12">
         <BackButton to="/work" label="Back to work" />
       </Navigation>

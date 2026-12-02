@@ -1,4 +1,5 @@
 import { Toast } from "@base-ui/react/toast"
+import { useEffect, useSyncExternalStore } from "react"
 import { POP_PILL, POP_PLACE } from "@/components/ui/pop"
 import { cn } from "@/lib/utils"
 
@@ -38,6 +39,7 @@ export function Toaster({ children }: { children?: React.ReactNode }) {
           className={cn(POP_PLACE, "z-[2147483002]")}
         >
           <Notes />
+          <Standing />
         </Toast.Viewport>
       </Toast.Portal>
     </Toast.Provider>
@@ -61,8 +63,70 @@ function Notes() {
   ))
 }
 
-/** Whether a note is showing (and not on its way out). */
+/*
+ * A standing note: the same pill, there for as long as a page asks for it
+ * (Leo, 2026-12-02: "a permanent Work in progress toast on the projects
+ * for now"). A page shows one by rendering `<StandingNote>`. It steps out
+ * of a passing note's way, since one pill shows at a time, and comes back
+ * when the note has gone. It takes no clicks: it rests over whatever the
+ * page has at the bottom of the window.
+ */
+let standing: string | null = null
+const watchers = new Set<() => void>()
+const watch = (watcher: () => void) => {
+  watchers.add(watcher)
+  return () => void watchers.delete(watcher)
+}
+const stand = (title: string | null) => {
+  standing = title
+  watchers.forEach((watcher) => watcher())
+}
+const useStanding = () =>
+  useSyncExternalStore(
+    watch,
+    () => standing,
+    () => null
+  )
+
+/** Shows `title` as a standing note while this is on the page. */
+export function StandingNote({ title }: { title: string }) {
+  useEffect(() => {
+    stand(title)
+    return () => {
+      if (standing === title) stand(null)
+    }
+  }, [title])
+  return null
+}
+
+function Standing() {
+  const title = useStanding()
+  const { toasts: list } = Toast.useToastManager()
+  if (!title) return null
+  const away = list.length > 0
+  return (
+    <div
+      role="status"
+      data-away={away ? "" : undefined}
+      className={cn(
+        POP_PILL,
+        "pop-standing pointer-events-none absolute bottom-0 bg-foreground text-background"
+      )}
+    >
+      {title}
+    </div>
+  )
+}
+
+/**
+ * Whether a note is showing (and not on its way out), a standing one
+ * included: the back-to-top button rises above either.
+ */
 export function useToastShowing() {
   const { toasts: list } = Toast.useToastManager()
-  return list.some((toast) => toast.transitionStatus !== "ending")
+  const title = useStanding()
+  return (
+    Boolean(title) ||
+    list.some((toast) => toast.transitionStatus !== "ending")
+  )
 }
