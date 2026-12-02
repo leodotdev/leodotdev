@@ -91,8 +91,8 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
     title: "Upload",
     text: "Uploading was one sticker, then a refresh, then a search for it. I designed a dialog that takes several stickers at once, each named, labelled, grouped, and put in order before any is added.",
   },
-  "stickers/rounds": {
-    title: "Earlier Rounds",
+  "stickers/explorations": {
+    title: "Explorations",
     text: "The two rounds before the last, as frames from my design file. It was a rapid sprint: three rounds in all.",
   },
   "plasmic/overview": {

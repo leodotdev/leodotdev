@@ -23,7 +23,7 @@ const LIVE: Record<string, () => React.ReactNode> = {
   details: DetailsDoc,
   bulk: BulkDoc,
   upload: UploadDoc,
-  rounds: RoundsDoc,
+  explorations: RoundsDoc,
 }
 
 /**
@@ -97,7 +97,7 @@ const CHAPTER =
 /**
  * A tab: one part of the tool. Its headline and paragraph, then two
  * chapters, Before (the old tool's screens and the team's findings) and
- * After (the working tool), which the bar marks and goes to; the rounds'
+ * After (the working tool), which the bar marks and goes to; the explorations'
  * tab has only its frames. Each tab ends by leading to the next, and the
  * last to the other projects.
  */

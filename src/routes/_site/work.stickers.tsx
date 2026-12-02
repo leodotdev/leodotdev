@@ -59,7 +59,7 @@ function StickersWork() {
   const tab = pathname.replace(/\/$/, "").split("/")[3] as string | undefined
   const design = Boolean(tab)
   const doc = DESIGN.find((d) => d.slug === tab)
-  const parts = doc && tab !== "rounds"
+  const parts = doc && tab !== "explorations"
 
   // The bar's place and height, as on the docs: held at the top of the
   // window it draws a line under itself, and its height is handed down as
@@ -188,7 +188,7 @@ function StickersWork() {
               </Link>
               {/* The tool's parts, a tab each (Leo, 2026-12-02: "instead
                   of design as the 2nd tab… it should be the sections"),
-                  then the rounds before the last. */}
+                  after the rounds before the last, Explorations. */}
               {DESIGN.map((d) => (
                 <Link
                   key={d.slug}

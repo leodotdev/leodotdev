@@ -505,7 +505,7 @@ export function RoundsDoc() {
     <div>
       <ul
         tabIndex={0}
-        aria-label="Earlier rounds"
+        aria-label="Explorations"
         className="stkr bleed scrollbar-hide"
       >
         {ROUNDS.map((round) => (

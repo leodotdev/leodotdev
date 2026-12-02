@@ -2,13 +2,20 @@
 // (Sticker Tool, "sticker-tool--rd-3"), a tab to each group of its frames
 // (they were the chapters of one Design tab until 2026-12-02), named
 // as its frames' headings name them ("Preview Open", "Details Open", "Bulk
-// Edit", "Upload"), then the two rounds before it as frames exported from
+// Edit", "Upload"), after the two rounds before it as frames exported from
 // the file. The overview lists them under the audit's strip (audit.tsx); a
 // chapter's figure is in figures.tsx.
 
 export type StickerDoc = { slug: string; title: string; summary: string }
 
 export const DESIGN: Array<StickerDoc> = [
+  // First after the overview (Leo, 2026-12-02: "earlier rounds should be
+  // after overview tab and renamed explorations"; it was the last tab).
+  {
+    slug: "explorations",
+    title: "Explorations",
+    summary: "The two rounds of exploration before the last.",
+  },
   {
     slug: "catalog",
     title: "Catalog",
@@ -38,11 +45,6 @@ export const DESIGN: Array<StickerDoc> = [
     title: "Upload",
     summary:
       "From one sticker and a refresh, to several at once, named and grouped.",
-  },
-  {
-    slug: "rounds",
-    title: "Earlier Rounds",
-    summary: "The two rounds of exploration before the last.",
   },
 ]
 
