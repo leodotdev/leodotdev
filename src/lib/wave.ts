@@ -339,6 +339,17 @@ export const endWave = (el: Element) => active.get(el)?.skip()
 export const isWaving = (el: Element) => active.has(el)
 
 /**
+ * `wave`'s options: the library's, and `canvas`, which is handed the canvas
+ * the wave is drawn on as soon as it is on the page, for a caller that
+ * shows only part of it (Show more clips it to what the sections gliding
+ * out of its way have uncovered). The canvases are reused, so whatever a
+ * caller sets on one it takes off again when its wave is over.
+ */
+export type WaveOptions = DistortionWaveOptions & {
+  canvas?: (canvas: HTMLCanvasElement) => void
+}
+
+/**
  * Plays the distortion wave over `target` while `update` changes the DOM (wrap
  * React state changes in `flushSync`; an update that returns a promise is
  * waited for). `update` always runs, wave or not.
@@ -360,7 +371,7 @@ export const isWaving = (el: Element) => active.has(el)
 export function wave(
   target: Element | null,
   update?: () => void | Promise<void>,
-  options?: DistortionWaveOptions
+  options?: WaveOptions
 ): Promise<void> {
   if (!wavesOn()) {
     void update?.()
@@ -384,6 +395,7 @@ export function wave(
     // easing toward its new color would be captured half-way, then snap.
     target.setAttribute("data-waving", "")
     const colors = sitePalette()
+    const { canvas: onCanvas, ...rest } = options ?? {}
     const t = w.distortionWave(target, update, {
       ...DEFAULTS,
       // Waves are on, so the visitor wants them, whatever the system says
@@ -391,8 +403,15 @@ export function wave(
       // would otherwise play a quieter version for reduced motion.
       reducedMotion: false,
       ...(colors && { palette: colors }),
-      ...options,
+      ...rest,
     })
+    // `ready` settles the moment the canvas is on the page, before that
+    // frame is painted.
+    if (onCanvas)
+      void t.ready.then(() => {
+        const made = (t as { r?: { canvas?: HTMLCanvasElement } }).r?.canvas
+        if (made?.isConnected) onCanvas(made)
+      })
     active.set(target, t)
     if (update) changing.add(target)
     return t.finished.finally(() => {

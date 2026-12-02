@@ -1,7 +1,7 @@
 import { useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { Button } from "@/components/ui/button"
-import { stopWaves, wave } from "@/lib/wave"
+import { stopWaves, wave, wavesOn } from "@/lib/wave"
 
 type Toggle = {
   label: string
@@ -14,14 +14,14 @@ type Toggle = {
  */
 export const PAGE_SIZE = 3
 
-/** The styles `resize` holds a section with until its wave swaps the list. */
-const HELD = [
-  "height",
-  "display",
-  "flex-direction",
-  "justify-content",
-  "overflow",
-]
+/** How long the sections round a list take to make room or close up, in milliseconds. */
+const GLIDE = 520
+/** Quick away, long to settle: near `cubic-bezier(0.23, 1, 0.32, 1)`. */
+const ease = (t: number) => 1 - Math.pow(1 - t, 5)
+
+const put = (els: Array<HTMLElement>, y: number) => {
+  for (const el of els) el.style.translate = y ? `0 ${y}px` : ""
+}
 
 /**
  * A home section as one sheet for the Show more wave: the page's
@@ -39,83 +39,189 @@ export const SHEET = "bleed -my-12 bg-background py-12"
  * section the list sits in and render `<ShowMoreButton toggle={toggle} />`
  * under the list.
  *
- * The change is carried by the site's wave over that section and nothing
- * else, from the button, with the list at its new length on the wave's
- * other side (Leo, 2026-12-01: "maybe just our effect on that section, the
- * other side having the whole list"; 2026-12-02: "should only be in that
- * section, like tabs wave effect").
+ * The list is swapped by the site's wave, in that section and nothing else,
+ * from the button (Leo, 2026-12-01: "maybe just our effect on that section,
+ * the other side having the whole list"; 2026-12-02: "should only be in
+ * that section, like tabs wave effect"), while the sections round it glide
+ * out of its way or back.
  *
- * The section is resized first, and the wave then plays in a box that is
- * the same size before and after (Leo, 2026-12-02: "resize the section,
- * _then_ do wave effect"). A wave on a box that changes its size as the
- * wave's own change was cut off at the size the box had ("almost there,
- * the effect gets clipped"), and for a day the wave took in more to get
- * round that: the section with everything after it for Show more, and the
- * whole page for Show less. So at the press the section takes its new
- * height with the old list still in it (`resize`), the sections after it
- * moving at once with no wave of their own, and the wave swaps the list.
+ * The wave swaps two pictures of one box, so it cannot carry a change of
+ * the box's size: a wave whose own change resized its box was cut off at
+ * the size the box had ("almost there, the effect gets clipped"). Two ways
+ * round that were tried and dropped. The wave took in everything that
+ * moved (the section with all after it for Show more, the whole page for
+ * Show less), which was more than the section. Then the section was
+ * resized at the press and the wave played after (his idea, 2026-12-02),
+ * which made the resize a hard cut before the wave: "it works a little on
+ * expand, but not at all the other way, either way, it's janky".
  *
- * With a mouse the rows used to come and go themselves, first springing
- * down one by one (2026-11-23), then coming into focus as the list's edge
- * passed them (an hour on 2026-12-01; he did not like the fade and blur).
- * With waves off, the list simply changes.
+ * So the box the wave plays in is the section at its taller height, both
+ * ways, and what the neighbors do is a glide:
+ *
+ * - Show more. At the press the section takes its taller height with the
+ *   old list in it, and the sections after it are held where they were (a
+ *   `translate`), over the room that has opened. They glide down to their
+ *   new place as the wave, under them, swaps the list.
+ * - Show less. Nothing moves at the press. The wave swaps the long list for
+ *   the short one, set at the foot of the box so the button stays where it
+ *   was pressed, and the sections before it glide down over the room the
+ *   rows leave. When the wave is over, the section takes its short height
+ *   and the page is scrolled back by as much, at once, which shows nothing:
+ *   everything is already where that puts it. (Near the top of the page,
+ *   where the window cannot be scrolled back that far, the sections after
+ *   glide up by the rest.)
+ *
+ * The wave's canvas lies over the whole box and over everything else on
+ * the page, so it is clipped, frame by frame, to what the gliding sections
+ * have left uncovered (`canvas` in `wave`'s options).
+ *
+ * A press while all this is under way finishes it at once. With waves off
+ * the list simply changes. With a mouse the rows used to come and go
+ * themselves, first springing down one by one (2026-11-23), then coming
+ * into focus as the list's edge passed them (an hour on 2026-12-01; he did
+ * not like the fade and blur).
  */
 export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
   const [count, setCount] = useState(pageSize)
   const sectionRef = useRef<HTMLDivElement>(null)
+  /** Finishes the change under way, if there is one (see `end`). */
+  const flight = useRef<(() => boolean) | null>(null)
+
+  /** The change with no wave: Show less keeps the button where it was pressed. */
+  const plain = (next: number, button: HTMLElement) => {
+    // Read before anything changes: WebKit pulls the window back the
+    // moment a page loses height under it.
+    const top = button.getBoundingClientRect().top
+    flushSync(() => setCount(next))
+    const at = button.getBoundingClientRect().top + window.scrollY
+    if (next < count && Math.abs(at - top - window.scrollY) >= 1)
+      window.scrollTo({ top: at - top, behavior: "instant" })
+  }
 
   const show = (next: number, e: React.MouseEvent<HTMLElement>) => {
     const button = e.currentTarget
     const section = sectionRef.current
+    // A press while a change is under way finishes it, and its wave. If
+    // that change had not yet swapped the list, the button still read as
+    // it did, and this press asks for the same thing: nothing more to do.
+    if (flight.current && !flight.current()) return stopWaves(button)
     // The button's own hover wave is ended first: its picture would
     // otherwise sit where the button used to be.
     stopWaves(button)
-    if (section) resize(section, button, next)
-    void wave(
-      section,
-      () => {
+    const all = section?.parentElement
+      ? ([...section.parentElement.children] as Array<HTMLElement>)
+      : []
+    const i = section ? all.indexOf(section) : -1
+    if (!section || i < 0 || !wavesOn()) return plain(next, button)
+    const before = all.slice(0, i)
+    const after = all.slice(i + 1)
+    const more = next > count
+    const style = section.style
+
+    // The glides: each set of sections from one offset to another.
+    let glides: Array<{ els: Array<HTMLElement>; from: number; to: number }> =
+      []
+    let started = 0
+    let frame = 0
+    let canvas: HTMLCanvasElement | null = null
+    // Shows the wave's canvas only between the sections above and below,
+    // wherever their glide has them.
+    const clip = () => {
+      if (!canvas?.isConnected) return
+      const box = canvas.getBoundingClientRect()
+      const above = before.at(-1)?.getBoundingClientRect().bottom ?? box.top
+      const below = after.at(0)?.getBoundingClientRect().top ?? box.bottom
+      const top = Math.max(0, Math.ceil(above - box.top))
+      const bottom = Math.max(0, Math.ceil(box.bottom - below))
+      canvas.style.clipPath =
+        top || bottom ? `inset(${top}px 0 ${bottom}px 0)` : ""
+    }
+    const tick = (now: number) => {
+      const p = ease(Math.min(1, (now - started) / GLIDE))
+      for (const g of glides) put(g.els, g.from + (g.to - g.from) * p)
+      clip()
+      frame = requestAnimationFrame(tick)
+    }
+    const glide = (set: typeof glides) => {
+      glides = set
+      started = performance.now()
+      for (const g of glides) put(g.els, g.from)
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(tick)
+    }
+
+    let swapped = false
+    // Show less: how far the page is scrolled back once the wave is over.
+    let back = 0
+    const swap = () => {
+      // (Already done, by a press that finished the change early.)
+      if (swapped) return
+      swapped = true
+      if (more) {
         flushSync(() => setCount(next))
-        for (const k of HELD) section?.style.removeProperty(k)
-      },
+        style.removeProperty("min-height")
+        return
+      }
+      // The box keeps its height through the swap: a page that is
+      // shorter even for a moment has its window pulled back by the
+      // browser. What the list lost is read off the button, which rises
+      // by as much inside the held box.
+      const tall = section.offsetHeight
+      const pad = parseFloat(getComputedStyle(section).paddingTop) || 0
+      const top = button.getBoundingClientRect().top
+      style.setProperty("min-height", `${tall}px`)
+      flushSync(() => setCount(next))
+      const lost = Math.round(top - button.getBoundingClientRect().top)
+      if (lost <= 0) return
+      back = Math.max(0, Math.min(lost, window.scrollY))
+      style.setProperty("padding-top", `${pad + back}px`)
+      glide([
+        { els: before, from: 0, to: back },
+        { els: after, from: 0, to: back - lost },
+      ])
+    }
+    /** Finishes the change at once; says whether the list had been swapped. */
+    const end = () => {
+      if (flight.current !== end) return true
+      flight.current = null
+      cancelAnimationFrame(frame)
+      const had = swapped
+      if (!swapped) plain(next, button)
+      swapped = true
+      const y = window.scrollY - back
+      put(before, 0)
+      put(after, 0)
+      style.removeProperty("min-height")
+      style.removeProperty("padding-top")
+      if (back) window.scrollTo({ top: y, behavior: "instant" })
+      // The canvases are reused: the next wave on this one starts unclipped.
+      canvas?.style.removeProperty("clip-path")
+      return had
+    }
+    flight.current = end
+
+    if (more) {
+      // The taller height is read off the list drawn at its new length and
+      // put straight back, all before the browser paints.
+      flushSync(() => setCount(next))
+      const tall = section.offsetHeight
+      flushSync(() => setCount(count))
+      const room = tall - section.offsetHeight
+      if (room > 0) {
+        style.setProperty("min-height", `${tall}px`)
+        glide([{ els: after, from: -room, to: 0 }])
+      }
+    }
+    void wave(section, swap, {
       // From where the button was pressed: growing, the button itself has
       // gone to the foot of the longer list by the time the wave starts.
-      { source: button, focus: e.nativeEvent }
-    )
-  }
-
-  /**
-   * Gives the section the height it will have with `next` rows while it
-   * still shows the rows it has. Growing, the old list keeps its place and
-   * the room for the new rows opens under it. Shrinking, the box closes on
-   * the foot of the old list (its last rows and the button), and the page
-   * is scrolled back by what it lost, so the button stays where it was
-   * pressed, with everything under it: left alone, the window was past the
-   * end of a page that had lost that much (Leo, 2026-12-01: "clipping on
-   * the way up too").
-   */
-  const resize = (section: HTMLElement, button: HTMLElement, next: number) => {
-    // Where the button is, read before anything changes: WebKit pulls the
-    // window back the moment a page loses height under it, even for the
-    // trial below.
-    const top = button.getBoundingClientRect().top
-    // The new height is read off the list drawn at its new length and put
-    // straight back, all before the browser paints.
-    flushSync(() => setCount(next))
-    const height = section.offsetHeight
-    flushSync(() => setCount(count))
-    const s = section.style
-    s.setProperty("height", `${height}px`)
-    if (next < count) {
-      s.setProperty("display", "flex")
-      s.setProperty("flex-direction", "column")
-      s.setProperty("justify-content", "flex-end")
-      s.setProperty("overflow", "clip")
-    }
-    // Where to scroll to, not how far, so a window the browser has
-    // already pulled back is not moved twice.
-    const at = button.getBoundingClientRect().top + window.scrollY
-    if (Math.abs(at - top - window.scrollY) >= 1)
-      window.scrollTo({ top: at - top, behavior: "instant" })
+      source: button,
+      focus: e.nativeEvent,
+      canvas: (made) => {
+        canvas = made
+        clip()
+      },
+    }).then(end, end)
   }
 
   const hasMore = count < items.length
