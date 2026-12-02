@@ -626,8 +626,8 @@ html:has([data-claude-page]) {
  * fade is over in a tenth of a second, so it reads as arriving, not as
  * fading in (he found the first version less springy than the toasts:
  * "back button fades, toasts dont, maybe a touch of scaling in too").
- * Nothing is clipped. Leaving, it fades
- * and the box closes the quick way, with no bounce. Closed, the box has no
+ * Nothing is clipped. Leaving, it fades the quick way, with no bounce, and
+ * the name springs back (the rules for `data-exit`, below). Closed, the box has no
  * width or side padding, and gives back the gap that follows it (16px, 8px
  * on a phone, where the header's gaps are tighter beside a Back button),
  * so the name starts on the page's left edge.
@@ -682,22 +682,88 @@ html:has([data-claude-page]) {
     transition: opacity 0.2s ease-out;
   }
 }
-/* The pill of the page just left (`BackButtonExit`) is on a page whose
-   header has no Back button, so on a phone the gap after it is the full
-   16px: it starts 8px tighter, where the name stood on the page before,
-   and gives back all 16px as it closes. */
+/*
+ * The pill of the page just left (`BackButtonExit`), on a page whose header
+ * has no Back button. The name and title spring back to the page's left
+ * edge (Leo, 2026-12-01: "maybe its my name and title that needs the spring…
+ * when returning"; until then the box closed in a quarter of a second with
+ * no bounce): they run a fifth of the way past the edge and settle, as they
+ * ran past and back on the way in. The pill rides off with them and is gone
+ * in the first tenth of a second, the quick way, as a toast leaves.
+ *
+ * Nothing is laid out twice for it. The box takes no room from the first
+ * frame (its right margin pulls the name back over its whole width and the
+ * gap after it), so the header is the new page's at once, and the name and
+ * title, which follow the box, are only drawn where they stood before and
+ * sprung home (`translate`). When the box itself closed, the name was laid
+ * out beside it in the new header, which on a phone has wider gaps and so
+ * less room: for a few frames it wrapped onto more lines and pushed the
+ * whole page down.
+ *
+ * These are animations, not transitions, so the return can be picked up
+ * part way through (`--back-at`, a negative delay): a page that shows its
+ * loading skeleton first draws its header twice, and the second must carry
+ * on from where the first had got to. The component sets `--back-w` (the
+ * pill's width and the box's padding) and `--back-at` on the row the two
+ * share. The distance is that width and the gap after it: 16px, or 8px on a
+ * phone, where the header's gaps were tighter beside the Back button.
+ */
+.back-box[data-exit],
+.back-box[data-exit] + * {
+  --back-far: calc(var(--back-w, 0px) + 8px);
+}
 @media (max-width: 767.98px) {
-  .back-box[data-exit] {
-    margin-right: -12px;
+  .back-box[data-exit],
+  .back-box[data-exit] + * {
+    --back-far: var(--back-w, 0px);
   }
-  .back-box[data-exit][data-closed] {
-    margin-inline: 0 -16px;
+}
+.back-box[data-exit] {
+  width: var(--back-w, auto);
+  margin-right: calc(-1 * var(--back-w, 0px) - 12px);
+  transition: none;
+}
+.back-box[data-exit] + * {
+  animation: back-return var(--spring-time) var(--ease-spring)
+    var(--back-at, 0s) both;
+}
+.back-box[data-exit] > * {
+  opacity: 0;
+  scale: 0.7;
+  translate: calc(-1 * var(--back-far)) 0;
+  transition: none;
+  animation:
+    back-ride var(--spring-time) var(--ease-spring) var(--back-at, 0s) both,
+    back-fade 0.15s ease-out var(--back-at, 0s) both,
+    back-shrink 0.25s cubic-bezier(0.23, 1, 0.32, 1) var(--back-at, 0s) both;
+}
+@keyframes back-return {
+  from {
+    translate: var(--back-far) 0;
+  }
+}
+@keyframes back-ride {
+  from {
+    translate: none;
+  }
+}
+@keyframes back-fade {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes back-shrink {
+  from {
+    scale: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .back-box,
-  .back-box[data-closed] {
-    transition: none;
+  .back-box[data-exit] + * {
+    animation: none;
+  }
+  .back-box[data-exit] > * {
+    scale: none;
+    animation: back-fade 0.2s ease-out var(--back-at, 0s) both;
   }
 }
 

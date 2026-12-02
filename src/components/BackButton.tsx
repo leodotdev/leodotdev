@@ -1,6 +1,6 @@
 import { TbArrowLeft } from "react-icons/tb"
 import { Link } from "@tanstack/react-router"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { useHydrating } from "@/lib/hydrating"
 import { arriving, inPageWave } from "@/lib/wave"
@@ -24,7 +24,10 @@ let shown = false
 // fading in quickly and growing from nine tenths of its size. Nothing is
 // clipped: he did not like the pill cut off at the box's edge, which an
 // hour's version without the fade had. It leaves the quick way, with no
-// bounce. The styles are `.back-box` in src/styles.css.
+// bounce, and the name and title spring back to the page's edge, a fifth
+// past it and back (Leo, later that day: "maybe its my name and title that
+// needs the spring… when returning"). The styles are `.back-box` in
+// src/styles.css.
 //
 // A width can only be sprung between two lengths, so the open box is given
 // the pill's measured width (`--back-w`) for as long as it is moving, and
@@ -122,36 +125,71 @@ export function BackButton({
   )
 }
 
+// The return under way: when it began and the pill's width. A page that
+// shows its loading skeleton first draws its header twice within the
+// spring's second (the skeleton's, then its own), and the second header
+// carries on from where the first had got to. Before this the second had
+// nothing to show, and the name stopped dead mid-spring.
+let leaving: { at: number; width: number } | null = null
+
 /**
  * On a page without the Back button, the pill of the page just left: it
- * starts where that one stood and closes, so the name travels back to
- * the page's left edge the way it was moved over on the way in. It is only
+ * starts where that one stood and closes, so the name springs back to
+ * the page's left edge the way it was sprung over on the way in. It is only
  * a picture of the button (hidden from assistive technology, not focusable),
- * and is gone once it has closed. On a first visit there is nothing to show.
+ * and is gone once the name has settled. On a first visit there is nothing
+ * to show.
  */
 export function BackButtonExit() {
-  const [stage, setStage] = useState<"open" | "closing" | "gone">(() =>
-    shown ? "open" : "gone"
-  )
+  // How far into the return this header starts: none of it for the first
+  // header of the page, or as far as the last one had got.
+  const [start] = useState<number | null>(() => {
+    if (shown) return 0
+    if (!leaving) return null
+    const since = performance.now() - leaving.at
+    return since < SETTLE ? since : null
+  })
+  const [gone, setGone] = useState(false)
   const box = useRef<HTMLDivElement>(null)
+
+  // Before the first paint, so the name starts where it stood. The width
+  // and how far in to start go on the row the box and the name share: the
+  // name, which follows the box, is what springs (src/styles.css).
+  useLayoutEffect(() => {
+    if (start === null) return
+    const row = box.current?.parentElement
+    const pill = box.current?.firstElementChild
+    if (shown && pill instanceof HTMLElement) {
+      leaving = { at: performance.now(), width: pill.offsetWidth + 8 }
+    }
+    shown = false
+    if (!leaving || !row) return
+    row.style.setProperty("--back-w", `${leaving.width}px`)
+    row.style.setProperty("--back-at", `${-Math.round(start)}ms`)
+    // It stays, out of sight, until the name has settled: taken away
+    // sooner, the name would stop mid-spring.
+    const clear = () => {
+      row.style.removeProperty("--back-w")
+      row.style.removeProperty("--back-at")
+    }
+    const end = window.setTimeout(
+      () => {
+        setGone(true)
+        clear()
+      },
+      Math.max(0, SETTLE - (performance.now() - leaving.at))
+    )
+    return () => {
+      window.clearTimeout(end)
+      clear()
+    }
+  }, [start])
 
   useEffect(() => {
     shown = false
-    if (stage !== "open") return
-    // The width it closes from, then a moment open, so the closing has
-    // something to move from.
-    hold(box.current)
-    const start = window.setTimeout(() => setStage("closing"), 30)
-    const end = window.setTimeout(() => setStage("gone"), 330)
-    return () => {
-      window.clearTimeout(start)
-      window.clearTimeout(end)
-    }
-    // Runs once, for the page it mounted on.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  if (stage === "gone") return null
+  if (start === null || gone) return null
   return (
     <div
       ref={box}
@@ -159,7 +197,6 @@ export function BackButtonExit() {
       inert
       className="back-box pointer-events-none"
       data-exit
-      data-closed={stage !== "open" || undefined}
     >
       <Button
         variant="pill"
