@@ -6,13 +6,16 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { Start } from "@/components/work/stickers/tool"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 
-// /work/stickers' Design tab: the file's last round, a figure to a chapter,
-// each the same working tool started where its chapter is. A figure's demo
-// cursor tries the tool and tells its story. A note says one of three
-// things, and only what the project's own files say: a proposal from the
-// presentation (blue), a problem the presentation's audit of the old tool
-// found (green), or one of the notes written beside the frames in the
-// Figma file (red), in its own words.
+// /work/stickers' figures: the file's last round, a figure to a tab, each
+// the same working tool started where its tab is. A figure's demo cursor
+// tries the tool and tells its story. A note says only what Leo
+// contributed, in his first person (Leo, 2026-12-02: "annotation notes are
+// too repetitive of the before captions. annotations should really only
+// ever explain my contribution"): what he designed, as his design file
+// shows it, or a note he wrote beside its frames. What the team's research
+// found in the old tool is the Before figure's to say, and the notes used
+// to repeat it (a problem from the audit in green, a proposal from the
+// deck in blue); those are gone.
 
 const W = 1366
 const H = 768
@@ -100,7 +103,7 @@ const CATALOG_STEPS: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Rows",
-      text: "Click only the chevron to only expand. Clicking on the rest of the row expands and selects it.",
+      text: "I split a row’s two jobs: the chevron only opens it, and a click anywhere else opens and selects it.",
       on: row("vday19_valentine"),
     },
   },
@@ -109,9 +112,9 @@ const CATALOG_STEPS: Array<DemoStep> = [
     click: "open",
     rest: 500,
     note: {
-      kind: "concept",
-      title: "Expandable asset list",
-      text: "A minimal asset list keeps it simple, and allows for expansion into a detailed view.",
+      kind: "direction",
+      title: "Assets in Place",
+      text: "I put a sticker’s assets under its own row, so the list stays short until one is opened.",
       on: `${row("05_lovethis")} + .stk-subhead`,
     },
   },
@@ -123,7 +126,7 @@ const CATALOG_STEPS: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Header",
-      text: "Subtle scroll shadow.",
+      text: "I gave the header a subtle shadow for when the list scrolls under it.",
       on: ".stk-head",
     },
   },
@@ -135,7 +138,7 @@ const CATALOG_STEPS: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Status",
-      text: "Should this say Enabled? Or should Disabled say something else?",
+      text: "I put a switch on every row, and left its wording an open question in the file: should this say Enabled, or should Disabled say something else?",
       on: `${row("vday19_valentine")} .stk-status`,
     },
   },
@@ -145,9 +148,9 @@ const CATALOG_STEPS: Array<DemoStep> = [
     type: "love",
     rest: 700,
     note: {
-      kind: "discovery",
+      kind: "direction",
       title: "Search",
-      text: "Searching for a specific asset was incredibly difficult in the old tool, without its effect name or ID.",
+      text: "I made search take filters as tokens, like “Tag includes heart”.",
     },
   },
   { on: "[data-clear]", click: true, rest: 400 },
@@ -162,9 +165,9 @@ const PREVIEW_STEPS: Array<DemoStep> = [
     click: "open",
     rest: 500,
     note: {
-      kind: "concept",
-      title: "WYSIWYG",
-      text: "What you see is what you get. Internal users see the changes they’ve made, in real time, exactly as they would look in the tray on the front end.",
+      kind: "direction",
+      title: "The Tray",
+      text: "I drew the tray as the camera shows it, beside the list that changes it.",
       on: "[data-tray]",
     },
   },
@@ -173,19 +176,14 @@ const PREVIEW_STEPS: Array<DemoStep> = [
     on: "[data-tile='whm_heart']",
     drag: 7,
     note: {
-      kind: "concept",
-      title: "Drag + Drop",
-      text: "Drag and drop to change the order in which sticker assets are placed. It works reciprocally with the tray, the asset list, and tap state orders.",
+      kind: "direction",
+      title: "Drag & Drop",
+      text: "I made the tray’s order something you drag, with a line showing where the sticker will land.",
     },
   },
   {
     on: `${row("whm_heart")} .stk-num`,
     rest: 500,
-    note: {
-      kind: "discovery",
-      title: "Manual indexing",
-      text: "In the old tool, internal users could not simply change the order of one asset. They had to change the order of every other asset in the batch too.",
-    },
   },
   { on: "[data-tile='whm_heart']", drag: 1, rest: 300 },
   {
@@ -194,8 +192,8 @@ const PREVIEW_STEPS: Array<DemoStep> = [
     rest: 600,
     note: {
       kind: "direction",
-      title: "Tray Preview",
-      text: "Click to see details, drag and drop to reorder.",
+      title: "One Line of Help",
+      text: "I kept the panel’s instructions to one line: click to see details, drag and drop to reorder.",
       on: "[data-panel]",
     },
   },
@@ -211,9 +209,9 @@ const DETAILS_STEPS: Array<DemoStep> = [
     click: true,
     rest: 600,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Details",
-      text: "An expanded view, which includes tap states, GKs, and the last person to edit.",
+      text: "I gathered one sticker’s assets, gatekeepers, collections, and activity into one panel beside the list.",
       on: "[data-panel]",
     },
   },
@@ -223,9 +221,9 @@ const DETAILS_STEPS: Array<DemoStep> = [
     click: true,
     rest: 600,
     note: {
-      kind: "discovery",
-      title: "Collections",
-      text: "In the old tool a sticker would not show up in the tray, even activated and under the right GK and ordering index, if it did not belong to a sticker collection.",
+      kind: "direction",
+      title: "Collections & Tags",
+      text: "I put a sticker’s collections and tags on one tab, each added in place.",
       on: "[data-panel] .stk-set",
     },
   },
@@ -234,9 +232,9 @@ const DETAILS_STEPS: Array<DemoStep> = [
     click: true,
     rest: 600,
     note: {
-      kind: "concept",
+      kind: "direction",
       title: "Activity",
-      text: "The last person to edit, and when.",
+      text: "I added a log of who last edited or uploaded a sticker, and when.",
       on: "[data-panel] .stk-activity",
     },
   },
@@ -253,9 +251,9 @@ const BULK_STEPS: Array<DemoStep> = [
     click: true,
     rest: 500,
     note: {
-      kind: "discovery",
-      title: "Time-consuming UI",
-      text: "Most fields in the old tool did not allow multiple inputs at a time, and required a manual refresh to verify any changes.",
+      kind: "direction",
+      title: "Bulk Edit",
+      text: "I added Bulk Edit to the toolbar: select any number of stickers, then change them together.",
       on: ".stk-bulk",
     },
   },
@@ -265,8 +263,8 @@ const BULK_STEPS: Array<DemoStep> = [
     rest: 600,
     note: {
       kind: "direction",
-      title: "Bulk Edit",
-      text: "GKs here. The same for collections and tags.",
+      title: "One Dialog, Three Uses",
+      text: "I designed the dialog once, for gatekeepers, and noted beside it that collections and tags work the same way.",
       on: "[data-modal]",
     },
   },
@@ -285,9 +283,9 @@ const UPLOAD_STEPS: Array<DemoStep> = [
     click: true,
     rest: 600,
     note: {
-      kind: "discovery",
+      kind: "direction",
       title: "Upload",
-      text: "Deploying one sticker with the old tool took six steps, four of them ending in a manual refresh.",
+      text: "I made upload one dialog that takes several stickers at once.",
       on: "[data-modal]",
     },
   },
@@ -308,9 +306,9 @@ const UPLOAD_STEPS: Array<DemoStep> = [
     type: "2",
     rest: 500,
     note: {
-      kind: "concept",
-      title: "Filled & Grouped",
-      text: "Several stickers at once. A group order and a tap order for each, so a sticker goes in with its tap variants.",
+      kind: "direction",
+      title: "Grouped",
+      text: "I gave each sticker a group number and a tap order, so a sticker goes in together with its tap variants.",
       on: "[data-modal]",
     },
   },
