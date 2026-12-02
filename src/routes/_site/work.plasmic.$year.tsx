@@ -2,7 +2,7 @@ import { TabIntro } from "@/components/work/tab-intro"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { useEffect } from "react"
 import { NextTab } from "@/components/work/claude/next-tab"
-import { NextProject } from "@/components/work/next-project"
+import { OtherProjects } from "@/components/work/next-project"
 import { Stage } from "@/components/work/plasmic/stage"
 import { YEARS, findYear } from "@/components/work/plasmic/years"
 
@@ -37,7 +37,7 @@ function YearPage() {
           name={next.name}
         />
       ) : (
-        <NextProject after="/work/plasmic" />
+        <OtherProjects after="/work/plasmic" />
       )}
     </>
   )

@@ -12,7 +12,7 @@ import { ORGANISMS_SITE } from "@/components/work/anthropic/pages/organisms-site
 import { TEMPLATES } from "@/components/work/anthropic/pages/templates"
 import { useFadeIns } from "@/components/work/anthropic/reveal"
 import { NextTab } from "@/components/work/claude/next-tab"
-import { NextProject } from "@/components/work/next-project"
+import { OtherProjects } from "@/components/work/next-project"
 
 // One tab of the Anthropic.com design system docs: a group of topics, one
 // after another (/work/anthropic/atoms, /molecules, /organisms,
@@ -138,7 +138,7 @@ function GroupPage() {
             name={next.name}
           />
         ) : (
-          <NextProject after="/work/anthropic" />
+          <OtherProjects after="/work/anthropic" />
         )}
       </div>
     </div>

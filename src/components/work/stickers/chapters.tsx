@@ -14,7 +14,7 @@ import {
   UploadDoc,
 } from "@/components/work/stickers/figures"
 import { NextTab } from "@/components/work/claude/next-tab"
-import { NextProject } from "@/components/work/next-project"
+import { OtherProjects } from "@/components/work/next-project"
 
 const LIVE: Record<string, () => React.ReactNode> = {
   catalog: CatalogDoc,
@@ -122,7 +122,7 @@ export function Chapters() {
         )
       })}
       {/* The last tab: it ends by leading to the next project. */}
-      <NextProject after="/work/stickers" />
+      <OtherProjects after="/work/stickers" />
     </div>
   )
 }

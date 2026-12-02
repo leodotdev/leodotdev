@@ -35,7 +35,7 @@ import { MenuDoc, TooltipDoc } from "@/components/work/claude/pages/overlays"
 import { ProofDoc } from "@/components/work/claude/pages/proof"
 import { TypographyDoc } from "@/components/work/claude/pages/typography"
 import { NextTab } from "@/components/work/claude/next-tab"
-import { NextProject } from "@/components/work/next-project"
+import { OtherProjects } from "@/components/work/next-project"
 
 // One tab of the design system docs: a group of topics, one after another
 // (/work/claude/atoms, /molecules, /organisms, /templates). Unknown slugs
@@ -180,7 +180,7 @@ function GroupPage() {
             name={next.name}
           />
         ) : (
-          <NextProject after="/work/claude" />
+          <OtherProjects after="/work/claude" />
         )}
       </div>
     </div>

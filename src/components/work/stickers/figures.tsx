@@ -511,11 +511,14 @@ const ROUNDS: Array<{
 
 export function RoundsDoc() {
   return (
-    <div className="stkf">
+    // As wide as the window, so a frame runs off its edge and is not cut
+    // at the column's (Leo, 2026-12-02: "earlier rounds h scroll shouldnt
+    // clip, they can be full bleed"); the first frame starts on the column.
+    <div>
       <ul
         tabIndex={0}
         aria-label="Earlier rounds"
-        className="stkr scrollbar-hide"
+        className="stkr bleed scrollbar-hide"
       >
         {ROUNDS.map((round) => (
           <li key={round.src}>

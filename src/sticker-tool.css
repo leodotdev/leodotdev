@@ -122,14 +122,15 @@
   font-weight: 700;
   line-height: 1;
 }
+/* (A person's picture, where the file has one.) */
+img.stk-person {
+  display: block;
+  object-fit: cover;
+}
 .stk-person-me {
   width: 32px;
   height: 32px;
   margin-bottom: 4px;
-  background:
-    radial-gradient(circle at 50% 38%, #fff 0 5.5px, transparent 6px),
-    radial-gradient(circle at 50% 100%, #fff 0 11px, transparent 11.5px),
-    #bec3c9;
 }
 
 .stk-title {
@@ -1192,12 +1193,14 @@
 }
 
 /* The earlier rounds: the file's frames in a row that scrolls sideways,
-   as wide as the tool's figures. */
+   as wide as the window. */
 .stkr {
   display: flex;
   gap: 12px;
-  margin: 0;
-  padding: 4px;
+  margin-block: 0;
+  /* (Its sides are `bleed`'s: out to the window, and back in to the
+     column.) */
+  padding-block: 4px;
   overflow-x: auto;
   list-style: none;
 }

@@ -89,13 +89,13 @@ export const recentWork: Array<RecentWork> = [
 ]
 
 /**
- * The project suggested at the end of another (`NextProject`): the next of
- * the listed ones that have a page, the last leading back to the first. A
- * project that is not listed (Plasmic, while it is hidden) leads to the
- * first.
+ * The other projects with a page of their own, for the end of a project
+ * (`OtherProjects`): the listed ones, in the list's order from the one
+ * after `to` round to the one before it. A project that is not listed
+ * (Plasmic, while it is hidden) gets them all, from the first.
  */
-export function workAfter(to: NonNullable<RecentWork["to"]>) {
+export function worksAfter(to: NonNullable<RecentWork["to"]>) {
   const pages = recentWork.filter((work) => work.to)
   const at = pages.findIndex((work) => work.to === to)
-  return pages.at((at + 1) % pages.length)
+  return at < 0 ? pages : [...pages.slice(at + 1), ...pages.slice(0, at)]
 }

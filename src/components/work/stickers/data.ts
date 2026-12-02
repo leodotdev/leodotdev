@@ -350,7 +350,8 @@ export const ACTIVITY = [
     what: "Uploaded Tap Variant",
     when: "Mar 8, 2019, 12:34 PM",
   },
-  { who: "Amy Santiago", what: "Uploaded", when: "Mar 8, 2019, 12:34 PM" },
+  // (Terry, Amy, Terry: the order in the picture Leo sent of it, 2026-12-02.)
+  { who: "Terry Jeffords", what: "Uploaded", when: "Mar 8, 2019, 12:34 PM" },
 ]
 
 export const SUGGESTED = {

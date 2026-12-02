@@ -52,7 +52,7 @@ import type { Sticker } from "@/components/work/stickers/data"
 // to the original icons, can we fix everywhere we use"), each as the
 // nearest of Tabler's, as the plain ones (chevrons, the grip, the cross)
 // already were. The photos the file uses for the signed-in person
-// and the two people in Activity are left out: initials stand in.
+// and the two people in Activity are the file's own (`PHOTOS`).
 
 export type Tab = "assets" | "gks" | "collections" | "activity"
 export type Modal = "gks" | "status" | "upload" | null
@@ -165,8 +165,30 @@ function Check({
   )
 }
 
-/** Initials where the file has a person's photo. */
+// The file's own pictures of the people in it (Leo, 2026-12-02: "can we
+// make sure the avatars are in there"; initials and a plain figure stood in
+// for them until then): the person signed in, in the rail, and the two in
+// a sticker's Activity, whom the file names.
+const PHOTOS: Partial<Record<string, string>> = {
+  "Terry Jeffords": "/work/stickers/people/activity-1.webp",
+  "Amy Santiago": "/work/stickers/people/activity-2.webp",
+}
+
+/** A person: the file's picture of them, or their initials where it has none. */
 function Person({ name, size = 24 }: { name: string; size?: number }) {
+  const photo = PHOTOS[name]
+  if (photo)
+    return (
+      <img
+        aria-hidden
+        alt=""
+        src={photo}
+        width={size}
+        height={size}
+        className="stk-person"
+        style={{ width: size, height: size }}
+      />
+    )
   return (
     <span
       aria-hidden
@@ -577,7 +599,14 @@ export function StickerTool({ start = {} }: { start?: Start }) {
           <TbCirclePlusFilled size={26} className="text-[#63be09]" />
         </span>
         <span className="stk-rail-foot">
-          <span className="stk-person stk-person-me" aria-hidden />
+          <img
+            aria-hidden
+            alt=""
+            src="/work/stickers/people/signed-in.webp"
+            width={32}
+            height={32}
+            className="stk-person stk-person-me"
+          />
           <span className="stk-rail-btn" data-quiet>
             <TbBell size={20} />
           </span>
