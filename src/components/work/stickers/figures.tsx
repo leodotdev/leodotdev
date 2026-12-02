@@ -301,3 +301,73 @@ export const PreviewDoc = () => <Stage steps={PREVIEW_STEPS} />
 export const DetailsDoc = () => <Stage steps={DETAILS_STEPS} />
 export const BulkDoc = () => <Stage steps={BULK_STEPS} />
 export const UploadDoc = () => <Stage steps={UPLOAD_STEPS} />
+
+// The file's two earlier rounds, as frames exported from it (the photos of
+// people in them covered by a plain disc). What is said under each is what
+// the frame shows, and one of the notes written beside the last round.
+const ROUNDS: Array<{
+  src: string
+  width: number
+  height: number
+  name: string
+  text: string
+}> = [
+  {
+    src: "/work/stickers/rounds/round-1.webp",
+    width: 1440,
+    height: 900,
+    name: "Round 1",
+    text: "Three panes at once: the tray under a View as menu, the list, and one sticker’s details.",
+  },
+  {
+    src: "/work/stickers/rounds/round-2.webp",
+    width: 1920,
+    height: 1080,
+    name: "Round 2",
+    text: "One wide table, with status, tray order, name, ID, sticker type, gatekeepers, and collections in columns.",
+  },
+  {
+    src: "/work/stickers/rounds/round-2-details.webp",
+    width: 1920,
+    height: 1080,
+    name: "Round 2: Details",
+    text: "A sticker selected: its assets, gatekeepers, collections, and an activity log beside the table.",
+  },
+  {
+    src: "/work/stickers/rounds/round-2-upload.webp",
+    width: 1920,
+    height: 1080,
+    name: "Round 2: Upload",
+    text: "Upload as a dialog. The last round dropped the sticker type: “removed ‘sticker type’ per suggestion,” a note beside it says.",
+  },
+]
+
+export function RoundsDoc() {
+  return (
+    <div className="stkf">
+      <ul
+        tabIndex={0}
+        aria-label="Earlier rounds"
+        className="stkr scrollbar-hide"
+      >
+        {ROUNDS.map((round) => (
+          <li key={round.src}>
+            <figure>
+              <img
+                src={round.src}
+                width={round.width}
+                height={round.height}
+                loading="lazy"
+                alt={`${round.name}: ${round.text}`}
+              />
+              <figcaption>
+                <b>{round.name}</b>
+                {round.text}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

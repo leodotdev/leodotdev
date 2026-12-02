@@ -6,6 +6,7 @@ import {
   CatalogDoc,
   DetailsDoc,
   PreviewDoc,
+  RoundsDoc,
   UploadDoc,
 } from "@/components/work/stickers/figures"
 import { NextTab } from "@/components/work/claude/next-tab"
@@ -17,6 +18,7 @@ const LIVE: Record<string, () => React.ReactNode> = {
   details: DetailsDoc,
   bulk: BulkDoc,
   upload: UploadDoc,
+  rounds: RoundsDoc,
 }
 
 /**

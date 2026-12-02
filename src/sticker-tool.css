@@ -1122,6 +1122,45 @@
   box-shadow: 0 0 0 var(--cds-hair, 1px) var(--color-border);
 }
 
+/* The earlier rounds: the file's frames in a row that scrolls sideways,
+   as wide as the tool's figures. */
+.stkr {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 4px;
+  overflow-x: auto;
+  list-style: none;
+}
+.stkr li {
+  flex: none;
+}
+.stkr figure {
+  display: flex;
+  width: min-content;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+.stkr img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: min(440px, 52vh);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+.stkr figcaption {
+  color: var(--color-muted-foreground);
+  font: 400 12px/17px var(--font-mono);
+  text-wrap: pretty;
+}
+.stkr figcaption b {
+  display: block;
+  color: var(--color-foreground);
+  font-weight: 400;
+}
+
 /*
  * The audit: the presentation's pieces, redrawn as tiles of the overview's
  * strip (src/components/work/stickers/audit.tsx), on the deck's white.
