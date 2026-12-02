@@ -20,7 +20,9 @@ const CAPTION =
   "Lorem ipsum dolor sit amet consectetur adipiscing elit similique amet id expedit"
 const PASSAGE = [
   "Claude’s constitution describes Anthropic’s vision for Claude’s character and behavior. We want Claude to be safe, to have good values, and to act well in its role. This document explains what we mean, and some of the reasoning behind our choices.",
-  "Anthropic’s mission is to ensure that the world safely makes the transition through transformative AI. We hope that Claude can be a partner in this project, and that humans and AIs can work towards a better world together.",
+  // (One sentence: with two, the figure had to be tall enough for the
+  // passage on a phone, and was half empty on a desktop.)
+  "Anthropic’s mission is to ensure that the world safely makes the transition through transformative AI.",
 ]
 // The words the small caps set, at the passage's start.
 const LEAD = "Claude’s constitution describes"
@@ -257,7 +259,11 @@ function DropCaps() {
           label="Paragraph width"
           min={390}
           sizes={[["Desktop"], ["Mobile", 767]]}
-          className="sm:h-[420px]"
+          // As tall as the passage narrowed to a phone at its largest size,
+          // with a line to spare (it was 420px for a longer passage: Leo,
+          // 2026-12-02, "too tall on desktop"); the passage sits in its
+          // middle, so a wide figure's room is shared above and below.
+          className="grid content-center sm:h-[330px]"
         >
           <div className={`ads-type-page ads-drop-para ads-body-${size}-serif`}>
             <p>
