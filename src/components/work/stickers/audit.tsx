@@ -1,6 +1,6 @@
-import { Dialog } from "@base-ui/react/dialog"
 import { useState } from "react"
-import { TbChevronLeft, TbChevronRight, TbX } from "react-icons/tb"
+import { Lightbox } from "@/components/work/stickers/lightbox"
+import type { Shot } from "@/components/work/stickers/lightbox"
 import { useDriftStrip } from "@/components/work/claude/media"
 
 // /work/stickers' overview strip: the project's presentation, slide by
@@ -187,81 +187,14 @@ function Slide({ n, name, alt, onOpen }: Slide & { onOpen: () => void }) {
   )
 }
 
-/**
- * A slide, large: a light lightbox over the page (Leo, 2026-12-02: "i
- * should be able to click overview scroll items and see them big at 100
- * like a lite lightbox"). The slide at the size the deck was made for,
- * 1280 by 720, or as much of that as the window has, over its number and
- * name; the arrows, on the page or the keyboard, go to the
- * slide before and after, round the deck; Escape, the cross, or a press
- * outside closes it. It is the site's dialog (Base UI's), so the keyboard
- * stays in it and goes back to the slide it came from.
- */
-function Lightbox({
-  at,
-  go,
-}: {
-  /** The slide showing, from 1, or none. */
-  at: number | null
-  go: (n: number | null) => void
-}) {
-  // (The last slide shown stays drawn while the box leaves.)
-  const [kept, setKept] = useState(at)
-  if (at !== null && at !== kept) setKept(at)
-  const slide = SLIDES.at((kept ?? 1) - 1)
-  if (!slide) return null
-  const step = (by: number) =>
-    go(((slide.n - 1 + by + SLIDES.length) % SLIDES.length) + 1)
-  return (
-    <Dialog.Root open={at !== null} onOpenChange={(open) => !open && go(null)}>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="stka-veil" />
-        <Dialog.Popup
-          className="stka-box"
-          onKeyDown={(e) => {
-            if (e.key === "ArrowLeft") step(-1)
-            if (e.key === "ArrowRight") step(1)
-          }}
-        >
-          <img
-            key={slide.n}
-            src={`/work/stickers/deck/slide-${two(slide.n)}.webp`}
-            width={2048}
-            height={1152}
-            alt={slide.alt}
-            draggable={false}
-          />
-          <div className="stka-box-foot">
-            <div className="min-w-0">
-              <Dialog.Title className="stka-box-name">
-                {two(slide.n)} / {two(SLIDES.length)}&ensp;{slide.name}
-              </Dialog.Title>
-            </div>
-            <div className="stka-box-keys">
-              <button
-                type="button"
-                aria-label="Previous slide"
-                onClick={() => step(-1)}
-              >
-                <TbChevronLeft size={20} />
-              </button>
-              <button
-                type="button"
-                aria-label="Next slide"
-                onClick={() => step(1)}
-              >
-                <TbChevronRight size={20} />
-              </button>
-              <Dialog.Close aria-label="Close">
-                <TbX size={20} />
-              </Dialog.Close>
-            </div>
-          </div>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
-  )
-}
+// The slides as the lightbox takes them (lightbox.tsx).
+const SHOTS: Array<Shot> = SLIDES.map((slide) => ({
+  src: `/work/stickers/deck/slide-${two(slide.n)}.webp`,
+  width: 2048,
+  height: 1152,
+  alt: slide.alt,
+  label: `${two(slide.n)} / ${two(SLIDES.length)}\u2002${slide.name}`,
+}))
 
 /**
  * The presentation, in one row as wide as the window, which behaves as the
@@ -293,7 +226,11 @@ export function AuditStrip() {
         The Story Creation team’s UX research, as I received it: the old tool’s
         audit, and what to build in its place
       </figcaption>
-      <Lightbox at={open} go={setOpen} />
+      <Lightbox
+        shots={SHOTS}
+        at={open === null ? null : open - 1}
+        go={(index) => setOpen(index === null ? null : index + 1)}
+      />
     </figure>
   )
 }

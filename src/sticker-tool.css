@@ -1248,6 +1248,18 @@ img.stk-person {
   padding: 0;
   list-style: none;
 }
+/* A screen, and a frame of the explorations, is a button that opens it
+   large (`Lightbox`). */
+.stkb button,
+.stkr button {
+  display: block;
+  border-radius: 8px;
+  cursor: zoom-in;
+  corner-shape: round;
+}
+.stkr button {
+  border-radius: 12px;
+}
 .stkb img {
   display: block;
   width: 100%;
@@ -1329,7 +1341,13 @@ img.stk-person {
   transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .stka-box {
-  --w: min(1280px, 100vw - 48px, (100vh - 200px) * 16 / 9);
+  /* (`--ratio`, the picture's shape, and `--most`, the widest it goes,
+     are the lightbox's.) */
+  --w: min(
+    var(--most, 1280px),
+    100vw - 48px,
+    (100vh - 200px) * var(--ratio, 16 / 9)
+  );
   position: fixed;
   top: 50%;
   left: 50%;
@@ -1377,6 +1395,13 @@ img.stk-person {
   padding: 0 4px;
   color: rgb(255 255 255 / 0.6);
   font: 400 12px/17px var(--font-mono);
+}
+.stka-box-text {
+  max-width: 720px;
+  margin: 0;
+  padding: 0 4px;
+  color: rgb(255 255 255 / 0.82);
+  text-wrap: pretty;
 }
 .stka-box-keys {
   display: flex;

@@ -1,3 +1,5 @@
+import { Lightbox } from "@/components/work/stickers/lightbox"
+import type { Shot } from "@/components/work/stickers/lightbox"
 import { BROWSER_BAR, BrowserBar } from "@/components/work/browser-bar"
 import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { useLayoutEffect, useRef, useState } from "react"
@@ -432,27 +434,45 @@ export const afterOf = (slug: string) => BEFORE[slug]?.after
  */
 export function Before({ slug }: { slug: string }) {
   const chapter = BEFORE[slug]
+  // A press on a screen opens it large (Leo, 2026-12-02: "clicking before
+  // shots in the figure should open in lite lightbox too").
+  const [open, setOpen] = useState<number | null>(null)
   if (!chapter) return null
+  const shots: Array<Shot> = chapter.pains.map((pain) => ({
+    src: `/work/stickers/before/before-${String(pain.slide).padStart(2, "0")}.webp`,
+    // (The two shapes the slides cut their screenshots to.)
+    width: pain.wide ? 1508 : 1151,
+    height: pain.wide ? 796 : 569,
+    alt: `The old tool: ${pain.name}`,
+    label: pain.name,
+    text: pain.text,
+  }))
   return (
     <figure className="stkf stkb" aria-label="Before">
       <ul>
-        {chapter.pains.map((pain) => (
-          <li key={pain.slide}>
-            <img
-              src={`/work/stickers/before/before-${String(pain.slide).padStart(2, "0")}.webp`}
-              // (The two shapes the slides cut their screenshots to.)
-              width={pain.wide ? 1508 : 1151}
-              height={pain.wide ? 796 : 569}
-              loading="lazy"
-              alt={`The old tool: ${pain.name}`}
-            />
+        {shots.map((shot, i) => (
+          <li key={shot.src}>
+            <button
+              type="button"
+              aria-label={`Open large: ${shot.label}`}
+              onClick={() => setOpen(i)}
+            >
+              <img
+                src={shot.src}
+                width={shot.width}
+                height={shot.height}
+                loading="lazy"
+                alt={shot.alt}
+              />
+            </button>
             <p>
-              <b>{pain.name}</b>
-              {pain.text}
+              <b>{shot.label}</b>
+              {shot.text}
             </p>
           </li>
         ))}
       </ul>
+      <Lightbox shots={shots} at={open} go={setOpen} />
     </figure>
   )
 }
@@ -498,6 +518,16 @@ const ROUNDS: Array<{
 ]
 
 export function RoundsDoc() {
+  // A press on a frame opens it large, as a Before screen does.
+  const [open, setOpen] = useState<number | null>(null)
+  const shots: Array<Shot> = ROUNDS.map((round) => ({
+    src: round.src,
+    width: round.width,
+    height: round.height,
+    alt: `${round.name}: ${round.text}`,
+    label: round.name,
+    text: round.text,
+  }))
   return (
     // As wide as the window, so a frame runs off its edge and is not cut
     // at the column's (Leo, 2026-12-02: "earlier rounds h scroll shouldnt
@@ -508,16 +538,22 @@ export function RoundsDoc() {
         aria-label="Explorations"
         className="stkr bleed scrollbar-hide"
       >
-        {ROUNDS.map((round) => (
+        {ROUNDS.map((round, i) => (
           <li key={round.src}>
             <figure>
-              <img
-                src={round.src}
-                width={round.width}
-                height={round.height}
-                loading="lazy"
-                alt={`${round.name}: ${round.text}`}
-              />
+              <button
+                type="button"
+                aria-label={`Open large: ${round.name}`}
+                onClick={() => setOpen(i)}
+              >
+                <img
+                  src={round.src}
+                  width={round.width}
+                  height={round.height}
+                  loading="lazy"
+                  alt={`${round.name}: ${round.text}`}
+                />
+              </button>
               <figcaption>
                 <b>{round.name}</b>
                 {round.text}
@@ -526,6 +562,7 @@ export function RoundsDoc() {
           </li>
         ))}
       </ul>
+      <Lightbox shots={shots} at={open} go={setOpen} />
     </div>
   )
 }
