@@ -710,61 +710,111 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
 }
 /* Typed (Leo, 2026-11-29: "more like i'm typing them"; `TYPE` in
    src/components/work/plasmic/notes.tsx sets each character's moment and
-   how long the caret stays behind it): a character is not there until its
-   turn, then is, with the caret at its right edge, in the note's color,
-   until the next one is typed. Where the note ends the caret blinks twice
-   and goes. The note is laid out whole from the start, so its card keeps
-   its size. */
+   how long the caret stays behind it), by a person (2026-12-02: "more
+   natural, human, asmr, soft but crisp and bouncy"): a character is not
+   there until its turn, then lands with a small spring, up from just under
+   the line and a hair past its place, with the caret at its right edge, in
+   the note's color, until the next one is typed. Where the note ends the
+   caret blinks twice and goes.
+
+   Each character is a box of its own so it can move, and a word keeps its
+   boxes together. Boxes are not kerned against each other, so the typed
+   text is set without kerning throughout and nothing shifts. Once a
+   character has landed nothing is left running on it (the spring fills
+   backward only, the caret not at all), so the words rest as plain, sharp
+   text. */
+.pl-hand [data-typed] {
+  font-kerning: none;
+}
+.pl-hand .pl-word {
+  white-space: nowrap;
+}
 .pl-hand [data-typed] i {
-  display: inline;
-  opacity: 0;
-  animation: pl-type 40ms linear forwards;
+  display: inline-block;
+  opacity: 1;
+  transform-origin: 50% 85%;
+  animation:
+    pl-key 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) var(--at, 0ms) backwards,
+    pl-caret var(--hold, 40ms) linear var(--at, 0ms);
+}
+@keyframes pl-key {
+  from {
+    opacity: 0;
+    translate: 0 0.34em;
+    scale: 0.86;
+  }
+  /* (There at once, so it reads as typed; the rest is the bounce.) */
+  30% {
+    opacity: 1;
+  }
 }
 /* (The caret is let go over the end of its turn, not at a step: a stepped
    animation held at its end can be a hair short of it and keep its first
    frame, which left carets standing after characters here and there.) */
-@keyframes pl-type {
+@keyframes pl-caret {
   from,
   75% {
-    opacity: 1;
     box-shadow: 1.5px 0 0 var(--pl-peak);
   }
   to {
-    opacity: 1;
     box-shadow: 1.5px 0 0 transparent;
   }
 }
 .pl-hand [data-typed] i[data-last] {
-  animation-name: pl-type-end;
-  animation-timing-function: linear;
+  animation-name: pl-key, pl-caret-end;
 }
-@keyframes pl-type-end {
+@keyframes pl-caret-end {
   0%,
   28% {
-    opacity: 1;
     box-shadow: 1.5px 0 0 var(--pl-peak);
   }
   36%,
   56% {
-    opacity: 1;
     box-shadow: 1.5px 0 0 transparent;
   }
   64%,
   86% {
-    opacity: 1;
     box-shadow: 1.5px 0 0 var(--pl-peak);
   }
   94%,
   to {
-    opacity: 1;
     box-shadow: 1.5px 0 0 transparent;
   }
+}
+/* The card grows with the words (Leo, 2026-12-02: "maybe the annotation
+   container should grow as the note is typed out"). The note is laid out
+   whole, so its place and its arrow never change; its surface is a layer
+   behind the words, as tall as the lines typed so far (`--pl-typed`, set
+   by `Written` as each line starts), springing down to the next. */
+.pl-hand[data-growing] {
+  isolation: isolate;
+  background: none;
+  box-shadow: none;
+}
+.pl-hand[data-growing]::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--pl-typed, 100%);
+  border-radius: inherit;
+  background: var(--pl-card);
+  box-shadow: var(--pl-card-shadow);
+  transition: height 0.5s cubic-bezier(0.3, 1.36, 0.5, 1);
+  content: "";
+}
+/* What follows the words waits for them. */
+.pl-hand[data-growing] .pl-note-more {
+  animation: pl-write 0.4s var(--pl-ease-out) var(--pl-done, 0ms) backwards;
 }
 /* Where nothing is being told (the docs' notes with the guided tour off:
    `data-still` on their layer), the words are simply there. */
 .fig-notes[data-still] .pl-hand [data-typed] i {
   opacity: 1;
   animation: none;
+}
+.fig-notes[data-still] .pl-hand[data-growing]::before {
+  height: 100%;
+  transition: none;
 }
 /* Its arrow, from the card to the part, drawn along its length. */
 .pl-ink {
@@ -811,6 +861,10 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
   .pl-hand [data-typed] i {
     opacity: 1;
     animation: none;
+  }
+  .pl-hand[data-growing]::before {
+    height: 100%;
+    transition: none;
   }
   .pl-ink path {
     stroke-dashoffset: 0;

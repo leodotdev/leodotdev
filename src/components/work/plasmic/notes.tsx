@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react"
+import { Fragment, useLayoutEffect, useRef, useState } from "react"
 import type { Note, Rect, Side } from "@/components/work/plasmic/types"
 
 /** A note's width, in the page's pixels. */
@@ -352,32 +352,59 @@ export function NoteLayer({
 
 /**
  * How a note's words arrive: typed (Leo, 2026-11-29: "notes/annotations
- * should look more like i'm typing them"). The note is laid out whole, so
- * its card keeps its size, with nothing showing; its characters then appear
- * one at a time behind a caret in the note's color, at a typist's uneven
- * pace: quicker inside a word, a beat at a space, longer after a comma and
- * longer still after a full stop, with a small hesitation now and then. The
+ * should look more like i'm typing them"), by a person (2026-12-02: "too
+ * robotic… more natural, human, asmr, soft but crisp and bouncy").
+ *
+ * The rhythm is a typist's: words come in bursts, each at a tempo of its
+ * own, the first letter of a word the slowest and the rest quickening; a
+ * doubled letter is quick; there is a gap after a word, longer before a
+ * long one and now and then for a thought, a beat after a comma, and a
+ * longer one after a full stop. (It was one pace for every character,
+ * varied a little, which is what read as a machine.) It averages about
+ * 33ms a character, inside the 42ms a reader is given.
+ *
+ * Each character lands with a small spring (`pl-key` in src/plasmic.css):
+ * up from just under the line, a touch small, a hair past its place and
+ * back, with the caret riding its right edge until the next is typed. The
  * caret blinks a couple of times where the note ends, then goes.
+ *
+ * The card grows with the words (Leo, 2026-12-02: "maybe the annotation
+ * container should grow as the note is typed out"): the note is still laid
+ * out whole, so nothing about its place or its arrow changes, but its
+ * surface is drawn only as tall as the lines typed so far, and springs
+ * down a line as each new one starts (`--pl-typed`, set by `Written`).
  *
  * Before this the note came into focus a character at a time from a dim,
  * soft start, with a glow at the edge (2026-11-23, "more mesmerizing, or
  * asmr"); before that its words rose in.
  */
 const TYPE = {
-  /** A character, in ms; each varies by up to this share either way. */
-  key: 24,
-  sway: 0.45,
-  /** Added after a space, a comma or the like, and the end of a sentence. */
-  space: 14,
-  comma: 120,
-  stop: 220,
-  /** A hesitation, about one character in this many. */
+  /** A character inside a word, in ms, before the tempo and the sway. */
+  key: 21,
+  /** How much a character's time varies, and a word's tempo, either way. */
+  sway: 0.3,
+  tempo: 0.22,
+  /** A word's first and second letters, against the rest. */
+  lead: [1.45, 1.1, 0.92],
+  /** A doubled letter, against any other. */
+  twin: 0.7,
+  /** After a word: at least, and up to this much more. */
+  gap: 34,
+  drift: 44,
+  /** More before a word of this many letters, and after every few words. */
+  long: 8,
+  think: 70,
+  every: 5,
   pause: 60,
-  every: 14,
+  /** After a comma or the like, and the end of a sentence. */
+  comma: 130,
+  stop: 240,
   /** Between the title and the text. */
-  breath: 260,
+  breath: 300,
   /** How long the caret stays, blinking, where the note ends. */
   caret: 1400,
+  /** A new line's room opens this long before its first character. */
+  ahead: 90,
 }
 
 /** The same unevenness every time a note is drawn: by the character's place. */
@@ -386,44 +413,58 @@ const sway = (n: number) => {
   return (x - Math.floor(x)) * 2 - 1
 }
 
+type Key = { char: string; at: number; hold: number }
+
 /**
  * When each character of the title and of the text is typed, from `wait`,
- * and how long the caret stays behind it (until the next is).
+ * and how long the caret stays behind it (until the next is). Each line is
+ * its words, each word its characters.
  */
 function typed(title: string, text: string, wait: number) {
   let at = wait
   let n = 0
+  let w = 0
+  const all: Array<Key> = []
   const run = (line: string) => {
-    const out: Array<{ char: string; at: number; hold: number } | null> = []
-    for (const char of Array.from(line)) {
-      if (char === " ") {
-        at += TYPE.space
-        out.push(null)
-        continue
+    const words = line.split(" ")
+    return words.map((word, wi) => {
+      const tempo = 1 + sway(w * 3 + 1) * TYPE.tempo
+      const keys = Array.from(word).map((char, i, chars) => {
+        const key: Key = { char, at: Math.round(at), hold: 0 }
+        all.push(key)
+        const lead = TYPE.lead[Math.min(i, TYPE.lead.length - 1)]
+        const twin = chars[i + 1] === char ? TYPE.twin : 1
+        at += TYPE.key * tempo * lead * twin * (1 + sway(n) * TYPE.sway)
+        if (",;:".includes(char)) at += TYPE.comma
+        if (".?!".includes(char)) at += TYPE.stop
+        n++
+        return key
+      })
+      // The space after the word, and whatever the next word asks for.
+      if (wi < words.length - 1) {
+        at += TYPE.gap + TYPE.drift * Math.abs(sway(w * 7 + 5))
+        if (Array.from(words[wi + 1]).length >= TYPE.long) at += TYPE.think
+        if (w % TYPE.every === TYPE.every - 1) at += TYPE.pause
       }
-      out.push({ char, at: Math.round(at), hold: 0 })
-      at += TYPE.key * (1 + sway(n) * TYPE.sway)
-      if (n % TYPE.every === TYPE.every - 1) at += TYPE.pause
-      if (",;:".includes(char)) at += TYPE.comma
-      if (".?!".includes(char)) at += TYPE.stop
-      n++
-    }
-    return out
+      w++
+      return keys
+    })
   }
   const head = run(title)
   at += TYPE.breath
   const body = run(text)
   // The caret stays behind a character until the next one is typed.
-  const all = [...head, ...body].filter((c) => c !== null)
-  for (const [i, c] of all.entries())
-    c.hold = i < all.length - 1 ? all[i + 1].at - c.at : TYPE.caret
-  return { head, body, last: all.at(-1) }
+  for (const [i, key] of all.entries())
+    key.hold = i < all.length - 1 ? all[i + 1].at - key.at : TYPE.caret
+  const last = all.at(-1)
+  return { head, body, last, done: last ? last.at + TYPE.caret : wait }
 }
 
 /**
  * A note's words, the title first, typed (see `TYPE`). Each character is
- * an element of its own, set inline so the words keep their spacing and
- * break where they would. Screen readers get the words whole.
+ * an element of its own, so it can land with its spring, and each word
+ * keeps its characters together, so a line breaks between words as it
+ * would. Screen readers get the words whole.
  */
 function Written({
   title,
@@ -435,28 +476,82 @@ function Written({
   /** How long before its first character, in ms. */
   wait: number
 }) {
-  const { head, body, last } = typed(title, text, wait)
-  const line = (chars: typeof head) =>
-    chars.map((c, i) =>
-      // (A space is plain text between the characters.)
-      c === null ? (
-        " "
-      ) : (
-        <i
-          key={i}
-          data-last={c === last || undefined}
-          style={{
-            animationDelay: `${c.at}ms`,
-            animationDuration: `${Math.round(c.hold)}ms`,
-          }}
-        >
-          {c.char}
-        </i>
+  const { head, body, last, done } = typed(title, text, wait)
+  // The card's surface grows a line at a time: where each line of the
+  // laid-out note ends, and when its first character is typed.
+  const mark = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const card = mark.current?.closest<HTMLElement>(".pl-note")
+    if (!card) return
+    const bottom = parseFloat(getComputedStyle(card).paddingBottom) || 0
+    const lines: Array<{ at: number; height: number }> = []
+    let top = -Infinity
+    for (const el of card.querySelectorAll<HTMLElement>("[data-typed] i")) {
+      const height = el.offsetTop + el.offsetHeight + bottom
+      const at = Number(el.dataset.at) || 0
+      // (A title is set larger than the text: a new line is one that
+      // starts clearly lower, not a pixel or two.)
+      if (el.offsetTop > top + 6) {
+        top = el.offsetTop
+        lines.push({ at, height })
+      } else if (lines.length)
+        lines[lines.length - 1].height = Math.max(
+          lines[lines.length - 1].height,
+          height
+        )
+    }
+    if (lines.length === 0) return
+    card.setAttribute("data-growing", "")
+    card.style.setProperty("--pl-done", `${done}ms`)
+    const grow = (height: number) =>
+      card.style.setProperty("--pl-typed", `${Math.ceil(height)}px`)
+    grow(lines[0].height)
+    const timers = lines
+      .slice(1)
+      .map((line) =>
+        window.setTimeout(
+          () => grow(line.height),
+          Math.max(0, line.at - TYPE.ahead)
+        )
       )
+    // Typed out: the card is its own size again, whatever becomes of it.
+    timers.push(
+      window.setTimeout(() => card.style.removeProperty("--pl-typed"), done)
     )
+    return () => {
+      for (const timer of timers) window.clearTimeout(timer)
+      card.removeAttribute("data-growing")
+      card.style.removeProperty("--pl-typed")
+      card.style.removeProperty("--pl-done")
+    }
+  }, [title, text, wait, done])
+  const line = (words: typeof head) =>
+    words.map((word, wi) => (
+      <Fragment key={wi}>
+        {/* (A space is plain text between the words.) */}
+        {wi > 0 && " "}
+        <span className="pl-word">
+          {word.map((key, i) => (
+            <i
+              key={i}
+              data-at={key.at}
+              data-last={key === last || undefined}
+              style={
+                {
+                  "--at": `${key.at}ms`,
+                  "--hold": `${Math.round(key.hold)}ms`,
+                } as React.CSSProperties
+              }
+            >
+              {key.char}
+            </i>
+          ))}
+        </span>
+      </Fragment>
+    ))
   return (
     <>
-      <span className="sr-only">
+      <span ref={mark} className="sr-only">
         {title}: {text}
       </span>
       <span aria-hidden className="pl-note-kind" data-typed>
