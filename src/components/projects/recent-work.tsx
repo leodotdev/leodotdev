@@ -57,6 +57,8 @@ export function RecentWorkSection() {
                 preload="intent"
                 onPointerEnter={() => warm(work.to!)}
                 onPointerDown={ready}
+                // The row wears its project's accent (src/styles.css).
+                data-accent-of={work.to.split("/").pop()}
                 data-wave
                 // Its click is the page's wave, above, not a tap wave on
                 // the row.

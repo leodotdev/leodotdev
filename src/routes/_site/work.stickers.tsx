@@ -118,7 +118,9 @@ function StickersWork() {
         <BackButton to="/work" label="Back to work" />
       </Navigation>
 
-      <div data-no-wave className="contents">
+      {/* `data-accent`: these pages wear the project's own accent
+          (src/styles.css). */}
+      <div data-no-wave data-accent="stickers" className="contents">
         <div className="bleed border-b bg-gray-6">
           <header className="flex flex-col gap-6 px-6 py-12 md:px-12">
             <div className="flex flex-col gap-2">

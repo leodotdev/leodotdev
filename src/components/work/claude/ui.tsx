@@ -59,8 +59,8 @@ const ThemeContext = createContext<{
  * change, which the first wave to be ready makes. The wave's renderer runs
  * four at a time; a fifth figure in view just changes.
  *
- * The wrapper's `data-claude-page` marks these pages for the site's styles
- * (their accent is Clay, not the site's blue).
+ * The wrapper's `data-accent` marks these pages for the site's styles:
+ * each project has an accent of its own (src/styles.css).
  */
 // Counts theme picks, so only the last one's waves lower the tab row again.
 let lifts = 0
@@ -68,8 +68,11 @@ let lifts = 0
 export function ThemeProvider({
   scope = "cds",
   themes = THEMES,
+  accent = "claude",
   children,
 }: {
+  /** The project whose accent these pages wear (`data-accent`). */
+  accent?: string
   /** The class that scopes the system's tokens (see `ThemeContext`). */
   scope?: string
   themes?: ReadonlyArray<DocsTheme>
@@ -125,7 +128,7 @@ export function ThemeProvider({
 
   return (
     <ThemeContext value={{ theme, picked, setTheme, scope, themes }}>
-      <div data-claude-page className="contents">
+      <div data-accent={accent} className="contents">
         {children}
       </div>
     </ThemeContext>

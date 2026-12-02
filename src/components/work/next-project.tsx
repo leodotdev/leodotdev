@@ -38,6 +38,8 @@ export function NextProject({
         preload="intent"
         onPointerEnter={() => warm(to)}
         onPointerDown={ready}
+        // The row wears the accent of the project it leads to.
+        data-accent-of={to.split("/").pop()}
         data-wave
         data-wave-manual
         data-clear-pill

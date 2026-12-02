@@ -4360,7 +4360,9 @@
   left: -10px;
   width: 24px;
   height: 24px;
-  border: 1.5px solid var(--cds-clay);
+  /* In the project's accent (`--demo-ring`, `--color-tint` in
+     src/styles.css); it was Claude's Clay on every project. */
+  border: 1.5px solid var(--demo-ring, var(--color-tint));
   border-radius: 50%;
   opacity: var(--demo-ring-opacity, 0);
   scale: var(--demo-ring-scale, 0.3);

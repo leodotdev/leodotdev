@@ -71,7 +71,7 @@ export function FigureSettings({ spacing = true }: { spacing?: boolean }) {
         <TbChevronDown className="h-4 w-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={6} positionMethod="fixed">
-        {row("Guided tour", guided, (on) => setFigurePref("guided", on))}
+        {row("Guided tours", guided, (on) => setFigurePref("guided", on))}
         {row("Annotations", notes, (on) => setFigurePref("notes", on))}
         {spacing && row("Spacing view", spaced, setSpacing)}
       </DropdownMenuContent>

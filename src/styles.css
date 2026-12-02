@@ -221,10 +221,74 @@
   --bg-grouped-secondary: var(--ads-gray-800);
 }
 
-/* The Claude.com design system's pages (/work/claude) keep that system's own
-   accent, Clay, in place of the site's blue. */
-html:has([data-claude-page]) {
-  --tint: var(--clay);
+/*
+ * Each work project has an accent of its own, in place of the site's blue
+ * (Leo, 2026-12-02: "maybe each project should have it's own Accent color
+ * and that can be reflected in things like this", the ring a demo cursor's
+ * click leaves, "and focus outline, link colors"). A project's layout marks
+ * its pages (`data-accent`), and the accent becomes the page's: links under
+ * the pointer, the keyboard focus outline, and the ring of a demo cursor's
+ * press. A project's row elsewhere (the Recent work list, a Next project
+ * row) wears it too, by `data-accent-of`.
+ *
+ * Each is the product's own color, in a tone for the light page and one for
+ * the dark: Anthropic.com's is its system's focus blue, which is also the
+ * site's; Claude.com's is its Clay; Plasmic's is the studio's accent; the
+ * Contacts exercise's is iOS's system blue; the Sticker Tool's is Facebook's
+ * blue as it was in 2019, and the blue of Facebook's dark mode.
+ */
+:root {
+  --accent-anthropic: var(--ads-focus);
+  --accent-claude: var(--clay);
+  --accent-plasmic: #2f7cf6;
+  --accent-amo: #007aff;
+  --accent-stickers: #4267b2;
+}
+.dark {
+  --accent-plasmic: #4c8dff;
+  --accent-amo: #0a84ff;
+  --accent-stickers: #2d88ff;
+}
+html:has([data-accent="anthropic"]) {
+  --tint: var(--accent-anthropic);
+  /* A press's ring is drawn over a figure, which wears a theme of its own,
+     often not the page's: Anthropic's focus blue for a dark page is too
+     pale to show on an Ivory figure. Its palette's Sky shows on both, as
+     Claude's Clay does. */
+  --demo-ring: var(--ads-sky);
+}
+html:has([data-accent="claude"]) {
+  --tint: var(--accent-claude);
+  --demo-ring: var(--ads-clay);
+}
+html:has([data-accent="plasmic"]) {
+  --tint: var(--accent-plasmic);
+}
+html:has([data-accent="amo"]) {
+  --tint: var(--accent-amo);
+}
+html:has([data-accent="stickers"]) {
+  --tint: var(--accent-stickers);
+}
+[data-accent-of="anthropic"] {
+  --color-tint: var(--accent-anthropic);
+  --color-ring: var(--accent-anthropic);
+}
+[data-accent-of="claude"] {
+  --color-tint: var(--accent-claude);
+  --color-ring: var(--accent-claude);
+}
+[data-accent-of="plasmic"] {
+  --color-tint: var(--accent-plasmic);
+  --color-ring: var(--accent-plasmic);
+}
+[data-accent-of="amo"] {
+  --color-tint: var(--accent-amo);
+  --color-ring: var(--accent-amo);
+}
+[data-accent-of="stickers"] {
+  --color-tint: var(--accent-stickers);
+  --color-ring: var(--accent-stickers);
 }
 
 @layer base {

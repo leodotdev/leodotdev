@@ -227,7 +227,7 @@ function AnthropicDocs() {
   }
 
   return (
-    <ThemeProvider scope="ads" themes={THEMES}>
+    <ThemeProvider scope="ads" themes={THEMES} accent="anthropic">
       <Navigation className="rule-b pb-12">
         <BackButton to="/work" label="Back to work" />
       </Navigation>
