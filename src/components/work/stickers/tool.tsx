@@ -33,9 +33,9 @@ import type { Sticker } from "@/components/work/stickers/data"
 //
 // What is the file's and what is not: the layout, sizes, colors, words, and
 // sticker art are the file's (its helper lines are placeholder Latin, kept
-// as they are). The file sets its type in Roboto, which the site does not
-// carry, so it is Roboto where a visitor has it and the site's Inter where
-// not. Most of the file's icons are a placeholder glyph, a figure in a
+// as they are). The file sets its type in Roboto, which the tool alone uses
+// (@fontsource-variable/roboto, loaded only where it is drawn). Most of the
+// file's icons are a placeholder glyph, a figure in a
 // circle (`Placeholder`), kept; the plain ones (chevrons, the grip, the
 // cross) are Tabler's. The photos the file uses for the signed-in person
 // and the two people in Activity are left out: initials stand in.

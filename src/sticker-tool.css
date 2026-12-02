@@ -28,7 +28,7 @@
   background: #f2f2f2;
   color: var(--stk-ink);
   font:
-    400 14px/20px Roboto,
+    400 14px/20px "Roboto Variable",
     var(--font-sans);
   text-align: start;
   -webkit-font-smoothing: antialiased;
@@ -138,7 +138,7 @@
   left: 76px;
   color: var(--stk-ink-2);
   font:
-    700 20px/24px Roboto,
+    700 20px/24px "Roboto Variable",
     var(--font-sans);
 }
 .stk-title span {
@@ -213,7 +213,7 @@
 .stk-tray h4 {
   color: var(--stk-ink-2);
   font:
-    700 18px/24px Roboto,
+    700 18px/24px "Roboto Variable",
     var(--font-sans);
 }
 .stk-tray p {
@@ -486,7 +486,7 @@
   box-shadow: 0 0 0 1px #fff;
   color: #fff;
   font:
-    400 12px/16px Roboto,
+    400 12px/16px "Roboto Variable",
     var(--font-sans);
   text-align: center;
 }
@@ -750,7 +750,7 @@
 .stk-pane h5 {
   color: var(--stk-ink-2);
   font:
-    700 14px/20px Roboto,
+    700 14px/20px "Roboto Variable",
     var(--font-sans);
 }
 .stk-pane h5[data-big] {
@@ -912,7 +912,7 @@
 .stk-modal-top h4 {
   color: var(--stk-ink-2);
   font:
-    700 18px/24px Roboto,
+    700 18px/24px "Roboto Variable",
     var(--font-sans);
 }
 .stk-modal-top p {
