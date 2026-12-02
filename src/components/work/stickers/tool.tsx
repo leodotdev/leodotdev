@@ -549,8 +549,9 @@ export function StickerTool({ start = {} }: { start?: Start }) {
             (Leo, 2026-12-02: "these are the correct icons for the top of
             the left nav bar"; the last round has a placeholder glyph in
             three of the four places): a dashboard, the stickers, which is
-            where this is, a star, and a plus. The shapes are the file's
-            own, exported from it. */}
+            where this is, and a star, then, under the rule, a plus ("plus
+            icon goes after divider", in place of the placeholder that
+            was there). The shapes are the file's own, exported from it. */}
         <span className="stk-rail-btn">
           <svg
             aria-hidden
@@ -601,6 +602,7 @@ export function StickerTool({ start = {} }: { start?: Start }) {
             />
           </svg>
         </span>
+        <hr />
         <span className="stk-rail-btn">
           <svg
             aria-hidden
@@ -617,10 +619,6 @@ export function StickerTool({ start = {} }: { start?: Start }) {
             <path d="M5.5 10H14.5" />
             <path d="M10 5.5V14.5" />
           </svg>
-        </span>
-        <hr />
-        <span className="stk-rail-btn">
-          <Placeholder size={20} />
         </span>
         <span className="stk-rail-foot">
           <span className="stk-person stk-person-me" aria-hidden />
