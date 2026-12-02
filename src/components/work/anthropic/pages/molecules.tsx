@@ -614,7 +614,7 @@ const META_DEMO: Array<DemoStep> = [
 
 function AnalysisMetadataDoc() {
   return (
-    <Section caption="A label with its value beside it or under it: a word or two, a list, the share links, or a link. A table of contents row is a number and a name.">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={META_DEMO}>
           <Resizable
@@ -648,7 +648,7 @@ const VIDEO_DEMO: Array<DemoStep> = [
 
 function VideoDoc() {
   return (
-    <Section caption="A Media frame at 16:9, its corners rounded. On anthropic.com a cover lies over it with the Play Button in its middle: pressed, the video plays, and pressed again, the cover returns.">
+    <Section>
       <Specimen figure>
         <DemoCursor
           steps={VIDEO_DEMO}

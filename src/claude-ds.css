@@ -3741,6 +3741,11 @@
   position: relative;
   z-index: 1;
 }
+/* Its bottom line is one pixel as drawn, as the figure's ring is: a 1px
+   border in a figure drawn at 80% is 0.8px, between pixels. */
+.cds-resize > .pl-safari-box .pl-safari {
+  border-bottom-width: var(--cds-hair, 1px);
+}
 /* A grip straddles the figure's border, as tall as the figure: it is
    centered on the border's line, which lies just inside the frame's edge.
    Its bar is five lines wide (`--cds-hair`, one pixel as drawn at the

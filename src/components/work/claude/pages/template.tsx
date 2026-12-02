@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
 import { RevealContext, useReveals } from "@/components/work/claude/reveal"
@@ -299,7 +300,15 @@ const ringOf = (el: Element) =>
  * ring shows.
  */
 function Edge({ win }: { win: React.RefObject<HTMLDivElement | null> }) {
-  const [bands, setBands] = useState<Array<Band> | null>(null)
+  const [edge, setEdge] = useState<{
+    figure: HTMLElement
+    bands: Array<Band>
+  } | null>(null)
+  // The bands are drawn over the whole figure, in its own box: under a
+  // browser's bar the window starts lower than the figure, and bands drawn
+  // in the window's box put a second, rounded edge under the bar (Leo,
+  // 2026-12-02: "when the browser chrome is there the top of the content
+  // should be flat, also that border looks oddly thick").
   useEffect(() => {
     const el = win.current
     const box = el?.closest<HTMLElement>("[data-figure]")
@@ -363,7 +372,7 @@ function Edge({ win }: { win: React.RefObject<HTMLDivElement | null> }) {
       const key = JSON.stringify(merged)
       if (key === last) return
       last = key
-      setBands(merged)
+      setEdge({ figure: box, bands: merged })
     }
     const queue = () => {
       frame ||= requestAnimationFrame(measure)
@@ -395,10 +404,10 @@ function Edge({ win }: { win: React.RefObject<HTMLDivElement | null> }) {
     }
   }, [win])
 
-  if (!bands) return null
-  return (
+  if (!edge) return null
+  return createPortal(
     <div className="cds-tpl-edge" aria-hidden>
-      {bands.map((band) => (
+      {edge.bands.map((band) => (
         <span
           key={band.top}
           style={
@@ -409,7 +418,8 @@ function Edge({ win }: { win: React.RefObject<HTMLDivElement | null> }) {
           }
         />
       ))}
-    </div>
+    </div>,
+    edge.figure
   )
 }
 

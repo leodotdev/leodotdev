@@ -112,7 +112,8 @@ export const DOCS: Array<Doc> = [
     "A post's topic and date, after a tiny more button that opens a menu."
   ),
   doc("Molecules", "tabs", "Tabs", "A row of views, one showing."),
-  doc("Molecules", "pagination", "Pagination", "Pages of a long list."),
+  // No line of its own (Leo, 2026-12-02: "remove: Pages of a long list.").
+  doc("Molecules", "pagination", "Pagination", ""),
   doc(
     "Molecules",
     "audio-player",
@@ -131,12 +132,8 @@ export const DOCS: Array<Doc> = [
     "Analysis Metadata",
     "Who wrote a piece, when, and about what."
   ),
-  doc(
-    "Molecules",
-    "article-subnav",
-    "Article Subnav",
-    "A long piece's contents, kept in reach."
-  ),
+  // No line of its own (Leo, 2026-12-02).
+  doc("Molecules", "article-subnav", "Article Subnav", ""),
 
   doc(
     "Organisms",
