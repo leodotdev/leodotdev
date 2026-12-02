@@ -9,7 +9,7 @@ import {
 import { useEffect, useRef, useState } from "react"
 import { BackButton } from "@/components/BackButton"
 import { Navigation } from "@/components/Navigation"
-import { DESIGN } from "@/components/work/stickers/docs"
+import { DESIGN, PARTS } from "@/components/work/stickers/docs"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
 import { FigureSettings } from "@/components/work/claude/figure-settings"
 import {
@@ -54,7 +54,12 @@ const FACTS: Array<[label: string, value: React.ReactNode]> = [
 
 function StickersWork() {
   const { pathname } = useLocation()
-  const design = pathname.replace(/\/$/, "").split("/")[3] === "design"
+  // The tab showing: none on the overview. A tab of the tool has two
+  // chapters for the bar, Before and After; the rounds' tab has none.
+  const tab = pathname.replace(/\/$/, "").split("/")[3] as string | undefined
+  const design = Boolean(tab)
+  const doc = DESIGN.find((d) => d.slug === tab)
+  const parts = doc && tab !== "rounds"
 
   // The bar's place and height, as on the docs: held at the top of the
   // window it draws a line under itself, and its height is handed down as
@@ -181,15 +186,22 @@ function StickersWork() {
               >
                 <NavLabel>Overview</NavLabel>
               </Link>
-              <Link
-                to="/work/stickers/design"
-                className="nav-link"
-                {...TAB}
-                activeProps={CURRENT_TAB}
-                onClick={(e) => swap(e, "/work/stickers/design")}
-              >
-                <NavLabel>Design</NavLabel>
-              </Link>
+              {/* The tool's parts, a tab each (Leo, 2026-12-02: "instead
+                  of design as the 2nd tab… it should be the sections"),
+                  then the rounds before the last. */}
+              {DESIGN.map((d) => (
+                <Link
+                  key={d.slug}
+                  to="/work/stickers/$doc"
+                  params={{ doc: d.slug }}
+                  className="nav-link"
+                  {...TAB}
+                  activeProps={CURRENT_TAB}
+                  onClick={(e) => swap(e, `/work/stickers/${d.slug}`)}
+                >
+                  <NavLabel>{d.title}</NavLabel>
+                </Link>
+              ))}
             </NavRow>
             {/* The figures' settings, where the other projects have them
                 after their theme dots: the annotations and the demo
@@ -199,10 +211,12 @@ function StickersWork() {
                 <FigureSettings spacing={false} browser scale />
               </div>
             )}
-            {/* The overview, like the other projects', has no chapters. */}
-            {design && (
+            {/* A tab's two chapters, Before and After. The overview, like
+                the other projects', has none, nor has the rounds' tab. */}
+            {doc && parts && (
               <ChapterNav
-                group={{ slug: "design", name: "Design", docs: DESIGN }}
+                key={doc.slug}
+                group={{ slug: doc.slug, name: doc.title, docs: PARTS }}
                 className="max-md:order-last md:col-span-2"
               />
             )}

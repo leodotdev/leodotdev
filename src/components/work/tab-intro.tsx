@@ -71,9 +71,29 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
     title: "Overview",
     text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I was dispatched to them, a team with no designer of its own. Under the deck, what the team’s engineer said of the result.",
   },
-  "stickers/design": {
-    title: "Design",
-    text: "Before and after, a chapter at a time: what the team’s research found in the old tool, then my answer to it. The designs are the last of my three rounds, rebuilt here as one working tool. It was a rapid sprint.",
+  "stickers/catalog": {
+    title: "Catalog",
+    text: "Finding one sticker in the old tool meant scrolling, or pasting its ID into the browser’s find. I designed one list of every sticker, with a search that takes filters, where a row opens to its assets.",
+  },
+  "stickers/preview": {
+    title: "Tray Preview",
+    text: "The tray is what people see in the camera, and its order was kept by hand, one index at a time. I put the tray beside the list, so a sticker is dragged to its place and seen as it will be.",
+  },
+  "stickers/details": {
+    title: "Details",
+    text: "A gatekeeper or a collection each took a form and a refresh. I designed one panel for one sticker: its assets, gatekeepers, collections, and activity, changed in place.",
+  },
+  "stickers/bulk": {
+    title: "Bulk Edit",
+    text: "Most fields took one input at a time. I designed Bulk Edit: select any number of stickers and make one change to all of them.",
+  },
+  "stickers/upload": {
+    title: "Upload",
+    text: "Uploading was one sticker, then a refresh, then a search for it. I designed a dialog that takes several stickers at once, each named, labelled, grouped, and put in order before any is added.",
+  },
+  "stickers/rounds": {
+    title: "Earlier Rounds",
+    text: "The two rounds before the last, as frames from my design file. It was a rapid sprint: three rounds in all.",
   },
   "plasmic/overview": {
     title: "Overview",

@@ -424,48 +424,38 @@ const BEFORE: Partial<Record<string, { pains: Array<Pain>; after: string }>> = {
   },
 }
 
-/** A chapter's Before row and the line over its design, if it has them. */
+/** The line over a tab's design, if it has a Before to answer. */
+export const afterOf = (slug: string) => BEFORE[slug]?.after
+
+/**
+ * A tab's Before figure: the old tool's screens in a figure of their own,
+ * as wide as the tool's figure under it (Leo, 2026-12-02: "before previews
+ * should be within a figure"; they were a loose row of pictures).
+ */
 export function Before({ slug }: { slug: string }) {
   const chapter = BEFORE[slug]
   if (!chapter) return null
   return (
-    <>
-      <div className="flex flex-col gap-1 pb-4">
-        <h3 className="font-semibold">Before</h3>
-        <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
-          The old tool, and what the team’s research found in it.
-        </p>
-      </div>
-      {/* The old tool's screens in a figure of their own, as wide as the
-          tool's figure under it (Leo, 2026-12-02: "before previews should
-          be within a figure"; they were a loose row of pictures). */}
-      <figure className="stkf stkb" aria-label="Before">
-        <ul>
-          {chapter.pains.map((pain) => (
-            <li key={pain.slide}>
-              <img
-                src={`/work/stickers/before/before-${String(pain.slide).padStart(2, "0")}.webp`}
-                // (The two shapes the slides cut their screenshots to.)
-                width={pain.wide ? 1508 : 1151}
-                height={pain.wide ? 796 : 569}
-                loading="lazy"
-                alt={`The old tool: ${pain.name}`}
-              />
-              <p>
-                <b>{pain.name}</b>
-                {pain.text}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </figure>
-      <div className="flex flex-col gap-1 pb-6">
-        <h3 className="font-semibold">After</h3>
-        <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
-          {chapter.after}
-        </p>
-      </div>
-    </>
+    <figure className="stkf stkb" aria-label="Before">
+      <ul>
+        {chapter.pains.map((pain) => (
+          <li key={pain.slide}>
+            <img
+              src={`/work/stickers/before/before-${String(pain.slide).padStart(2, "0")}.webp`}
+              // (The two shapes the slides cut their screenshots to.)
+              width={pain.wide ? 1508 : 1151}
+              height={pain.wide ? 796 : 569}
+              loading="lazy"
+              alt={`The old tool: ${pain.name}`}
+            />
+            <p>
+              <b>{pain.name}</b>
+              {pain.text}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </figure>
   )
 }
 

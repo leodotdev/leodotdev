@@ -1,5 +1,6 @@
-// /work/stickers' Design tab: the last round of the Figma file (Sticker
-// Tool, "sticker-tool--rd-3"), a chapter to each group of its frames, named
+// /work/stickers' tabs after the overview: the last round of the Figma file
+// (Sticker Tool, "sticker-tool--rd-3"), a tab to each group of its frames
+// (they were the chapters of one Design tab until 2026-12-02), named
 // as its frames' headings name them ("Preview Open", "Details Open", "Bulk
 // Edit", "Upload"), then the two rounds before it as frames exported from
 // the file. The overview lists them under the audit's strip (audit.tsx); a
@@ -43,4 +44,10 @@ export const DESIGN: Array<StickerDoc> = [
     title: "Earlier Rounds",
     summary: "The two rounds of exploration before the last.",
   },
+]
+
+/** A tool tab's two chapters, for the bar: what was, and what is. */
+export const PARTS = [
+  { slug: "before", title: "Before" },
+  { slug: "after", title: "After" },
 ]
