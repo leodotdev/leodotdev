@@ -22,9 +22,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The site uses exactly two sizes, and a typeface for each: 16px in Inter for
+/* The site uses two sizes, and a typeface for each: 16px in Inter for
    content and controls, 12px in Paper Mono for metadata (dates, labels,
-   badges, tooltips, captions). Resetting the scale makes any other
+   badges, tooltips, captions); and a third, 32px in Inter, for a page's
+   headline alone (`text-headline`, below). Resetting the scale makes any other
    `text-<size>` class a no-op; the small size is the `text-xs` utility below,
    because it sets the typeface as well as the size. */
 @theme {
@@ -34,6 +35,14 @@
   --text-*: initial;
   --text-base: 1rem;
   --text-base--line-height: 1.5;
+  /* A third size, for a page's headline: a work project's title and each of
+     its tabs' (Leo, 2026-12-02: "so far the whole site has 2 font sizes: 12
+     and 16. lets intro 32 for headlines"). Its lines are a whole number of
+     pixels tall, like the other two, and it is set a little tight, as large
+     type wants. */
+  --text-headline: 2rem;
+  --text-headline--line-height: 1.25;
+  --text-headline--letter-spacing: -0.02em;
 }
 
 /* Paper Mono (paper.design), under the SIL Open Font License: the licence is
@@ -508,6 +517,22 @@ html:has([data-accent="stickers"]) {
   transition:
     height 0.15s ease-out,
     color 0.2s ease-out;
+}
+/* The bar's two ends are round (Leo, 2026-12-02: "the far left and far
+   right of this thing should be full rounded, the inner ones can stay the
+   same"): the first segment's left end and the last one's right. */
+.chapter-seg:first-child::before {
+  border-top-left-radius: 96px;
+  border-bottom-left-radius: 96px;
+  corner-shape: round squircle squircle round;
+}
+.chapter-seg:last-child::before {
+  border-top-right-radius: 96px;
+  border-bottom-right-radius: 96px;
+  corner-shape: squircle round round squircle;
+}
+.chapter-seg:only-child::before {
+  corner-shape: round;
 }
 /* The chapter being read is filled as far as the page is through it (at
    least a few pixels, so it shows from its first line). */

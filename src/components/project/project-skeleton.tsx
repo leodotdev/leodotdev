@@ -22,7 +22,8 @@ export function ProjectSkeleton() {
         <div className="mb-8">
           <div className="flex items-start justify-between gap-12">
             <div className="min-w-0">
-              <SkelLine width={176} className="mb-2" />
+              {/* The headline: a 40px line (the 32px size). */}
+              <SkelLine width={320} className="mb-3 h-10" />
               <SkelLine width={272} />
             </div>
             {/* The next project: a 40px picture, two lines, and an arrow in

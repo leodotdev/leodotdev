@@ -239,8 +239,8 @@ function AnthropicDocs() {
             step darker than the page, in a band as wide as the window. */}
         <div className="bleed border-b bg-gray-6">
           <header className="flex flex-col gap-6 px-6 py-12 md:px-12">
-            <div className="flex flex-col gap-2">
-              <h1 className="font-semibold">
+            <div className="flex flex-col gap-3">
+              <h1 className="text-headline font-semibold text-balance">
                 Anthropic.com Design System &amp; Web Design
               </h1>
               <p className="max-w-cols-9 text-pretty text-muted-foreground">

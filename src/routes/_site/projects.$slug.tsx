@@ -34,7 +34,9 @@ function ProjectPage() {
         <div className="mb-8">
           <div className="flex items-start justify-between gap-12">
             <div>
-              <h1 className="mb-2 font-semibold">{project.name}</h1>
+              <h1 className="mb-3 text-headline font-semibold text-balance">
+                {project.name}
+              </h1>
               <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
                 <span>{project.client}</span>
                 <span>·</span>

@@ -134,8 +134,10 @@ function AmoWork() {
       <div data-no-wave data-accent="amo" className="contents">
         <div className="bleed border-b bg-gray-6">
           <header className="flex flex-col gap-6 px-6 py-12 md:px-12">
-            <div className="flex flex-col gap-2">
-              <h1 className="font-semibold">iOS Contacts, Reimagined</h1>
+            <div className="flex flex-col gap-3">
+              <h1 className="text-headline font-semibold text-balance">
+                iOS Contacts, Reimagined
+              </h1>
               <p className="max-w-cols-9 text-pretty text-muted-foreground">
                 What if Apple made the Contacts app better and more powerful:
                 the one place to keep up with people, in place of Facebook,

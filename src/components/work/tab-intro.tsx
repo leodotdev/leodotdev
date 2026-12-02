@@ -105,8 +105,10 @@ export function TabIntro({ tab }: { tab: string }) {
   const intro = INTROS[tab]
   if (!intro) return null
   return (
-    <header className="flex flex-col gap-2 pb-12">
-      <h2 className="font-semibold">{intro.title}</h2>
+    <header className="flex flex-col gap-3 pb-12">
+      <h2 className="text-headline font-semibold text-balance">
+        {intro.title}
+      </h2>
       <p className="max-w-cols-9 text-pretty text-muted-foreground">
         {intro.text}
       </p>

@@ -124,8 +124,10 @@ function StickersWork() {
       <div data-no-wave data-accent="stickers" className="contents">
         <div className="bleed border-b bg-gray-6">
           <header className="flex flex-col gap-6 px-6 py-12 md:px-12">
-            <div className="flex flex-col gap-2">
-              <h1 className="font-semibold">Stories Sticker Tool</h1>
+            <div className="flex flex-col gap-3">
+              <h1 className="text-headline font-semibold text-balance">
+                Stories Sticker Tool
+              </h1>
               <p className="max-w-cols-9 text-pretty text-muted-foreground">
                 The internal tool behind the stickers in Facebook and Instagram
                 Stories: how internal teams managed every sticker available to
