@@ -1,0 +1,113 @@
+/**
+ * The opening of a tab of a work project: a headline and a paragraph, set
+ * as the project's own introduction is (Leo, 2026-12-02: "every tab should
+ * have a headline and paragraph, just like the project. write about what
+ * the tab means and my involvement. I'll fix details later"). It is the
+ * first thing under the docs' bar, before the tab's strip or first chapter.
+ *
+ * The words are a draft in Leo's voice, for him to correct. Of his part
+ * they say only what he has said of it: on the two design systems, that he
+ * was the third designer, brought in to build and fine-tune the system;
+ * that he standardized layouts, assembled templates, and accounted for
+ * device sizes and accessibility practice; that he helped build the type
+ * ramps and spacing scales, and contrast tested the colors the team chose;
+ * that he prototyped motion as options; that he addressed the clients'
+ * comments; and, on Claude.com only, Quality Assurance. The palettes, the
+ * typefaces, the icons, and the illustrations were not his. A choice is
+ * "ours"; what he did himself is "I".
+ */
+const INTROS: Partial<Record<string, { title: string; text: string }>> = {
+  "claude/overview": {
+    title: "Overview",
+    text: "The finished site in clips, then the system behind it, group by group. I joined as the third designer on the team, brought in to build and fine-tune the system, assemble its templates, and see the pages through Quality Assurance.",
+  },
+  "claude/atoms": {
+    title: "Atoms",
+    text: "The smallest parts of the system: color, typography, layout, and iconography. The palette, the typefaces, and the icons came from the client. Our part was to make a system of them: I helped build the type ramps and the spacing scales, and I contrast tested the colors we chose for each theme.",
+  },
+  "claude/molecules": {
+    title: "Molecules",
+    text: "Atoms put together into the small components a page is made of: buttons and links, forms, menus, and the tooltip. I laid each one out in flexbox and grid, worked out its colors across the five themes with the team, and accounted for device sizes and accessibility practice.",
+  },
+  "claude/organisms": {
+    title: "Organisms",
+    text: "Whole sections of a page, built from the molecules: the navigation, heroes, cards, tabs, carousels, and more. I improved and standardized their layouts so that a section holds up from a desktop to a phone, and I prototyped reveals, transitions, and motion as options for the team to choose from.",
+  },
+  "claude/templates": {
+    title: "Templates",
+    text: "Whole pages, assembled from the organisms. I put these pages together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments. Once they were built, I did their Quality Assurance.",
+  },
+  "anthropic/overview": {
+    title: "Overview",
+    text: "The finished site in clips and stills, then the system behind it, group by group. I was the third designer on the team, brought in to build and fine-tune the system and to assemble its page templates.",
+  },
+  "anthropic/atoms": {
+    title: "Atoms",
+    text: "The foundations and the smallest parts built on them: color, typography, grids and spacing, and effects, then captions, headlines, and media. The palette and the typefaces came from the client. I helped build the type ramps and the spacing scales and applied them, and I contrast tested the colors we chose for each theme.",
+  },
+  "anthropic/molecules": {
+    title: "Molecules",
+    text: "Atoms put together into small components: buttons, fields, menus, tabs, pagination, and the pieces of a post. I laid each one out in flexbox and grid, worked out its colors across the five themes with the team, and accounted for device sizes and accessibility practice.",
+  },
+  "anthropic/organisms": {
+    title: "Organisms",
+    text: "Whole sections of a page, built from the molecules: the header and footer, heroes, cards and lists, the parts of a long article, tables, quotes, and media. I improved and standardized their layouts across device sizes, and I prototyped reveals, transitions, and motion as options for the team to choose from.",
+  },
+  "anthropic/templates": {
+    title: "Templates",
+    text: "Whole pages, assembled from the organisms: About, Careers, News, a model’s page, and two research pages. I put pages like these together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments.",
+  },
+  "amo/overview": {
+    title: "Overview",
+    text: "The research behind the exercise, from my FigJam board: notes from using Contacts as it is, where it sits among the apps people keep up with each other in, first sketches, other people’s wishes for it, and the rule I set myself. I worked alone, in one day.",
+  },
+  "amo/design": {
+    title: "Design",
+    text: "The ten screens I designed that day, two phones to a figure, each one a working copy you can use. A demo cursor goes through them with the notes I wrote under each screen.",
+  },
+  "stickers/overview": {
+    title: "Overview",
+    text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I arrived to help design. It follows the six steps it took to deploy one sticker, names five problems with the interface, and proposes what to build in their place. Under it, what the team’s engineer said of the result.",
+  },
+  "stickers/design": {
+    title: "Design",
+    text: "The last of my three rounds of design, rebuilt here as one working tool. I volunteered for the redesign and worked from the team’s research: every sticker in one catalog, the tray shown as people will see it, and details, bulk edits, and uploads in the same place.",
+  },
+  "plasmic/overview": {
+    title: "Overview",
+    text: "Four years of one product: each year as a tab, then the parts of the product followed from year to year. I was Plasmic’s founding designer, and what is shown here is rebuilt from my own design files.",
+  },
+  "plasmic/research": {
+    title: "Research",
+    text: "Before 2020, and before I redesigned anything: my research into the product as it stood. I named its parts, regrouped them, and drew a north star to aim for.",
+  },
+  "plasmic/2020": {
+    title: "2020",
+    text: "My first year as the founding designer, and the year the editor took its shape: from the first dark comps to the light editor, with the tree, arenas, variants, layout, tokens, a team working at once, and code with its history.",
+  },
+  "plasmic/2021": {
+    title: "2021",
+    text: "The year the editor was docked again. I designed the project panel, behavioral components, recording from the canvas, data, teams and plans, and connecting a codebase.",
+  },
+  "plasmic/2022": {
+    title: "2022",
+    text: "A year of trying the editor’s shell other ways: panels as tabs, then the ribbon, a concept car with every control over the canvas, and the way back to a rail. Alongside it I designed A/B tests, a CMS, components that act, and a site’s settings.",
+  },
+  "plasmic/2023": {
+    title: "2023",
+    text: "My last full year: breadcrumbs in the editor, a team on one page, branches, publishing with tests, logic, an app builder, and Copilot.",
+  },
+}
+
+export function TabIntro({ tab }: { tab: string }) {
+  const intro = INTROS[tab]
+  if (!intro) return null
+  return (
+    <header className="flex flex-col gap-2 pb-12">
+      <h2 className="font-semibold">{intro.title}</h2>
+      <p className="max-w-cols-9 text-pretty text-muted-foreground">
+        {intro.text}
+      </p>
+    </header>
+  )
+}

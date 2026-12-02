@@ -1,3 +1,4 @@
+import { TabIntro } from "@/components/work/tab-intro"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { useEffect } from "react"
 import { NextTab } from "@/components/work/claude/next-tab"
@@ -27,6 +28,7 @@ function YearPage() {
   const next = tabs.at(tabs.indexOf(year) + 1)
   return (
     <>
+      <TabIntro tab={`plasmic/${year.slug}`} />
       <Stage key={year.slug} year={year} />
       {next ? (
         <NextTab

@@ -1,3 +1,4 @@
+import { TabIntro } from "@/components/work/tab-intro"
 import { Link } from "@tanstack/react-router"
 import { GROUPS } from "@/components/work/anthropic/docs"
 import { ANTHROPIC_MEDIA } from "@/components/work/anthropic/media"
@@ -8,6 +9,7 @@ import { NextTab } from "@/components/work/claude/next-tab"
 export function OverviewDoc() {
   return (
     <>
+      <TabIntro tab="anthropic/overview" />
       {/* The studio's clips and stills of the work, as the Claude overview
           opens with its own. */}
       <MediaStrip items={ANTHROPIC_MEDIA} />

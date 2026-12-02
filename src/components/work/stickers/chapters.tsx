@@ -1,3 +1,4 @@
+import { TabIntro } from "@/components/work/tab-intro"
 import { Link } from "@tanstack/react-router"
 import { AuditStrip } from "@/components/work/stickers/audit"
 import { DESIGN } from "@/components/work/stickers/docs"
@@ -30,6 +31,7 @@ const LIVE: Record<string, () => React.ReactNode> = {
 export function Overview() {
   return (
     <>
+      <TabIntro tab="stickers/overview" />
       <AuditStrip />
       {/* The engineer's reference, which the home page also carries. */}
       <section className="grid gap-x-6 gap-y-4 pb-12 lg:grid-cols-12">
@@ -89,7 +91,8 @@ export function Overview() {
 export function Chapters() {
   return (
     <div className="min-w-0">
-      {DESIGN.map((doc, i) => {
+      <TabIntro tab="stickers/design" />
+      {DESIGN.map((doc) => {
         const Live = LIVE[doc.slug]
         return (
           <article
@@ -97,8 +100,7 @@ export function Chapters() {
             id={doc.slug}
             data-chapter
             className={
-              (i ? "rule-t pt-12 " : "") +
-              "scroll-mt-[calc(var(--docs-bar)-1px)] pb-12"
+              "rule-t scroll-mt-[calc(var(--docs-bar)-1px)] pt-12 pb-12"
             }
           >
             <div className="flex flex-col gap-1 pb-6">

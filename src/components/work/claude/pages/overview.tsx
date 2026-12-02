@@ -1,3 +1,4 @@
+import { TabIntro } from "@/components/work/tab-intro"
 import { Link } from "@tanstack/react-router"
 import { GROUPS } from "@/components/work/claude/docs"
 import { MediaStrip } from "@/components/work/claude/media"
@@ -7,6 +8,7 @@ import { NextTab } from "@/components/work/claude/next-tab"
 export function OverviewDoc() {
   return (
     <>
+      <TabIntro tab="claude/overview" />
       <MediaStrip />
       {GROUPS.map((group) => (
         <section

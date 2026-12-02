@@ -1,3 +1,4 @@
+import { TabIntro } from "@/components/work/tab-intro"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { useEffect, useRef } from "react"
 import { GROUPS, findGroup } from "@/components/work/anthropic/docs"
@@ -101,6 +102,7 @@ function GroupPage() {
   return (
     <div ref={page}>
       <div className="min-w-0">
+        <TabIntro tab={`anthropic/${group.slug}`} />
         {group.docs.map((doc) => {
           const Live = LIVE[doc.slug] as (() => React.ReactNode) | undefined
           return (

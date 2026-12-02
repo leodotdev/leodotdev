@@ -1,3 +1,4 @@
+import { TabIntro } from "@/components/work/tab-intro"
 import { Link } from "@tanstack/react-router"
 import { DESIGN } from "@/components/work/amo/docs"
 import { ResearchStrip } from "@/components/work/amo/research"
@@ -27,6 +28,7 @@ const LIVE: Record<string, () => React.ReactNode> = {
 export function Overview() {
   return (
     <>
+      <TabIntro tab="amo/overview" />
       <ResearchStrip />
       <section className="grid gap-x-6 gap-y-4 pb-12 lg:grid-cols-12">
         <h3 className="font-medium lg:col-span-3">Design</h3>
@@ -66,6 +68,7 @@ export function Overview() {
 export function Chapters() {
   return (
     <div className="min-w-0">
+      <TabIntro tab="amo/design" />
       {/* Before the screens: the rule they follow, and the one thing on the
           home screen that is not iOS's own (Leo, 2026-11-23). */}
       <section className="flex items-center gap-6 pb-12 max-md:flex-col max-md:items-start">

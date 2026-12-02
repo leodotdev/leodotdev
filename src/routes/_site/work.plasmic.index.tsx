@@ -1,3 +1,4 @@
+import { TabIntro } from "@/components/work/tab-intro"
 import { Link, createFileRoute, useHydrated } from "@tanstack/react-router"
 import { NextTab } from "@/components/work/claude/next-tab"
 import { APP_H, APP_W, ShotView } from "@/components/work/plasmic/stage"
@@ -18,6 +19,7 @@ function Overview() {
   const first = YEARS.find((year) => year.dives.length)
   return (
     <>
+      <TabIntro tab="plasmic/overview" />
       <YearList />
       <Threads />
       {first && (
