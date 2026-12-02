@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import { BrowserBar } from "@/components/work/browser-bar"
+import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { useFrame } from "@/components/work/claude/frame"
+import { usePreviewTheme } from "@/components/work/claude/ui"
 import { cn } from "@/lib/utils"
 
 const STEP = 16
@@ -90,6 +93,10 @@ export function Resizable({
   className?: string
   children: React.ReactNode
 }) {
+  // The browser's bar, for a figure that is a page (below).
+  const { chrome } = useFigurePrefs()
+  const { scope } = usePreviewTheme()
+
   const { el: frame, setWidth: setFigureWidth, note } = useFrame()
   const box = useRef<HTMLDivElement>(null)
   // The width asked for; null is "all the room there is".
@@ -265,6 +272,13 @@ export function Resizable({
 
   return (
     <div className="cds-resize">
+      {/* A figure that is a page is a page in a browser's window: the
+          browser's bar over it (Leo, 2026-12-02: "bring browser chromes
+          to the other projects where they make sense"), unless the
+          figures' menu has it off. It adds its own height to the figure. */}
+      {bleed && chrome && (
+        <BrowserBar url={scope === "ads" ? "anthropic.com" : "claude.com"} />
+      )}
       <div
         ref={box}
         className={cn("cds-resize-box", className)}

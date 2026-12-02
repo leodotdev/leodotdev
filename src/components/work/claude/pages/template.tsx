@@ -343,9 +343,12 @@ function Edge({ win }: { win: React.RefObject<HTMLDivElement | null> }) {
         const top = Math.max(rect.top, view.top)
         const bottom = Math.min(rect.bottom, view.bottom)
         if (bottom <= top) continue
-        // A section at the window's top or foot takes the corners too.
+        // A section at the window's top or foot takes the corners too
+        // (the top's, only where the window is the figure's top: under a
+        // browser's bar the corners are the bar's).
+        const head = (view.top - outer.top) / scale
         paint(
-          top <= view.top + 0.5 ? 0 : (top - outer.top) / scale + 2,
+          top <= view.top + 0.5 && head < 1 ? 0 : (top - outer.top) / scale + 2,
           bottom >= view.bottom - 0.5 ? end : (bottom - outer.top) / scale + 2,
           ringOf(block)
         )

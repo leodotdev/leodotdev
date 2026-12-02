@@ -3712,6 +3712,17 @@
 .cds-resize-box {
   position: relative;
 }
+/* The browser's bar over a figure that is a page (`BrowserBar`, by
+   `Resizable`), in the figure's own theme: a step off its ground, from the
+   names both systems' boxes set. */
+.cds-resize > .pl-safari-box {
+  --pl-bar: color-mix(in srgb, var(--cds-fg) 5%, var(--cds-bg));
+  --pl-bar-fg: var(--cds-fg-3);
+  --pl-bar-field: color-mix(in srgb, var(--cds-fg) 10%, var(--cds-bg));
+  --pl-bar-line: var(--cds-border-3);
+  position: relative;
+  z-index: 1;
+}
 /* A grip straddles the figure's border, as tall as the figure: it is
    centered on the border's line, which lies just inside the frame's edge.
    Its bar is five lines wide (`--cds-hair`, one pixel as drawn at the

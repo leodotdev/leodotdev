@@ -18,26 +18,33 @@ import {
  * plasmic/stage.tsx, which keeps its own copy), 52px tall at the page's own
  * size, styled by the same classes (`.pl-safari` in src/plasmic.css): a
  * box that holds it sets the bar's four colors (`--pl-bar`, `--pl-bar-fg`,
- * `--pl-bar-field`, `--pl-bar-line`).
+ * `--pl-bar-field`, `--pl-bar-line`). The Sticker Tool's figures have it,
+ * and every figure of the two design systems that shows a whole page (a
+ * `Resizable` that is `bleed`: templates, the navigation, heroes, and the
+ * rest), all by the figures' menu's Browser chrome row.
  */
 export function BrowserBar({ url }: { url: string }) {
   return (
-    <div aria-hidden className="pl-safari">
-      <span className="pl-lights">
-        <i />
-        <i />
-        <i />
-      </span>
-      <TbLayoutSidebar className="pl-safari-icon" />
-      <TbChevronLeft className="pl-safari-icon" />
-      <TbChevronRight className="pl-safari-icon pl-faded" />
-      <span className="pl-safari-url">
-        <TbLock />
-        {url}
-      </span>
-      <TbShare2 className="pl-safari-icon" />
-      <TbPlus className="pl-safari-icon" />
-      <TbSquares className="pl-safari-icon" />
+    // (Its own container: in a figure that narrows, the address field
+    // gives way and the buttons at the end go, as a narrow window's do.)
+    <div aria-hidden className="pl-safari-box">
+      <div className="pl-safari">
+        <span className="pl-lights">
+          <i />
+          <i />
+          <i />
+        </span>
+        <TbLayoutSidebar className="pl-safari-icon" data-extra />
+        <TbChevronLeft className="pl-safari-icon" />
+        <TbChevronRight className="pl-safari-icon pl-faded" />
+        <span className="pl-safari-url">
+          <TbLock />
+          <span>{url}</span>
+        </span>
+        <TbShare2 className="pl-safari-icon" data-extra />
+        <TbPlus className="pl-safari-icon" data-extra />
+        <TbSquares className="pl-safari-icon" data-extra />
+      </div>
     </div>
   )
 }

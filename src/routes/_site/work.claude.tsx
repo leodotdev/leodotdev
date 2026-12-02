@@ -365,7 +365,7 @@ function ClaudeDocs() {
             {figures && (
               <div className="flex shrink-0 items-center gap-6 max-md:order-last">
                 <ThemePicker pair={open === "templates"} />
-                <FigureSettings />
+                <FigureSettings browser />
               </div>
             )}
             {group && (
