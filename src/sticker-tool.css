@@ -1310,6 +1310,114 @@ img.stk-person {
   cursor: text;
   font: 400 12px/17px var(--font-mono);
 }
+/* A slide can be pressed to see it large. */
+.amor-strip:not([data-dragging]) .stka-slide {
+  cursor: zoom-in;
+}
+/* The lightbox (`Lightbox` in audit.tsx): the page dimmed, and over it the
+   slide at the deck's own size or as much as the window has, above its
+   name, its note, and three buttons. Over everything else on the page,
+   the pills at the window's bottom included. It comes in from a little
+   small, quickly, and leaves quicker. */
+.stka-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483003;
+  /* Dark enough, and soft enough, that the page's words do not read
+     through the slide's note. */
+  background: rgb(0 0 0 / 0.86);
+  backdrop-filter: blur(16px);
+  transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.stka-box {
+  --w: min(1280px, 100vw - 48px, (100vh - 200px) * 16 / 9);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 2147483004;
+  display: flex;
+  width: var(--w);
+  flex-direction: column;
+  gap: 16px;
+  color: #fff;
+  translate: -50% -50%;
+  transition:
+    opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+    scale 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.stka-veil[data-starting-style],
+.stka-veil[data-ending-style],
+.stka-box[data-starting-style],
+.stka-box[data-ending-style] {
+  opacity: 0;
+}
+.stka-box[data-starting-style],
+.stka-box[data-ending-style] {
+  scale: 0.97;
+}
+.stka-veil[data-ending-style],
+.stka-box[data-ending-style] {
+  transition-duration: 0.15s;
+}
+.stka-box > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+  corner-shape: round;
+}
+.stka-box-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.stka-box-name {
+  margin: 0 0 4px;
+  padding: 0 4px;
+  color: rgb(255 255 255 / 0.6);
+  font: 400 12px/17px var(--font-mono);
+}
+/* (On the dark veil whatever the page wears: the tones for a dark page.) */
+.stka-box .stka-note {
+  --kt: #e86b6b;
+  max-width: 640px;
+  color: rgb(255 255 255 / 0.82);
+}
+.stka-box .stka-note[data-kind="concept"] {
+  --kt: #90c3f6;
+}
+.stka-box .stka-note[data-kind="discovery"] {
+  --kt: #8fc4b2;
+}
+.stka-box-keys {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.stka-box-keys button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 96px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  corner-shape: round;
+  transition: background-color 0.15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stka-box-keys button:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stka-box[data-starting-style],
+  .stka-box[data-ending-style] {
+    scale: none;
+  }
+}
 /* A slide's note, under it: a title in its kind's color, as an annotation
    card's is, over a line or two (`.fig-list` in src/plasmic.css has the
    same tones for the notes listed under a figure). */

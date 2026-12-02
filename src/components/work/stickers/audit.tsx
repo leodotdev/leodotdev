@@ -1,3 +1,6 @@
+import { Dialog } from "@base-ui/react/dialog"
+import { useState } from "react"
+import { TbChevronLeft, TbChevronRight, TbX } from "react-icons/tb"
 import { useDriftStrip } from "@/components/work/claude/media"
 
 // /work/stickers' overview strip: the project's presentation, slide by
@@ -238,11 +241,25 @@ const SLIDES: Array<Slide> = [
 
 const two = (n: number) => String(n).padStart(2, "0")
 
-function Slide({ n, name, alt, note }: Slide) {
+function Slide({ n, name, alt, note, onOpen }: Slide & { onOpen: () => void }) {
   const file = `/work/stickers/deck/slide-${two(n)}`
   return (
     <li className="stka-item" aria-label={name}>
-      <div className="amor-tile stka-slide">
+      {/* A press opens the slide large (`Lightbox`). Not a `<button>`: the
+          row is grabbed and thrown by its slides, and it leaves a press
+          on a button alone; a click that ends a drag never gets here. */}
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label={`Open slide ${n}, ${name}, large`}
+        className="amor-tile stka-slide"
+        onClick={onOpen}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter" && e.key !== " ") return
+          e.preventDefault()
+          onOpen()
+        }}
+      >
         <img
           src={`${file}.webp`}
           srcSet={`${file}-1024.webp 1024w, ${file}.webp 2048w`}
@@ -271,6 +288,88 @@ function Slide({ n, name, alt, note }: Slide) {
 }
 
 /**
+ * A slide, large: a light lightbox over the page (Leo, 2026-12-02: "i
+ * should be able to click overview scroll items and see them big at 100
+ * like a lite lightbox"). The slide at the size the deck was made for,
+ * 1280 by 720, or as much of that as the window has, over its number and
+ * name and its note; the arrows, on the page or the keyboard, go to the
+ * slide before and after, round the deck; Escape, the cross, or a press
+ * outside closes it. It is the site's dialog (Base UI's), so the keyboard
+ * stays in it and goes back to the slide it came from.
+ */
+function Lightbox({
+  at,
+  go,
+}: {
+  /** The slide showing, from 1, or none. */
+  at: number | null
+  go: (n: number | null) => void
+}) {
+  // (The last slide shown stays drawn while the box leaves.)
+  const [kept, setKept] = useState(at)
+  if (at !== null && at !== kept) setKept(at)
+  const slide = SLIDES.at((kept ?? 1) - 1)
+  if (!slide) return null
+  const step = (by: number) =>
+    go(((slide.n - 1 + by + SLIDES.length) % SLIDES.length) + 1)
+  return (
+    <Dialog.Root open={at !== null} onOpenChange={(open) => !open && go(null)}>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="stka-veil" />
+        <Dialog.Popup
+          className="stka-box"
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") step(-1)
+            if (e.key === "ArrowRight") step(1)
+          }}
+        >
+          <img
+            key={slide.n}
+            src={`/work/stickers/deck/slide-${two(slide.n)}.webp`}
+            width={2048}
+            height={1152}
+            alt={slide.alt}
+            draggable={false}
+          />
+          <div className="stka-box-foot">
+            <div className="min-w-0">
+              <Dialog.Title className="stka-box-name">
+                {two(slide.n)} / {two(SLIDES.length)}&ensp;{slide.name}
+              </Dialog.Title>
+              {slide.note && (
+                <p className="stka-note" data-kind={slide.note.kind}>
+                  <b>{slide.note.title}</b>
+                  {slide.note.text}
+                </p>
+              )}
+            </div>
+            <div className="stka-box-keys">
+              <button
+                type="button"
+                aria-label="Previous slide"
+                onClick={() => step(-1)}
+              >
+                <TbChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next slide"
+                onClick={() => step(1)}
+              >
+                <TbChevronRight size={20} />
+              </button>
+              <Dialog.Close aria-label="Close">
+                <TbX size={20} />
+              </Dialog.Close>
+            </div>
+          </div>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}
+
+/**
  * The presentation, in one row as wide as the window, which behaves as the
  * other projects' strips do (`useDriftStrip`): it drifts sideways slowly,
  * takes a touch, a trackpad, or a drag and a throw, is endless both ways,
@@ -278,10 +377,12 @@ function Slide({ n, name, alt, note }: Slide) {
  * with 32px between them (Leo, 2026-12-02: "go back to hscroll overview,
  * but keep slides small, larger gap btwn"): for an hour that day they were
  * a grid as wide as the window, which is where the size comes from, and
- * before that a row of slides 450px tall, 12px apart.
+ * before that a row of slides 450px tall, 12px apart. A press on one opens
+ * it large (`Lightbox`).
  */
 export function AuditStrip() {
   const { strip, items } = useDriftStrip(SLIDES)
+  const [open, setOpen] = useState<number | null>(null)
   return (
     <figure className="mb-12 flex flex-col gap-3">
       <ul
@@ -291,13 +392,14 @@ export function AuditStrip() {
         className="amor-strip bleed scrollbar-hide flex cursor-grab gap-8 overflow-x-auto data-[dragging]:cursor-grabbing data-[dragging]:select-none"
       >
         {items.map((slide) => (
-          <Slide key={slide.id} {...slide} />
+          <Slide key={slide.id} {...slide} onOpen={() => setOpen(slide.n)} />
         ))}
       </ul>
       <figcaption className="text-xs text-muted-foreground">
         The Story Creation team’s UX research, as I received it: the old tool’s
         audit, and what to build in its place
       </figcaption>
+      <Lightbox at={open} go={setOpen} />
     </figure>
   )
 }
