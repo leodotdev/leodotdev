@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router"
 import { AuditStrip } from "@/components/work/stickers/audit"
 import { DESIGN } from "@/components/work/stickers/docs"
 import {
+  Before,
   BulkDoc,
   CatalogDoc,
   DetailsDoc,
@@ -115,6 +116,7 @@ export function Chapters() {
                 {doc.summary}
               </p>
             </div>
+            <Before slug={doc.slug} />
             <Live />
           </article>
         )

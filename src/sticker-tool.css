@@ -1097,11 +1097,23 @@
  * its own, a hair apart, to fill it exactly.
  */
 .stkf {
-  --stkf-wide: min(1092px, 100vw - 48px);
+  /* The app's height where it is laid out, and how wide the figure may
+     be: 80% of the app's 1366px. */
+  --stkf-high: 768;
+  --stkf-max: 1092px;
+  --stkf-wide: min(var(--stkf-max), 100vw - 48px);
   position: relative;
   width: var(--stkf-wide);
   margin: 0 0 0 calc(50% - var(--stkf-wide) / 2);
   container-type: inline-size;
+}
+/* Two picks from the figures' menu (figure-prefs.ts): the browser's bar
+   over the app (52px more to lay out), and the app at its full size. */
+.stkf[data-chrome] {
+  --stkf-high: 820;
+}
+.stkf[data-full] {
+  --stkf-max: 1366px;
 }
 .stkf-fit {
   overflow-x: auto;
@@ -1110,32 +1122,43 @@
 .stkf-box {
   --stkf-w: max(
     682px,
-    min(100cqw, (100vh - var(--docs-bar, 196px) - 24px) * 1366 / 768)
+    min(
+      100cqw,
+      (100vh - var(--docs-bar, 196px) - 24px) * 1366 / var(--stkf-high)
+    )
   );
   position: relative;
   width: var(--stkf-w);
-  height: calc(var(--stkf-w) * 768 / 1366);
+  height: calc(var(--stkf-w) * var(--stkf-high) / 1366);
   margin: 0 auto;
   overflow: clip;
   border-radius: 12px;
   /* A plain arc, like the app's own corners, not the site's squircle. */
   corner-shape: round;
   container-type: size;
+  /* The browser's bar (`BrowserBar`), in Safari's light tones. */
+  --pl-bar: #f6f6f6;
+  --pl-bar-fg: #5f5f62;
+  --pl-bar-field: #e9e9eb;
+  --pl-bar-line: #d9d9db;
 }
 @supports (width: round(down, 1px, 1px)) {
   .stkf {
-    --stkf-wide: round(down, min(1092px, 100vw - 48px), 2px);
+    --stkf-wide: round(down, min(var(--stkf-max), 100vw - 48px), 2px);
   }
   .stkf-box {
     --stkf-w: round(
       down,
       max(
         682px,
-        min(100cqw, (100vh - var(--docs-bar, 196px) - 24px) * 1366 / 768)
+        min(
+          100cqw,
+          (100vh - var(--docs-bar, 196px) - 24px) * 1366 / var(--stkf-high)
+        )
       ),
       2px
     );
-    height: round(calc(var(--stkf-w) * 768 / 1366), 1px);
+    height: round(calc(var(--stkf-w) * var(--stkf-high) / 1366), 1px);
   }
 }
 /* The figure's edge: a ring just inside the box, over the app, at the
@@ -1157,8 +1180,9 @@
    tangent of the angle they make is their ratio). */
 .stkf-scale {
   width: 1366px;
-  height: 768px;
-  scale: tan(atan2(100cqw, 1366px)) tan(atan2(100cqh, 768px));
+  height: calc(var(--stkf-high) * 1px);
+  scale: tan(atan2(100cqw, 1366px))
+    tan(atan2(100cqh, calc(var(--stkf-high) * 1px)));
   transform-origin: 0 0;
 }
 .stkf-frame {
@@ -1203,6 +1227,11 @@
   font: 400 12px/17px var(--font-mono);
   text-wrap: pretty;
 }
+/* A chapter's Before row: the old tool's screens, smaller than the rounds'
+   frames, two to the figure's width. */
+.stkr-before img {
+  height: min(260px, 40vh);
+}
 .stkr figcaption b {
   display: block;
   color: var(--color-foreground);
@@ -1215,10 +1244,55 @@
  * slides' own shape. A slide fills its tile; its number and name lie over
  * its top left corner, which every slide leaves empty.
  */
+.stka-item {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+  /* As wide as its slide, so a note wraps under it. */
+  width: min-content;
+}
 .amor-tile.stka-slide {
+  height: 450px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   padding: 0;
+}
+/* A slide's note, under it: a title in its kind's color, as an annotation
+   card's is, over a line or two (`.fig-list` in src/plasmic.css has the
+   same tones for the notes listed under a figure). */
+.stka-note {
+  --kt: #e86b6b;
+  margin: 0;
+  padding: 0 4px;
+  color: var(--color-muted-foreground);
+  cursor: text;
+  text-wrap: pretty;
+}
+.stka-note[data-kind="concept"] {
+  --kt: #90c3f6;
+}
+.stka-note[data-kind="discovery"] {
+  --kt: #8fc4b2;
+}
+html:not(.dark) .stka-note {
+  --kt: #b53333;
+}
+html:not(.dark) .stka-note[data-kind="concept"] {
+  --kt: #154c92;
+}
+html:not(.dark) .stka-note[data-kind="discovery"] {
+  --kt: #3f7765;
+}
+.stka-note b {
+  display: block;
+  color: var(--kt);
+  font-weight: 500;
+}
+@media (max-width: 767px) {
+  .amor-tile.stka-slide {
+    height: 300px;
+  }
 }
 .amor-tile.stka-slide > img {
   display: block;

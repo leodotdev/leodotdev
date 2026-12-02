@@ -193,7 +193,7 @@ function StickersWork() {
                 cursors (the spacing view does not cover the tool). */}
             {design && (
               <div className="flex shrink-0 items-center max-md:order-last">
-                <FigureSettings spacing={false} />
+                <FigureSettings spacing={false} browser scale />
               </div>
             )}
             {/* The overview, like the other projects', has no chapters. */}

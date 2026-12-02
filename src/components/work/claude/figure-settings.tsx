@@ -26,8 +26,18 @@ import { notify } from "@/components/ui/toast"
  * `spacing={false}` leaves the spacing view out, for a project whose
  * figures it does not cover (/work/amo's phones).
  */
-export function FigureSettings({ spacing = true }: { spacing?: boolean }) {
-  const { guided, notes } = useFigurePrefs()
+export function FigureSettings({
+  spacing = true,
+  browser = false,
+  scale = false,
+}: {
+  spacing?: boolean
+  /** A row for the browser's bar over a figure (`chrome` in figure-prefs.ts). */
+  browser?: boolean
+  /** A row for drawing the figures at their full size (`full`). */
+  scale?: boolean
+}) {
+  const { guided, notes, chrome, full } = useFigurePrefs()
   const spaced = useSpacing()
   const row = (label: string, checked: boolean, set: (on: boolean) => void) => (
     <DropdownMenuCheckboxItem
@@ -74,6 +84,9 @@ export function FigureSettings({ spacing = true }: { spacing?: boolean }) {
         {row("Guided tours", guided, (on) => setFigurePref("guided", on))}
         {row("Annotations", notes, (on) => setFigurePref("notes", on))}
         {spacing && row("Spacing view", spaced, setSpacing)}
+        {browser &&
+          row("Browser chrome", chrome, (on) => setFigurePref("chrome", on))}
+        {scale && row("Full size", full, (on) => setFigurePref("full", on))}
       </DropdownMenuContent>
     </DropdownMenu>
   )

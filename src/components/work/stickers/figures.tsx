@@ -1,3 +1,5 @@
+import { BROWSER_BAR, BrowserBar } from "@/components/work/browser-bar"
+import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { useLayoutEffect, useRef, useState } from "react"
 import { StickerTool } from "@/components/work/stickers/tool"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
@@ -27,6 +29,11 @@ const H = 768
  * at their true size inside it (the demo cursor, a hairline).
  */
 function Stage({ steps, start }: { steps: Array<DemoStep>; start?: Start }) {
+  // The browser's bar over the tool, and the tool at its full size: two
+  // picks from the figures' menu (figure-prefs.ts). The stylesheet sizes
+  // the figure for each by these two attributes.
+  const { chrome, full } = useFigurePrefs()
+  const high = H + (chrome ? BROWSER_BAR : 0)
   const box = useRef<HTMLDivElement>(null)
   // The scale each way: the box is a whole number of pixels both ways, so
   // the two are a hair apart (src/sticker-tool.css).
@@ -37,16 +44,20 @@ function Stage({ steps, start }: { steps: Array<DemoStep>; start?: Start }) {
     const measure = () =>
       setK(
         el.clientWidth
-          ? [el.clientWidth / W, el.clientHeight / H || el.clientWidth / W]
+          ? [el.clientWidth / W, el.clientHeight / high || el.clientWidth / W]
           : null
       )
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [high])
   return (
-    <figure className="stkf">
+    <figure
+      className="stkf"
+      data-chrome={chrome || undefined}
+      data-full={full || undefined}
+    >
       <div className="stkf-fit">
         <div ref={box} className="stkf-box">
           <div
@@ -61,6 +72,8 @@ function Stage({ steps, start }: { steps: Array<DemoStep>; start?: Start }) {
                   } as React.CSSProperties)
             }
           >
+            {/* (No address: the tool's own was an internal one.) */}
+            {chrome && <BrowserBar url="Sticker Tool" />}
             {/* (The back-to-top pill keeps out of the tool's way: its
                 dialogs' buttons are where the pill rests.) */}
             <div className="stkf-frame" data-figure data-clear-pill>
@@ -309,6 +322,155 @@ export const PreviewDoc = () => <Stage steps={PREVIEW_STEPS} />
 export const DetailsDoc = () => <Stage steps={DETAILS_STEPS} />
 export const BulkDoc = () => <Stage steps={BULK_STEPS} />
 export const UploadDoc = () => <Stage steps={UPLOAD_STEPS} />
+
+/*
+ * Before: what each chapter's design replaced (Leo, 2026-12-02: "I'd also
+ * like the whole project be a more Before & After story. Showing and
+ * explaining previous workflows and painpoints alongside my final hifi
+ * designs"). The old tool's screens are cut from the team's own slides
+ * (public/work/stickers/before/, named for the slide), and what is said
+ * under each is the slide's own finding, in the team's words as nearly as
+ * they can be read off it. The line over the design that follows is Leo's,
+ * and says only what the design file shows.
+ */
+type Pain = { slide: number; wide?: boolean; name: string; text: string }
+
+const BEFORE: Partial<Record<string, { pains: Array<Pain>; after: string }>> = {
+  catalog: {
+    pains: [
+      {
+        slide: 14,
+        name: "Search Dysfunction",
+        text: "Searching for a specific asset is incredibly difficult in the sticker tool, given that you don’t have the effect name or ID. The provided filters do not yield much relief, given that most stickers are static.",
+      },
+      {
+        slide: 16,
+        name: "Disorderly Storage",
+        text: "The sticker tool does not offer an asset archive, and subsequently there are multitudes of inactive assets sitting where they sat when they were active, cluttering the tool, and occupying tray slots that could be allocated to new sticker batches.",
+      },
+    ],
+    after:
+      "Every sticker in one list, with a search that takes filters like “Tag includes heart”. A row opens to its assets, and each asset can be archived where it is.",
+  },
+  preview: {
+    pains: [
+      {
+        slide: 13,
+        name: "Manual Indexing",
+        text: "Changing the order an asset sits at while in the camera tray is quite a challenging task. Internal users cannot simply change the order of one asset, but instead must also change the order of every other asset in the batch.",
+      },
+      {
+        slide: 8,
+        wide: true,
+        name: "Step 6: Designate Tray Order",
+        text: "Inspirations does not automatically refresh after sticker name and order index submission. The user must manually refresh the page to see changes, and they must also search for their sticker after it has moved to its new order.",
+      },
+    ],
+    after:
+      "The tray as the camera shows it, beside the list. A sticker is dragged to its place, and there is nothing to refresh.",
+  },
+  details: {
+    pains: [
+      {
+        slide: 6,
+        wide: true,
+        name: "Step 4: Assign Gatekeeper",
+        text: "Inspirations doesn’t automatically refresh after GK submission. The user must manually refresh to see changes. Multiple GKs can be submitted without a refresh, but the user won’t see the changes they’ve made without refreshing.",
+      },
+      {
+        slide: 7,
+        wide: true,
+        name: "Step 5: Assign Sticker Collection",
+        text: "Adding your sticker to a sticker collection is quick and easy. However your sticker will not show up in the tray, even if it is activated and under the right GK and ordering index, if it does not belong to a sticker collection.",
+      },
+    ],
+    after:
+      "One panel for one sticker: its assets, gatekeepers, collections, and activity, each changed in place.",
+  },
+  bulk: {
+    pains: [
+      {
+        slide: 15,
+        name: "Time-Consuming UI",
+        text: "Most fields do not allow multiple inputs at a time and require a manual refresh in order to verify any changes. This tends to be an issue with users that are new to the sticker tool, as it is not the most intuitive interface to learn how to operate.",
+      },
+      {
+        slide: 5,
+        wide: true,
+        name: "Step 3: Add Sticker Labels",
+        text: "Inspirations doesn’t allow the input of two labels or tap state orders at once. The user is forced to input each label and tap state order one at a time.",
+      },
+    ],
+    after:
+      "Any number of stickers selected, and one change made to all of them.",
+  },
+  upload: {
+    pains: [
+      {
+        slide: 3,
+        wide: true,
+        name: "Step 1: Upload New Sticker",
+        text: "Inspirations doesn’t automatically refresh when a new sticker is submitted. There’s also no way to find your newly uploaded sticker except for scrolling and copying and pasting into the finder.",
+      },
+      {
+        slide: 4,
+        wide: true,
+        name: "Step 2: Add Tap State Variants",
+        text: "Inspirations doesn’t automatically refresh when a new tap state is submitted. You must refresh Inspirations manually to be able to view your changes.",
+      },
+    ],
+    after:
+      "Several stickers in one dialog, each named, labelled, grouped, and put in order before any of them is added.",
+  },
+}
+
+/** A chapter's Before row and the line over its design, if it has them. */
+export function Before({ slug }: { slug: string }) {
+  const chapter = BEFORE[slug]
+  if (!chapter) return null
+  return (
+    <>
+      <div className="flex flex-col gap-1 pb-4">
+        <h3 className="font-semibold">Before</h3>
+        <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
+          The old tool, and what the team’s research found in it.
+        </p>
+      </div>
+      <div className="stkf pb-12">
+        <ul
+          tabIndex={0}
+          aria-label="Before"
+          className="stkr stkr-before scrollbar-hide"
+        >
+          {chapter.pains.map((pain) => (
+            <li key={pain.slide}>
+              <figure>
+                <img
+                  src={`/work/stickers/before/before-${String(pain.slide).padStart(2, "0")}.webp`}
+                  // (The two shapes the slides cut their screenshots to.)
+                  width={pain.wide ? 1508 : 1151}
+                  height={pain.wide ? 796 : 569}
+                  loading="lazy"
+                  alt={`The old tool: ${pain.name}`}
+                />
+                <figcaption>
+                  <b>{pain.name}</b>
+                  {pain.text}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-col gap-1 pb-6">
+        <h3 className="font-semibold">After</h3>
+        <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
+          {chapter.after}
+        </p>
+      </div>
+    </>
+  )
+}
 
 // The file's two earlier rounds, as frames exported from it (the photos of
 // people in them covered by a plain disc). What is said under each is what

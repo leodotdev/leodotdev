@@ -23,10 +23,26 @@ export type FigurePrefs = {
   guided: boolean
   /** The notes show. */
   notes: boolean
+  /**
+   * A figure that shows an app in a browser's window draws the browser's
+   * bar over it (`BrowserBar`; the Sticker Tool's figures, to start with).
+   */
+  chrome: boolean
+  /**
+   * A figure drawn at 80% is drawn at its full size, where the window has
+   * the room (Leo, 2026-12-02: "the option to scale back up to 100 from
+   * 80"). Off to start with.
+   */
+  full: boolean
 }
 
 const KEY = "figures"
-const DEFAULT: FigurePrefs = { guided: true, notes: true }
+const DEFAULT: FigurePrefs = {
+  guided: true,
+  notes: true,
+  chrome: true,
+  full: false,
+}
 
 let prefs = DEFAULT
 let loaded = false
@@ -39,7 +55,12 @@ function load() {
       localStorage.getItem(KEY) ?? "null"
     ) as Partial<FigurePrefs> | null
     if (kept)
-      prefs = { guided: kept.guided !== false, notes: kept.notes !== false }
+      prefs = {
+        guided: kept.guided !== false,
+        notes: kept.notes !== false,
+        chrome: kept.chrome !== false,
+        full: kept.full === true,
+      }
   } catch {
     // Nothing kept, or storage is off: the default.
   }

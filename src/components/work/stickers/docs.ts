@@ -11,27 +11,32 @@ export const DESIGN: Array<StickerDoc> = [
   {
     slug: "catalog",
     title: "Catalog",
-    summary: "Every sticker in one list, each row opening to its assets.",
+    summary:
+      "From filters that found little, to one list that is searched and opens to its assets.",
   },
   {
     slug: "preview",
     title: "Tray Preview",
-    summary: "The tray as the camera shows it, beside the list.",
+    summary:
+      "From reordering every sticker by hand, to dragging one in the tray as the camera shows it.",
   },
   {
     slug: "details",
     title: "Details",
-    summary: "One sticker: its assets, gatekeepers, collections, and activity.",
+    summary:
+      "From a refresh after every gatekeeper, to one sticker’s panel, changed in place.",
   },
   {
     slug: "bulk",
     title: "Bulk Edit",
-    summary: "One change, made to every sticker selected.",
+    summary:
+      "From one field at a time, to one change made to every sticker selected.",
   },
   {
     slug: "upload",
     title: "Upload",
-    summary: "From an empty dialog to several stickers, named and grouped.",
+    summary:
+      "From one sticker and a refresh, to several at once, named and grouped.",
   },
   {
     slug: "rounds",

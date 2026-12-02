@@ -69,11 +69,11 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "stickers/overview": {
     title: "Overview",
-    text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I was dispatched to them, a team with no designer of its own. It follows the six steps it took to deploy one sticker, names five problems with the interface, and proposes what to build in their place. Under it, what the team’s engineer said of the result.",
+    text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I was dispatched to them, a team with no designer of its own. The slides are theirs; the notes under them are mine, on what I did with each. Under the deck, what the team’s engineer said of the result.",
   },
   "stickers/design": {
     title: "Design",
-    text: "The last of my three rounds of design, rebuilt here as one working tool. It was a rapid sprint, worked from the team’s research: every sticker in one catalog, the tray shown as people will see it, and details, bulk edits, and uploads in the same place.",
+    text: "Before and after, a chapter at a time: what the team’s research found in the old tool, then my answer to it. The designs are the last of my three rounds, rebuilt here as one working tool. It was a rapid sprint.",
   },
   "plasmic/overview": {
     title: "Overview",

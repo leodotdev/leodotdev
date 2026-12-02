@@ -17,9 +17,101 @@ import { useDriftStrip } from "@/components/work/claude/media"
 // tool's blue bar.
 //
 // Each tile is numbered, as a chapter is in the bar (Leo, 2026-12-02: "for
-// this and Amo, overview H scroll section should be numbered").
+// this and Amo, overview H scroll section should be numbered"), and is
+// smaller than /work/amo's board ("the stickers tool overview hscroll
+// slides can be smaller too"): 450px tall, where it was 720px.
 
-type Slide = { id: string; n: number; name: string; alt: string }
+type Slide = {
+  id: string
+  n: number
+  name: string
+  alt: string
+  note?: { kind: Kind; title: string; text: string }
+}
+type Kind = "direction" | "concept" | "discovery"
+
+// Under a slide, a note in Leo's voice (Leo, 2026-12-02: "i wouldn't mind
+// trying annotations here too, telling my story"): green for what he was
+// handed, red for what he did with it. A draft for him to correct. Each
+// says only what he has said (a team with no designer, a brief dispatch, a
+// rapid sprint, the deck handed to him) or what his design file shows.
+const NOTES: Partial<Record<number, NonNullable<Slide["note"]>>> = {
+  1: {
+    kind: "discovery",
+    title: "Where I came in",
+    text: "The Story Creation team had no designer. I was dispatched to them briefly, and this deck was waiting: their own research into the tool they used every day.",
+  },
+  2: {
+    kind: "discovery",
+    title: "Six steps, four refreshes",
+    text: "The team had already mapped what it took to deploy one sticker. I took the loop as the thing to shorten.",
+  },
+  3: {
+    kind: "direction",
+    title: "Became the Upload dialog",
+    text: "Several stickers go in at once, each named, labelled, and ordered before any of them is added.",
+  },
+  4: {
+    kind: "direction",
+    title: "Became rows under a sticker",
+    text: "A sticker opens in place to its assets, each with its tap order beside it.",
+  },
+  6: {
+    kind: "direction",
+    title: "Became tokens on the row",
+    text: "Gatekeepers are added and removed where they are read, or for many stickers at once.",
+  },
+  8: {
+    kind: "direction",
+    title: "Became the tray preview",
+    text: "I drew the tray beside the list, where a sticker is dragged to its place.",
+  },
+  11: {
+    kind: "discovery",
+    title: "The brief",
+    text: "Five problems, named by the people who had them. In a rapid sprint, that was my brief.",
+  },
+  13: {
+    kind: "direction",
+    title: "Answered with drag and drop",
+    text: "One sticker moves; the rest keep their order.",
+  },
+  14: {
+    kind: "direction",
+    title: "Answered with a search that filters",
+    text: "The search takes filters as tokens, like “Tag includes heart”, across the whole catalog.",
+  },
+  15: {
+    kind: "direction",
+    title: "Answered with Bulk Edit",
+    text: "Select any number of stickers and change their gatekeepers or status together.",
+  },
+  16: {
+    kind: "direction",
+    title: "Answered in the list",
+    text: "Each asset has an Archive action, and each sticker a switch for its status.",
+  },
+  18: {
+    kind: "discovery",
+    title: "What the team asked for",
+    text: "Their five proposals. I designed from them through three rounds.",
+  },
+  19: {
+    kind: "direction",
+    title: "The idea I kept closest",
+    text: "The tray as people will see it, beside the list that changes it.",
+  },
+  20: {
+    kind: "direction",
+    title: "Became the catalog’s rows",
+    text: "A chevron opens a sticker’s assets in place.",
+  },
+  22: {
+    kind: "direction",
+    title: "Tried in round 1",
+    text: "My first round has a View as menu over the tray.",
+  },
+}
 
 const refresh = (step: string, how: string) =>
   `${step}. The old tool, Inspirations, on its asset upload page. ${how}`
@@ -136,28 +228,42 @@ const SLIDES: Array<Slide> = [
     "Archive page: a list with a Quick Republish button, which opens the effect’s details at its GK field to confirm, and an archive filter by active dates, alphabetical order, and most recently archived. A wireframe of the archive.",
   ],
   ["Thank You", "The last slide: a drawing of a bag that says thank you."],
-].map(([name, alt], i) => ({ id: `slide-${i + 1}`, n: i + 1, name, alt }))
+].map(([name, alt], i) => ({
+  id: `slide-${i + 1}`,
+  n: i + 1,
+  name,
+  alt,
+  note: NOTES[i + 1],
+}))
 
 const two = (n: number) => String(n).padStart(2, "0")
 
-function Slide({ n, name, alt }: Slide) {
+function Slide({ n, name, alt, note }: Slide) {
   const file = `/work/stickers/deck/slide-${two(n)}`
   return (
-    <li className="amor-tile stka-slide" aria-label={name}>
-      <img
-        src={`${file}.webp`}
-        srcSet={`${file}-1024.webp 1024w, ${file}.webp 2048w`}
-        sizes="(min-width: 768px) 1280px, 818px"
-        width={2048}
-        height={1152}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-      />
-      <span aria-hidden className="amor-tile-name">
-        {two(n)} / {two(SLIDES.length)}&ensp;{name}
-      </span>
+    <li className="stka-item" aria-label={name}>
+      <div className="amor-tile stka-slide">
+        <img
+          src={`${file}.webp`}
+          srcSet={`${file}-1024.webp 1024w, ${file}.webp 2048w`}
+          sizes="(min-width: 768px) 800px, 533px"
+          width={2048}
+          height={1152}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+        <span aria-hidden className="amor-tile-name">
+          {two(n)} / {two(SLIDES.length)}&ensp;{name}
+        </span>
+      </div>
+      {note && (
+        <p className="stka-note" data-kind={note.kind}>
+          <b>{note.title}</b>
+          {note.text}
+        </p>
+      )}
     </li>
   )
 }
