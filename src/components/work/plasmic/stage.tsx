@@ -1089,9 +1089,13 @@ function useScript({
       let letters = b.say?.length ?? 0
       for (const n of notes ?? []) {
         const on = beatsOf(n)
-        if (on?.includes(i)) letters += n.text.length / on.length
+        if (on?.includes(i))
+          letters += (n.title.length + n.text.length) / on.length
       }
-      return letters ? 900 + letters * 42 : 0
+      // (A note is typed at about 33ms a letter, and is then given 30ms a
+      // letter to be read: Leo, 2026-12-02, "annotations arent sticking
+      // around long enough to read". It was 42ms a letter in all.)
+      return letters ? 1200 + letters * 63 : 0
     }
     // What a beat is about: the part the cursor is after (and where it
     // drags to), every part with a note showing, and, once it has pressed,

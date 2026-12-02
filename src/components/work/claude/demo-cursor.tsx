@@ -1,3 +1,4 @@
+import { noteTime } from "@/components/work/plasmic/notes"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import {
@@ -106,9 +107,11 @@ const leads = (root: Element) => {
   return lead === root
 }
 
-/** How long a note stays up: a moment to find it, then its words read. */
-const readTime = (note: FigureNote) =>
-  Math.max(2600, 1100 + (note.title.length + note.text.length) * 42)
+/**
+ * How long a note stays up: typed out, then read (`noteTime`: it left too
+ * soon after its last word; Leo, 2026-12-02).
+ */
+const readTime = (note: FigureNote) => noteTime(note.title, note.text)
 
 // The cursor's shapes: the system's arrow, and what a real pointer turns into
 // over something to press, a text field and a control dragged sideways. The

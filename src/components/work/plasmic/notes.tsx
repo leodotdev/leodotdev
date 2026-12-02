@@ -325,7 +325,7 @@ export function NoteLayer({
               <Written
                 title={note.title}
                 text={note.text}
-                wait={quick ? 40 : 260 + i * 120}
+                wait={quick ? 40 : WAIT + i * 120}
               />
               {p.more && (
                 <span className="pl-note-more">Press for {p.more} →</span>
@@ -361,7 +361,7 @@ export function NoteLayer({
  * long one and now and then for a thought, a beat after a comma, and a
  * longer one after a full stop. (It was one pace for every character,
  * varied a little, which is what read as a machine.) It averages about
- * 33ms a character, inside the 42ms a reader is given.
+ * 33ms a character; a note then stays to be read (`noteTime`).
  *
  * Each character lands with a small spring (`pl-key` in src/plasmic.css):
  * up from just under the line, a touch small, a hair past its place and
@@ -458,6 +458,25 @@ function typed(title: string, text: string, wait: number) {
     key.hold = i < all.length - 1 ? all[i + 1].at - key.at : TYPE.caret
   const last = all.at(-1)
   return { head, body, last, done: last ? last.at + TYPE.caret : wait }
+}
+
+/** How long a note's card waits before its first character, in ms. */
+const WAIT = 260
+
+/**
+ * How long a note should stay up, in ms: the time it takes to be typed
+ * out, then time to read it (Leo, 2026-12-02: "annotations arent sticking
+ * around long enough to read"). A note used to be given 42ms a letter in
+ * all, and the typing takes about 33 of them, so it left a second or so
+ * after its last word. Now the reading starts when the typing ends: 30ms a
+ * letter, and never less than two seconds.
+ */
+export const READ = { letter: 30, least: 2000 }
+export function noteTime(title: string, text: string) {
+  const typing = typed(title, text, WAIT).last?.at ?? 0
+  return (
+    typing + Math.max(READ.least, (title.length + text.length) * READ.letter)
+  )
 }
 
 /**
