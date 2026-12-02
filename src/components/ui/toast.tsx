@@ -66,7 +66,8 @@ function Notes() {
 /*
  * A standing note: the same pill, there for as long as a page asks for it
  * (Leo, 2026-12-02: "a permanent Work in progress toast on the projects
- * for now"). A page shows one by rendering `<StandingNote>`. It steps out
+ * for now"; he had it taken off them later that day, so nothing shows
+ * one at present). A page shows one by rendering `<StandingNote>`. It steps out
  * of a passing note's way, since one pill shows at a time, and comes back
  * when the note has gone. It takes no clicks: it rests over whatever the
  * page has at the bottom of the window.

@@ -29,10 +29,9 @@ export function OtherProjects({
   const { sectionRef, visible, toggle } = useShowMore(worksAfter(after))
   if (visible.length === 0) return null
   return (
-    // 96px under the list, on top of the page's own 48px: at the end of
-    // the page it then rests clear above the two pills at the window's
-    // bottom (Back to top over the standing note), which also keep out of
-    // a row's way as it passes (`data-clear-pill`).
+    // 48px under the list, on top of the page's own 48px: at the end of
+    // the page it then rests clear above the back-to-top pill, which also
+    // keeps out of a row's way as it passes (`data-clear-pill`).
     <div ref={sectionRef} className="rule-t bleed bg-background pt-6 pb-12">
       <div className="text-xs text-muted-foreground">Other projects</div>
       {/* A row's own padding hangs outside the columns, so its mark and

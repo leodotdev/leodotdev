@@ -1,4 +1,3 @@
-import { StandingNote } from "@/components/ui/toast"
 import {
   Link,
   Outlet,
@@ -121,8 +120,6 @@ function StickersWork() {
 
   return (
     <>
-      {/* For now (Leo, 2026-12-02): the projects say they are unfinished. */}
-      <StandingNote title="Work in progress" />
       <Navigation className="rule-b pb-12">
         <BackButton to="/work" label="Back to work" />
       </Navigation>
