@@ -20,8 +20,8 @@ import {
 import { wave } from "@/lib/wave"
 
 // leo.dev/work/stickers: the Sticker Tool, the internal tool Facebook's
-// Story Creation team used to deploy and manage the stickers in the Stories
-// camera's tray, which Leo volunteered to redesign in 2019 (Leo,
+// teams used to manage every sticker available in Facebook and Instagram
+// Stories (Leo, 2026-12-02), which he volunteered to redesign in 2019 (Leo,
 // 2026-12-01: "add another project", with its presentation, Figma file
 // `NEVhngElidxd1Nrmkapn86`, and its design file, `RaYUQM3K5IJWYwgoEvjgQX`).
 // Unlisted, like /work. Built on the docs' shell, as /work/stickers is: the
@@ -124,9 +124,10 @@ function StickersWork() {
             <div className="flex flex-col gap-2">
               <h1 className="font-semibold">Stories Sticker Tool</h1>
               <p className="max-w-cols-9 text-pretty text-muted-foreground">
-                The internal tool behind the stickers in the Facebook Stories
-                camera: where they are uploaded, targeted, ordered in the tray,
-                and switched on. The old tool took six steps and four manual
+                The internal tool behind the stickers in Facebook and Instagram
+                Stories: how internal teams managed every sticker available to
+                the people using them, from its upload and targeting to its
+                place in the tray. The old tool took six steps and four manual
                 refreshes to deploy one sticker. I volunteered to redesign it
                 for the Story Creation team, starting from their UX research
                 into the tool in use and ending at a catalog that shows the tray

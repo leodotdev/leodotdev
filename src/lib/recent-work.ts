@@ -78,9 +78,10 @@ export const recentWork: Array<RecentWork> = [
   {
     title: "Stories Sticker Tool",
     summary:
-      "The internal tool behind the stickers in the Facebook Stories camera, redesigned.",
-    // (Facebook's mark as it was in 2019, from the design file's own rail.)
-    logo: "/logo-facebook.svg",
+      "The internal tool behind the stickers in Facebook and Instagram Stories, redesigned.",
+    // The same mark as Facebook's row in the Experience list (Leo,
+    // 2026-12-02); it was the 2019 mark from the design file's own rail.
+    logo: "/logo-fb.svg",
     client: "Facebook",
     year: "2019",
     to: "/work/stickers",
