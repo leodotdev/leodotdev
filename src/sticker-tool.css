@@ -97,7 +97,7 @@
   height: 36px;
   place-items: center;
   border-radius: 6px;
-  color: #1c1e21;
+  color: #444950;
 }
 .stk-rail-btn[data-current] {
   background: var(--stk-wash);

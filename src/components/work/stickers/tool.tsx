@@ -3,14 +3,25 @@ import {
   TbBell,
   TbCheck,
   TbChevronRight,
+  TbCircle,
   TbCircleChevronRight,
+  TbCirclePlusFilled,
+  TbFenceFilled,
+  TbFlask,
   TbGripVertical,
+  TbLayoutGrid,
+  TbLayoutSidebarLeftCollapseFilled,
   TbLayoutSidebarLeftExpand,
+  TbLayoutSidebarLeftExpandFilled,
   TbLink,
   TbMinus,
   TbPlus,
   TbSearch,
   TbSortDescending,
+  TbStar,
+  TbTags,
+  TbTagsFilled,
+  TbToggleLeftFilled,
   TbTrashFilled,
   TbX,
 } from "react-icons/tb"
@@ -36,9 +47,11 @@ import type { Sticker } from "@/components/work/stickers/data"
 // as they are). The file sets its type in Roboto, which the tool alone uses
 // (@fontsource-variable/roboto, loaded only where it is drawn). Most of the
 // file's icons are a placeholder glyph, a figure in a
-// circle (`Placeholder`), kept; the plain ones (chevrons, the grip, the
-// cross) are Tabler's; the four at the top of the rail are the file's
-// own, from its first round. The photos the file uses for the signed-in person
+// circle. Its place is taken by the tool's own icons, read off two
+// screenshots of the tool that Leo found (2026-12-02: "i found references
+// to the original icons, can we fix everywhere we use"), each as the
+// nearest of Tabler's, as the plain ones (chevrons, the grip, the cross)
+// already were. The photos the file uses for the signed-in person
 // and the two people in Activity are left out: initials stand in.
 
 export type Tab = "assets" | "gks" | "collections" | "activity"
@@ -64,25 +77,6 @@ type Upload = {
   label: string
   group: number
   tap: number
-}
-
-/** The file's placeholder icon: a figure in a circle. */
-function Placeholder({ size = 16 }: { size?: number }) {
-  return (
-    <svg
-      aria-hidden
-      width={size}
-      height={size}
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      className="shrink-0"
-    >
-      <path
-        fillRule="evenodd"
-        d="M15.601 6.99 12 7.728V10.5l.994 5.918a.5.5 0 0 1-.494.582h-.227a.5.5 0 0 1-.484-.37l-1.393-5.197v-.001c-.072-.272-.321-.294-.396-.294-.074 0-.323.022-.395.294L8.211 16.63a.5.5 0 0 1-.483.37H7.5a.5.5 0 0 1-.493-.582l1-6-.006-2.691L4.4 6.99a.5.5 0 0 1 .201-.98l4.268.875c.368.077.748.115 1.127.115h.009c.379 0 .759-.038 1.127-.114L15.4 6.01a.5.5 0 0 1 .201.98M10 3c.561 0 1.161.394 1.161 1.5 0 .869-.489 1.5-1.161 1.5-.671 0-1.16-.631-1.16-1.5C8.84 3.394 9.44 3 10 3m0-3C4.487 0 0 4.486 0 10c0 5.513 4.487 10 10 10 5.514 0 10-4.487 10-10 0-5.514-4.486-10-10-10"
-      />
-    </svg>
-  )
 }
 
 /** A token: a gatekeeper, a collection, a tag. */
@@ -545,33 +539,13 @@ export function StickerTool({ start = {} }: { start?: Start }) {
             d="M25.108 0H4.891C2.194 0 0 2.194 0 4.892V25.108C0 27.806 2.194 30 4.891 30H16V18H12V14H16V10.604C16 6.735 18.366 4.965 21.822 4.965C23.477 4.965 24.585 5.096 25 5.15V9H22.839C20.959 9 20 9.893 20 11.201V14H24.493L23.91 18H20V30H25.108C27.805 30 30 27.806 30 25.108V4.892C30 2.194 27.805 0 25.108 0"
           />
         </svg>
-        {/* The rail's four tools, as the file's first round draws them
-            (Leo, 2026-12-02: "these are the correct icons for the top of
-            the left nav bar"; the last round has a placeholder glyph in
-            three of the four places): a dashboard, the stickers, which is
-            where this is, and a star, then, under the rule, a plus ("plus
-            icon goes after divider", in place of the placeholder that
-            was there). The shapes are the file's own, exported from it. */}
-        <span className="stk-rail-btn">
-          <svg
-            aria-hidden
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            className="text-[#444950]"
-          >
-            <g fill="currentColor" fillRule="evenodd" clipRule="evenodd">
-              <path d="M10 0C4.478 0 0 4.478 0 10C0 15.522 4.478 20 10 20C15.522 20 20 15.522 20 10C20 4.478 15.522 0 10 0ZM10 1C14.963 1 19 5.037 19 10C19 14.963 14.963 19 10 19C5.037 19 1 14.963 1 10C1 5.037 5.037 1 10 1Z" />
-              <path d="M8.11119 7.13855L10.9192 9.08055C11.5192 9.49555 11.6702 10.3195 11.2552 10.9185C10.8402 11.5195 10.0162 11.6695 9.41619 11.2545C9.28219 11.1615 9.16919 11.0445 9.08119 10.9185L7.13819 8.11155C6.91919 7.79355 6.99919 7.35855 7.31619 7.13855C7.56119 6.96855 7.87919 6.97955 8.11119 7.13855" />
-              <path d="M10.875 3C10.875 3.483 10.483 3.875 10 3.875C9.517 3.875 9.125 3.483 9.125 3C9.125 2.517 9.517 2.125 10 2.125C10.483 2.125 10.875 2.517 10.875 3" />
-              <path d="M17 10.875C16.517 10.875 16.125 10.483 16.125 10C16.125 9.517 16.517 9.125 17 9.125C17.483 9.125 17.875 9.517 17.875 10C17.875 10.483 17.483 10.875 17 10.875" />
-              <path d="M3 10.875C2.517 10.875 2.125 10.483 2.125 10C2.125 9.517 2.517 9.125 3 9.125C3.483 9.125 3.875 9.517 3.875 10C3.875 10.483 3.483 10.875 3 10.875" />
-              <path d="M15.5687 5.66879C15.2267 6.01079 14.6727 6.01079 14.3317 5.66879C13.9897 5.32679 13.9897 4.77279 14.3317 4.43179C14.6727 4.08979 15.2267 4.08979 15.5687 4.43179C15.9107 4.77279 15.9107 5.32679 15.5687 5.66879" />
-              <path d="M4.4313 5.66879C4.0893 5.32679 4.0893 4.77279 4.4313 4.43179C4.7733 4.08979 5.3273 4.08979 5.6683 4.43179C6.0103 4.77279 6.0103 5.32679 5.6683 5.66879C5.3273 6.01079 4.7733 6.01079 4.4313 5.66879" />
-            </g>
-            <path d="M1.5 14.4995H18.5" stroke="currentColor" />
-          </svg>
-        </span>
+        {/* The rail's tools, as the tool's own screens show them (Leo,
+            2026-12-02: "i found references to the original icons", two
+            screenshots; the file's last round has a placeholder glyph in
+            their places): the stickers, which is where this is, a star in
+            a ring, tags, and a flask, then, under the rule, a green plus.
+            The stickers' mark is the file's own; the rest are Tabler's
+            nearest. */}
         <span className="stk-rail-btn" data-current>
           <svg aria-hidden width="20" height="20" viewBox="0 0 20 20">
             <g fill="#1877F2" fillRule="evenodd">
@@ -587,38 +561,20 @@ export function StickerTool({ start = {} }: { start?: Start }) {
           </svg>
         </span>
         <span className="stk-rail-btn">
-          <svg
-            aria-hidden
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            className="text-[#444950]"
-          >
-            <path
-              d="M19.4695 7.832C19.3995 7.616 19.2135 7.462 18.9875 7.429L13.1655 6.478L10.5365 1.331C10.4355 1.127 10.2295 1 9.99947 1C9.77047 1 9.56447 1.127 9.46247 1.331L6.85147 6.478L1.01247 7.429C0.78547 7.462 0.60047 7.616 0.53047 7.832C0.45847 8.048 0.51647 8.281 0.68047 8.439L4.85447 12.348L3.90747 18.308C3.86947 18.532 3.96147 18.754 4.14947 18.888C4.25247 18.962 4.33547 19 4.45847 19C4.55347 19 4.69047 18.978 4.77847 18.931L9.99947 16.261L15.2215 18.931C15.4225 19.036 15.6645 19.02 15.8505 18.888C16.0375 18.754 16.1295 18.532 16.0905 18.307L15.1455 12.348L19.3195 8.439C19.4835 8.281 19.5405 8.048 19.4695 7.832Z"
-              stroke="currentColor"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <span className="relative grid place-items-center">
+            <TbCircle size={22} strokeWidth={1.5} />
+            <TbStar size={11} strokeWidth={1.75} className="absolute" />
+          </span>
+        </span>
+        <span className="stk-rail-btn">
+          <TbTags size={22} strokeWidth={1.5} />
+        </span>
+        <span className="stk-rail-btn">
+          <TbFlask size={22} strokeWidth={1.5} />
         </span>
         <hr />
         <span className="stk-rail-btn">
-          <svg
-            aria-hidden
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-[#444950]"
-          >
-            <path d="M19.5 10C19.5 15.247 15.247 19.5 10 19.5C4.753 19.5 0.5 15.247 0.5 10C0.5 4.753 4.753 0.5 10 0.5C15.247 0.5 19.5 4.753 19.5 10Z" />
-            <path d="M5.5 10H14.5" />
-            <path d="M10 5.5V14.5" />
-          </svg>
+          <TbCirclePlusFilled size={26} className="text-[#63be09]" />
         </span>
         <span className="stk-rail-foot">
           <span className="stk-person stk-person-me" aria-hidden />
@@ -722,7 +678,11 @@ export function StickerTool({ start = {} }: { start?: Start }) {
               aria-expanded={preview}
               onClick={() => setPreview((now) => !now)}
             >
-              <Placeholder />
+              {preview ? (
+                <TbLayoutSidebarLeftCollapseFilled size={18} />
+              ) : (
+                <TbLayoutSidebarLeftExpandFilled size={18} />
+              )}
               {preview ? "Close Preview" : "Open Preview"}
             </button>
             <button
@@ -738,12 +698,12 @@ export function StickerTool({ start = {} }: { start?: Start }) {
               <span>Bulk Edit:</span>
               {(
                 [
-                  ["gks", "GKs"],
-                  ["collections", "Collections"],
-                  ["tags", "Tags"],
-                  ["status", "Status"],
+                  ["gks", "GKs", TbFenceFilled],
+                  ["collections", "Collections", TbLayoutGrid],
+                  ["tags", "Tags", TbTagsFilled],
+                  ["status", "Status", TbToggleLeftFilled],
                 ] as const
-              ).map(([act, name]) => (
+              ).map(([act, name, Icon]) => (
                 <button
                   key={act}
                   type="button"
@@ -756,7 +716,7 @@ export function StickerTool({ start = {} }: { start?: Start }) {
                       : openBulk(act)
                   }
                 >
-                  <Placeholder />
+                  <Icon size={18} />
                   {name}
                 </button>
               ))}

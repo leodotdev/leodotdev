@@ -4364,6 +4364,9 @@
      src/styles.css); it was Claude's Clay on every project. */
   border: 1.5px solid var(--demo-ring, var(--color-tint));
   border-radius: 50%;
+  /* A circle: the site draws every radius as a squircle, and the cursor
+     is outside the system's own box, which puts that back. */
+  corner-shape: round;
   opacity: var(--demo-ring-opacity, 0);
   scale: var(--demo-ring-scale, 0.3);
   content: "";
