@@ -6,7 +6,9 @@ import type { Note, Rect, Side } from "@/components/work/plasmic/types"
  * The way from a note to the ones before and after it, where whoever is
  * telling the notes can go to another (Leo, 2026-12-02: "can
  * notes/annotations have little left right chevrons so i can jump to the
- * last or the next"): two small chevrons at the card's top right. `prev`
+ * last or the next"): two small chevrons at the card's top left, over its
+ * title ("the chevrons collide, they can be top left": beside the title,
+ * at the right, a long title ran under them). `prev`
  * or `next` is null where there is none; `hold` keeps the note up while
  * the pointer is on its card.
  */
@@ -345,11 +347,6 @@ export function NoteLayer({
                 { left: x, top: y, width, "--pl-n": i } as React.CSSProperties
               }
             >
-              <Written
-                title={note.title}
-                text={note.text}
-                wait={quick ? 40 : WAIT + i * 120}
-              />
               {nav && (
                 <span className="pl-note-nav">
                   <button
@@ -370,6 +367,11 @@ export function NoteLayer({
                   </button>
                 </span>
               )}
+              <Written
+                title={note.title}
+                text={note.text}
+                wait={quick ? 40 : WAIT + i * 120}
+              />
               {p.more && (
                 <span className="pl-note-more">Press for {p.more} →</span>
               )}

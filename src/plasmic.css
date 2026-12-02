@@ -802,22 +802,19 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
   transition: height 0.5s cubic-bezier(0.3, 1.36, 0.5, 1);
   content: "";
 }
-/* A note's chevrons, to the note before and the one after (`NoteNav`): at
-   the card's top right, beside its title, so they are on the card from its
-   first line. The card takes the pointer where it has them (its layer does
-   not), and its title leaves them room. */
+/* A note's chevrons, to the note before and the one after (`NoteNav`): a
+   row of their own at the card's top left, over its title (Leo,
+   2026-12-02: "the chevrons collide, they can be top left"; they were at
+   the top right, beside the title, where a long title ran under them).
+   The card takes the pointer where it has them (its layer does not). */
 .pl-hand[data-nav] {
   pointer-events: auto;
 }
-.pl-hand[data-nav] .pl-note-kind {
-  padding-right: 52px;
-}
 .pl-note-nav {
-  position: absolute;
-  top: 20px;
-  right: 16px;
   display: flex;
   gap: 2px;
+  /* (A chevron's glyph on the words' left edge, and close over them.) */
+  margin: -6px 0 4px -6px;
 }
 .pl-note-nav button {
   display: grid;
@@ -1166,7 +1163,9 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
   width: 560px;
   height: 32px;
   margin: 0 auto;
-  border-radius: 9px;
+  /* Round at both ends (Leo, 2026-12-02; it was a 9px corner). */
+  border-radius: 96px;
+  corner-shape: round;
   background: var(--pl-bar-field);
   color: var(--pl-bar-fg);
   font-size: 13px;
