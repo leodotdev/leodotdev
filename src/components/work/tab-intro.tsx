@@ -69,7 +69,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "stickers/overview": {
     title: "Overview",
-    text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I was dispatched to them, a team with no designer of its own. The slides are theirs; the notes under them are mine, on what I did with each. Under the deck, what the team’s engineer said of the result.",
+    text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I was dispatched to them, a team with no designer of its own. Under the deck, what the team’s engineer said of the result.",
   },
   "stickers/design": {
     title: "Design",

@@ -24,92 +24,7 @@ import { useDriftStrip } from "@/components/work/claude/media"
 // smaller than /work/amo's board ("the stickers tool overview hscroll
 // slides can be smaller too"): 450px tall, where it was 720px.
 
-type Slide = {
-  id: string
-  n: number
-  name: string
-  alt: string
-  note?: { kind: Kind; title: string; text: string }
-}
-type Kind = "direction" | "concept" | "discovery"
-
-// Under a slide, a note in Leo's voice (Leo, 2026-12-02: "i wouldn't mind
-// trying annotations here too, telling my story"): green for what he was
-// handed, red for what he did with it. A draft for him to correct. Each
-// says only what he has said (a team with no designer, a brief dispatch, a
-// rapid sprint, the deck handed to him) or what his design file shows.
-const NOTES: Partial<Record<number, NonNullable<Slide["note"]>>> = {
-  1: {
-    kind: "discovery",
-    title: "Where I came in",
-    text: "The Story Creation team had no designer. I was dispatched to them briefly, and this deck was waiting: their own research into the tool they used every day.",
-  },
-  2: {
-    kind: "discovery",
-    title: "Six steps, four refreshes",
-    text: "The team had already mapped what it took to deploy one sticker. I took the loop as the thing to shorten.",
-  },
-  3: {
-    kind: "direction",
-    title: "Became the Upload dialog",
-    text: "Several stickers go in at once, each named, labelled, and ordered before any of them is added.",
-  },
-  4: {
-    kind: "direction",
-    title: "Became rows under a sticker",
-    text: "A sticker opens in place to its assets, each with its tap order beside it.",
-  },
-  6: {
-    kind: "direction",
-    title: "Became tokens on the row",
-    text: "Gatekeepers are added and removed where they are read, or for many stickers at once.",
-  },
-  8: {
-    kind: "direction",
-    title: "Became the tray preview",
-    text: "I drew the tray beside the list, where a sticker is dragged to its place.",
-  },
-  11: {
-    kind: "discovery",
-    title: "The brief",
-    text: "Five problems, named by the people who had them. In a rapid sprint, that was my brief.",
-  },
-  13: {
-    kind: "direction",
-    title: "Answered with drag and drop",
-    text: "One sticker moves; the rest keep their order.",
-  },
-  14: {
-    kind: "direction",
-    title: "Answered with a search that filters",
-    text: "The search takes filters as tokens, like “Tag includes heart”, across the whole catalog.",
-  },
-  15: {
-    kind: "direction",
-    title: "Answered with Bulk Edit",
-    text: "Select any number of stickers and change their gatekeepers or status together.",
-  },
-  16: {
-    kind: "direction",
-    title: "Answered in the list",
-    text: "Each asset has an Archive action, and each sticker a switch for its status.",
-  },
-  18: {
-    kind: "discovery",
-    title: "What the team asked for",
-    text: "Their five proposals. I designed from them through three rounds.",
-  },
-  19: {
-    kind: "direction",
-    title: "The idea I kept closest",
-    text: "The tray as people will see it, beside the list that changes it.",
-  },
-  20: {
-    kind: "direction",
-    title: "Became the catalog’s rows",
-    text: "A chevron opens a sticker’s assets in place.",
-  },
-}
+type Slide = { id: string; n: number; name: string; alt: string }
 
 const refresh = (step: string, how: string) =>
   `${step}. The old tool, Inspirations, on its asset upload page. ${how}`
@@ -226,17 +141,11 @@ const SLIDES: Array<Slide> = [
     "Archive page: a list with a Quick Republish button, which opens the effect’s details at its GK field to confirm, and an archive filter by active dates, alphabetical order, and most recently archived. A wireframe of the archive.",
   ],
   ["Thank You", "The last slide: a drawing of a bag that says thank you."],
-].map(([name, alt], i) => ({
-  id: `slide-${i + 1}`,
-  n: i + 1,
-  name,
-  alt,
-  note: NOTES[i + 1],
-}))
+].map(([name, alt], i) => ({ id: `slide-${i + 1}`, n: i + 1, name, alt }))
 
 const two = (n: number) => String(n).padStart(2, "0")
 
-function Slide({ n, name, alt, note, onOpen }: Slide & { onOpen: () => void }) {
+function Slide({ n, name, alt, onOpen }: Slide & { onOpen: () => void }) {
   const file = `/work/stickers/deck/slide-${two(n)}`
   return (
     <li className="stka-item" aria-label={name}>
@@ -272,12 +181,6 @@ function Slide({ n, name, alt, note, onOpen }: Slide & { onOpen: () => void }) {
       <span aria-hidden className="stka-name">
         {two(n)} / {two(SLIDES.length)}&ensp;{name}
       </span>
-      {note && (
-        <p className="stka-note" data-kind={note.kind}>
-          <b>{note.title}</b>
-          {note.text}
-        </p>
-      )}
     </li>
   )
 }
@@ -287,7 +190,7 @@ function Slide({ n, name, alt, note, onOpen }: Slide & { onOpen: () => void }) {
  * should be able to click overview scroll items and see them big at 100
  * like a lite lightbox"). The slide at the size the deck was made for,
  * 1280 by 720, or as much of that as the window has, over its number and
- * name and its note; the arrows, on the page or the keyboard, go to the
+ * name; the arrows, on the page or the keyboard, go to the
  * slide before and after, round the deck; Escape, the cross, or a press
  * outside closes it. It is the site's dialog (Base UI's), so the keyboard
  * stays in it and goes back to the slide it came from.
@@ -331,12 +234,6 @@ function Lightbox({
               <Dialog.Title className="stka-box-name">
                 {two(slide.n)} / {two(SLIDES.length)}&ensp;{slide.name}
               </Dialog.Title>
-              {slide.note && (
-                <p className="stka-note" data-kind={slide.note.kind}>
-                  <b>{slide.note.title}</b>
-                  {slide.note.text}
-                </p>
-              )}
             </div>
             <div className="stka-box-keys">
               <button

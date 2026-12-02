@@ -1293,7 +1293,7 @@ img.stk-person {
   flex: none;
   flex-direction: column;
   gap: 8px;
-  /* As wide as its slide, so a note wraps under it. */
+  /* As wide as its slide, so its name wraps under it. */
   width: min-content;
 }
 .amor-tile.stka-slide {
@@ -1316,7 +1316,7 @@ img.stk-person {
 }
 /* The lightbox (`Lightbox` in audit.tsx): the page dimmed, and over it the
    slide at the deck's own size or as much as the window has, above its
-   name, its note, and three buttons. Over everything else on the page,
+   name and three buttons. Over everything else on the page,
    the pills at the window's bottom included. It comes in from a little
    small, quickly, and leaves quicker. */
 .stka-veil {
@@ -1324,7 +1324,7 @@ img.stk-person {
   inset: 0;
   z-index: 2147483003;
   /* Dark enough, and soft enough, that the page's words do not read
-     through the slide's note. */
+     through under the slide. */
   background: rgb(0 0 0 / 0.86);
   backdrop-filter: blur(16px);
   transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1);
@@ -1379,18 +1379,6 @@ img.stk-person {
   color: rgb(255 255 255 / 0.6);
   font: 400 12px/17px var(--font-mono);
 }
-/* (On the dark veil whatever the page wears: the tones for a dark page.) */
-.stka-box .stka-note {
-  --kt: #e86b6b;
-  max-width: 640px;
-  color: rgb(255 255 255 / 0.82);
-}
-.stka-box .stka-note[data-kind="concept"] {
-  --kt: #90c3f6;
-}
-.stka-box .stka-note[data-kind="discovery"] {
-  --kt: #8fc4b2;
-}
 .stka-box-keys {
   display: flex;
   flex: none;
@@ -1417,37 +1405,6 @@ img.stk-person {
   .stka-box[data-ending-style] {
     scale: none;
   }
-}
-/* A slide's note, under it: a title in its kind's color, as an annotation
-   card's is, over a line or two (`.fig-list` in src/plasmic.css has the
-   same tones for the notes listed under a figure). */
-.stka-note {
-  --kt: #e86b6b;
-  margin: 0;
-  padding: 0 4px;
-  color: var(--color-muted-foreground);
-  cursor: text;
-  text-wrap: pretty;
-}
-.stka-note[data-kind="concept"] {
-  --kt: #90c3f6;
-}
-.stka-note[data-kind="discovery"] {
-  --kt: #8fc4b2;
-}
-html:not(.dark) .stka-note {
-  --kt: #b53333;
-}
-html:not(.dark) .stka-note[data-kind="concept"] {
-  --kt: #154c92;
-}
-html:not(.dark) .stka-note[data-kind="discovery"] {
-  --kt: #3f7765;
-}
-.stka-note b {
-  display: block;
-  color: var(--kt);
-  font-weight: 500;
 }
 
 .amor-tile.stka-slide > img {
