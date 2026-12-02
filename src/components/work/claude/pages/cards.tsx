@@ -17,6 +17,7 @@ import {
 import { Button } from "@/components/work/claude/specimens"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 const quiet = { "data-wave-hover": "off", "data-wave-manual": true } as const
 
@@ -56,7 +57,7 @@ export function LinkCard({
     >
       {image && (
         <span className="cds-card-link-art">
-          <img src="/work/claude/illustrations/node-cursor.svg" alt="" />
+          <Pic src="/work/claude/illustrations/node-cursor.svg" alt="" />
         </span>
       )}
       <span className="cds-card-link-text">

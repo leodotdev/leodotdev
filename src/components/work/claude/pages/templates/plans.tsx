@@ -18,6 +18,7 @@ import { Button, CarouselUi } from "@/components/work/claude/specimens"
 import { useDismiss } from "@/components/work/claude/use-dismiss"
 import { cn } from "@/lib/utils"
 import type { IconType } from "react-icons"
+import { Pic } from "@/components/work/pic"
 
 // What the three plan pages share (the "Plans: Max Plan", "Plans: Teams",
 // and "Plans: Enterprise" frames on the Figma file's Templates page): the
@@ -82,7 +83,7 @@ export function PlanHero({
         <p>{lead}</p>
         <div className="cds-plan-actions">{children}</div>
       </div>
-      <img src={`${ART}/${art}.svg`} alt="" />
+      <Pic src={`${ART}/${art}.svg`} alt="" />
     </div>
   )
 }
@@ -305,7 +306,7 @@ export function ConnectorCard({ action }: { action: string }) {
       <div className="cds-margin-card">
         <div className="cds-margin-head">Connectors</div>
         <div className="cds-margin-caption">
-          <img
+          <Pic
             className="cds-margin-logo cds-plan-logo-cloudflare"
             src={`${LOGOS}/cloudflare.svg`}
             alt="Cloudflare"
@@ -527,7 +528,7 @@ export function PlanArtifact({
           </div>
           {note && (
             <div className="cds-plan-note">
-              <img src={`${ART}/note-arrow.svg`} alt="" />
+              <Pic src={`${ART}/note-arrow.svg`} alt="" />
               <div>
                 <span className="cds-micro">
                   <TbPencil aria-hidden />

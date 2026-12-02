@@ -263,22 +263,32 @@ const VIEWS = [
 
 function TabsFigure() {
   const [tab, setTab] = useState(0)
-  const view = VIEWS[tab]
   return (
     <div className="flex w-full flex-col items-center gap-10">
       <Tabs current={tab} onChange={setTab} idBase="ads-mol-tabs" />
-      <div
-        key={tab}
-        id="ads-mol-tabs-panel"
-        role="tabpanel"
-        aria-labelledby={`ads-mol-tabs-tab-${tab}`}
-        className="ads-tab-panel max-w-[760px]"
-        style={{ "--cols": view.cols } as React.CSSProperties}
-      >
-        {Array.from({ length: view.cols * view.rows }, (_, i) => (
-          <div key={i} aria-hidden>
-            <Bar w="100%" h={view.cols === 1 ? 72 : 96} r={12} />
-            <Lines count={2} last={`${50 + ((i * 23) % 40)}%`} />
+      {/* Every view is laid out in the one place and only the current one
+          shows, so the figure is as tall as the tallest of them whichever
+          tab is open. With only the current view in the page, a view of
+          two rows made the figure 141px taller than a view of one, and the
+          page under it moved each time the demo cursor changed tab. */}
+      <div className="grid w-full max-w-[760px]">
+        {VIEWS.map((view, t) => (
+          <div
+            key={t}
+            id={t === tab ? "ads-mol-tabs-panel" : undefined}
+            role="tabpanel"
+            aria-labelledby={`ads-mol-tabs-tab-${t}`}
+            aria-hidden={t === tab ? undefined : true}
+            data-current={t === tab ? "" : undefined}
+            className="ads-tab-panel [grid-area:1/1]"
+            style={{ "--cols": view.cols } as React.CSSProperties}
+          >
+            {Array.from({ length: view.cols * view.rows }, (_, i) => (
+              <div key={i} aria-hidden>
+                <Bar w="100%" h={view.cols === 1 ? 72 : 96} r={12} />
+                <Lines count={2} last={`${50 + ((i * 23) % 40)}%`} />
+              </div>
+            ))}
           </div>
         ))}
       </div>

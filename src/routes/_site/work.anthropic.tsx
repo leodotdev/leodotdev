@@ -2,11 +2,11 @@ import {
   Link,
   Outlet,
   createFileRoute,
-  useLocation,
   useRouter,
 } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import { BackButton } from "@/components/BackButton"
+import { useSettledPath } from "@/components/work/settled-path"
 import { DOCS_FONTS } from "@/components/work/claude/fonts"
 import { Navigation } from "@/components/Navigation"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
@@ -133,7 +133,7 @@ function ThemePicker({ pair }: { pair?: boolean }) {
 }
 
 function AnthropicDocs() {
-  const { pathname } = useLocation()
+  const pathname = useSettledPath()
   // The tabs with live figures have the theme dots and the spacing switch;
   // the Overview has none. The Templates have two dots only, Ivory and
   // Slate, as on /work/claude: a template's page sets a theme of its own for

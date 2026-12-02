@@ -4,6 +4,7 @@ import { Button, quiet } from "@/components/work/anthropic/specimens"
 import { Bar, Lines } from "@/components/work/claude/skeleton"
 import { useDismiss } from "@/components/work/claude/use-dismiss"
 import { cn } from "@/lib/utils"
+import { Pic } from "@/components/work/pic"
 
 // The top of a long piece on Anthropic.com, as the Figma file's "Article
 // Hero", "Analysis Metadata", and "Analysis Table of contents" sections have
@@ -383,7 +384,7 @@ export function ArticleHero({
       </header>
       {size === "xxl" && toc && <aside className="ads-art-toc">{toc}</aside>}
       <figure className="ads-art-media">
-        <img src={ART.src} alt={ART.alt} draggable={false} />
+        <Pic src={ART.src} alt={ART.alt} draggable={false} />
         <figcaption className="ads-caption-2">{ART.credit}</figcaption>
       </figure>
       <div className="ads-art-info">

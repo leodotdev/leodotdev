@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/work/claude/specimens"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The Customer Story template (the "Customer story" frame on the Figma
 // file's Templates page): one customer's story, told between the organisms
@@ -122,7 +123,7 @@ function CustomerStory() {
           />
           <div className="cds-story-lead">
             <div className="cds-story-brand">
-              <img
+              <Pic
                 src={`${LOGOS}/perplexity.svg`}
                 alt="Perplexity"
                 width={105}
@@ -153,7 +154,7 @@ function CustomerStory() {
       <TemplateSection theme={["white", "dark-2"]}>
         <div className="cds-story-copy">
           <h4 className="cds-headline-4">
-            <img src={`${ART}/hand-shapes.svg`} alt="" />
+            <Pic src={`${ART}/hand-shapes.svg`} alt="" />
             The problem
           </h4>
           <div className="cds-story-text">
@@ -203,7 +204,7 @@ function CustomerStory() {
 
         <div className="cds-story-copy">
           <h4 className="cds-headline-4">
-            <img src={`${ART}/hand-bolt.svg`} alt="" />
+            <Pic src={`${ART}/hand-bolt.svg`} alt="" />
             The solution
           </h4>
           <div className="cds-story-text" data-close>

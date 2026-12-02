@@ -55,6 +55,14 @@
   font-display: swap;
 }
 
+/* A docs picture's own shape, until its stylesheet says otherwise (`Pic` in
+   src/components/work/pic.tsx): no weight, in the lowest layer. */
+@layer base {
+  :where(img[data-pic]) {
+    aspect-ratio: var(--pic-ratio);
+  }
+}
+
 /*
  * Stand-ins for the web fonts while they load (2026-12-02): a local font
  * scaled to the web font's own width, so text set in it breaks its lines

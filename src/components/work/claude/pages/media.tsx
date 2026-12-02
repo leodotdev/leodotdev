@@ -8,6 +8,7 @@ import {
 } from "@/components/work/claude/skeleton"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 const quiet = { "data-wave-hover": "off", "data-wave-manual": true } as const
 
@@ -145,7 +146,7 @@ export function MediaDoc() {
           <div className="cds-logo-wall">
             <div>
               {LOGOS.map(([file, name]) => (
-                <img
+                <Pic
                   key={file}
                   src={`/work/claude/logos/${file}.svg`}
                   alt={name}

@@ -20,6 +20,7 @@ import {
 import { useDismiss } from "@/components/work/claude/use-dismiss"
 import { stay } from "@/components/work/anthropic/pages/organisms-content/shared"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // A research team's page: the shape the file's Threat Intelligence and
 // Economic Futures pages share ("Reskinned pages", frame "Cleaned up"). The
@@ -188,7 +189,7 @@ function Featured({
         )}
       </div>
       <div className="ads-rp-featured-media">
-        <img src={image} alt="" loading="lazy" />
+        <Pic src={image} alt="" loading="lazy" />
       </div>
     </div>
   )

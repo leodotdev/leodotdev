@@ -10,6 +10,7 @@ import { flushSync } from "react-dom"
 import { THEMES } from "@/components/work/claude/docs"
 import { FrameContext } from "@/components/work/claude/frame"
 import { useTheme } from "@/lib/theme"
+import { useHydrating } from "@/lib/hydrating"
 import { cn } from "@/lib/utils"
 import { wave } from "@/lib/wave"
 import type { ThemeId } from "@/components/work/claude/docs"
@@ -264,14 +265,29 @@ function Scaled({ children }: { children: React.ReactNode }) {
   // until then (and below 1024px, where figures are full size) the box is
   // as tall as what it holds.
   const [size, setSize] = useState<{ from: number; to: number } | null>(null)
+  // A figure drawn first in the browser (a tab gone to, not the server's
+  // page being taken over) is laid out for the transform from its first
+  // render, and only its height is still to come, before it is painted.
+  // Laid out under `zoom` first, as the server's HTML is, a figure came out
+  // a pixel or two another height once it was switched, a frame after it
+  // was on screen: a chapter gone to from the overview then crept by a few
+  // pixels as each figure above it settled.
+  const hydrating = useHydrating()
+  const [early, setEarly] = useState(
+    () => !hydrating && window.matchMedia("(min-width: 1024px)").matches
+  )
   useLayoutEffect(() => {
     const el = inner.current
     if (!el) return
     const wide = window.matchMedia("(min-width: 1024px)")
     const measure = (entries?: Array<ResizeObserverEntry>) => {
-      // The height as laid out, to a fraction of a pixel (`offsetHeight`
-      // is rounded), which the observer reports.
-      const from = entries?.[0]?.borderBoxSize[0]?.blockSize ?? el.offsetHeight
+      // The height as laid out, to a fraction of a pixel, which the
+      // observer reports; the first time, read from the box's own style
+      // (`offsetHeight` is rounded, and a height rounded here and whole
+      // there shrank to different pixels a frame apart).
+      const from =
+        entries?.[0]?.borderBoxSize[0]?.blockSize ??
+        (parseFloat(getComputedStyle(el).height) || el.offsetHeight)
       // A whole number of pixels, so what follows starts on one: a chapter's
       // rule then meets the bar's line exactly when the page stops on it.
       const to = Math.round(from * SCALE)
@@ -284,6 +300,8 @@ function Scaled({ children }: { children: React.ReactNode }) {
       )
     }
     measure()
+    // (Only the first render is early: from here the measure decides.)
+    setEarly(false)
     const observer = new ResizeObserver(measure)
     observer.observe(el)
     const onWide = () => measure()
@@ -306,11 +324,17 @@ function Scaled({ children }: { children: React.ReactNode }) {
         // drawn at its true size inside the figure (the demo cursor).
         className={cn(
           "min-w-0 lg:[--cds-hair:1.25px] lg:[--cds-unscale:1.25]",
-          size === null && "lg:[zoom:0.8]"
+          size === null && !early && "lg:[zoom:0.8]"
         )}
         style={
           size === null
-            ? undefined
+            ? early
+              ? {
+                  width: `${100 / SCALE}%`,
+                  transform: `scale(${SCALE})`,
+                  transformOrigin: "0 0",
+                }
+              : undefined
             : {
                 width: `${100 / SCALE}%`,
                 // Down the page the figure is shrunk to exactly its whole

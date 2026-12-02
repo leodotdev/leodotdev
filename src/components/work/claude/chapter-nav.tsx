@@ -20,7 +20,13 @@ const MIN = 6
  * segment's chapter is named instead. A segment glides the page to its
  * chapter. The styles are `.chapter-*` in src/styles.css.
  */
-export function ChapterNav({
+export function ChapterNav(props: React.ComponentProps<typeof Chapters>) {
+  // A bar of its own for each group, so one tab's measured widths are never
+  // drawn on the next tab's segments before those have been measured.
+  return <Chapters key={props.group.slug} {...props} />
+}
+
+function Chapters({
   group,
   className,
 }: {

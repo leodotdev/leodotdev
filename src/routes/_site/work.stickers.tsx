@@ -2,11 +2,11 @@ import {
   Link,
   Outlet,
   createFileRoute,
-  useLocation,
   useRouter,
 } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import { BackButton } from "@/components/BackButton"
+import { useSettledPath } from "@/components/work/settled-path"
 import { Navigation } from "@/components/Navigation"
 import { DESIGN, PARTS } from "@/components/work/stickers/docs"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
@@ -53,7 +53,7 @@ const FACTS: Array<[label: string, value: React.ReactNode]> = [
 ]
 
 function StickersWork() {
-  const { pathname } = useLocation()
+  const pathname = useSettledPath()
   // The tab showing: none on the overview. A tab of the tool has two
   // chapters for the bar, Before and After; the rounds' tab has none.
   const tab = pathname.replace(/\/$/, "").split("/")[3] as string | undefined

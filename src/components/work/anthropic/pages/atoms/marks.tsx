@@ -7,6 +7,7 @@ import {
 import { PlayButton } from "@/components/work/anthropic/specimens"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The atoms that are type and pictures more than controls: Caption and
 // Footnote, Powered by Claude, Media, and Rich Text: Headline.
@@ -63,13 +64,13 @@ export function CaptionsDoc() {
         <div className="grid gap-10 p-6 md:grid-cols-2 md:p-8">
           <Cell label="Default" className="flex-col !items-stretch">
             <div className="ads-media aspect-[3/2]">
-              <img src={PHOTO} alt="" loading="lazy" decoding="async" />
+              <Pic src={PHOTO} alt="" loading="lazy" decoding="async" />
             </div>
             <Caption type="default" />
           </Cell>
           <Cell label="Title" className="flex-col !items-stretch">
             <div className="ads-media aspect-[3/2]">
-              <img src={PHOTO} alt="" loading="lazy" decoding="async" />
+              <Pic src={PHOTO} alt="" loading="lazy" decoding="async" />
             </div>
             <Caption type="title" />
           </Cell>
@@ -144,7 +145,7 @@ export function Media({
 }) {
   return (
     <div className="ads-media" style={{ aspectRatio: ratio }}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
+      <Pic src={src} alt={alt} loading="lazy" decoding="async" />
       {play && <PlayButton size={play} />}
     </div>
   )

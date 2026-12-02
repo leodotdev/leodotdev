@@ -16,6 +16,7 @@ import {
 } from "@/components/work/claude/pages/template"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The Home template (the "Home" frame on the Figma file's Templates page),
 // built from the organisms the other tabs document: the site navigation, the
@@ -155,7 +156,7 @@ function Home() {
             <p>Tackle any big, bold, bewildering challenge with Claude.</p>
             <FooterPrompt overlay />
           </div>
-          <img src={`${ART}/hand-head-node.svg`} alt="" />
+          <Pic src={`${ART}/hand-head-node.svg`} alt="" />
         </div>
       </TemplateBlock>
 
@@ -250,7 +251,7 @@ function Home() {
         </div>
         <div className="cds-home-releases">
           <h4>
-            <img src={`${ART}/object-confetti.svg`} alt="" />
+            <Pic src={`${ART}/object-confetti.svg`} alt="" />
             Explore the latest releases
           </h4>
           <div>

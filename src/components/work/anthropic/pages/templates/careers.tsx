@@ -22,6 +22,7 @@ import {
 } from "@/components/work/anthropic/template"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The Careers template (the file's "Careers" frame on its "Reskinned pages"
 // page, 13079:17996): the header; the mission over a film of the team, with
@@ -167,7 +168,7 @@ function Careers() {
               align="start"
             />
             <div className="ads-careers-media">
-              <img
+              <Pic
                 src={`${ART}/team.webp`}
                 alt=""
                 loading="lazy"

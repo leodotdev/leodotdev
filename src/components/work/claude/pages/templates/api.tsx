@@ -20,6 +20,7 @@ import {
 } from "@/components/work/claude/pages/template"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The API template (the "API (Desktop)" frame on the Figma file's Templates
 // page), built from the organisms the other tabs document: the site
@@ -424,7 +425,7 @@ function Api() {
               </Button>
             </div>
           </div>
-          <img src={`${ART}/hand-head-node.svg`} alt="" />
+          <Pic src={`${ART}/hand-head-node.svg`} alt="" />
         </div>
         <div className="cds-api-proofs">
           <Quotes />
@@ -647,7 +648,7 @@ function Api() {
             </div>
           </div>
           <div className="cds-api-news">
-            <img src={`${ART}/object-mailbox.svg`} alt="" />
+            <Pic src={`${ART}/object-mailbox.svg`} alt="" />
             <h4>Get the developer newsletter</h4>
             <p>
               Product updates, how-tos, community spotlights, and more.

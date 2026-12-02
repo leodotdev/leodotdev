@@ -1,6 +1,7 @@
 import { TbArrowLeft } from "react-icons/tb"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { flushSync } from "react-dom"
 import { Button } from "@/components/ui/button"
 import { useHydrating } from "@/lib/hydrating"
 import { inPageWave } from "@/lib/wave"
@@ -150,7 +151,10 @@ export function BackButtonExit() {
     }
     const end = window.setTimeout(
       () => {
-        setGone(true)
+        // The box first, then the width it was held at: cleared the other
+        // way round, the box had its own width for a frame and the name
+        // jumped over by it and back.
+        flushSync(() => setGone(true))
         clear()
       },
       Math.max(0, SETTLE - (performance.now() - leaving.at))

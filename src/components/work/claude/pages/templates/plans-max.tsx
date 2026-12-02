@@ -24,6 +24,7 @@ import {
 import { Button } from "@/components/work/claude/specimens"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The Max plan's page (the "Plans: Max Plan" frame on the Figma file's
 // Templates page), built from the organisms the other tabs document and the
@@ -207,7 +208,7 @@ function PlansMax() {
           <div>
             {PLANS.map(([name, art, price, text]) => (
               <div key={name} className="cds-plan-price">
-                <img src={`${ART}/${art}.svg`} alt="" />
+                <Pic src={`${ART}/${art}.svg`} alt="" />
                 <h4>{name}</h4>
                 <div>
                   <strong>{price}</strong>

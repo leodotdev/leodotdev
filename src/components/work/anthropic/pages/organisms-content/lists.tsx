@@ -14,6 +14,7 @@ import {
   stay,
 } from "./shared"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // List Item, News Item & Related List: rows of posts and links. They follow
 // the file's "List Item Card" (four states), "News Item Large" and "News
@@ -88,7 +89,7 @@ const INDEX_TEXT =
 export function NewsItem({ flip = false }: { flip?: boolean }) {
   return (
     <article className="ads-news" data-flip={flip ? "" : undefined}>
-      <img
+      <Pic
         className="ads-news-media"
         src={`${ART}/economic-index.webp`}
         alt=""
@@ -130,7 +131,7 @@ export function NewsThumb({
   style?: "default" | "smaller" | "right" | "text"
 }) {
   const media = style !== "text" && (
-    <img
+    <Pic
       className="ads-thumb-media"
       src={`${ART}/servicenow.webp`}
       alt=""
@@ -169,13 +170,13 @@ const NODES = [
 export function Constellation({ className }: { className?: string }) {
   return (
     <div className={cn("ads-constellation", className)} aria-hidden>
-      <img
+      <Pic
         className="ads-constellation-lines ads-art"
         src={`${ART}/constellation-lines.svg`}
         alt=""
       />
       {NODES.map(([x, y], i) => (
-        <img
+        <Pic
           key={i}
           className="ads-constellation-node"
           style={{ left: x, top: y }}
@@ -344,7 +345,10 @@ export function ListsDoc() {
             steps={LIST_DEMO}
             className="flex justify-center px-6 py-20 md:px-8"
           >
-            <div className="ads-list-items">
+            {/* Room for one item open, kept from the start: the list grew by
+                the open item's summary (some 200px) each time the demo
+                cursor pressed More, and the page under the figure with it. */}
+            <div className="ads-list-items min-h-[572px]">
               <ListItem />
               <ListItem title="How Claude learned to forget: Memory degradation at scale" />
               <ListItem title="Can language models detect their own hallucinations?" />

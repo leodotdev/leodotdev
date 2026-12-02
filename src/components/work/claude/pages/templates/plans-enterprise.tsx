@@ -26,6 +26,7 @@ import { Button } from "@/components/work/claude/specimens"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import type { PlanProof } from "@/components/work/claude/pages/templates/plans"
+import { Pic } from "@/components/work/pic"
 
 // The Enterprise plan's page (the "Plans: Enterprise" frame on the Figma
 // file's Templates page), built from the organisms the other tabs document
@@ -110,7 +111,7 @@ function StoryCard() {
   return (
     <div className="cds-margin">
       <div className="cds-margin-card">
-        <img
+        <Pic
           className="cds-margin-logo cds-plan-logo-intercom"
           src={`${LOGOS}/intercom-left.svg`}
           alt="Intercom"

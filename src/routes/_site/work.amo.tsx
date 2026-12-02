@@ -2,11 +2,11 @@ import {
   Link,
   Outlet,
   createFileRoute,
-  useLocation,
   useRouter,
 } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import { BackButton } from "@/components/BackButton"
+import { useSettledPath } from "@/components/work/settled-path"
 import { Navigation } from "@/components/Navigation"
 import { DESIGN } from "@/components/work/amo/docs"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
@@ -62,7 +62,7 @@ const FACTS: Array<[label: string, value: React.ReactNode]> = [
 ]
 
 function AmoWork() {
-  const { pathname } = useLocation()
+  const pathname = useSettledPath()
   const design = pathname.replace(/\/$/, "").split("/")[3] === "design"
 
   // The bar's place and height, as on the docs: held at the top of the

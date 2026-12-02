@@ -7,6 +7,7 @@ import { Button, quiet } from "@/components/work/anthropic/specimens"
 import { ArticleContext, FigCaption, ROBODOG } from "./article"
 import { two } from "./scroll"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // Media Carousel and Video Playlist (the Figma file's Organisms page,
 // "Article-related organisms"). There are no real videos here: the first
@@ -20,7 +21,7 @@ export type Slide = "still" | "sky" | "olive" | "clay" | "heather" | "cactus"
 /** One 16:9 picture: the still, or a field of one of the secondary colors. */
 export function Media({ slide }: { slide: Slide }) {
   return slide === "still" ? (
-    <img
+    <Pic
       className="ads-om-media"
       src="/work/anthropic/organisms-media/still.webp"
       alt=""

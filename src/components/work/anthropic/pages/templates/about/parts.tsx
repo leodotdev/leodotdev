@@ -3,6 +3,7 @@ import { Pagination } from "@/components/work/anthropic/pages/molecules/controls
 import { Button, quiet } from "@/components/work/anthropic/specimens"
 import { PageSection } from "@/components/work/anthropic/template"
 import type { Sizes } from "@/components/work/claude/resizable"
+import { Pic } from "@/components/work/pic"
 
 // The pieces the About and Careers templates share: the two pages are
 // drawn from the same parts in the file ("Section: Hero", "Hero Carousel"),
@@ -113,7 +114,7 @@ export function Band({
         {children}
       </div>
       <div className="ads-company-slide">
-        <img
+        <Pic
           key={`image-${page}`}
           src={slide.image}
           alt=""

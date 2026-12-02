@@ -2,13 +2,13 @@ import {
   Link,
   Outlet,
   createFileRoute,
-  useLocation,
   useRouter,
 } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { TbArrowsMaximize } from "react-icons/tb"
 import { BackButton } from "@/components/BackButton"
+import { useSettledPath } from "@/components/work/settled-path"
 import { Navigation } from "@/components/Navigation"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
 import {
@@ -102,7 +102,7 @@ function ThemeDots({
 }
 
 function PlasmicWork() {
-  const { pathname } = useLocation()
+  const pathname = useSettledPath()
   const open = pathname.replace(/\/$/, "").split("/")[3] ?? ""
   const year = findYear(open)
 

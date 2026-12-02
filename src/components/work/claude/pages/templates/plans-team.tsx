@@ -22,6 +22,7 @@ import {
 import { Button } from "@/components/work/claude/specimens"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The Team plan's page (the "Plans: Teams" frame on the Figma file's
 // Templates page), built from the organisms the other tabs document and the
@@ -98,7 +99,7 @@ function PlansTeam() {
         </PlanArtifact>
         {/* The banner: a question, and a field to answer it in. */}
         <div className="cds-plan-ask">
-          <img src={`${ART}/hand-chain.svg`} alt="" />
+          <Pic src={`${ART}/hand-chain.svg`} alt="" />
           <h4>What problem are you up against?</h4>
           <label
             className="cds-input"

@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils"
 import { useLayoutEffect, useRef, useState } from "react"
 import { Button } from "@/components/work/anthropic/specimens"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
@@ -270,14 +271,28 @@ function DropCaps() {
           // middle, so a wide figure's room is shared above and below.
           className="grid content-center sm:h-[330px]"
         >
-          <div className={`ads-type-page ads-drop-para ads-body-${size}-serif`}>
-            <p>
-              <span className={`ads-drop-cap-${size}`}>{first[0]}</span>
-              <span className={`ads-small-caps-${size}`}>{LEAD.slice(1)}</span>
-              {first.slice(LEAD.length)}
-            </p>
-            <p>{second}</p>
-          </div>
+          {/* The passage at each of the three sizes, in the one place, the
+              picked one showing: below 640px, where the figure is as tall
+              as what it holds, it then keeps the largest size's height
+              whichever is picked (it changed by 137px on a phone as the
+              demo cursor went through the sizes). */}
+          {[1, 2, 3].map((n) => (
+            <div
+              key={n}
+              className={cn(
+                `ads-type-page ads-drop-para ads-body-${n}-serif self-center [grid-area:1/1]`,
+                n !== size && "invisible"
+              )}
+              aria-hidden={n !== size || undefined}
+            >
+              <p>
+                <span className={`ads-drop-cap-${n}`}>{first[0]}</span>
+                <span className={`ads-small-caps-${n}`}>{LEAD.slice(1)}</span>
+                {first.slice(LEAD.length)}
+              </p>
+              <p>{second}</p>
+            </div>
+          ))}
         </Resizable>
       </DemoCursor>
     </Specimen>
@@ -317,7 +332,6 @@ const PAIRS_DEMO: Array<DemoStep> = [
 /** A heading over each body size, in the sans over the serif. */
 function Pairs() {
   const [picked, setPicked] = useState(0)
-  const [name, cls] = PAIRS[picked]
   return (
     <Specimen figure>
       <DemoCursor steps={PAIRS_DEMO} className="flex flex-col gap-8 p-6 md:p-8">
@@ -334,17 +348,33 @@ function Pairs() {
             </Button>
           ))}
         </div>
-        <div className="ads-type-page grid min-h-[480px] items-start gap-8 md:grid-cols-3">
-          {[3, 2, 1].map((n) => (
-            <div key={n} className="flex flex-col gap-4">
-              <div
-                className="ads-caption-1-mono"
-                style={{ color: "var(--ads-fg-3)" }}
-              >
-                {`${name} + Body ${n}`}
-              </div>
-              <div className={cls}>{HEADLINE}</div>
-              <p className={`ads-body-${n}-serif`}>{BODY}</p>
+        {/* Every heading's pairings are laid out in the one place, and only
+            the picked one shows: the figure is as tall as the tallest of
+            them at any width, whichever is picked. Drawn alone, each
+            heading gave the figure its own height, and the page under it
+            moved by 100px and more each time the demo cursor picked. */}
+        <div className="ads-type-page grid min-h-[480px] items-start">
+          {PAIRS.map(([name, cls], i) => (
+            <div
+              key={name}
+              className={cn(
+                "grid gap-8 [grid-area:1/1] md:grid-cols-3",
+                i !== picked && "invisible"
+              )}
+              aria-hidden={i !== picked || undefined}
+            >
+              {[3, 2, 1].map((n) => (
+                <div key={n} className="flex flex-col gap-4">
+                  <div
+                    className="ads-caption-1-mono"
+                    style={{ color: "var(--ads-fg-3)" }}
+                  >
+                    {`${name} + Body ${n}`}
+                  </div>
+                  <div className={cls}>{HEADLINE}</div>
+                  <p className={`ads-body-${n}-serif`}>{BODY}</p>
+                </div>
+              ))}
             </div>
           ))}
         </div>

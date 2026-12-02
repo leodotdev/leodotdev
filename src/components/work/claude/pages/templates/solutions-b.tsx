@@ -3,6 +3,7 @@ import { TbPaperclip } from "react-icons/tb"
 import { GutterCards } from "@/components/work/claude/pages/artifacts"
 import { Button } from "@/components/work/claude/specimens"
 import type { IconType } from "react-icons"
+import { Pic } from "@/components/work/pic"
 
 // What the Education, Financial Services, and Government templates share
 // (three of the "Solutions" frames on the Figma file's Templates page): the
@@ -45,7 +46,7 @@ export function Hero({
             {action}
           </Button>
         </div>
-        <img src={`${ART}/${art}.svg`} alt="" />
+        <Pic src={`${ART}/${art}.svg`} alt="" />
       </div>
     </div>
   )
@@ -78,7 +79,7 @@ export function LogoWall({
       {title && <h4>{title}</h4>}
       <div>
         {logos.map(([file, name]) => (
-          <img
+          <Pic
             key={file}
             src={`${LOGOS}/${file}.svg`}
             alt={name}

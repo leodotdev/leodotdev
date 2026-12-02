@@ -1,4 +1,5 @@
 import { Section, Specimen, ThemeStrip } from "@/components/work/claude/ui"
+import { Pic } from "@/components/work/pic"
 
 // One illustration and one pictogram from the system's sets, exported from
 // the Figma file as SVGs.
@@ -12,7 +13,7 @@ function Sizes({ src, widths }: { src: string; widths: Array<number> }) {
       className="flex flex-wrap items-end justify-center gap-x-16 gap-y-8 p-8 md:p-12"
     >
       {widths.map((width) => (
-        <img key={width} className="cds-art" src={src} alt="" width={width} />
+        <Pic key={width} className="cds-art" src={src} alt="" width={width} />
       ))}
     </Specimen>
   )
@@ -40,7 +41,7 @@ export function IconographyDoc() {
         caption="Pictograms, checked against every color theme."
       >
         <ThemeStrip figure>
-          <img className="cds-art my-4" src={PICTOGRAM} alt="" width={64} />
+          <Pic className="cds-art my-4" src={PICTOGRAM} alt="" width={64} />
         </ThemeStrip>
       </Section>
     </>

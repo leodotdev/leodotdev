@@ -20,6 +20,7 @@ import { Button } from "@/components/work/claude/specimens"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import type { FigureNote } from "@/components/work/claude/figure-notes"
+import { Pic } from "@/components/work/pic"
 
 // A pictogram from the system's set, exported from the Figma file as an SVG.
 const PICTOGRAM = "/work/claude/illustrations/hand-link.svg"
@@ -64,7 +65,7 @@ export function Header({
   return (
     <div className="cds-header" data-size={size} data-align={align}>
       <div className="cds-header-body">
-        {!bare && pictogram && <img src={pictogram} alt="" />}
+        {!bare && pictogram && <Pic src={pictogram} alt="" />}
         {words ? (
           <h3
             className={cn(headline, "cds-words")}

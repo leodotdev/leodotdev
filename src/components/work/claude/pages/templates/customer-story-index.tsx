@@ -17,6 +17,7 @@ import {
 import { Button, CarouselUi, Check } from "@/components/work/claude/specimens"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The Customer Story Index template (the "Customer story / Grid" and
 // "/ List" frames on the Figma file's Templates page, here one page with
@@ -348,7 +349,7 @@ function Quotes() {
           >
             <div>
               <div className="cds-testimonial-logo">
-                <img
+                <Pic
                   src={`${LOGOS}/${file}`}
                   alt={name}
                   width={width}
@@ -442,7 +443,7 @@ function CustomerStoryIndex() {
               {STORIES.map(([[name, file, width, height], title], i) => (
                 <a key={i} href="#" className="cds-stories-card" {...quiet}>
                   <span>
-                    <img
+                    <Pic
                       src={`${LOGOS}/${file}`}
                       alt={name}
                       width={width}

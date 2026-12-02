@@ -260,6 +260,14 @@
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: 16px;
   width: 100%;
+  align-content: start;
+}
+/* The views share one place (`TabsFigure`): the current one shows, and
+   comes in as it becomes current. */
+.ads-tab-panel:not([data-current]) {
+  visibility: hidden;
+}
+.ads-tab-panel[data-current] {
   animation: ads-panel-in 0.24s ease;
 }
 @keyframes ads-panel-in {

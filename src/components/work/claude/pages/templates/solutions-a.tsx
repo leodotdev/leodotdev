@@ -3,6 +3,7 @@ import { TbArrowsExchange, TbPaperclip, TbPrompt } from "react-icons/tb"
 import { LinkCard } from "@/components/work/claude/pages/cards"
 import { ProofLogo } from "@/components/work/claude/pages/proof"
 import { Button, CarouselUi } from "@/components/work/claude/specimens"
+import { Pic } from "@/components/work/pic"
 
 // What the three Solutions templates share (AI Agents, Coding, and Customer
 // Support, on the Figma file's Templates page). The pages are made of the
@@ -90,7 +91,7 @@ export function CenterHero({
   return (
     <div className="cds-hero">
       <div className="cds-hero-center">
-        <img src={pictogram} alt="" />
+        <Pic src={pictogram} alt="" />
         <h3>{title}</h3>
         <div className="cds-hero-copy">
           <p className="cds-hero-lead">{lead}</p>
@@ -127,7 +128,7 @@ export function LogoWall({
             key={file}
             style={{ "--cds-sola-w": width } as React.CSSProperties}
           >
-            <img
+            <Pic
               src={`/work/claude/logos/${file}.svg`}
               alt={name}
               width={width}
@@ -152,7 +153,7 @@ export function MarginLogo({
   const scale = 139 / 222
   return (
     <span className="cds-margin-logo cds-sola-mlogo">
-      <img
+      <Pic
         src={`/work/claude/logos/${file}.svg`}
         alt={name}
         width={Math.round(width * scale)}
@@ -280,7 +281,7 @@ export function Testimonial({
     <div className="cds-testimonial">
       <div>
         <div className="cds-testimonial-logo">
-          <img
+          <Pic
             src={`/work/claude/logos/${file}.svg`}
             alt={brand}
             width={width}

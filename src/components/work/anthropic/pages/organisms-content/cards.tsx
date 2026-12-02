@@ -5,6 +5,7 @@ import { Resizable } from "@/components/work/claude/resizable"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import { ART, MenuTopicDate, SkelHeading, SkelText, stay } from "./shared"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // Asset, Tout & Case Study Cards, and the Table Grid Item: cards for posts,
 // downloads, and customers, as the file's "Asset", "Tout Card" (Row and
@@ -28,7 +29,7 @@ export function AssetItem({
       <MenuTopicDate />
       <div className="ads-asset-body">
         {image && (
-          <img
+          <Pic
             className="ads-asset-media"
             src={`${ART}/office.webp`}
             alt=""
@@ -57,7 +58,7 @@ const REPORT =
 export function ToutCard({ title = REPORT }: { title?: string }) {
   return (
     <article className="ads-tout">
-      <img
+      <Pic
         className="ads-tout-media"
         src={`${ART}/office.webp`}
         alt=""
@@ -94,7 +95,7 @@ export function CaseStudyCard({
   return (
     <article className="ads-case">
       <div className="ads-case-logo">
-        <img
+        <Pic
           className="ads-art"
           src={`${ART}/replit.svg`}
           alt="Replit"
@@ -133,7 +134,7 @@ export function TableGridItem({
   return (
     <article className="ads-grid-item">
       <MenuTopicDate tag={tag} date={date} />
-      <img className="ads-grid-item-media" src={image} alt="" />
+      <Pic className="ads-grid-item-media" src={image} alt="" />
       <a className="ads-grid-item-title" {...stay}>
         {title}
       </a>

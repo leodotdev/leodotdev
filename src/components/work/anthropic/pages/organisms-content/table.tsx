@@ -10,6 +10,7 @@ import { GraphIcon, PostGraph } from "./graph"
 import { Panning } from "./panning"
 import { ART, SkelText, TinyMore, stay } from "./shared"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // Table & Table Card. The table is the file's index of posts: its "Table
 // Filters" (counts; Filter, sort, and view menus; a search field) over its
@@ -265,7 +266,7 @@ export function TableRow({
         <span className="ads-row-topic">{post.topic}</span>
         <span className="ads-row-images" aria-hidden>
           {THUMBS.map((src) => (
-            <img key={src} src={src} alt="" />
+            <Pic key={src} src={src} alt="" />
           ))}
         </span>
         <span className="ads-row-date">{post.shown ?? post.date}</span>

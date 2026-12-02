@@ -20,6 +20,7 @@ import { Bar, Lines } from "@/components/work/claude/skeleton"
 import { Button, CarouselUi } from "@/components/work/claude/specimens"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 const quiet = { "data-wave-hover": "off", "data-wave-manual": true } as const
 
@@ -265,14 +266,14 @@ const SESSIONS = "Increase in complex problem-solving sessions for Max users"
 /** A customer's logo, as the file's cards carry one (its Proof: Logo atom). */
 export function Logo({ name }: { name: "asana" | "google-cloud" | "humach" }) {
   return name === "humach" ? (
-    <img
+    <Pic
       className="cds-margin-logo"
       data-raster
       src={`${LOGOS}/humach.png`}
       alt="Humach"
     />
   ) : (
-    <img
+    <Pic
       className="cds-margin-logo"
       src={`${LOGOS}/${name}.svg`}
       alt={name === "asana" ? "Asana" : "Google Cloud"}
@@ -314,7 +315,7 @@ export function ReadCard({
       <div className="cds-margin-head">{label}</div>
       <div className="cds-margin-card">
         <div className="cds-margin-media" data-type="pictogram">
-          <img className="cds-art" src={PICTOGRAM} alt="" />
+          <Pic className="cds-art" src={PICTOGRAM} alt="" />
         </div>
         <p>{children}</p>
         <div>
@@ -495,7 +496,7 @@ export function Marginalia() {
         <div className="cds-margin-card">
           <div className="cds-margin-head">Featured article</div>
           <div className="cds-margin-media" data-type="pictogram">
-            <img className="cds-art" src={PICTOGRAM} alt="" />
+            <Pic className="cds-art" src={PICTOGRAM} alt="" />
           </div>
           <p>
             Building effective agents: Keep it simple, test thoroughly, evolve

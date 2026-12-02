@@ -21,6 +21,7 @@ import {
 } from "@/components/work/claude/skeleton"
 import { Cell, Figure, Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 const quiet = { "data-wave-hover": "off", "data-wave-manual": true } as const
 
@@ -201,7 +202,7 @@ export function Carousel() {
         <div key={i} className="cds-margin">
           <div className="cds-margin-card">
             <div className="cds-margin-head">Customer story</div>
-            <img
+            <Pic
               className="cds-margin-logo"
               src={`/work/claude/logos/${file}`}
               alt={name}

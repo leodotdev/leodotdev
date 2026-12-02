@@ -190,6 +190,11 @@ function Breakpoints() {
             <div
               key={name}
               className="grid grid-cols-[9rem_3rem_minmax(0,1fr)] items-center gap-4 sm:grid-cols-[12rem_3rem_minmax(0,1fr)]"
+              // As tall as the spacer at its largest, whichever breakpoint
+              // is picked: the rows used to follow the bar, and the figure
+              // grew and shrank by up to 128px as the demo cursor went
+              // through the breakpoints, moving the page under it.
+              style={{ minHeight: Math.max(...values) }}
             >
               <span className="ads-caption-1">{name}</span>
               <span

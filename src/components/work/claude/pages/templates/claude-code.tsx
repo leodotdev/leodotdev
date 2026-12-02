@@ -27,6 +27,7 @@ import {
 import { Section } from "@/components/work/claude/ui"
 import type { IconType } from "react-icons"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The Claude Code template (the "Claude Code" frame on the Figma file's
 // Templates page), built from the organisms the other tabs document: the
@@ -422,7 +423,7 @@ function StatCard({
     <div className="cds-margin">
       <div className="cds-margin-card">
         <div className="cds-margin-stat">
-          <img
+          <Pic
             className="cds-margin-logo"
             src={`${LOGOS}/${logo}.svg`}
             alt={name}
@@ -451,7 +452,7 @@ function StoryCard({
   return (
     <div className="cds-margin">
       <div className="cds-margin-card">
-        <img
+        <Pic
           className="cds-margin-logo"
           data-own={own ? "" : undefined}
           src={`${LOGOS}/${logo}.svg`}
@@ -668,7 +669,7 @@ function ClaudeCode() {
         <div className="cds-cc-tools">
           <div className="cds-cc-wall">
             {TOOLS.map(([file, name]) => (
-              <img
+              <Pic
                 key={file}
                 src={`${LOGOS}/${file}.svg`}
                 alt={name}
@@ -727,7 +728,7 @@ function ClaudeCode() {
               <div key={file} className="cds-testimonial">
                 <div>
                   <div className="cds-testimonial-logo">
-                    <img
+                    <Pic
                       src={`${LOGOS}/${file}.svg`}
                       alt={brand}
                       width={width}
@@ -761,7 +762,7 @@ function ClaudeCode() {
           {PLANS.map(([art, name, text, price, terms]) => (
             <div key={name} className="cds-cc-plan">
               <div>
-                <img src={`${ART}/${art}.svg`} alt="" />
+                <Pic src={`${ART}/${art}.svg`} alt="" />
                 <h4>{name}</h4>
                 <p>{text}</p>
               </div>
@@ -835,7 +836,7 @@ function ClaudeCode() {
             <Install />
           </div>
           <div className="cds-cc-news">
-            <img src={`${ART}/object-mailbox.svg`} alt="" />
+            <Pic src={`${ART}/object-mailbox.svg`} alt="" />
             <h4>Get the developer newsletter</h4>
             <p>
               Product updates, how-tos, community spotlights, and more.

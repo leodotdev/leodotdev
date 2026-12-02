@@ -10,6 +10,7 @@ import {
 } from "@/components/work/claude/pages/template"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The Pricing template (the three "Pricing" frames on the Figma file's
 // Templates page, which are the three tabs of one page): the site
@@ -288,7 +289,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       data-accent={plan.accent ? "" : undefined}
     >
       <div className="cds-pricing-name">
-        <img src={`${ART}/${plan.art}.svg`} alt="" />
+        <Pic src={`${ART}/${plan.art}.svg`} alt="" />
         <h4 className="cds-headline-4">{plan.name}</h4>
         <p>{plan.about}</p>
         {plan.price && (

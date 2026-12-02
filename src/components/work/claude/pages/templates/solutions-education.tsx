@@ -30,6 +30,7 @@ import { Button } from "@/components/work/claude/specimens"
 import { Section } from "@/components/work/claude/ui"
 import type { IconType } from "react-icons"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 import type {
   Feature,
   Logo,
@@ -167,7 +168,7 @@ function SplitHead({
   return (
     <div className="cds-solb-split">
       <div>
-        <img src={`${ART}/${pictogram}.svg`} alt="" />
+        <Pic src={`${ART}/${pictogram}.svg`} alt="" />
         <h3 className="cds-headline-3">{title}</h3>
       </div>
       <p className="cds-body-1">{text}</p>
@@ -190,7 +191,7 @@ function SolutionsEducation() {
             <span>education together</span>
           </h3>
           <div>
-            <img src={`${ART}/hand-abacus.svg`} alt="" />
+            <Pic src={`${ART}/hand-abacus.svg`} alt="" />
             <div className="cds-hero-copy">
               <p className="cds-hero-lead">
                 Claude helps universities maintain academic integrity while
@@ -244,7 +245,7 @@ function SolutionsEducation() {
                   className="cds-margin-media cds-solb-sky"
                   data-type="pictogram"
                 >
-                  <img src={`${ART}/object-lamp-paper.svg`} alt="" />
+                  <Pic src={`${ART}/object-lamp-paper.svg`} alt="" />
                 </div>
                 <p>How university students use Claude</p>
                 <div>
@@ -258,7 +259,7 @@ function SolutionsEducation() {
         />
         <div className="cds-solb-resources">
           <div>
-            <img src={`${ART}/object-document-magnifier.svg`} alt="" />
+            <Pic src={`${ART}/object-document-magnifier.svg`} alt="" />
             <h4 className="cds-headline-4">
               Resources for students, educators, and administrators
             </h4>
@@ -287,7 +288,7 @@ function SolutionsEducation() {
                 data-art={art ? "" : undefined}
                 aria-hidden
               >
-                {art && <img src={`${ART}/${art}.svg`} alt="" />}
+                {art && <Pic src={`${ART}/${art}.svg`} alt="" />}
               </div>
               <h4>{title}</h4>
               <p>{text}</p>
@@ -311,7 +312,7 @@ function SolutionsEducation() {
           title="Connected to your educational ecosystem"
         />
         <div className="cds-solb-banner">
-          <img src={`${ART}/hand-signature.svg`} alt="" />
+          <Pic src={`${ART}/hand-signature.svg`} alt="" />
           <h4 className="cds-headline-4">
             Apply for our fall 2025 student programs
           </h4>

@@ -24,6 +24,7 @@ import {
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import type { Brand } from "@/components/work/claude/pages/templates/solutions-a"
+import { Pic } from "@/components/work/pic"
 
 // The Solutions: AI Agents template (the "Solutions: AI agents" frame on the
 // Figma file's Templates page). Its hero is the staggered one; under it come
@@ -103,7 +104,7 @@ function Features() {
             <div className="cds-margin-card">
               <div className="cds-margin-head">Building effective agents</div>
               <div className="cds-margin-media" data-type="pictogram">
-                <img
+                <Pic
                   className="cds-art"
                   src={`${ART}/object-token.svg`}
                   alt=""
@@ -148,7 +149,7 @@ function SolutionsAiAgents() {
               <span>your unfair advantage</span>
             </h3>
             <div>
-              <img src={`${ART}/hand-node-web.svg`} alt="" />
+              <Pic src={`${ART}/hand-node-web.svg`} alt="" />
               <div className="cds-hero-copy">
                 <p className="cds-hero-lead">
                   With Claude, you can build AI agents that plan, act, and

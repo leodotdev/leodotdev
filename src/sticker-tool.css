@@ -1260,6 +1260,13 @@ img.stk-person {
 .stkr button {
   border-radius: 12px;
 }
+/* As wide as its cell whatever is in it: a button is only as wide as what
+   it holds, and a picture that has not loaded holds its alt text, so the
+   screens were drawn half their size and grew when they arrived, pushing
+   the working tool under them down the page by 126px. */
+.stkb button {
+  width: 100%;
+}
 .stkb img {
   display: block;
   width: 100%;

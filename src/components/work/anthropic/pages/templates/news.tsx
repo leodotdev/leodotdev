@@ -23,6 +23,7 @@ import {
 import { useTemplateDark } from "@/components/work/claude/pages/template"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The News template (the "Desktop XXL - [1920]" frame of the Figma file's
 // "Reskinned pages", 13284:5098): the newsroom's front page. Under the site
@@ -101,7 +102,7 @@ function NewsPost({ post }: { post: Post }) {
       <MenuTopicDate tag={post.topic} date={post.date} />
       {post.image && (
         <div className="ads-news-post-media">
-          <img src={post.image} alt="" loading="lazy" draggable={false} />
+          <Pic src={post.image} alt="" loading="lazy" draggable={false} />
           <PlayButton size={post.lead ? "small" : "large"} />
         </div>
       )}

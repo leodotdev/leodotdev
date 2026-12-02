@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { TbArrowLeft, TbArrowRight, TbDots } from "react-icons/tb"
 import { Button } from "@/components/work/anthropic/specimens"
+import { Pic } from "@/components/work/pic"
 
 // The hero carousel (the file's "Hero Carousel", 3013:82003): one post at a
 // time, its topic and date, title, summary and a "Read more" button in a
@@ -54,7 +55,7 @@ export function HeroCarousel({ theme = "slate" }: { theme?: string } = {}) {
     >
       <div className="ads-hero-carousel-media">
         {SLIDES.map((slide, i) => (
-          <img
+          <Pic
             key={slide.image}
             src={slide.image}
             alt=""

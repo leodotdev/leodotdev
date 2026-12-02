@@ -18,6 +18,7 @@ import {
 import { Button, quiet } from "@/components/work/anthropic/specimens"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The Model template (the Claude Sonnet page, 13166:45359, in the "Cleaned
 // up" section of the Figma file's "Reskinned pages"): a model's own page.
@@ -44,7 +45,7 @@ function Wordmark() {
           { "--logo": `url(${ART}/sonnet-word.svg)` } as React.CSSProperties
         }
       />
-      <img src={`${ART}/sonnet-spark.svg`} alt="" draggable={false} />
+      <Pic src={`${ART}/sonnet-spark.svg`} alt="" draggable={false} />
     </h1>
   )
 }

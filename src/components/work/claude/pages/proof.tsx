@@ -13,6 +13,7 @@ import {
 import { CarouselUi } from "@/components/work/claude/specimens"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // The quotes and figures are the ones in the Figma file's own specimens, and
 // the customers' logos were exported from it (public/work/claude/logos/).
@@ -55,7 +56,7 @@ export function ProofLogo({
 }) {
   return (
     <div className="cds-proof-logo">
-      <img
+      <Pic
         src={`/work/claude/logos/${file}.svg`}
         alt={name}
         width={width}
@@ -310,7 +311,7 @@ export function ProofDoc() {
                 <div className="cds-testimonial">
                   <div>
                     <div className="cds-testimonial-logo">
-                      <img
+                      <Pic
                         src="/work/claude/logos/intercom-left.svg"
                         alt="Intercom"
                         width={141}

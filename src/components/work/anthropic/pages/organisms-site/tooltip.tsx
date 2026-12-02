@@ -2,6 +2,7 @@ import { useState } from "react"
 import { TbArrowRight, TbCircleArrowDown, TbX } from "react-icons/tb"
 import { Button, quiet } from "@/components/work/anthropic/specimens"
 import { cn } from "@/lib/utils"
+import { Pic } from "@/components/work/pic"
 
 // The tooltip (the file's "Tooltip", 1121:8791): a card that opens over the
 // text from a word or a mark, in five kinds. "Max" lists related articles
@@ -54,7 +55,7 @@ function Connections() {
         />
       </svg>
       {nodes.map(([x, y], i) => (
-        <img
+        <Pic
           key={i}
           src={`/work/anthropic/organisms-site/tooltip-node-${i + 1}.webp`}
           alt=""

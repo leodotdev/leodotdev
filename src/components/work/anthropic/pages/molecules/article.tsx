@@ -11,6 +11,7 @@ import { onMenuKeys } from "@/components/work/anthropic/pages/molecules/menu"
 import { ChevronIcon } from "@/components/work/anthropic/pages/organisms-site/icons"
 import { Bar, Lines } from "@/components/work/claude/skeleton"
 import { useDismiss } from "@/components/work/claude/use-dismiss"
+import { Pic } from "@/components/work/pic"
 
 // The molecules of an analysis (a long research piece): its metadata rows,
 // the subnav that holds its contents, and the video frame. Exported for the
@@ -436,7 +437,7 @@ export function Video({
               playsInline
             />
           ) : (
-            <img
+            <Pic
               src={`https://image.mux.com/${clip}/animated.webp?width=960&fps=15`}
               alt=""
               decoding="async"
@@ -445,7 +446,7 @@ export function Video({
         </button>
       ) : (
         <div className="ads-video-cover">
-          <img src={src} alt={alt} loading="lazy" decoding="async" />
+          <Pic src={src} alt={alt} loading="lazy" decoding="async" />
           <PlayButton label="Play the video" onClick={start} />
         </div>
       )}

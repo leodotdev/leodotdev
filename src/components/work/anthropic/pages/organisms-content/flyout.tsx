@@ -7,6 +7,7 @@ import { Section, Specimen } from "@/components/work/claude/ui"
 import { CaseStudyCard } from "./cards"
 import { ART, SkelHeading, SkelNav, stay } from "./shared"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // Fly-out: the file's "Fly-out" component, a case study in a panel that
 // slides in from the side of the page: a label and an arrow to send it back,
@@ -67,7 +68,7 @@ export function FlyOut({
           <p>{LOREM}</p>
         </div>
         <div className="ads-flyout-video">
-          <img src={`${ART}/office.webp`} alt="" />
+          <Pic src={`${ART}/office.webp`} alt="" />
           <button
             type="button"
             className="ads-flyout-play"

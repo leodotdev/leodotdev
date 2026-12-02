@@ -34,6 +34,8 @@ function random(seed: string) {
 
 type Point = { x: number; y: number }
 
+const round = (n: number) => Math.round(n * 100) / 100
+
 /** A tree of `count` nodes, laid out by force and fitted to the field. */
 export function layout(seed: string, count: number) {
   const rand = random(seed)
@@ -103,7 +105,13 @@ export function layout(seed: string, count: number) {
   const ox = (W - w * scale) / 2 - Math.min(...xs) * scale
   const oy = (H - h * scale) / 2 - Math.min(...ys) * scale
   return {
-    nodes: turned.map((q) => ({ x: q.x * scale + ox, y: q.y * scale + oy })),
+    // To a hundredth: the layout's sines and square roots differ in their
+    // last digit between the server's JavaScript engine and Safari's, and
+    // the page as taken over then disagreed with the server's HTML.
+    nodes: turned.map((q) => ({
+      x: round(q.x * scale + ox),
+      y: round(q.y * scale + oy),
+    })),
     edges,
   }
 }
@@ -154,10 +162,10 @@ export function PostGraph({
             <line
               key={`${a}-${b}`}
               className="ads-graph-edge"
-              x1={p.x + ux * ga}
-              y1={p.y + uy * ga}
-              x2={q.x - ux * gb}
-              y2={q.y - uy * gb}
+              x1={round(p.x + ux * ga)}
+              y1={round(p.y + uy * ga)}
+              x2={round(q.x - ux * gb)}
+              y2={round(q.y - uy * gb)}
             />
           )
         })}

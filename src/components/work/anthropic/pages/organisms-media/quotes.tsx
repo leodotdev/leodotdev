@@ -7,6 +7,7 @@ import { Button } from "@/components/work/anthropic/specimens"
 import { ArticleContext } from "./article"
 import { two, useSnapRow } from "./scroll"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 
 // Quote Card and Quote Carousel (the Figma file's Organisms page, "Article-
 // related organisms"). The quote, name, and title are the file's own sample;
@@ -38,7 +39,7 @@ export function QuoteCard({ quote = SAMPLE_QUOTE }: { quote?: Quote }) {
     <figure className="ads-quote-card">
       {quote.logo && (
         <div className="ads-quote-card-logo">
-          <img
+          <Pic
             className="ads-art"
             src={quote.logo[0]}
             alt={quote.logo[1]}

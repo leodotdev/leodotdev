@@ -30,6 +30,7 @@ import {
 import { Button } from "@/components/work/claude/specimens"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Pic } from "@/components/work/pic"
 import type {
   Feature,
   Logo,
@@ -295,7 +296,7 @@ function SolutionsFinancialServices() {
                 <div className="cds-margin-card">
                   <div className="cds-margin-head">Connectors</div>
                   <div className="cds-margin-caption">
-                    <img
+                    <Pic
                       className="cds-margin-logo"
                       src={`${LOGOS}/stripe-left.svg`}
                       alt="Stripe"
@@ -319,7 +320,7 @@ function SolutionsFinancialServices() {
                   <div>
                     {STATS.map(([file, name, figure, note]) => (
                       <div key={file} className="cds-margin-stat">
-                        <img
+                        <Pic
                           className="cds-margin-logo"
                           src={`${LOGOS}/${file}.svg`}
                           alt={name}
@@ -362,7 +363,7 @@ function SolutionsFinancialServices() {
           <Artifact />
           {/* The designers' note beside the stage, in the page's margin. */}
           <div className="cds-solb-note">
-            <img src={`${ART}/note-arrow.svg`} alt="" />
+            <Pic src={`${ART}/note-arrow.svg`} alt="" />
             <small>
               <TbPencil aria-hidden />
               Note

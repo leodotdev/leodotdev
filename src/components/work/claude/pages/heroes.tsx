@@ -11,6 +11,7 @@ import { Button } from "@/components/work/claude/specimens"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import type { FigureNote } from "@/components/work/claude/figure-notes"
+import { Pic } from "@/components/work/pic"
 
 // The hero's own illustration, exported from the Figma file as an SVG.
 const ABACUS = "/work/claude/illustrations/hand-abacus.svg"
@@ -29,7 +30,7 @@ function Copy() {
 }
 
 const Illustration = () => (
-  <img src={ABACUS} alt="A hand moving the beads of an abacus" />
+  <Pic src={ABACUS} alt="A hand moving the beads of an abacus" />
 )
 
 // What the demo cursor tries on a hero: its one button, with a rest on the

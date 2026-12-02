@@ -28,6 +28,7 @@ import { Button } from "@/components/work/claude/specimens"
 import { Section } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import type { Feature } from "@/components/work/claude/pages/templates/solutions-b"
+import { Pic } from "@/components/work/pic"
 
 // The Solutions: Government template (the frame of that name on the Figma
 // file's Templates page): a two-column hero, the ways to deploy with
@@ -132,7 +133,7 @@ function SolutionsGovernment() {
             <>
               <div className="cds-margin" data-gutter="left">
                 <div className="cds-margin-card">
-                  <img
+                  <Pic
                     className="cds-margin-logo"
                     src={`${LOGOS}/european-parliament-left.svg`}
                     alt="European Parliament"
@@ -257,7 +258,7 @@ function SolutionsGovernment() {
       <TemplateSection theme={["white", "dark-2"]}>
         <div className="cds-solb-news">
           <h4>
-            <img src={`${ART}/object-book.svg`} alt="" />
+            <Pic src={`${ART}/object-book.svg`} alt="" />
             See what’s new
           </h4>
           <LinkRows items={NEWS} plain />
