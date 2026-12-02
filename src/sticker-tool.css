@@ -1227,10 +1227,51 @@
   font: 400 12px/17px var(--font-mono);
   text-wrap: pretty;
 }
-/* A chapter's Before row: the old tool's screens, smaller than the rounds'
-   frames, two to the figure's width. */
-.stkr-before img {
-  height: min(260px, 40vh);
+/* A chapter's Before figure: the old tool's screens side by side in one
+   box, each over the team's finding, as wide as the tool's figure. The box
+   is the site's raised surface, with the same plain corners and ring. */
+.stkb {
+  margin-bottom: 48px;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--color-card);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  corner-shape: round;
+}
+.stkb ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stkb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14);
+  corner-shape: round;
+}
+.stkb p {
+  margin: 12px 0 0;
+  color: var(--color-muted-foreground);
+  font: 400 12px/17px var(--font-mono);
+  text-wrap: pretty;
+}
+.stkb b {
+  display: block;
+  color: var(--color-foreground);
+  font-weight: 400;
+}
+@media (max-width: 767px) {
+  .stkb {
+    padding: 16px;
+  }
+  .stkb ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .stkr figcaption b {
   display: block;
