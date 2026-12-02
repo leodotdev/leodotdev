@@ -13,6 +13,9 @@ import { Button } from "@/components/ui/button"
 import appCss from "../styles.css?url"
 
 const TITLE = "leo.dev"
+// The name a pasted link shows in Mail, Messages, and the like (Leo,
+// 2026-12-02: it read "Leo SF").
+const SHARE_TITLE = "Leo Succar, Designer & Developer"
 const DESCRIPTION = "Web, Software, Product Designer"
 
 export const Route = createRootRoute({
@@ -22,14 +25,14 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Leo SF" },
+      { property: "og:title", content: SHARE_TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: "https://leo.dev" },
       { property: "og:site_name", content: "leo.dev" },
       { property: "og:locale", content: "en_US" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Leo SF" },
+      { name: "twitter:title", content: SHARE_TITLE },
       { name: "twitter:description", content: DESCRIPTION },
       // The default theme's color; the theme script and provider keep it on
       // the theme in use.

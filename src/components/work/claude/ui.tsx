@@ -134,6 +134,27 @@ export function ThemeProvider({
 
 export const usePreviewTheme = () => useContext(ThemeContext)
 
+/**
+ * Picks a theme the way its dot in the docs' bar does, by pressing that
+ * dot: for a pick made somewhere else on the page (the swatches of the
+ * Themes figures). Returns false where the bar has no such dot, and the
+ * caller then sets the theme itself.
+ *
+ * A pick used to wave from whatever was pressed, and a swatch sits right
+ * beside the figures it changes: a wave that starts just outside a figure
+ * takes a bite out of the corner it comes in at, where the dots, a long
+ * way off in the bar, do not (Leo, 2026-12-02: "shouldnt they be the same?
+ * … our main subtheme switcher is the winner"). So there is one way to
+ * pick, the dot's, with its wave from the dot and its toast.
+ */
+export function pressThemeDot(id: string) {
+  const dot = document.querySelector<HTMLElement>(
+    `[data-docs-bar] button[data-theme="${id}"]`
+  )
+  dot?.click()
+  return Boolean(dot)
+}
+
 // The topics read as chapters of one piece, with the figures leading. From
 // 1024px a group's page keeps its list of chapters in the left three columns
 // (work.claude.$doc.tsx) and the chapters fill the nine beside it, so

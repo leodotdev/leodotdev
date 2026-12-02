@@ -3,6 +3,7 @@ import {
   Figure,
   Section,
   Specimen,
+  pressThemeDot,
   usePreviewTheme,
 } from "@/components/work/claude/ui"
 import { cn } from "@/lib/utils"
@@ -122,7 +123,10 @@ export function ColorDoc() {
                 data-wave-manual
                 aria-pressed={theme === id}
                 className="group flex flex-col gap-1.5 text-left"
-                onClick={(e) => setTheme(id, e)}
+                onClick={(e) => {
+                  // As its dot in the bar does (`pressThemeDot`).
+                  if (!pressThemeDot(id)) setTheme(id, e)
+                }}
               >
                 <Specimen
                   theme={id}
