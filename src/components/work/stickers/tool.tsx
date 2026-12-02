@@ -37,7 +37,8 @@ import type { Sticker } from "@/components/work/stickers/data"
 // (@fontsource-variable/roboto, loaded only where it is drawn). Most of the
 // file's icons are a placeholder glyph, a figure in a
 // circle (`Placeholder`), kept; the plain ones (chevrons, the grip, the
-// cross) are Tabler's. The photos the file uses for the signed-in person
+// cross) are Tabler's; the four at the top of the rail are the file's
+// own, from its first round. The photos the file uses for the signed-in person
 // and the two people in Activity are left out: initials stand in.
 
 export type Tab = "assets" | "gks" | "collections" | "activity"
@@ -544,6 +545,32 @@ export function StickerTool({ start = {} }: { start?: Start }) {
             d="M25.108 0H4.891C2.194 0 0 2.194 0 4.892V25.108C0 27.806 2.194 30 4.891 30H16V18H12V14H16V10.604C16 6.735 18.366 4.965 21.822 4.965C23.477 4.965 24.585 5.096 25 5.15V9H22.839C20.959 9 20 9.893 20 11.201V14H24.493L23.91 18H20V30H25.108C27.805 30 30 27.806 30 25.108V4.892C30 2.194 27.805 0 25.108 0"
           />
         </svg>
+        {/* The rail's four tools, as the file's first round draws them
+            (Leo, 2026-12-02: "these are the correct icons for the top of
+            the left nav bar"; the last round has a placeholder glyph in
+            three of the four places): a dashboard, the stickers, which is
+            where this is, a star, and a plus. The shapes are the file's
+            own, exported from it. */}
+        <span className="stk-rail-btn">
+          <svg
+            aria-hidden
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            className="text-[#444950]"
+          >
+            <g fill="currentColor" fillRule="evenodd" clipRule="evenodd">
+              <path d="M10 0C4.478 0 0 4.478 0 10C0 15.522 4.478 20 10 20C15.522 20 20 15.522 20 10C20 4.478 15.522 0 10 0ZM10 1C14.963 1 19 5.037 19 10C19 14.963 14.963 19 10 19C5.037 19 1 14.963 1 10C1 5.037 5.037 1 10 1Z" />
+              <path d="M8.11119 7.13855L10.9192 9.08055C11.5192 9.49555 11.6702 10.3195 11.2552 10.9185C10.8402 11.5195 10.0162 11.6695 9.41619 11.2545C9.28219 11.1615 9.16919 11.0445 9.08119 10.9185L7.13819 8.11155C6.91919 7.79355 6.99919 7.35855 7.31619 7.13855C7.56119 6.96855 7.87919 6.97955 8.11119 7.13855" />
+              <path d="M10.875 3C10.875 3.483 10.483 3.875 10 3.875C9.517 3.875 9.125 3.483 9.125 3C9.125 2.517 9.517 2.125 10 2.125C10.483 2.125 10.875 2.517 10.875 3" />
+              <path d="M17 10.875C16.517 10.875 16.125 10.483 16.125 10C16.125 9.517 16.517 9.125 17 9.125C17.483 9.125 17.875 9.517 17.875 10C17.875 10.483 17.483 10.875 17 10.875" />
+              <path d="M3 10.875C2.517 10.875 2.125 10.483 2.125 10C2.125 9.517 2.517 9.125 3 9.125C3.483 9.125 3.875 9.517 3.875 10C3.875 10.483 3.483 10.875 3 10.875" />
+              <path d="M15.5687 5.66879C15.2267 6.01079 14.6727 6.01079 14.3317 5.66879C13.9897 5.32679 13.9897 4.77279 14.3317 4.43179C14.6727 4.08979 15.2267 4.08979 15.5687 4.43179C15.9107 4.77279 15.9107 5.32679 15.5687 5.66879" />
+              <path d="M4.4313 5.66879C4.0893 5.32679 4.0893 4.77279 4.4313 4.43179C4.7733 4.08979 5.3273 4.08979 5.6683 4.43179C6.0103 4.77279 6.0103 5.32679 5.6683 5.66879C5.3273 6.01079 4.7733 6.01079 4.4313 5.66879" />
+            </g>
+            <path d="M1.5 14.4995H18.5" stroke="currentColor" />
+          </svg>
+        </span>
         <span className="stk-rail-btn" data-current>
           <svg aria-hidden width="20" height="20" viewBox="0 0 20 20">
             <g fill="#1877F2" fillRule="evenodd">
@@ -559,13 +586,37 @@ export function StickerTool({ start = {} }: { start?: Start }) {
           </svg>
         </span>
         <span className="stk-rail-btn">
-          <Placeholder size={20} />
+          <svg
+            aria-hidden
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            className="text-[#444950]"
+          >
+            <path
+              d="M19.4695 7.832C19.3995 7.616 19.2135 7.462 18.9875 7.429L13.1655 6.478L10.5365 1.331C10.4355 1.127 10.2295 1 9.99947 1C9.77047 1 9.56447 1.127 9.46247 1.331L6.85147 6.478L1.01247 7.429C0.78547 7.462 0.60047 7.616 0.53047 7.832C0.45847 8.048 0.51647 8.281 0.68047 8.439L4.85447 12.348L3.90747 18.308C3.86947 18.532 3.96147 18.754 4.14947 18.888C4.25247 18.962 4.33547 19 4.45847 19C4.55347 19 4.69047 18.978 4.77847 18.931L9.99947 16.261L15.2215 18.931C15.4225 19.036 15.6645 19.02 15.8505 18.888C16.0375 18.754 16.1295 18.532 16.0905 18.307L15.1455 12.348L19.3195 8.439C19.4835 8.281 19.5405 8.048 19.4695 7.832Z"
+              stroke="currentColor"
+              strokeLinejoin="round"
+            />
+          </svg>
         </span>
         <span className="stk-rail-btn">
-          <Placeholder size={20} />
-        </span>
-        <span className="stk-rail-btn">
-          <Placeholder size={20} />
+          <svg
+            aria-hidden
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="text-[#444950]"
+          >
+            <path d="M19.5 10C19.5 15.247 15.247 19.5 10 19.5C4.753 19.5 0.5 15.247 0.5 10C0.5 4.753 4.753 0.5 10 0.5C15.247 0.5 19.5 4.753 19.5 10Z" />
+            <path d="M5.5 10H14.5" />
+            <path d="M10 5.5V14.5" />
+          </svg>
         </span>
         <hr />
         <span className="stk-rail-btn">
