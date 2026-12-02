@@ -109,11 +109,6 @@ const NOTES: Partial<Record<number, NonNullable<Slide["note"]>>> = {
     title: "Became the catalog’s rows",
     text: "A chevron opens a sticker’s assets in place.",
   },
-  22: {
-    kind: "direction",
-    title: "Tried in round 1",
-    text: "My first round has a View as menu over the tray.",
-  },
 }
 
 const refresh = (step: string, how: string) =>
