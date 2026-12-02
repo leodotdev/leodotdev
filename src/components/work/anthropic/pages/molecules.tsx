@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import { AudioPlayer } from "@/components/work/anthropic/pages/molecules/audio"
 import {
   AnalysisMetadata,
@@ -514,71 +514,66 @@ const META_ROWS: Array<{
 // The analysis's contents, the first parts of the file's sample.
 const META_TOC = ["Introduction", "Method", "Results", "Looking forward"]
 
-/** Narrow when the page, as laid out, is narrower than `at`. */
-function useNarrow(at: number) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [narrow, setNarrow] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new ResizeObserver(([entry]) =>
-      setNarrow(entry.contentRect.width < at)
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [at])
-  return [ref, narrow] as const
-}
-
 /**
  * The metadata on a skeleton of an analysis's top, as the file's analysis
  * hero sets it: wide, the contents down the left, the text, and the
  * metadata down the right, each label beside its value; narrow, the
  * metadata in columns over the text, each label over its value (a long
  * list shows its first two and "See more…"), the contents folded away.
+ *
+ * Which of the two is the stylesheet's to say, by the page's own width (a
+ * container query in src/anthropic/molecules.css). It used to be a state
+ * set once the app had measured the page, so the server's HTML was always
+ * the wide layout: on a phone the figure was drawn wide, squeezed, and then
+ * laid out again 624px taller, pushing down everything after it.
  */
 function MetadataPage() {
-  const [ref, narrow] = useNarrow(840)
-  const direction = narrow ? "vertical" : "horizontal"
   return (
-    <div
-      ref={ref}
-      className="ads-meta-page"
-      data-narrow={narrow ? "" : undefined}
-    >
-      <div className="ads-meta-page-grid">
-        <div className="ads-meta-page-toc">
-          {META_TOC.map((name, i) => (
-            <AnalysisMetadata
-              key={name}
-              value="toc"
-              label={name}
-              number={String(i + 1).padStart(2, "0")}
-            />
-          ))}
-        </div>
-        <div className="ads-meta-page-text" aria-hidden>
-          <Bar w="62%" h={22} />
-          <Lines count={5} last="54%" />
-          <span className="cds-skel ads-meta-page-figure" />
-          <Lines count={4} last="70%" />
-        </div>
-        <div className="ads-meta-page-info">
-          {META_ROWS.map(({ value, label, list, text }) => (
-            <AnalysisMetadata
-              key={label}
-              value={value}
-              label={label}
-              direction={direction}
-            >
-              {list
-                ? [
-                    ...(narrow && list.length > 3 ? list.slice(0, 2) : list),
-                    ...(narrow && list.length > 3 ? ["See more…"] : []),
-                  ].map((item) => <span key={item}>{item}</span>)
-                : text}
-            </AnalysisMetadata>
-          ))}
+    <div className="ads-meta-frame">
+      <div className="ads-meta-page">
+        <div className="ads-meta-page-grid">
+          <div className="ads-meta-page-toc">
+            {META_TOC.map((name, i) => (
+              <AnalysisMetadata
+                key={name}
+                value="toc"
+                label={name}
+                number={String(i + 1).padStart(2, "0")}
+              />
+            ))}
+          </div>
+          <div className="ads-meta-page-text" aria-hidden>
+            <Bar w="62%" h={22} />
+            <Lines count={5} last="54%" />
+            <span className="cds-skel ads-meta-page-figure" />
+            <Lines count={4} last="70%" />
+          </div>
+          <div className="ads-meta-page-info">
+            {META_ROWS.map(({ value, label, list, text }) => (
+              <AnalysisMetadata key={label} value={value} label={label}>
+                {list
+                  ? [
+                      ...list.map((item, i) => (
+                        // Past the first two of a long list: left out narrow.
+                        <span
+                          key={item}
+                          data-over={list.length > 3 && i > 1 ? "" : undefined}
+                        >
+                          {item}
+                        </span>
+                      )),
+                      ...(list.length > 3
+                        ? [
+                            <span key="more" className="ads-meta-more">
+                              See more…
+                            </span>,
+                          ]
+                        : []),
+                    ]
+                  : text}
+              </AnalysisMetadata>
+            ))}
+          </div>
         </div>
       </div>
     </div>

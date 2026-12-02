@@ -523,7 +523,9 @@ export function useChapterInView(
 
 /** The hero's size, from the width of the page it is on. */
 export function useHeroSize(page: React.RefObject<HTMLElement | null>) {
-  const [size, setSize] = useState<HeroSize>("xxl")
+  // Not known until the page has been measured: the server cannot tell a
+  // phone's page from a desktop's.
+  const [size, setSize] = useState<HeroSize | null>(null)
   useEffect(() => {
     const el = page.current
     if (!el) return
@@ -546,10 +548,20 @@ export function useHeroSize(page: React.RefObject<HTMLElement | null>) {
 export function ArticlePage({ type = "news" }: { type?: "news" | "team" }) {
   const page = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
-  const size = useHeroSize(page)
+  const measured = useHeroSize(page)
+  const size = measured ?? "xxl"
   const { current, go } = useChapterInView(scroller, size === "xxl" ? 0 : 44)
   return (
-    <div ref={page} className="ads-art-page" data-size={size}>
+    // Until its size is known the page keeps its box and shows nothing
+    // (`data-pending`): drawn at a guess, a phone showed the widest layout
+    // squeezed into its width, then laid the whole page out again once the
+    // app was running.
+    <div
+      ref={page}
+      className="ads-art-page"
+      data-size={size}
+      data-pending={measured === null ? "" : undefined}
+    >
       <div ref={scroller} className="ads-art-scroll">
         <ArticleNav size={size} />
         {size !== "xxl" && <ContentsBar current={current} onPick={go} />}

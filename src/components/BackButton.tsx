@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { useHydrating } from "@/lib/hydrating"
-import { arriving, inPageWave } from "@/lib/wave"
+import { inPageWave } from "@/lib/wave"
 
 // Whether the page on screen has the Back button. It outlives the page: the
 // next one reads it to know there is a pill to see off (BackButtonExit).
@@ -19,36 +19,38 @@ let shown = false
 
 // The pill comes and goes as a toast does, on the same spring (Leo,
 // 2026-12-01: "bring the spring of toasts"; until then it eased in over
-// 0.7s). Its box opens from nothing to the pill's width, pushing the name
-// over a fifth too far and back, and the pill rides in with the name,
-// fading in quickly and growing from nine tenths of its size. Nothing is
-// clipped: he did not like the pill cut off at the box's edge, which an
-// hour's version without the fade had. It leaves the quick way, with no
-// bounce, and the name and title spring back to the page's edge, a fifth
-// past it and back (Leo, later that day: "maybe its my name and title that
-// needs the spring… when returning"). The styles are `.back-box` in
-// src/styles.css.
+// 0.7s). The name is pushed over a fifth too far and back, and the pill
+// rides in with it, fading in quickly and growing from seven tenths of its
+// size. Nothing is clipped: he did not like the pill cut off at the box's
+// edge, which an hour's version without the fade had. It leaves the quick
+// way, with no bounce, and the name and title spring back to the page's
+// edge, a fifth past it and back (Leo, later that day: "maybe its my name
+// and title that needs the spring… when returning"). The styles are
+// `.back-box` in src/styles.css.
 //
-// A width can only be sprung between two lengths, so the open box is given
-// the pill's measured width (`--back-w`) for as long as it is moving, and
-// is its own width again once it has settled (the pill is narrower on a
-// phone, and the window can change).
+// Nothing is laid out twice for it, coming or going (2026-12-02; the way
+// out was already so): the header is laid out with the pill in its place
+// from the first frame, and the pill, the name, and the title are only
+// drawn where they stood without it and sprung over (`translate`). Until
+// then the box itself opened, from no width to the pill's, which moved the
+// name by layout on every frame and, on a phone, rewrapped the header as it
+// went, moving the whole page under it.
+//
+// And it only arrives on a page gone to from one without it. A page loaded
+// at its own address has the pill in place in the server's HTML: it used to
+// be drawn shut there and sprung open once the app was running, seconds
+// after the page was first on screen on a slow connection.
+const DELAY = 100
 const SETTLE = 1100
-
-/** Gives the box the pill's width to move to or from; returns how to drop it. */
-function hold(box: HTMLElement | null) {
-  const pill = box?.firstElementChild
-  if (!box || !(pill instanceof HTMLElement)) return () => {}
-  box.style.setProperty("--back-w", `${pill.offsetWidth + 8}px`)
-  return () => box.style.removeProperty("--back-w")
-}
 
 /**
  * The pill to the left of the name on a page under the home page; goes home
- * by default. It springs in, moving the name over (on a page arriving in a
- * wave it is simply there: `inPageWave`). On a phone it is the same
- * pill without its label (a 40px circle), so the name and title, Contact and
- * the switchers still fit on one line; the label is then its accessible name.
+ * by default. It springs in, moving the name over, on a page gone to from
+ * one without it; on a page loaded at its own address, one that follows
+ * another with the pill, or one arriving in a wave (`inPageWave`), it is
+ * simply there. On a phone it is the same pill without its label (a 40px
+ * circle), so the name and title, Contact and the switchers still fit on
+ * one line; the label is then its accessible name.
  */
 export function BackButton({
   to = "/",
@@ -57,66 +59,40 @@ export function BackButton({
   to?: "/" | "/work"
   label?: string
 }) {
-  // Taking over the server's HTML, the pill is as the server drew it, shut.
+  // Taking over the server's HTML, the pill is as the server drew it: there.
   const hydrating = useHydrating()
-  const [isVisible, setIsVisible] = useState(() => !hydrating && inPageWave())
-
-  useEffect(() => {
-    shown = true
-  }, [])
+  const [enter, setEnter] = useState(
+    () => !hydrating && !shown && !inPageWave()
+  )
 
   const box = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    // Check sessionStorage for navigation context
-    const navigationSource = sessionStorage.getItem("navigation-source")
-    const isFromProjectPage = navigationSource === "project-page"
-
-    // Clear the flag
-    sessionStorage.removeItem("navigation-source")
-
-    // The first page of a visit is carried in by a wave too (`arrive`): the
-    // pill is in place under it, as on a page arriving from a work row. A
-    // rule in src/styles.css holds it open meanwhile (`data-back-pill`),
-    // since this may run after that wave has pictured the page.
-    if (isFromProjectPage || arriving()) {
-      // Show immediately without animation
-      setIsVisible(true)
-      return
-    }
-    // Spring in after a moment.
-    const drop = hold(box.current)
-    const timer = setTimeout(() => setIsVisible(true), 100)
-    const settled = setTimeout(drop, 100 + SETTLE)
+  // Before the first paint: how far the name starts from its place is the
+  // pill's width, which goes on the row the box and the name share.
+  useLayoutEffect(() => {
+    shown = true
+    if (!enter) return
+    const row = box.current?.parentElement
+    const pill = box.current?.firstElementChild
+    if (!row || !(pill instanceof HTMLElement)) return
+    row.style.setProperty("--back-w", `${pill.offsetWidth + 8}px`)
+    const clear = () => row.style.removeProperty("--back-w")
+    // Nothing is left running once it has settled.
+    const done = window.setTimeout(() => {
+      setEnter(false)
+      clear()
+    }, DELAY + SETTLE)
     return () => {
-      clearTimeout(timer)
-      clearTimeout(settled)
-      drop()
+      window.clearTimeout(done)
+      clear()
     }
-  }, [])
+  }, [enter])
 
   return (
-    // While the box is closed it also gives back the gap that follows it,
-    // so the name starts on the page's left edge and moves over as the
-    // pill arrives.
-    <div
-      ref={box}
-      data-back-pill
-      className="back-box"
-      data-closed={!isVisible || undefined}
-    >
+    <div ref={box} className="back-box" data-enter={enter || undefined}>
       <Button
         variant="pill"
         className="shrink-0 max-md:w-10 max-md:px-0"
-        render={
-          <Link
-            to={to}
-            aria-label={label}
-            onClick={() => {
-              // Set flag when navigating back to projects
-              sessionStorage.setItem("navigation-source", "back-button")
-            }}
-          />
-        }
+        render={<Link to={to} aria-label={label} />}
       >
         <TbArrowLeft className="h-4 w-4 text-muted-foreground md:mr-1 md:-ml-1" />
         <span className="max-md:hidden">Back</span>
@@ -213,10 +189,15 @@ export function BackButtonExit() {
 /**
  * The Back button standing still, for a page's loading skeleton: the pill
  * in its place with nothing to press and no arrival of its own, so the
- * header is laid out as the page's will be (the page's own button comes in
- * after it).
+ * header is laid out as the page's will be (the page's own button then takes
+ * its place without moving anything).
  */
 export function BackButtonStill() {
+  // It counts as the pill on screen: the page's own button, which takes its
+  // place, then has no arrival to play.
+  useEffect(() => {
+    shown = true
+  }, [])
   return (
     <div aria-hidden inert className="back-box pointer-events-none">
       <Button

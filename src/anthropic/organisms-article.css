@@ -16,6 +16,9 @@
   height: 100%;
   background: var(--ads-bg);
 }
+.ads-art-page[data-pending] > * {
+  visibility: hidden;
+}
 .ads-art-page[data-size="md"] {
   --art-side: 40px;
 }
@@ -731,6 +734,27 @@ button.ads-lr-mark:is(:hover, [data-state="hover"], [aria-expanded="true"]) {
   display: flex;
   flex: 0 0 calc(100% / var(--per, 2));
   min-width: 0;
+}
+/* In pages, how many show is the row's own width: one on a phone, two in a
+   long piece's column, three with more room (the same widths as `perPage`
+   in stats.tsx, which only counts the pages). It was a number the component
+   set once it had measured the row, two until then, so on a phone the row
+   was first drawn two to a page and was 27px shorter once it had one. */
+.ads-stats[data-paged] {
+  container: ads-stats / inline-size;
+}
+.ads-stats[data-paged] .ads-stats-cell {
+  --per: 1;
+}
+@container ads-stats (width >= 432px) {
+  .ads-stats[data-paged] .ads-stats-cell {
+    --per: 2;
+  }
+}
+@container ads-stats (width >= 720px) {
+  .ads-stats[data-paged] .ads-stats-cell {
+    --per: 3;
+  }
 }
 .ads-stats-cell > .ads-stat {
   width: 100%;

@@ -93,7 +93,14 @@ export function Stats({
     <div
       ref={root}
       className="ads-stats"
-      style={{ "--per": shown } as React.CSSProperties}
+      // In pages the stylesheet says how many show, by the row's width
+      // (src/anthropic/organisms-article.css); all in one row, it is here.
+      data-paged={pagination ? "" : undefined}
+      style={
+        pagination
+          ? undefined
+          : ({ "--per": stats.length } as React.CSSProperties)
+      }
     >
       <div className="ads-stats-window">
         <div

@@ -134,6 +134,11 @@ const SCALE_DEMO: Array<DemoStep> = [
  * window's, and each style's size and leading are written beside it as they
  * are at that width.
  */
+// Stands in for a style's size until it has been measured, so its line is
+// there from the first paint (on a phone the size sits under the name, and
+// every row grew a line when the sizes arrived).
+const NBSP = "\u00a0"
+
 function TypeScale() {
   const [serif, setSerif] = useState(false)
   const list = useRef<HTMLDivElement>(null)
@@ -174,7 +179,7 @@ function TypeScale() {
               <div key={name} className="ads-type-row">
                 <div className="ads-type-name">
                   <span>{name}</span>
-                  <span>{sizes[i]}</span>
+                  <span>{sizes.at(i) ?? NBSP}</span>
                 </div>
                 <div data-sample className={serif ? `${cls}-serif` : cls}>
                   {sample}
@@ -185,7 +190,7 @@ function TypeScale() {
               <div key={name} className="ads-type-row">
                 <div className="ads-type-name">
                   <span>{name}</span>
-                  <span>{sizes[FLUID.length + i]}</span>
+                  <span>{sizes.at(FLUID.length + i) ?? NBSP}</span>
                 </div>
                 <div data-sample className={cls}>
                   {CAPTION}

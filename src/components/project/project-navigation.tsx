@@ -12,10 +12,6 @@ export function ProjectNavigation({
   prevProject,
   nextProject,
 }: ProjectNavigationProps) {
-  const handleProjectNavigation = () => {
-    sessionStorage.setItem("navigation-source", "project-page")
-  }
-
   return (
     <div className="mt-16">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -24,7 +20,6 @@ export function ProjectNavigation({
           <Link
             to="/projects/$slug"
             params={{ slug: prevProject.slug }}
-            onClick={handleProjectNavigation}
             className="group flex gap-4 rounded-xl border bg-secondary/50 p-4 transition-colors hover:bg-secondary"
           >
             <div className="flex items-center">
@@ -57,7 +52,6 @@ export function ProjectNavigation({
           <Link
             to="/projects/$slug"
             params={{ slug: nextProject.slug }}
-            onClick={handleProjectNavigation}
             className="group flex items-center gap-4 rounded-xl border bg-secondary/50 p-4 transition-colors hover:bg-secondary md:flex-row-reverse"
           >
             <div className="flex items-center">

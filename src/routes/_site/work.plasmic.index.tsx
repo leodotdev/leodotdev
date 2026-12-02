@@ -33,6 +33,9 @@ function Overview() {
   )
 }
 
+/** How small a row's picture of its year is drawn. */
+const THUMB = 0.14
+
 function YearList() {
   const { theme } = usePkTheme()
   const hydrated = useHydrated()
@@ -46,18 +49,32 @@ function YearList() {
             <span className="flex-1 text-pretty text-muted-foreground">
               {year.summary || "Soon"}
             </span>
-            {first && hydrated && (
+            {/* The picture is drawn once the app is running (it wears the
+                studio theme the visitor picked), but its box is there from
+                the server's HTML on: without it every row grew by the
+                picture's height at that moment, and the page by 394px. */}
+            {first && (
               <span aria-hidden className="shrink-0 max-md:hidden">
-                <ShotView
-                  shot={{
-                    label: year.name,
-                    w: APP_W,
-                    h: APP_H,
-                    view: () => first.view(first.state ?? {}),
-                  }}
-                  k={0.14}
-                  theme={theme}
-                />
+                {hydrated ? (
+                  <ShotView
+                    shot={{
+                      label: year.name,
+                      w: APP_W,
+                      h: APP_H,
+                      view: () => first.view(first.state ?? {}),
+                    }}
+                    k={THUMB}
+                    theme={theme}
+                  />
+                ) : (
+                  <span
+                    className="pl-shot"
+                    style={{
+                      width: Math.round(APP_W * THUMB),
+                      height: Math.round(APP_H * THUMB),
+                    }}
+                  />
+                )}
               </span>
             )}
           </>

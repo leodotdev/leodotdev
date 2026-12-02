@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import { BackButton } from "@/components/BackButton"
+import { DOCS_FONTS } from "@/components/work/claude/fonts"
 import { Navigation } from "@/components/Navigation"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
 import { GROUPS, THEMES, findGroup } from "@/components/work/anthropic/docs"
@@ -37,6 +38,12 @@ export const Route = createFileRoute("/_site/work/anthropic")({
       { title: "Anthropic.com Design System & Web Design · Leo Succar" },
       { name: "robots", content: "noindex" },
     ],
+    // The system's three typefaces, which every figure here is set in, are
+    // asked for with the page. Left to be found in the stylesheet, they
+    // landed after the figures were first drawn (in stand-in fonts), and
+    // the text set again in them moved the page: by some 500px at the foot
+    // of the Organisms tab on a phone.
+    links: DOCS_FONTS,
   }),
   component: AnthropicDocs,
 })

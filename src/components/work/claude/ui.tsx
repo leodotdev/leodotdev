@@ -230,11 +230,14 @@ export function Figure({
     <figure className="relative m-0 min-w-0">
       <Scaled>{children}</Scaled>
       {/* Under the figure, centered, at the page's own size: the name of
-          the layout a resizable figure is showing. Nothing while empty. */}
+          the layout a resizable figure is showing. Nothing while empty,
+          except under a figure that will name its layout (`.fig-size` in
+          src/claude-ds.css): its line is kept from the server's HTML on, so
+          the label arriving once the app runs moves nothing under it. */}
       {note && (
         <div
           ref={note}
-          className="mt-2 text-center text-xs text-muted-foreground empty:hidden"
+          className="fig-size mt-2 text-center text-xs text-muted-foreground empty:hidden"
         />
       )}
     </figure>

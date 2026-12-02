@@ -11,6 +11,9 @@ import { ARRIVE_SCRIPT } from "@/lib/wave"
 import { Button } from "@/components/ui/button"
 
 import appCss from "../styles.css?url"
+// The one Inter file the site's own words need (the same file the stylesheet
+// names, so the same address), for the preload below.
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url"
 
 const TITLE = "leo.dev"
 // The name a pasted link shows in Mail, Messages, and the like (Leo,
@@ -40,6 +43,24 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      // The two fonts every page's first screen is set in are asked for with
+      // the page, not once the stylesheet has been read: on a slow
+      // connection that was seconds later, and the text was drawn in a
+      // stand-in font meanwhile.
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: interLatin,
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/fonts/paper-mono-variable.woff2",
+        crossOrigin: "anonymous",
+      },
       {
         rel: "icon",
         href: "/favicon.svg",

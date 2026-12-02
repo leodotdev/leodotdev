@@ -204,8 +204,12 @@ export function ProjectMediaGallery({
             {...imageProps(heroImage, { maxWidth: 2048 })}
             sizes="(max-width: 960px) 100vw, 864px"
             alt={heroImageAlt || projectName}
-            width={1200}
-            height={800}
+            // The picture's own size, so its box has the picture's shape
+            // before it has loaded. (It was 1200 by 800 for every picture:
+            // one of another shape changed height as it arrived and moved
+            // the rest of the page.)
+            width={heroImage.width}
+            height={heroImage.height}
             className="w-full rounded-lg object-cover transition-transform hover:scale-[1.02]"
             fetchPriority="high"
           />

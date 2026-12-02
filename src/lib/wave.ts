@@ -308,7 +308,16 @@ export function arrive() {
   }
   const app = document.getElementById("app")
   if (!app || !wavesOn() || performance.now() > ARRIVE_BY) return over()
-  void loadWave()
+  // The page is shown in its own fonts: the wave waits for them (for as long
+  // as a wave is still worth playing), so the first thing a visitor sees is
+  // not text in a stand-in font that is then set again.
+  const fonts = Promise.race([
+    document.fonts.ready,
+    new Promise((done) =>
+      setTimeout(done, Math.max(0, ARRIVE_BY - performance.now()))
+    ),
+  ])
+  void Promise.all([loadWave(), fonts])
     .then(() => {
       if (performance.now() > ARRIVE_BY) return
       // From a point, so nothing gathers on it first (as the light switch's).

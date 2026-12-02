@@ -588,20 +588,43 @@
   aspect-ratio: 16 / 9;
   border-radius: var(--ads-radius-tinier);
 }
-.ads-meta-page[data-narrow] {
-  padding: 32px 24px;
+/* Narrow is the page's own width, asked of the frame round it. */
+.ads-meta-frame {
+  container: ads-meta-page / inline-size;
+  height: 100%;
 }
-.ads-meta-page[data-narrow] .ads-meta-page-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-.ads-meta-page[data-narrow] .ads-meta-page-toc {
+.ads-meta-more {
   display: none;
 }
-.ads-meta-page[data-narrow] .ads-meta-page-info {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  order: -1;
-  column-gap: 16px;
+@container ads-meta-page (width < 840px) {
+  .ads-meta-page {
+    padding: 32px 24px;
+  }
+  .ads-meta-page-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ads-meta-page-toc {
+    display: none;
+  }
+  .ads-meta-page-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    order: -1;
+    column-gap: 16px;
+  }
+  /* Each label over its value (the rows' vertical direction). */
+  .ads-meta-page-info .ads-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ads-meta-page-info .ads-meta[data-value="mono"] .ads-meta-value {
+    justify-content: flex-start;
+  }
+  .ads-meta-page-info [data-over] {
+    display: none;
+  }
+  .ads-meta-more {
+    display: inline;
+  }
 }
 
 /* Video: a 16:9 picture in rounded corners. */

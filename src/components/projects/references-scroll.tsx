@@ -51,7 +51,12 @@ export function ReferencesScroll({ references }: ReferencesScrollProps) {
                     .join(", ")}
                 </p>
               </div>
-              <p className="mt-2 pr-11 pl-11 text-muted-foreground">
+              {/* It starts under the name and ends on a column's edge, the
+                  eleventh's (Leo, 2026-12-02, of the grid view: "ref quote
+                  should span this many columns"; it was inset by the
+                  avatar's width on the right too, and ended in a gutter).
+                  A phone keeps that inset. */}
+              <p className="mt-2 max-w-cols-11 pl-11 text-muted-foreground max-md:pr-11">
                 &#34;{reference.quote}&#34;
               </p>
             </div>

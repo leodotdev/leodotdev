@@ -161,6 +161,10 @@ export function ChapterNav({
       <div
         ref={track}
         className="chapter-track"
+        // Until the chapters have been measured the bar is one unbroken
+        // line: segments drawn at a guess (equal shares) jumped to their
+        // true widths once the app was running.
+        data-pending={!widths.length || undefined}
         onPointerLeave={() => setPointed(null)}
       >
         {group.docs.map((doc, i) => (

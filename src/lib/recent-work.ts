@@ -15,7 +15,7 @@ export type RecentWork = {
   logo?: string
   /** Clip the mark to a circle, for a logo drawn as one. */
   roundLogo?: boolean
-  /** Who it was for, shown on the right. */
+  /** Who it was for, shown on the right: a client, or the company he was at (Plasmic, Facebook). */
   client?: string
   /** When, written like the experience list's dates ("2025–'26"). */
   year: string

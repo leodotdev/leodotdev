@@ -51,6 +51,13 @@ export function NavList({
  * with an arrow button over whichever end has entries out of sight, and the
  * current entry kept in view, clear of those buttons: the docs' tabs.
  */
+// The same, as a script in the server's HTML, straight after the row: it
+// runs before the page is first painted, so a row that must be scrolled to
+// show its current entry (the later tabs, on a phone) is drawn scrolled.
+// Left to the effect alone, the row was drawn at its start and jumped
+// sideways once the app was running.
+const PLACE = `(function(){var s=document.currentScript,el=s&&s.previousElementSibling;if(!el)return;var c=el.querySelector("[aria-current]");if(!c)return;var a=c.offsetLeft-48,b=c.offsetLeft+c.offsetWidth+48-el.clientWidth;if(el.scrollLeft>a)el.scrollLeft=a;else if(el.scrollLeft<b)el.scrollLeft=b})()`
+
 export function NavRow({
   label,
   current,
@@ -120,6 +127,7 @@ export function NavRow({
       <NavList ref={row} label={label} orientation="horizontal">
         {children}
       </NavList>
+      <script dangerouslySetInnerHTML={{ __html: PLACE }} />
       {/* For the mouse and touch only: the keyboard reaches every entry by
           tabbing, which scrolls it into view. */}
       {hidden.left && (

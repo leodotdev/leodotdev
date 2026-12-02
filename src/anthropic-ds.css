@@ -60,10 +60,14 @@
 
   /* The fonts. The fallbacks only show while the files load. */
   --ads-sans:
-    "Anthropic Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    "Anthropic Sans", "Anthropic Sans Fallback", "Inter Variable",
+    ui-sans-serif, system-ui, sans-serif;
   --ads-serif:
-    "Anthropic Serif", ui-serif, "New York", "Iowan Old Style", Georgia, serif;
-  --ads-mono: "Anthropic Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    "Anthropic Serif", "Anthropic Serif Fallback", ui-serif, "New York",
+    "Iowan Old Style", Georgia, serif;
+  --ads-mono:
+    "Anthropic Mono", "Anthropic Mono Fallback", "Anthropic Mono Fallback Win",
+    "Anthropic Mono Fallback Else", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Spacing and radii (the "Primitives" and "Effects" collections). */
   --ads-radius-tiniest: 2px;

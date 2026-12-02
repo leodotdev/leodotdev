@@ -46,7 +46,8 @@ export const Route = createFileRoute("/_site/work/stickers")({
 
 const FACTS: Array<[label: string, value: React.ReactNode]> = [
   ["My Role", "Product Designer"],
-  ["Client", "Facebook"],
+  // Not a client: the company he was working at then (Leo, 2026-12-02).
+  ["Company", "Facebook"],
   ["Team", "Story Creation"],
   ["Year", "2019"],
 ]

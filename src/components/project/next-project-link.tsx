@@ -8,15 +8,10 @@ interface NextProjectLinkProps {
 }
 
 export function NextProjectLink({ nextProject }: NextProjectLinkProps) {
-  const handleProjectNavigation = () => {
-    sessionStorage.setItem("navigation-source", "project-page")
-  }
-
   return (
     <Link
       to="/projects/$slug"
       params={{ slug: nextProject.slug }}
-      onClick={handleProjectNavigation}
       className="group flex max-w-xs flex-row-reverse gap-4 rounded-xl border bg-secondary/50 p-2 transition-colors hover:bg-secondary"
     >
       <div className="flex items-center">

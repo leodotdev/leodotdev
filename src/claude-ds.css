@@ -37,6 +37,65 @@
   font-display: swap;
 }
 
+/* Their stand-ins while they load, as the site's own fonts have
+   (src/styles.css): local fonts scaled to these fonts' widths, so a figure's
+   text breaks where it will and the figure is its final height from the
+   first paint. */
+@font-face {
+  font-family: "Anthropic Sans Fallback";
+  font-weight: 100 549;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"),
+    local("Roboto");
+  size-adjust: 103.85%;
+  ascent-override: 95.3%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anthropic Sans Fallback";
+  font-weight: 550 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold");
+  size-adjust: 99.32%;
+  ascent-override: 99.7%;
+  descent-override: 26.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anthropic Serif Fallback";
+  font-weight: 100 549;
+  src: local("Georgia");
+  size-adjust: 101.97%;
+  ascent-override: 97.1%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anthropic Serif Fallback";
+  font-weight: 550 900;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 92.29%;
+  ascent-override: 107.3%;
+  descent-override: 28.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anthropic Mono Fallback";
+  src: local("Menlo"), local("Menlo-Regular");
+  size-adjust: 106.3%;
+}
+@font-face {
+  font-family: "Anthropic Mono Fallback Win";
+  src: local("Consolas");
+  size-adjust: 116.4%;
+}
+@font-face {
+  font-family: "Anthropic Mono Fallback Else";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"),
+    local("Droid Sans Mono");
+  size-adjust: 106.65%;
+}
+
 /* The neutrals, Clay and the functional colors sit on the root, so a page can
    wear a theme as well as a `.cds` box. */
 :root {
@@ -87,10 +146,14 @@
 
   /* The fallbacks only show while the fonts above are loading. */
   --cds-serif:
-    "Anthropic Serif", ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    "Anthropic Serif", "Anthropic Serif Fallback", ui-serif, "New York",
+    "Iowan Old Style", Georgia, serif;
   --cds-sans:
-    "Anthropic Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --cds-mono: "Anthropic Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    "Anthropic Sans", "Anthropic Sans Fallback", "Inter Variable",
+    ui-sans-serif, system-ui, sans-serif;
+  --cds-mono:
+    "Anthropic Mono", "Anthropic Mono Fallback", "Anthropic Mono Fallback Win",
+    "Anthropic Mono Fallback Else", ui-monospace, "SF Mono", Menlo, monospace;
 
   --cds-radius-tinier: 4px;
   --cds-radius-tiny: 8px;
@@ -3682,6 +3745,16 @@
    theme (it carries the system's class and the figure's `data-theme`), so
    a grip's colors are its figure's and not the page's. It takes no clicks
    itself; its grips do. */
+/* The line under a figure that names its layout ("Desktop", "Tablet"): the
+   name is written there once the app is running (`Resizable`), so the line
+   is kept from the first paint, one line of the small text tall. Without
+   it every such figure grew by its label at that moment and pushed the
+   rest of the page down, 25px a figure (some 300px by the foot of the
+   Organisms tab). */
+figure:has(.cds-resize[data-sized]) > .fig-size:empty {
+  display: block;
+  height: 17px;
+}
 /* The layer carries a system's class for its theme's tokens, and that class
    paints its box in the theme's ground: the layer must not, or it lies over
    the whole figure as a flat, square sheet (every figure was blank under it

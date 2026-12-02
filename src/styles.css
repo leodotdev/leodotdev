@@ -55,6 +55,62 @@
   font-display: swap;
 }
 
+/*
+ * Stand-ins for the web fonts while they load (2026-12-02): a local font
+ * scaled to the web font's own width, so text set in it breaks its lines
+ * where the web font will, and nothing under it moves when that arrives.
+ * Without them a page painted before its fonts grew when they landed: Inter
+ * is some 6% wider than Arial, and the home page was 48px taller with it,
+ * 72px on a phone.
+ *
+ * The widths are measured on the site's own words (each web font's width
+ * over the local font's, at the same size); the heights are the web font's
+ * own ascent and descent, so a line's baseline stays put too. Inter has one
+ * for regular and one for bold weights, since Arial Bold is wider against
+ * Inter Semibold than Arial is against Inter. A monospace font's stand-in
+ * is exact: every character is one width. A stand-in whose local font the
+ * device does not have is skipped, and the next in the stack is used.
+ */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 100 549;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"),
+    local("Roboto");
+  size-adjust: 106.43%;
+  ascent-override: 91.1%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 550 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold");
+  size-adjust: 101.39%;
+  ascent-override: 95.7%;
+  descent-override: 23.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Paper Mono Fallback";
+  src: local("Menlo"), local("Menlo-Regular");
+  size-adjust: 100.65%;
+  ascent-override: 95.4%;
+  descent-override: 23.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Paper Mono Fallback Win";
+  src: local("Consolas");
+  size-adjust: 110.22%;
+}
+@font-face {
+  font-family: "Paper Mono Fallback Else";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"),
+    local("Droid Sans Mono");
+  size-adjust: 100.98%;
+}
+
 /* Its lines are 17px, a whole number of pixels (1.4 gave 16.8px): a line of
    small text must not leave what follows it part-way between pixels, where
    every border and rule under it would be drawn soft. */
@@ -73,10 +129,13 @@
    border-border, bg-gray-5, bg-olive/40 ...). */
 @theme inline {
   --font-sans:
-    "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-playfair: "Playfair Display Variable", "Playfair Display", serif;
-  --font-mono: "Paper Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono:
+    "Paper Mono", "Paper Mono Fallback", "Paper Mono Fallback Win",
+    "Paper Mono Fallback Else", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* The accent (links on hover, marks, the focus outline) is `tint`: blue on
      the site, Clay on /work/claude. The others color and label things: the
@@ -494,6 +553,23 @@ html:has([data-accent="stickers"]) {
   display: flex;
   gap: 3px;
 }
+/* Not yet measured (the server's HTML, and the first frame of a tab): one
+   unbroken line where the segments will be, which then appear at their
+   true widths. Nothing drawn moves. */
+.chapter-track[data-pending] {
+  position: relative;
+}
+.chapter-track[data-pending] > .chapter-seg {
+  visibility: hidden;
+}
+.chapter-track[data-pending]::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  border-radius: 96px;
+  corner-shape: round;
+  background: var(--color-border);
+}
 .chapter-seg {
   display: flex;
   height: 16px;
@@ -717,68 +793,72 @@ html:has([data-accent="stickers"]) {
  * goes as a toast does (Leo, 2026-12-01: "i dont like the hard clipping of
  * the back button transition, fade is fine, but bring the spring of toasts
  * please"; for an hour the box clipped the pill and nothing faded). The
- * box opens on the spring from nothing to the pill's width (`--back-w`,
- * set while it moves; its own width otherwise), pushing the name over a
- * fifth too far and back. The pill, held to the box's right, rides in with
- * the name from the left and pops as it comes: it grows from seven tenths
- * of its size on the same spring, a little past full and back, and its
- * fade is over in a tenth of a second, so it reads as arriving, not as
- * fading in (he found the first version less springy than the toasts:
- * "back button fades, toasts dont, maybe a touch of scaling in too").
- * Nothing is clipped. Leaving, it fades the quick way, with no bounce, and
- * the name springs back (the rules for `data-exit`, below). Closed, the box has no
- * width or side padding, and gives back the gap that follows it (16px, 8px
- * on a phone, where the header's gaps are tighter beside a Back button),
- * so the name starts on the page's left edge.
+ * name is pushed over a fifth too far and back. The pill rides in with it
+ * from the left and pops as it comes: it grows from seven tenths of its
+ * size on the same spring, a little past full and back, and its fade is
+ * over in a tenth of a second, so it reads as arriving, not as fading in
+ * (he found the first version less springy than the toasts: "back button
+ * fades, toasts dont, maybe a touch of scaling in too"). Nothing is
+ * clipped. Leaving, it fades the quick way, with no bounce, and the name
+ * springs back (the rules for `data-exit`, below).
+ *
+ * The box is always the pill's size: the header is laid out with the pill
+ * in its place from the first frame, and what arrives is only drawn where
+ * it stood before and sprung over (`translate`). The box used to open, from
+ * no width to the pill's, which laid the header out again on every frame.
  */
 .back-box {
   display: flex;
   flex: none;
   justify-content: flex-end;
-  width: var(--back-w, auto);
   margin: -4px;
   padding: 4px;
-  transition:
-    width var(--spring-time) var(--ease-spring),
-    margin var(--spring-time) var(--ease-spring),
-    padding var(--spring-time) var(--ease-spring);
 }
-.back-box > * {
-  transition:
-    opacity 0.1s ease-out,
-    scale var(--spring-time) var(--ease-spring);
+/* Arriving (`data-enter`, for the length of the spring): the pill, and the
+   name and title after it, start where they stood without the pill and are
+   sprung over. `--back-w`, set on their row, is the pill's width and the
+   box's padding; the distance is that and the gap after it (16px, or 8px on
+   a phone, where the header's gaps are tighter beside a Back button). */
+.back-box[data-enter],
+.back-box[data-enter] + * {
+  --back-far: calc(var(--back-w, 0px) + 8px);
 }
-.back-box[data-closed] {
-  width: 0;
-  margin-inline: 0 -8px;
-  padding-inline: 0;
-  pointer-events: none;
-  transition:
-    width 0.25s cubic-bezier(0.23, 1, 0.32, 1),
-    margin 0.25s cubic-bezier(0.23, 1, 0.32, 1),
-    padding 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+@media (max-width: 767.98px) {
+  .back-box[data-enter],
+  .back-box[data-enter] + * {
+    --back-far: var(--back-w, 0px);
+  }
 }
-.back-box[data-closed] > * {
-  opacity: 0;
-  scale: 0.7;
-  transition:
-    opacity 0.15s ease-out,
-    scale 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+.back-box[data-enter] + * {
+  animation: back-arrive var(--spring-time) var(--ease-spring) 0.1s both;
 }
-@media (min-width: 768px) {
-  .back-box[data-closed] {
-    margin-inline: 0 -16px;
+.back-box[data-enter] > * {
+  animation:
+    back-arrive var(--spring-time) var(--ease-spring) 0.1s both,
+    back-appear 0.1s ease-out 0.1s both,
+    back-grow var(--spring-time) var(--ease-spring) 0.1s both;
+}
+@keyframes back-arrive {
+  from {
+    translate: calc(-1 * var(--back-far)) 0;
+  }
+}
+@keyframes back-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes back-grow {
+  from {
+    scale: 0.7;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .back-box,
-  .back-box[data-closed] {
-    transition: none;
+  .back-box[data-enter] + * {
+    animation: none;
   }
-  .back-box > *,
-  .back-box[data-closed] > * {
-    scale: none;
-    transition: opacity 0.2s ease-out;
+  .back-box[data-enter] > * {
+    animation: back-appear 0.2s ease-out both;
   }
 }
 /*
@@ -881,20 +961,6 @@ html.arriving #app > * {
     visibility: visible;
   }
 }
-/* Until that wave is over the Back pill is held open, as the page will have
-   it: the wave pictures the page before the pill's own code may have run. */
-html[data-arrival] [data-back-pill] {
-  width: auto !important;
-  margin: -4px !important;
-  padding: 4px !important;
-  transition: none !important;
-}
-html[data-arrival] [data-back-pill] > * {
-  opacity: 1 !important;
-  scale: none !important;
-  transition: none !important;
-}
-
 /*
  * While a distortion wave plays on an element (src/lib/wave.ts), nothing in it
  * transitions: the wave captures the element right after it changes, and a

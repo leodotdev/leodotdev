@@ -8,6 +8,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
+  /* Stand-ins for Inter while it loads, as the site has (src/styles.css):
+     Arial scaled to Inter's width, so the lines break where they will and
+     nothing moves when Inter arrives (an entry's line used to unwrap then,
+     and everything under it rose 16px). */
+  @font-face {
+    font-family: 'Inter Fallback';
+    font-weight: 100 549;
+    src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto');
+    size-adjust: 106.43%;
+    ascent-override: 91.1%;
+    descent-override: 22.6%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: 'Inter Fallback';
+    font-weight: 550 900;
+    src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+    size-adjust: 101.39%;
+    ascent-override: 95.7%;
+    descent-override: 23.7%;
+    line-gap-override: 0%;
+  }
+
   @page {
     size: letter;
     margin: 0;
@@ -20,7 +43,7 @@
   }
 
   html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 10px;
     line-height: 16px;
     color: #09090b;

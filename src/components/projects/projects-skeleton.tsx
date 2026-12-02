@@ -168,7 +168,7 @@ export function ProjectsSkeleton({
                     </div>
                     <Lines end cell={row.who} />
                   </div>
-                  <div className="mt-2 pr-11 pl-11">
+                  <div className="mt-2 max-w-cols-11 pl-11 max-md:pr-11">
                     <Lines cell={row.quote} />
                   </div>
                 </div>

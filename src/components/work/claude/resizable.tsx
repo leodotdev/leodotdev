@@ -276,7 +276,7 @@ export function Resizable({
   )
 
   return (
-    <div className="cds-resize">
+    <div className="cds-resize" data-sized={sizes ? "" : undefined}>
       {/* A figure that is a page is a page in a browser's window: the
           browser's bar over it (Leo, 2026-12-02: "bring browser chromes
           to the other projects where they make sense"), unless the
