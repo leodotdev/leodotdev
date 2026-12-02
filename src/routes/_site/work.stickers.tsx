@@ -1,0 +1,204 @@
+import {
+  Link,
+  Outlet,
+  createFileRoute,
+  useLocation,
+  useRouter,
+} from "@tanstack/react-router"
+import { useEffect, useRef, useState } from "react"
+import { BackButton } from "@/components/BackButton"
+import { Navigation } from "@/components/Navigation"
+import { DESIGN } from "@/components/work/stickers/docs"
+import { ChapterNav } from "@/components/work/claude/chapter-nav"
+import { FigureSettings } from "@/components/work/claude/figure-settings"
+import {
+  CURRENT_TAB,
+  NavLabel,
+  NavRow,
+  TAB,
+} from "@/components/work/claude/nav-list"
+import { wave } from "@/lib/wave"
+
+// leo.dev/work/stickers: the Sticker Tool, the internal tool Facebook's
+// Story Creation team used to deploy and manage the stickers in the Stories
+// camera's tray, which Leo volunteered to redesign in 2019 (Leo,
+// 2026-12-01: "add another project", with its presentation, Figma file
+// `NEVhngElidxd1Nrmkapn86`, and its design file, `RaYUQM3K5IJWYwgoEvjgQX`).
+// Unlisted, like /work. Built on the docs' shell, as /work/stickers is: the
+// introduction, then a bar held at the top of the window with two tabs,
+// Overview and Design, and the Design tab's chapters in the chapter bar.
+// The overview opens with the audit, the presentation's slides redrawn in
+// one strip where the other projects have their clips, over the engineer's
+// reference and the chapters as rows; the design is the file's last round
+// as one working tool, a figure to a chapter, its story told by the demo
+// cursor (src/components/work/stickers/).
+
+export const Route = createFileRoute("/_site/work/stickers")({
+  head: () => ({
+    meta: [
+      { title: "Stories Sticker Tool · Leo Succar" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: StickersWork,
+})
+
+const FACTS: Array<[label: string, value: React.ReactNode]> = [
+  ["My Role", "Product Designer"],
+  ["Client", "Facebook"],
+  ["Team", "Story Creation"],
+  ["Year", "2019"],
+]
+
+function StickersWork() {
+  const { pathname } = useLocation()
+  const design = pathname.replace(/\/$/, "").split("/")[3] === "design"
+
+  // The bar's place and height, as on the docs: held at the top of the
+  // window it draws a line under itself, and its height is handed down as
+  // `--docs-bar`, which a chapter gone to stops under.
+  const marker = useRef<HTMLDivElement>(null)
+  const [stuck, setStuck] = useState(false)
+  const bar = useRef<HTMLDivElement>(null)
+  const [barHeight, setBarHeight] = useState<number | null>(null)
+  useEffect(() => {
+    const el = bar.current
+    if (!el) return
+    const measure = () => setBarHeight(Math.round(el.offsetHeight))
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    const el = marker.current
+    if (!el) return
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      setStuck(el.getBoundingClientRect().top < 0.5)
+    }
+    const queue = () => {
+      frame ||= requestAnimationFrame(measure)
+    }
+    measure()
+    window.addEventListener("scroll", queue, { passive: true })
+    window.addEventListener("resize", queue)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", queue)
+      window.removeEventListener("resize", queue)
+    }
+  }, [pathname])
+
+  // A tab swaps the page under the bar, carried by the wave, as the docs'
+  // tabs do; scrolled into the section, the next page starts from its top.
+  const router = useRouter()
+  const content = useRef<HTMLElement>(null)
+  const swap = (e: React.MouseEvent<HTMLAnchorElement>, to: string) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return
+    e.preventDefault()
+    if (e.currentTarget.hasAttribute("aria-current")) return
+    void wave(
+      content.current,
+      async () => {
+        await router.navigate({ to, resetScroll: false })
+        await new Promise((done) => requestAnimationFrame(done))
+        const top = marker.current?.getBoundingClientRect().top ?? 0
+        if (top < 0)
+          window.scrollTo({ top: top + window.scrollY, behavior: "instant" })
+      },
+      { source: e.currentTarget, focus: e.nativeEvent }
+    )
+  }
+
+  return (
+    <>
+      <Navigation className="rule-b pb-12">
+        <BackButton to="/work" label="Back to work" />
+      </Navigation>
+
+      <div data-no-wave className="contents">
+        <div className="bleed border-b bg-gray-6">
+          <header className="flex flex-col gap-6 px-6 py-12 md:px-12">
+            <div className="flex flex-col gap-2">
+              <h1 className="font-semibold">Stories Sticker Tool</h1>
+              <p className="max-w-cols-9 text-pretty text-muted-foreground">
+                The internal tool behind the stickers in the Facebook Stories
+                camera: where they are uploaded, targeted, ordered in the tray,
+                and switched on. The old tool took six steps and four manual
+                refreshes to deploy one sticker. I volunteered to redesign it
+                for the Story Creation team, from an audit of the tool in use to
+                a catalog that shows the tray exactly as people will see it.
+              </p>
+            </div>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
+              {FACTS.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-xs text-muted-foreground">{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </header>
+        </div>
+
+        <main
+          ref={content}
+          className="bleed bg-background pb-12 [--bleed-pad:24px] [--docs-bar:240px] md:[--bleed-pad:48px] md:[--docs-bar:196px]"
+          style={
+            barHeight === null
+              ? undefined
+              : ({ "--docs-bar": `${barHeight}px` } as React.CSSProperties)
+          }
+        >
+          <div ref={marker} />
+          <div
+            ref={bar}
+            data-docs-bar
+            data-stuck={stuck || undefined}
+            className="sticky top-0 z-20 bleed grid gap-x-6 gap-y-6 border-b border-transparent bg-background py-12 data-[stuck]:border-border md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
+          >
+            <NavRow label="Stories Sticker Tool" current={pathname}>
+              <Link
+                to="/work/stickers"
+                activeOptions={{ exact: true }}
+                className="nav-link"
+                {...TAB}
+                activeProps={CURRENT_TAB}
+                onClick={(e) => swap(e, "/work/stickers")}
+              >
+                <NavLabel>Overview</NavLabel>
+              </Link>
+              <Link
+                to="/work/stickers/design"
+                className="nav-link"
+                {...TAB}
+                activeProps={CURRENT_TAB}
+                onClick={(e) => swap(e, "/work/stickers/design")}
+              >
+                <NavLabel>Design</NavLabel>
+              </Link>
+            </NavRow>
+            {/* The figures' settings, where the other projects have them
+                after their theme dots: the annotations and the demo
+                cursors (the spacing view does not cover the tool). */}
+            {design && (
+              <div className="flex shrink-0 items-center max-md:order-last">
+                <FigureSettings spacing={false} />
+              </div>
+            )}
+            {/* The overview, like the other projects', has no chapters. */}
+            {design && (
+              <ChapterNav
+                group={{ slug: "design", name: "Design", docs: DESIGN }}
+                className="max-md:order-last md:col-span-2"
+              />
+            )}
+          </div>
+          <Outlet />
+        </main>
+      </div>
+    </>
+  )
+}

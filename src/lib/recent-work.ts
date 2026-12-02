@@ -20,7 +20,12 @@ export type RecentWork = {
   /** When, written like the experience list's dates ("2025–'26"). */
   year: string
   /** The work's own page on this site (a route under /work). */
-  to?: "/work/claude" | "/work/anthropic" | "/work/plasmic" | "/work/amo"
+  to?:
+    | "/work/claude"
+    | "/work/anthropic"
+    | "/work/plasmic"
+    | "/work/amo"
+    | "/work/stickers"
   /** An outside link, for a work without its own page. */
   href?: string
 }
@@ -69,6 +74,16 @@ export const recentWork: Array<RecentWork> = [
     client: "Amo",
     year: "2023",
     to: "/work/amo",
+  },
+  {
+    title: "Stories Sticker Tool",
+    summary:
+      "The internal tool behind the stickers in the Facebook Stories camera, redesigned.",
+    // (Facebook's mark as it was in 2019, from the design file's own rail.)
+    logo: "/logo-facebook.svg",
+    client: "Facebook",
+    year: "2019",
+    to: "/work/stickers",
   },
 ]
 

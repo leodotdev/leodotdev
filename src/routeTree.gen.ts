@@ -24,6 +24,7 @@ import { Route as SiteWorkAmoRouteImport } from './routes/_site/work.amo'
 import { Route as SiteWorkAnthropicRouteImport } from './routes/_site/work.anthropic'
 import { Route as SiteWorkClaudeRouteImport } from './routes/_site/work.claude'
 import { Route as SiteWorkPlasmicRouteImport } from './routes/_site/work.plasmic'
+import { Route as SiteWorkStickersRouteImport } from './routes/_site/work.stickers'
 import { Route as AdminProjectsIndexRouteImport } from './routes/admin/projects.index'
 import { Route as AdminProjectsIdRouteImport } from './routes/admin/projects.$id'
 import { Route as SiteWorkAmoIndexRouteImport } from './routes/_site/work.amo.index'
@@ -34,6 +35,8 @@ import { Route as SiteWorkClaudeIndexRouteImport } from './routes/_site/work.cla
 import { Route as SiteWorkClaudeDocRouteImport } from './routes/_site/work.claude.$doc'
 import { Route as SiteWorkPlasmicIndexRouteImport } from './routes/_site/work.plasmic.index'
 import { Route as SiteWorkPlasmicYearRouteImport } from './routes/_site/work.plasmic.$year'
+import { Route as SiteWorkStickersIndexRouteImport } from './routes/_site/work.stickers.index'
+import { Route as SiteWorkStickersDesignRouteImport } from './routes/_site/work.stickers.design'
 
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
@@ -109,6 +112,11 @@ const SiteWorkPlasmicRoute = SiteWorkPlasmicRouteImport.update({
   path: '/work/plasmic',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteWorkStickersRoute = SiteWorkStickersRouteImport.update({
+  id: '/work/stickers',
+  path: '/work/stickers',
+  getParentRoute: () => SiteRoute,
+} as any)
 const AdminProjectsIndexRoute = AdminProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
@@ -159,6 +167,16 @@ const SiteWorkPlasmicYearRoute = SiteWorkPlasmicYearRouteImport.update({
   path: '/$year',
   getParentRoute: () => SiteWorkPlasmicRoute,
 } as any)
+const SiteWorkStickersIndexRoute = SiteWorkStickersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteWorkStickersRoute,
+} as any)
+const SiteWorkStickersDesignRoute = SiteWorkStickersDesignRouteImport.update({
+  id: '/design',
+  path: '/design',
+  getParentRoute: () => SiteWorkStickersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -173,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/work/anthropic': typeof SiteWorkAnthropicRouteWithChildren
   '/work/claude': typeof SiteWorkClaudeRouteWithChildren
   '/work/plasmic': typeof SiteWorkPlasmicRouteWithChildren
+  '/work/stickers': typeof SiteWorkStickersRouteWithChildren
   '/admin/projects/$id': typeof AdminProjectsIdRoute
   '/projects/': typeof SiteProjectsIndexRoute
   '/work/': typeof SiteWorkIndexRoute
@@ -181,10 +200,12 @@ export interface FileRoutesByFullPath {
   '/work/anthropic/$doc': typeof SiteWorkAnthropicDocRoute
   '/work/claude/$doc': typeof SiteWorkClaudeDocRoute
   '/work/plasmic/$year': typeof SiteWorkPlasmicYearRoute
+  '/work/stickers/design': typeof SiteWorkStickersDesignRoute
   '/work/amo/': typeof SiteWorkAmoIndexRoute
   '/work/anthropic/': typeof SiteWorkAnthropicIndexRoute
   '/work/claude/': typeof SiteWorkClaudeIndexRoute
   '/work/plasmic/': typeof SiteWorkPlasmicIndexRoute
+  '/work/stickers/': typeof SiteWorkStickersIndexRoute
 }
 export interface FileRoutesByTo {
   '/life-calendar': typeof SiteLifeCalendarRoute
@@ -202,10 +223,12 @@ export interface FileRoutesByTo {
   '/work/anthropic/$doc': typeof SiteWorkAnthropicDocRoute
   '/work/claude/$doc': typeof SiteWorkClaudeDocRoute
   '/work/plasmic/$year': typeof SiteWorkPlasmicYearRoute
+  '/work/stickers/design': typeof SiteWorkStickersDesignRoute
   '/work/amo': typeof SiteWorkAmoIndexRoute
   '/work/anthropic': typeof SiteWorkAnthropicIndexRoute
   '/work/claude': typeof SiteWorkClaudeIndexRoute
   '/work/plasmic': typeof SiteWorkPlasmicIndexRoute
+  '/work/stickers': typeof SiteWorkStickersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -222,6 +245,7 @@ export interface FileRoutesById {
   '/_site/work/anthropic': typeof SiteWorkAnthropicRouteWithChildren
   '/_site/work/claude': typeof SiteWorkClaudeRouteWithChildren
   '/_site/work/plasmic': typeof SiteWorkPlasmicRouteWithChildren
+  '/_site/work/stickers': typeof SiteWorkStickersRouteWithChildren
   '/admin/projects/$id': typeof AdminProjectsIdRoute
   '/_site/projects/': typeof SiteProjectsIndexRoute
   '/_site/work/': typeof SiteWorkIndexRoute
@@ -230,10 +254,12 @@ export interface FileRoutesById {
   '/_site/work/anthropic/$doc': typeof SiteWorkAnthropicDocRoute
   '/_site/work/claude/$doc': typeof SiteWorkClaudeDocRoute
   '/_site/work/plasmic/$year': typeof SiteWorkPlasmicYearRoute
+  '/_site/work/stickers/design': typeof SiteWorkStickersDesignRoute
   '/_site/work/amo/': typeof SiteWorkAmoIndexRoute
   '/_site/work/anthropic/': typeof SiteWorkAnthropicIndexRoute
   '/_site/work/claude/': typeof SiteWorkClaudeIndexRoute
   '/_site/work/plasmic/': typeof SiteWorkPlasmicIndexRoute
+  '/_site/work/stickers/': typeof SiteWorkStickersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -250,6 +276,7 @@ export interface FileRouteTypes {
     | '/work/anthropic'
     | '/work/claude'
     | '/work/plasmic'
+    | '/work/stickers'
     | '/admin/projects/$id'
     | '/projects/'
     | '/work/'
@@ -258,10 +285,12 @@ export interface FileRouteTypes {
     | '/work/anthropic/$doc'
     | '/work/claude/$doc'
     | '/work/plasmic/$year'
+    | '/work/stickers/design'
     | '/work/amo/'
     | '/work/anthropic/'
     | '/work/claude/'
     | '/work/plasmic/'
+    | '/work/stickers/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/life-calendar'
@@ -279,10 +308,12 @@ export interface FileRouteTypes {
     | '/work/anthropic/$doc'
     | '/work/claude/$doc'
     | '/work/plasmic/$year'
+    | '/work/stickers/design'
     | '/work/amo'
     | '/work/anthropic'
     | '/work/claude'
     | '/work/plasmic'
+    | '/work/stickers'
   id:
     | '__root__'
     | '/_site'
@@ -298,6 +329,7 @@ export interface FileRouteTypes {
     | '/_site/work/anthropic'
     | '/_site/work/claude'
     | '/_site/work/plasmic'
+    | '/_site/work/stickers'
     | '/admin/projects/$id'
     | '/_site/projects/'
     | '/_site/work/'
@@ -306,10 +338,12 @@ export interface FileRouteTypes {
     | '/_site/work/anthropic/$doc'
     | '/_site/work/claude/$doc'
     | '/_site/work/plasmic/$year'
+    | '/_site/work/stickers/design'
     | '/_site/work/amo/'
     | '/_site/work/anthropic/'
     | '/_site/work/claude/'
     | '/_site/work/plasmic/'
+    | '/_site/work/stickers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -424,6 +458,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteWorkPlasmicRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/work/stickers': {
+      id: '/_site/work/stickers'
+      path: '/work/stickers'
+      fullPath: '/work/stickers'
+      preLoaderRoute: typeof SiteWorkStickersRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/admin/projects/': {
       id: '/admin/projects/'
       path: '/projects'
@@ -494,6 +535,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteWorkPlasmicYearRouteImport
       parentRoute: typeof SiteWorkPlasmicRoute
     }
+    '/_site/work/stickers/': {
+      id: '/_site/work/stickers/'
+      path: '/'
+      fullPath: '/work/stickers/'
+      preLoaderRoute: typeof SiteWorkStickersIndexRouteImport
+      parentRoute: typeof SiteWorkStickersRoute
+    }
+    '/_site/work/stickers/design': {
+      id: '/_site/work/stickers/design'
+      path: '/design'
+      fullPath: '/work/stickers/design'
+      preLoaderRoute: typeof SiteWorkStickersDesignRouteImport
+      parentRoute: typeof SiteWorkStickersRoute
+    }
   }
 }
 
@@ -552,6 +607,19 @@ const SiteWorkPlasmicRouteWithChildren = SiteWorkPlasmicRoute._addFileChildren(
   SiteWorkPlasmicRouteChildren,
 )
 
+interface SiteWorkStickersRouteChildren {
+  SiteWorkStickersDesignRoute: typeof SiteWorkStickersDesignRoute
+  SiteWorkStickersIndexRoute: typeof SiteWorkStickersIndexRoute
+}
+
+const SiteWorkStickersRouteChildren: SiteWorkStickersRouteChildren = {
+  SiteWorkStickersDesignRoute: SiteWorkStickersDesignRoute,
+  SiteWorkStickersIndexRoute: SiteWorkStickersIndexRoute,
+}
+
+const SiteWorkStickersRouteWithChildren =
+  SiteWorkStickersRoute._addFileChildren(SiteWorkStickersRouteChildren)
+
 interface SiteRouteChildren {
   SiteLifeCalendarRoute: typeof SiteLifeCalendarRoute
   SiteSoonRoute: typeof SiteSoonRoute
@@ -561,6 +629,7 @@ interface SiteRouteChildren {
   SiteWorkAnthropicRoute: typeof SiteWorkAnthropicRouteWithChildren
   SiteWorkClaudeRoute: typeof SiteWorkClaudeRouteWithChildren
   SiteWorkPlasmicRoute: typeof SiteWorkPlasmicRouteWithChildren
+  SiteWorkStickersRoute: typeof SiteWorkStickersRouteWithChildren
   SiteProjectsIndexRoute: typeof SiteProjectsIndexRoute
   SiteWorkIndexRoute: typeof SiteWorkIndexRoute
 }
@@ -574,6 +643,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteWorkAnthropicRoute: SiteWorkAnthropicRouteWithChildren,
   SiteWorkClaudeRoute: SiteWorkClaudeRouteWithChildren,
   SiteWorkPlasmicRoute: SiteWorkPlasmicRouteWithChildren,
+  SiteWorkStickersRoute: SiteWorkStickersRouteWithChildren,
   SiteProjectsIndexRoute: SiteProjectsIndexRoute,
   SiteWorkIndexRoute: SiteWorkIndexRoute,
 }

@@ -17,6 +17,7 @@
 @import "./plasmic.css";
 @import "./plasmic-kit.css";
 @import "./amo.css";
+@import "./sticker-tool.css";
 
 @custom-variant dark (&:is(.dark *));
 

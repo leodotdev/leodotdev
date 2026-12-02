@@ -1,0 +1,1363 @@
+/*
+ * /work/stickers: the Sticker Tool, a working copy of the Figma file's last
+ * round (src/components/work/stickers/tool.tsx). The app is laid out at the
+ * file's own size, 1366 by 768, and drawn to fit its figure (`.stkf-*`, at
+ * the end). Sizes, colors, and type are the file's: Roboto 14/20 on a 5%
+ * black ground, white cards with 8px corners, 48px rows.
+ */
+.stk {
+  --stk-ink: #1c1e21;
+  --stk-ink-2: #444950;
+  --stk-ink-3: #606770;
+  --stk-ink-4: #8d949e;
+  --stk-off: #bec3c9;
+  --stk-blue: #1877f2;
+  --stk-switch: #3578e5;
+  --stk-green: #63be09;
+  --stk-red: #fa383e;
+  --stk-wash: rgb(0 0 0 / 0.05);
+  --stk-line: rgb(0 0 0 / 0.15);
+  --stk-pick: #e7f0fd;
+  --stk-cols: 28px 28px 36px 48px 155px 132px 235px 142px minmax(0, 1fr) 100px
+    123px;
+
+  position: relative;
+  width: 1366px;
+  height: 768px;
+  overflow: hidden;
+  background: #f2f2f2;
+  color: var(--stk-ink);
+  font:
+    400 14px/20px Roboto,
+    var(--font-sans);
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+.stk[data-preview] {
+  --stk-cols: 28px 28px 36px 48px 155px 132px minmax(0, 1fr) 100px 123px;
+}
+/* The file's corners are plain arcs, not the site's squircles. */
+.stk,
+.stk *,
+.stk *::before,
+.stk *::after {
+  corner-shape: round;
+  box-sizing: border-box;
+}
+.stk :is(h3, h4, h5, p) {
+  margin: 0;
+}
+.stk button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.stk input {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+.stk b {
+  font-weight: 700;
+}
+.stk-card {
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.1),
+    0 0 5px rgb(0 0 0 / 0.1);
+}
+
+/* The rail. */
+.stk-rail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: 60px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 12px;
+  background: #fff;
+  box-shadow: inset -1px 0 0 var(--stk-line);
+}
+.stk-rail > svg {
+  margin-bottom: 4px;
+}
+.stk-rail hr {
+  width: 36px;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--stk-line);
+}
+.stk-rail-btn {
+  display: grid;
+  width: 44px;
+  height: 36px;
+  place-items: center;
+  border-radius: 6px;
+  color: #1c1e21;
+}
+.stk-rail-btn[data-current] {
+  background: var(--stk-wash);
+}
+.stk-rail-btn[data-quiet] {
+  color: var(--stk-ink-4);
+}
+.stk-rail-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+}
+.stk-person {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #dadde1;
+  color: var(--stk-ink-2);
+  font-weight: 700;
+  line-height: 1;
+}
+.stk-person-me {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 4px;
+  background:
+    radial-gradient(circle at 50% 38%, #fff 0 5.5px, transparent 6px),
+    radial-gradient(circle at 50% 100%, #fff 0 11px, transparent 11.5px),
+    #bec3c9;
+}
+
+.stk-title {
+  position: absolute;
+  top: 16px;
+  left: 76px;
+  color: var(--stk-ink-2);
+  font:
+    700 20px/24px Roboto,
+    var(--font-sans);
+}
+.stk-title span {
+  margin: 0 4px;
+}
+
+/* Search. */
+.stk-search {
+  position: absolute;
+  top: 56px;
+  right: 16px;
+  left: 76px;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+.stk-search input {
+  flex: 1;
+  height: 28px;
+  border: 0;
+  outline: 0;
+  background: none;
+}
+.stk-search input::placeholder,
+.stk-input::placeholder {
+  color: var(--stk-ink-4);
+  opacity: 1;
+}
+.stk-query {
+  display: flex;
+  gap: 1px;
+}
+.stk-query .stk-tok {
+  border-radius: 1px;
+  color: var(--stk-ink);
+}
+.stk-query .stk-tok:first-child {
+  border-radius: 4px 1px 1px 4px;
+}
+.stk-query .stk-tok:last-child {
+  border-radius: 1px 4px 4px 1px;
+}
+.stk-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--stk-blue) !important;
+}
+.stk-link:hover {
+  text-decoration: underline;
+}
+
+/* The tray and the catalog, side by side. */
+.stk-main {
+  position: absolute;
+  inset: 116px 16px 16px 76px;
+  display: flex;
+  gap: 8px;
+}
+
+/* The Tray Preview. */
+.stk-tray {
+  display: flex;
+  width: 311px;
+  flex: none;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 0 0 16px;
+}
+.stk-tray h4 {
+  color: var(--stk-ink-2);
+  font:
+    700 18px/24px Roboto,
+    var(--font-sans);
+}
+.stk-tray p {
+  color: var(--stk-ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+.stk-tray-scroll {
+  flex: 1;
+  margin-top: 16px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.stk-tray-grid {
+  position: relative;
+  width: 279px;
+  margin-bottom: 16px;
+}
+.stk-tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  touch-action: none;
+  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.stk-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.stk-tile:hover,
+.stk-tile[data-state="hover"] {
+  background: #fff;
+  box-shadow: 0 0 0 1px #dadde1;
+}
+.stk-tile[aria-pressed="true"] {
+  background: var(--stk-pick);
+}
+/* Picked up: lifted on a card, as the file's "Dragging" frame has it. */
+.stk-tile[data-held] {
+  z-index: 2;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #dadde1,
+    0 4px 12px rgb(0 0 0 / 0.2);
+  scale: 1.08;
+  transition: none;
+  cursor: grabbing;
+}
+.stk-drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: 1px;
+  background: var(--stk-blue);
+  pointer-events: none;
+}
+.stk-drop[data-way="down"] {
+  width: 2px;
+  height: 82px;
+  margin-left: -1px;
+}
+.stk-drop[data-way="across"] {
+  right: 16px;
+  left: 16px;
+  height: 2px;
+  margin-top: -1px;
+}
+
+/* The catalog. */
+.stk-table {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+.stk-bar {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 8px 8px 8px 8px;
+}
+.stk-bulk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--stk-ink-2);
+}
+.stk-bulk > span {
+  margin-right: 4px;
+}
+.stk-btn {
+  display: inline-flex;
+  height: 36px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--stk-wash);
+  color: var(--stk-ink-2) !important;
+  white-space: nowrap;
+}
+.stk-btn:hover,
+.stk-btn[data-state="hover"] {
+  background: rgb(0 0 0 / 0.1);
+}
+.stk-btn[aria-disabled="true"] {
+  color: var(--stk-off) !important;
+  cursor: default;
+}
+.stk-btn[aria-disabled="true"]:hover {
+  background: var(--stk-wash);
+}
+.stk-btn[data-tone] {
+  padding: 0 16px;
+  color: #fff !important;
+  font-weight: 700;
+}
+.stk-btn[data-tone="green"] {
+  background: var(--stk-green);
+}
+.stk-btn[data-tone="green"]:is(:hover, [data-state="hover"]) {
+  background: #58a908;
+}
+.stk-btn[data-tone="blue"] {
+  background: var(--stk-switch);
+}
+.stk-btn[data-tone="blue"]:is(:hover, [data-state="hover"]) {
+  background: #2f6bcd;
+}
+
+.stk-row {
+  display: grid;
+  height: 48px;
+  flex: none;
+  grid-template-columns: var(--stk-cols);
+  align-items: center;
+  padding: 0 16px;
+  box-shadow: inset 0 -1px 0 var(--stk-line);
+  cursor: default;
+}
+.stk-row > * {
+  min-width: 0;
+}
+.stk-head {
+  position: relative;
+  z-index: 1;
+  height: 36px;
+  box-shadow: inset 0 -2px 0 var(--stk-ink-2);
+  color: var(--stk-ink-2);
+  font-weight: 700;
+}
+/* The file's note beside the header: "subtle scroll shadow". */
+.stk-head[data-shadow] {
+  box-shadow:
+    inset 0 -2px 0 var(--stk-ink-2),
+    0 4px 6px -2px rgb(0 0 0 / 0.12);
+}
+.stk-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.stk-rows {
+  flex: 1;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.5) transparent;
+}
+.stk-group > .stk-row:first-child {
+  cursor: pointer;
+}
+/* The file's note: "hover gray". */
+.stk-group > .stk-row:first-child:is(:hover, [data-state="hover"]) {
+  background: var(--stk-wash);
+}
+.stk-group[data-open] {
+  box-shadow:
+    inset 4px 0 0 #d9d9d9,
+    inset -4px 0 0 #d9d9d9;
+}
+.stk-group[data-current] {
+  background: var(--stk-pick);
+  box-shadow: inset 4px 0 0 var(--stk-blue);
+}
+.stk-group[data-current] > .stk-row:first-child .stk-name {
+  color: var(--stk-blue);
+  font-weight: 700;
+}
+.stk-grip {
+  display: grid;
+  color: #bec3c9;
+}
+.stk-chev {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  margin-left: -4px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--stk-ink-2) !important;
+}
+.stk-chev svg {
+  transition: rotate 0.15s ease-out;
+}
+.stk-chev[aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+.stk-check {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--stk-blue) !important;
+}
+.stk-check:is(:hover, [data-state="hover"]) {
+  border-color: rgb(0 0 0 / 0.3);
+}
+.stk-thumb {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--stk-line);
+}
+.stk-thumb[data-size="48"] {
+  width: 48px;
+  height: 48px;
+}
+.stk-thumb img,
+.stk-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stk-thumb b {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 15px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: var(--stk-blue);
+  box-shadow: 0 0 0 1px #fff;
+  color: #fff;
+  font:
+    400 12px/16px Roboto,
+    var(--font-sans);
+  text-align: center;
+}
+.stk-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stk-id,
+.stk-small {
+  color: var(--stk-ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+.stk-small {
+  color: var(--stk-ink-2);
+}
+.stk-num {
+  color: var(--stk-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.stk-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: var(--stk-ink-2);
+}
+.stk-danger {
+  color: var(--stk-red);
+}
+.stk-toks {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+.stk-tok {
+  display: inline-flex;
+  height: 28px;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--stk-wash);
+  color: var(--stk-ink-2);
+  white-space: nowrap;
+}
+.stk-tok[data-press] {
+  cursor: pointer;
+}
+.stk-tok[data-press]:hover {
+  background: rgb(0 0 0 / 0.1);
+}
+.stk-tok-x {
+  display: grid;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--stk-ink-3) !important;
+}
+.stk-more {
+  display: inline-grid;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--stk-wash);
+  color: var(--stk-ink-4);
+  font-size: 12px;
+}
+
+.stk-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.1);
+}
+.stk-switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.6);
+  content: "";
+  transition:
+    translate 0.15s ease-out,
+    scale 0.15s ease-out,
+    background-color 0.15s ease-out;
+}
+.stk-switch[aria-checked="true"] {
+  background: rgb(53 120 229 / 0.15);
+}
+.stk-switch[aria-checked="true"]::after {
+  background: var(--stk-switch);
+  scale: 1.25;
+  translate: 16px 0;
+}
+
+/* A sticker's assets, under its row. */
+.stk-subhead {
+  position: relative;
+  height: 36px;
+  box-shadow: none;
+  color: var(--stk-ink-2);
+  font-weight: 700;
+}
+.stk-subhead::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 44px;
+  height: 2px;
+  background: var(--stk-ink-2);
+  content: "";
+}
+.stk-sub {
+  position: relative;
+  box-shadow: none;
+}
+.stk-sub::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 33px;
+  height: 1px;
+  background: var(--stk-line);
+  content: "";
+}
+.stk-row i {
+  display: inline-block;
+  width: 61px;
+  font-style: normal;
+}
+
+/* The details panel. */
+.stk-panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 3;
+  display: flex;
+  width: 511px;
+  flex-direction: column;
+  overflow: hidden auto;
+  background: #fff;
+  box-shadow:
+    -1px 0 0 var(--stk-line),
+    -8px 0 24px rgb(0 0 0 / 0.12);
+  scrollbar-width: none;
+}
+.stk-panel-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 16px 0 15px;
+}
+.stk-panel-top .stk-status {
+  height: 20px;
+  margin-left: auto;
+}
+.stk-x {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--stk-ink-3) !important;
+}
+.stk-fields {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px 0 15px;
+}
+.stk-fields label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--stk-ink-2);
+}
+.stk-fields label[data-short] {
+  width: 87px;
+  flex: none;
+  text-align: end;
+}
+.stk-input {
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid rgb(0 0 0 / 0.15);
+  border-radius: 4px;
+  outline: 0;
+  background: #fff;
+  color: var(--stk-ink);
+  font-size: 16px !important;
+}
+.stk-pane .stk-input,
+.stk-modal .stk-input {
+  font-size: 14px !important;
+}
+.stk-input:focus,
+.stk-input[data-state="focus"],
+[data-state="focus"] > .stk-input {
+  border-color: var(--stk-blue);
+  box-shadow: 0 0 0 2px rgb(24 119 242 / 0.2);
+}
+.stk-input-n {
+  width: 55px;
+  padding: 0 8px;
+  text-align: end;
+}
+.stk-idline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 16px 0 15px;
+  color: var(--stk-ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+.stk-tabs {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0 16px 0 3px;
+  box-shadow: inset 0 -1px 0 var(--stk-line);
+}
+.stk-tabs button {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--stk-ink-2) !important;
+}
+.stk-tabs button[aria-selected="true"] {
+  box-shadow: inset 0 -3px 0 var(--stk-switch);
+  color: var(--stk-switch) !important;
+  font-weight: 700;
+}
+.stk-tabs .stk-danger {
+  margin-left: auto;
+  line-height: 36px;
+}
+.stk-pane {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 16px 15px;
+}
+.stk-pane h5 {
+  color: var(--stk-ink-2);
+  font:
+    700 14px/20px Roboto,
+    var(--font-sans);
+}
+.stk-pane h5[data-big] {
+  font-size: 16px;
+}
+.stk-hint,
+.stk-lorem {
+  color: var(--stk-ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+.stk-hint {
+  padding-left: 4px;
+}
+.stk-lorem {
+  margin-bottom: 12px !important;
+}
+.stk-lorem[data-wrap] {
+  max-width: 262px;
+}
+.stk-well {
+  display: flex;
+  min-height: 44px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  background: #f2f2f2;
+}
+.stk-well[data-tall] {
+  min-height: 72px;
+}
+.stk-well .stk-tok {
+  background: rgb(0 0 0 / 0.07);
+}
+.stk-set h5:not([data-big]) {
+  margin: 16px 0 8px;
+}
+.stk-set + .stk-set {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 2px solid var(--stk-ink-2);
+}
+.stk-assets-head {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 0 32px 8px 148px;
+  box-shadow: inset 0 -2px 0 var(--stk-ink-2);
+  color: var(--stk-ink-2);
+}
+.stk-assets-head b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.stk-asset {
+  display: grid;
+  height: 112px;
+  grid-template-columns: 36px 96px minmax(0, 1fr) 55px 16px;
+  align-items: start;
+  gap: 12px;
+  padding: 8px 4px 8px 4px;
+  box-shadow: inset 0 -1px 0 var(--stk-line);
+}
+.stk-asset > .stk-grip,
+.stk-asset > svg {
+  align-self: center;
+  justify-self: center;
+}
+.stk-asset > .stk-input-n {
+  margin-top: 20px;
+}
+.stk-asset > svg {
+  margin-top: -20px;
+}
+.stk-shot {
+  display: grid;
+  width: 96px;
+  height: 96px;
+  flex: none;
+  place-items: center;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--stk-line);
+}
+.stk-shot[data-loading] {
+  box-shadow: none;
+}
+.stk-asset-label {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+.stk-asset-label .stk-idline {
+  padding: 6px 0 0;
+}
+.stk-pane > .stk-btn {
+  margin-top: 24px;
+}
+.stk-activity {
+  display: grid;
+  height: 52px;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  box-shadow: inset 0 -1px 0 var(--stk-line);
+  color: var(--stk-ink-2);
+}
+.stk-activity > :last-child {
+  text-align: end;
+}
+.stk-activity small {
+  display: block;
+  color: var(--stk-ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* The dialogs. */
+.stk-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.4);
+  animation: stk-veil 0.15s ease-out;
+}
+@keyframes stk-veil {
+  from {
+    opacity: 0;
+  }
+}
+.stk-modal {
+  display: flex;
+  width: 512px;
+  max-height: 736px;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.25);
+  animation: stk-modal 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes stk-modal {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+.stk-modal-top {
+  position: relative;
+  flex: none;
+  padding: 16px 48px 0 16px;
+}
+.stk-modal-top h4 {
+  color: var(--stk-ink-2);
+  font:
+    700 18px/24px Roboto,
+    var(--font-sans);
+}
+.stk-modal-top p {
+  color: var(--stk-ink-2);
+}
+.stk-modal-top .stk-x {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+}
+.stk-modal-body {
+  padding: 12px 16px 0;
+}
+.stk-modal-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+.stk-modal-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px 8px 16px;
+}
+.stk-modal-foot > :first-child {
+  margin-right: auto;
+}
+.stk-zone {
+  display: flex;
+  height: 142px;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 16px 0;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, #dadde1 0 8px, transparent 8px 16px) top /
+      100% 4px no-repeat,
+    repeating-linear-gradient(90deg, #dadde1 0 8px, transparent 8px 16px)
+      bottom / 100% 4px no-repeat,
+    repeating-linear-gradient(0deg, #dadde1 0 8px, transparent 8px 16px) left /
+      4px 100% no-repeat,
+    repeating-linear-gradient(0deg, #dadde1 0 8px, transparent 8px 16px) right /
+      4px 100% no-repeat;
+  color: var(--stk-ink-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+.stk-up-head {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  padding: 8px 44px 8px 124px;
+  box-shadow: inset 0 -2px 0 var(--stk-ink-2);
+  color: var(--stk-ink-2);
+  line-height: 24px;
+}
+.stk-modal[data-many] .stk-up-head {
+  padding-left: 152px;
+}
+.stk-up-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.5) transparent;
+}
+.stk-up-rows {
+  position: relative;
+}
+.stk-up-row {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  height: 112px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #fff;
+  box-shadow: inset 0 -1px 0 var(--stk-line);
+  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.stk-up-row > .stk-grip {
+  width: 16px;
+  cursor: grab;
+  touch-action: none;
+}
+.stk-up-fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+.stk-up-fields[data-n] {
+  flex: none;
+}
+.stk-trash {
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--stk-red) !important;
+}
+/* A group's color down its left edge. */
+.stk-up-row[data-group]::before {
+  position: absolute;
+  inset: 0 auto 1px 0;
+  width: 8px;
+  background: var(--stk-group);
+  content: "";
+}
+.stk-up-row[data-group="0"] {
+  --stk-group: #4db8e8;
+}
+.stk-up-row[data-group="1"] {
+  --stk-group: #5cc8b4;
+}
+.stk-up-row[data-group="2"] {
+  --stk-group: #a4d05f;
+}
+/* Picked up: tilted on its shadow, as the file's "4. Dragging" has it. */
+.stk-up-row[data-held] {
+  z-index: 2;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.1),
+    0 8px 20px rgb(0 0 0 / 0.25);
+  rotate: -2deg;
+  transition: none;
+}
+.stk-spin {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgb(24 119 242 / 0.2);
+  border-top-color: var(--stk-blue);
+  border-radius: 50%;
+  animation: stk-spin 0.8s linear infinite;
+}
+@keyframes stk-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stk-tile,
+  .stk-up-row,
+  .stk-chev svg,
+  .stk-switch::after {
+    transition: none;
+  }
+  .stk-veil,
+  .stk-modal {
+    animation: none;
+  }
+  .stk-spin {
+    animation-duration: 2.4s;
+  }
+}
+
+/*
+ * The tool's figure. The app is 1366px wide, wider than the page's column,
+ * so its figure reaches out of the column on both sides, as far as the
+ * window has room (24px kept each side), and the app is drawn to fit it
+ * (`--stkf-k`, measured by `Stage` in figures.tsx: never over its true
+ * size, and never taller than the window has under the docs' bar). On a
+ * phone, where that would be too small to read, it stops at half size and
+ * the figure scrolls sideways.
+ */
+.stkf {
+  position: relative;
+  width: min(1366px, 100vw - 48px);
+  margin: 0 0 0 calc(50% - min(1366px, 100vw - 48px) / 2);
+}
+.stkf-fit {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.stkf-box {
+  position: relative;
+  width: max(
+    683px,
+    min(1366px, 100%, (100vh - var(--docs-bar, 196px) - 24px) * 1366 / 768)
+  );
+  aspect-ratio: 1366 / 768;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+/* Scaled by its box's width over its own. The figure's code sets the
+   number once it has measured it; before that, and without it, the same
+   ratio is worked out here (two lengths cannot be divided, but the tangent
+   of the angle they make is their ratio). */
+.stkf-scale {
+  width: 1366px;
+  scale: tan(atan2(100cqw, 1366px));
+  transform-origin: 0 0;
+}
+.stkf-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 0 var(--cds-hair, 1px) var(--color-border);
+}
+
+/*
+ * The audit: the presentation's pieces, redrawn as tiles of the overview's
+ * strip (src/components/work/stickers/audit.tsx), on the deck's white.
+ */
+.stka {
+  width: 1040px;
+  color: #1c1e21;
+  font: 400 16px/24px var(--font-sans);
+}
+.stka[data-narrow] {
+  width: 560px;
+}
+.stka-kicker {
+  color: #4a7bf7;
+  font: 400 12px/17px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.stka h4 {
+  margin: 8px 0 40px;
+  font: 600 16px/24px var(--font-sans);
+}
+.stka-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 48px;
+}
+.stka-item b {
+  display: block;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #000;
+  font: 400 12px/17px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.stka-item p {
+  margin: 12px 0 0;
+  color: #444950;
+  font: 400 16px/24px var(--font-sans);
+  text-wrap: pretty;
+}
+/* The slides' corners and circles are plain. */
+.stka,
+.stka * {
+  corner-shape: round;
+}
+.stka-item > span {
+  display: block;
+  margin-bottom: 8px;
+  color: #c8c8c8;
+  font: 600 16px/24px var(--font-sans);
+}
+/* The six steps of deploying a sticker, round in a loop. */
+.stka-loop {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 96px 72px;
+  padding: 0 56px;
+}
+.stka-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 4px 12px;
+}
+.stka-step > span {
+  grid-row: span 2;
+  padding-right: 12px;
+  border-right: 2px solid #5ec6a0;
+  font: 600 16px/24px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  line-height: 48px;
+}
+.stka-step b {
+  font: 400 12px/17px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stka-step ol {
+  margin: 0;
+  padding: 0;
+  color: #444950;
+  font-size: 12px;
+  line-height: 17px;
+  list-style: none;
+}
+.stka-step em {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fde8e8;
+  color: #c8323a;
+  font: 400 12px/17px var(--font-mono);
+  font-style: normal;
+}
+/* The way round: an arrow from each step to the next. */
+.stka-step::after {
+  position: absolute;
+  color: #1c1e21;
+  font: 400 16px/24px var(--font-sans);
+}
+.stka-step[data-to="right"]::after {
+  top: 12px;
+  right: -44px;
+  content: "→";
+}
+.stka-step[data-to="left"]::after {
+  top: 12px;
+  left: -44px;
+  content: "←";
+}
+.stka-step[data-to="down"]::after {
+  bottom: -60px;
+  left: 4px;
+  content: "↓";
+}
+.stka-step[data-to="up"]::after {
+  top: -60px;
+  left: 4px;
+  content: "↑";
+}
+.stka-step em[data-auto] {
+  background: #e6f4ea;
+  color: #1e7b3a;
+}
+/* The strip's tiles are slides, shorter than /work/amo's board. */
+.stka-strip .amor-tile {
+  height: 520px;
+}
+.stka-strip :is(.stka-item, .stka-step, .stka-kicker, h4, .w-tag, .w-rows) {
+  cursor: text;
+}
+/* The wireframes. */
+.stka-wire {
+  --ink: #1c1e21;
+  position: relative;
+  color: var(--ink);
+  font: 400 12px/17px var(--font-mono);
+}
+.stka-wire :is(.w-box, .w-win, .w-cell) {
+  border: 1.5px solid var(--ink);
+  background: #fff;
+}
+.stka-wire .w-win {
+  position: relative;
+  padding: 22px 16px 16px;
+}
+.stka-wire .w-win::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  border-bottom: 1.5px solid var(--ink);
+  background: #e4e4e4;
+  content: "";
+}
+.stka-wire .w-tag {
+  color: #4a7bf7;
+  white-space: nowrap;
+}
+.stka-wire .w-tag::before {
+  display: inline-block;
+  width: 18px;
+  margin-right: 6px;
+  border-top: 1.5px solid #4a7bf7;
+  vertical-align: middle;
+  content: "";
+}
+.stka-wire .w-tag[data-up]::before {
+  width: 0;
+  height: 14px;
+  margin-right: 4px;
+  border-top: 0;
+  border-left: 1.5px solid #4a7bf7;
+  vertical-align: text-bottom;
+}
+.stka-wire .w-dots {
+  display: grid;
+  grid-template-columns: repeat(3, 22px);
+  gap: 14px 16px;
+  padding: 14px 12px;
+}
+.stka-wire .w-dots i {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.stka-wire .w-grid {
+  display: grid;
+  grid-template-columns: 12px 22px 1fr 26px;
+}
+.stka-wire .w-grid i {
+  height: 22px;
+  margin: 0 -1.5px -1.5px 0;
+  border: 1.5px solid var(--ink);
+}
+.stka-wire .w-rows {
+  display: grid;
+  border: 1.5px solid var(--ink);
+}
+.stka-wire .w-rows > div {
+  display: grid;
+  grid-template-columns: 22px 44px 1fr 64px;
+  align-items: center;
+  min-height: 56px;
+  font: 400 16px/24px var(--font-sans);
+}
+.stka-wire .w-rows > div + div {
+  border-top: 1.5px solid var(--ink);
+}
+.stka-wire .w-rows > div > * {
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+.stka-wire .w-rows > div > * + * {
+  border-left: 1.5px solid var(--ink);
+}
+.stka-wire .w-pill {
+  display: inline-block;
+  width: 26px;
+  height: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: radial-gradient(
+    circle at 19px 50%,
+    var(--ink) 0 3px,
+    transparent 3.5px
+  );
+}
+.stka-wire .w-btn {
+  padding: 2px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  font: 400 12px/17px var(--font-mono);
+}
