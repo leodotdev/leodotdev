@@ -27,7 +27,7 @@ import { wave } from "@/lib/wave"
 // Unlisted, like /work. Built on the docs' shell, as /work/stickers is: the
 // introduction, then a bar held at the top of the window with two tabs,
 // Overview and Design, and the Design tab's chapters in the chapter bar.
-// The overview opens with the audit, the presentation's slides redrawn in
+// The overview opens with the team's research, the presentation's own slides in
 // one strip where the other projects have their clips, over the engineer's
 // reference and the chapters as rows; the design is the file's last round
 // as one working tool, a figure to a chapter, its story told by the demo
@@ -128,8 +128,9 @@ function StickersWork() {
                 camera: where they are uploaded, targeted, ordered in the tray,
                 and switched on. The old tool took six steps and four manual
                 refreshes to deploy one sticker. I volunteered to redesign it
-                for the Story Creation team, from an audit of the tool in use to
-                a catalog that shows the tray exactly as people will see it.
+                for the Story Creation team, starting from their UX research
+                into the tool in use and ending at a catalog that shows the tray
+                exactly as people will see it.
               </p>
             </div>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">

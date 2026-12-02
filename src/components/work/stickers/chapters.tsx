@@ -23,8 +23,8 @@ const LIVE: Record<string, () => React.ReactNode> = {
 
 /**
  * /work/stickers' overview, like the other projects': where they have their
- * strip of clips it has the audit, the presentation's slides redrawn in one
- * strip, then what the team said of the result, then the Design tab's
+ * strip of clips it has the team's research, the presentation's own slides
+ * in one strip, then what the team said of the result, then the Design tab's
  * chapters, a row each, linked.
  */
 export function Overview() {

@@ -1,3 +1,4 @@
+import { createContext, use } from "react"
 import { useDriftStrip } from "@/components/work/claude/media"
 
 // /work/amo's research: the pieces of the project's FigJam board, redrawn
@@ -10,7 +11,19 @@ import { useDriftStrip } from "@/components/work/claude/media"
 // about the Contacts app: each is retold here by what it wished for, not in
 // its own words, under its author's handle and a link to the post itself.
 
-/** A piece of the board: a tile of the strip, on FigJam's white. */
+/**
+ * A tile's place in the strip, 1 first: the strip gives each tile its own,
+ * since the tiles change places as the strip goes round.
+ */
+const TileNumber = createContext(0)
+
+const two = (n: number) => String(n).padStart(2, "0")
+
+/**
+ * A piece of the board: a tile of the strip, on FigJam's white. Its name
+ * follows its number, as a chapter's does in the bar (Leo, 2026-12-02: "for
+ * this and Amo, overview H scroll section should be numbered").
+ */
 function Board({
   name,
   children,
@@ -18,10 +31,11 @@ function Board({
   name: string
   children: React.ReactNode
 }) {
+  const n = use(TileNumber)
   return (
     <li className="amor-tile" aria-label={name}>
       <span aria-hidden className="amor-tile-name">
-        {name}
+        {two(n)} / {two(TILES.length)}&ensp;{name}
       </span>
       {children}
     </li>
@@ -30,14 +44,14 @@ function Board({
 
 // The strip's tiles, in the board's order. "Today" is the Contacts app as
 // it is and "Next" is Leo's proposal: one tile holds the pair.
-const TILES: Array<{ id: string; Tile: () => React.ReactNode }> = [
+const TILES: Array<{ id: string; n: number; Tile: () => React.ReactNode }> = [
   { id: "notes", Tile: NotesSticky },
   { id: "maps", Tile: AppMaps },
   { id: "degrees", Tile: Degrees },
   { id: "sketch", Tile: Sketch },
   { id: "inspiration", Tile: Wishes },
   { id: "principle", Tile: Principle },
-]
+].map((tile, i) => ({ ...tile, n: i + 1 }))
 
 /**
  * The research, in one row as wide as the window, which behaves as the
@@ -59,8 +73,10 @@ export function ResearchStrip() {
         // is not a grab.)
         className="amor-strip bleed scrollbar-hide flex cursor-grab gap-3 overflow-x-auto data-[dragging]:cursor-grabbing data-[dragging]:select-none"
       >
-        {items.map(({ id, Tile }) => (
-          <Tile key={id} />
+        {items.map(({ id, n, Tile }) => (
+          <TileNumber key={id} value={n}>
+            <Tile />
+          </TileNumber>
         ))}
       </ul>
       <figcaption className="text-xs text-muted-foreground">

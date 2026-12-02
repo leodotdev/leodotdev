@@ -1,473 +1,190 @@
-import { TbHeart, TbHeartBroken } from "react-icons/tb"
 import { useDriftStrip } from "@/components/work/claude/media"
 
-// /work/stickers' audit: the project's presentation ("FB Stories: Current
-// Sticker Tool" and "Sticker Tool Improvements", a Figma file of its
-// slides), redrawn in HTML and CSS as tiles of one strip, where the other
-// projects' overviews have their clips (`.stka-*` in src/sticker-tool.css;
-// the strip and its tiles are /work/amo's, `.amor-strip` and `.amor-tile`).
-// The words are the slides' own. What the slides show of the old tool
-// itself is left out: those are recordings of an internal page, with a
-// colleague's name on them.
+// /work/stickers' overview strip: the project's presentation, slide by
+// slide, where the other projects' overviews have their clips. The slides
+// are the Story Creation team's UX research into the old tool, which Leo
+// was handed when he arrived to help design (Leo, 2026-12-02: "i didn't
+// write the audit deck… it's what i received… it should look near exact to
+// the deck"): so they are the deck's own slides, as pictures cut from the
+// Figma file that keeps them (public/work/stickers/deck/, at two widths),
+// not a redrawing, which is what stood here for a day. Nothing on the page
+// says Leo wrote them.
+//
+// The old tool's screenshots are shown (Leo, 2026-12-02: "lets definitely
+// show before shots where we can"), with two things covered in each: the
+// browser's tabs, address, and bookmarks, which gave an internal address
+// and a colleague's name, and that colleague's name and photo on the
+// tool's blue bar.
+//
+// Each tile is numbered, as a chapter is in the bar (Leo, 2026-12-02: "for
+// this and Amo, overview H scroll section should be numbered").
 
-function Slide({
-  name,
-  narrow,
-  children,
-}: {
-  name: string
-  narrow?: boolean
-  children: React.ReactNode
-}) {
+type Slide = { id: string; n: number; name: string; alt: string }
+
+const refresh = (step: string, how: string) =>
+  `${step}. The old tool, Inspirations, on its asset upload page. ${how}`
+
+const SLIDES: Array<Slide> = [
+  [
+    "Current Sticker Tool",
+    "Cover: FB Stories, Current Sticker Tool, beside phones showing stickers on stories.",
+  ],
+  [
+    "Sticker Tool Deployment",
+    "The six steps to deploy one sticker, round in a loop: 1 upload new sticker, 2 add tap state variants, 3 add sticker labels, 4 assign gatekeeper, 5 assign sticker collection, 6 designate tray order. Four of the six end in a manual refresh.",
+  ],
+  [
+    "1. Upload New Sticker",
+    refresh(
+      "Step 1, upload new sticker",
+      "It doesn’t refresh when a new sticker is submitted, and the only way to find the new sticker is to scroll, or to copy its ID and paste it into the browser’s find."
+    ),
+  ],
+  [
+    "2. Add Tap State Variants",
+    refresh(
+      "Step 2, add tap state variants",
+      "It doesn’t refresh when a new tap state is submitted: a manual refresh shows the change, and jumps back to the same spot."
+    ),
+  ],
+  [
+    "3. Add Sticker Labels",
+    refresh(
+      "Step 3, add sticker labels",
+      "Labels and tap state orders go in one at a time, the page refreshing and jumping back after each."
+    ),
+  ],
+  [
+    "4. Assign Gatekeeper",
+    refresh(
+      "Step 4, assign gatekeeper",
+      "It doesn’t refresh after a GK is submitted: several can be submitted, but none shows without a manual refresh."
+    ),
+  ],
+  [
+    "5. Assign Sticker Collection",
+    refresh(
+      "Step 5, assign sticker collection",
+      "Adding a sticker to a collection is quick, but a sticker in no collection never shows in the tray, even activated and under the right GK and order."
+    ),
+  ],
+  [
+    "6. Designate Tray Order",
+    refresh(
+      "Step 6, designate tray order",
+      "It doesn’t refresh after a name and order index are submitted: a manual refresh, then a search for the sticker in its new place."
+    ),
+  ],
+  [
+    "Sticker Tool Improvements",
+    "Cover: FB Stories, Sticker Tool Improvements, beside phones showing stickers on stories.",
+  ],
+  [
+    "Objective",
+    "Revitalize FB Sticker Tool. Objective: to be able to upload, organize, store and view a library of evergreen, weekday, seasonal, and holiday stickers targeted towards country-specific locale and culture. Two phones show stickers on stories.",
+  ],
+  [
+    "Interface Challenges",
+    "Five interface challenges. 1 Unresponsive layout: fixed tool structure skews forms and can prohibit efficient interaction. 2 Manual indexing: lack of automatic tray ordering can slow the upload process. 3 Search dysfunction: lack of filter classification hinders users finding stickers without an ID. 4 Time-consuming UI: page refreshes and multiple form input incapacity causes upload delays. 5 Disorderly storage: lack of archive abandons stickers once they become inactive.",
+  ],
+  [
+    "Unresponsive Layout",
+    "Unresponsive layout: when the browser window is downsized, things get snug in the sticker tool, which can cause lag and slow the upload down. Beside it, the old tool in a narrow window.",
+  ],
+  [
+    "Manual Indexing",
+    "Manual indexing: changing the order of one asset in the camera tray means changing the order of every other asset in the batch. Beside it, the old tool’s list.",
+  ],
+  [
+    "Search Dysfunction",
+    "Search dysfunction: searching for a specific asset is very difficult without its effect name or ID, and the tool’s filters give little relief. Beside it, the old tool’s filters.",
+  ],
+  [
+    "Time-Consuming UI",
+    "Time-consuming UI: most fields do not take several inputs at a time and need a manual refresh to verify any change. Beside it, the old tool’s upload form.",
+  ],
+  [
+    "Disorderly Storage",
+    "Disorderly storage: with no archive, inactive assets sit where they sat when active, cluttering the tool and holding tray slots. Beside it, the old tool’s list.",
+  ],
+  [
+    "Takeaways",
+    "Takeaways. Overall: the sticker tool serves its purpose and stands as an infrastructure for assets, but not well enough to support both the upload and reservoir of a long-term, high-inventory undertaking. Build: the best way to approach a solution is from a wide perspective with the intention of implementing an intuitive user interface.",
+  ],
+  [
+    "Improvement Opportunities",
+    "Five improvement opportunities. WYSIWYG: what you see is what you get, for easy upload verification. Expandable asset list: a minimal list that expands into a detailed view. Drag + drop: to change the order in which sticker assets are placed. View-as: WYSIWYG filtered for a country, locale, region, or date. Archive page: to store and quickly republish inactive assets.",
+  ],
+  [
+    "WYSIWYG",
+    "WYSIWYG: internal users see the changes they have made exactly as they would look in the tray on the front end. A wireframe of the tray beside the asset list.",
+  ],
+  [
+    "Expandable Asset List",
+    "Expandable asset list: hovering an effect’s name gives a quick look at its ID, collection, type, and a details button, which opens an expanded view with tap states, GKs, and the last person to edit. A wireframe of a row expanded.",
+  ],
+  [
+    "Drag + Drop",
+    "Drag + drop: organize assets by camera tray in real time, working both ways with the WYSIWYG, the asset list, and the tap state orders in the expanded view. A wireframe of the tray and an expanded row.",
+  ],
+  [
+    "View-As",
+    "View-as: see sticker trays filtered by country, locale, and active dates, past, present, or future, to see what users elsewhere see. A wireframe with a tray of stickers for one city.",
+  ],
+  [
+    "Archive Page",
+    "Archive page: a list with a Quick Republish button, which opens the effect’s details at its GK field to confirm, and an archive filter by active dates, alphabetical order, and most recently archived. A wireframe of the archive.",
+  ],
+  ["Thank You", "The last slide: a drawing of a bag that says thank you."],
+].map(([name, alt], i) => ({ id: `slide-${i + 1}`, n: i + 1, name, alt }))
+
+const two = (n: number) => String(n).padStart(2, "0")
+
+function Slide({ n, name, alt }: Slide) {
+  const file = `/work/stickers/deck/slide-${two(n)}`
   return (
-    <li className="amor-tile" aria-label={name}>
+    <li className="amor-tile stka-slide" aria-label={name}>
+      <img
+        src={`${file}.webp`}
+        srcSet={`${file}-1024.webp 1024w, ${file}.webp 2048w`}
+        sizes="(min-width: 768px) 1280px, 818px"
+        width={2048}
+        height={1152}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
       <span aria-hidden className="amor-tile-name">
-        {name}
+        {two(n)} / {two(SLIDES.length)}&ensp;{name}
       </span>
-      <div className="stka" data-narrow={narrow || undefined}>
-        {children}
-      </div>
     </li>
   )
 }
 
-const Kicker = () => <div className="stka-kicker">FB Stories Sticker Tool</div>
-
-function Objective() {
-  return (
-    <Slide name="Objective" narrow>
-      <Kicker />
-      <h4>Objective</h4>
-      <div className="stka-item">
-        <b>Revitalize FB Sticker Tool</b>
-        <p>
-          To be able to upload, organize, store and view a library of evergreen,
-          weekday, seasonal, and holiday stickers targeted towards
-          country-specific locale and culture.
-        </p>
-      </div>
-    </Slide>
-  )
-}
-
-// The six steps of deploying one sticker with the old tool, as the slides
-// set them round: 1 at the top left, down to 2, along to 4, up to 5, and
-// back along the top to 1.
-const STEPS: Array<{
-  n: number
-  name: string
-  does: string
-  refresh: "Manual" | "Auto"
-  to: "down" | "right" | "up" | "left"
-}> = [
-  {
-    n: 1,
-    name: "Upload new sticker",
-    does: "Copy effect ID",
-    refresh: "Manual",
-    to: "down",
-  },
-  {
-    n: 6,
-    name: "Designate tray order",
-    does: "Input name",
-    refresh: "Manual",
-    to: "left",
-  },
-  {
-    n: 5,
-    name: "Assign sticker collection",
-    does: "Input sticker collection",
-    refresh: "Auto",
-    to: "left",
-  },
-  {
-    n: 2,
-    name: "Add tap state variants",
-    does: "Upload one tap state PNG",
-    refresh: "Manual",
-    to: "right",
-  },
-  {
-    n: 3,
-    name: "Add sticker labels",
-    does: "Input label and tap order",
-    refresh: "Auto",
-    to: "right",
-  },
-  {
-    n: 4,
-    name: "Assign gatekeeper",
-    does: "Input GK",
-    refresh: "Manual",
-    to: "up",
-  },
-]
-
-function Deployment() {
-  return (
-    <Slide name="Current tool">
-      <Kicker />
-      <h4>Sticker Tool Deployment</h4>
-      <div className="stka-loop">
-        {STEPS.map((step) => (
-          <div key={step.n} className="stka-step" data-to={step.to}>
-            <span>{step.n}</span>
-            <b>{step.name}</b>
-            <ol>
-              <li>1. {step.does}</li>
-              <li>
-                <em data-auto={step.refresh === "Auto" || undefined}>
-                  2. {step.refresh} refresh
-                </em>
-              </li>
-            </ol>
-          </div>
-        ))}
-      </div>
-    </Slide>
-  )
-}
-
-const CHALLENGES: Array<[name: string, text: string]> = [
-  [
-    "Unresponsive layout",
-    "Fixed tool structure skews forms and can prohibit efficient interaction.",
-  ],
-  [
-    "Manual indexing",
-    "Lack of automatic tray ordering can slow the upload process.",
-  ],
-  [
-    "Search dysfunction",
-    "Lack of filter classification hinders users finding stickers without an ID.",
-  ],
-  [
-    "Time-consuming UI",
-    "Page refreshes and multiple form input incapacity causes upload delays.",
-  ],
-  [
-    "Disorderly storage",
-    "Lack of archive abandons stickers once they become inactive.",
-  ],
-]
-
-function Challenges() {
-  return (
-    <Slide name="Audit">
-      <Kicker />
-      <h4>Interface Challenges</h4>
-      <div className="stka-cols">
-        {CHALLENGES.map(([name, text], i) => (
-          <div key={name} className="stka-item">
-            <span>{i + 1}</span>
-            <b>{name}</b>
-            <p>{text}</p>
-          </div>
-        ))}
-      </div>
-    </Slide>
-  )
-}
-
-function Takeaways() {
-  return (
-    <Slide name="Takeaways" narrow>
-      <Kicker />
-      <h4>Takeaways</h4>
-      <div className="grid gap-10">
-        <div className="stka-item">
-          <b>Overall</b>
-          <p>
-            The sticker tool serves its purpose and stands as an infrastructure
-            for assets, but not well enough to support both the upload and
-            reservoir of a long-term, high-inventory undertaking.
-          </p>
-        </div>
-        <div className="stka-item">
-          <b>Build</b>
-          <p>
-            The best way to approach a solution is from a wide perspective with
-            the intention of implementing an intuitive user interface.
-          </p>
-        </div>
-      </div>
-    </Slide>
-  )
-}
-
-const OPPORTUNITIES: Array<[name: string, text: string]> = [
-  [
-    "WYSIWYG",
-    "What You See Is What You Get! Allows for easy upload verification.",
-  ],
-  [
-    "Expandable asset list",
-    "Minimal asset list keeps it simple and allows for expansion into a detailed view.",
-  ],
-  [
-    "Drag + drop",
-    "Drag and drop to change order in which sticker assets are placed.",
-  ],
-  [
-    "View-as",
-    "View WYSIWYG with filtering for a specific country, locale, region, date, etc.",
-  ],
-  [
-    "Archive page",
-    "A page with a purpose to store and quickly republish inactive assets.",
-  ],
-]
-
-function Opportunities() {
-  return (
-    <Slide name="Proposal">
-      <Kicker />
-      <h4>Improvement Opportunities</h4>
-      <div className="stka-cols">
-        {OPPORTUNITIES.map(([name, text]) => (
-          <div key={name} className="stka-item">
-            <b>{name}</b>
-            <p>{text}</p>
-          </div>
-        ))}
-      </div>
-    </Slide>
-  )
-}
-
-/** A wireframe's caption: the slide's name for it and its paragraph. */
-function Words({
-  name,
-  children,
-}: {
-  name: string
-  children: React.ReactNode
-}) {
-  return (
-    <div className="stka-item" style={{ width: 320, flex: "none" }}>
-      <b>{name}</b>
-      <p>{children}</p>
-    </div>
-  )
-}
-
-/** The slides' zoomed-in rows of the asset list. */
-function Rows({ archive }: { archive?: boolean }) {
-  const rows = archive
-    ? ([
-        ["heart_unfun", TbHeartBroken],
-        ["flower_frowns", TbHeartBroken],
-      ] as const)
-    : ([
-        ["heart_fun", TbHeart],
-        ["flower_smiles", TbHeart],
-      ] as const)
-  return (
-    <div style={{ width: 300 }}>
-      <div className="flex justify-end gap-4 pb-2">
-        {(archive
-          ? ["Search", "Filter"]
-          : ["Search", "Filter", "Archive", "Upload"]
-        ).map((tag) => (
-          <span key={tag} className="w-tag" data-up>
-            {tag}
-          </span>
-        ))}
-      </div>
-      <div className="w-rows">
-        {rows.map(([name, Icon], i) => (
-          <div
-            key={name}
-            style={
-              archive ? { gridTemplateColumns: "44px 1fr 110px" } : undefined
-            }
-          >
-            {!archive && <span>{i + 1}</span>}
-            <span>
-              <Icon size={24} strokeWidth={1.5} />
-            </span>
-            <span>{name}</span>
-            <span>
-              {archive ? (
-                <i className="w-btn not-italic">Republish</i>
-              ) : (
-                <i className="w-pill" />
-              )}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="flex justify-between pt-2">
-        <span className="w-tag" data-up>
-          {archive ? "Name" : "Order · Name"}
-        </span>
-        <span className="w-tag" data-up>
-          {archive ? "Quick republish" : "Active"}
-        </span>
-      </div>
-    </div>
-  )
-}
-
-/** The slides' window: the tray at the left, the asset list at the right. */
-function Window({ expanded }: { expanded?: boolean }) {
-  return (
-    <div className="w-win" style={{ width: 400, flex: "none" }}>
-      <div className="flex items-start gap-3">
-        <div style={{ width: 118 }}>
-          <div className="w-box" style={{ height: 12 }} />
-          <div className="w-box w-dots mt-2">
-            {Array.from({ length: 15 }, (_, i) => (
-              <i key={i} />
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-1 flex-col gap-2 pt-0.5">
-          {expanded ? (
-            <div className="w-box p-2" style={{ height: 238 }}>
-              <div className="flex items-center gap-2">
-                <TbHeart size={20} strokeWidth={1.5} />
-                heart_fun
-              </div>
-              <div className="w-rows mt-2" style={{ fontSize: 12 }}>
-                {[0, 1, 2].map((n) => (
-                  <div
-                    key={n}
-                    style={{
-                      gridTemplateColumns: "18px 1fr 18px",
-                      minHeight: 18,
-                      font: "inherit",
-                    }}
-                  >
-                    <span />
-                    <span />
-                    <span>{n}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <>
-              <span className="w-tag">View-as</span>
-              <span className="w-tag">WYSIWYG</span>
-            </>
-          )}
-        </div>
-        <div style={{ width: 110 }}>
-          <div className="flex justify-end gap-1 pb-2">
-            {[0, 1, 2, 3].map((n) => (
-              <div
-                key={n}
-                className="w-box"
-                style={{ width: 22, height: 10 }}
-              />
-            ))}
-          </div>
-          <div className="w-grid">
-            {Array.from({ length: 44 }, (_, i) => (
-              <i key={i} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function Wysiwyg() {
-  return (
-    <Slide name="Wireframe">
-      <div className="stka-wire flex items-center gap-10">
-        <Words name="WYSIWYG">
-          With the new sticker tool, what you see is what you get. Internal
-          users will be able to see the changes they’ve made, in real time,
-          exactly as they would look in the tray on the front end.
-        </Words>
-        <Window />
-        <Rows />
-      </div>
-    </Slide>
-  )
-}
-
-function DragDrop() {
-  return (
-    <Slide name="Wireframe">
-      <div className="stka-wire flex items-center gap-10">
-        <Words name="Drag + drop">
-          Allows us to quickly and easily organize assets based on camera tray
-          in real time. Drag + drop works reciprocally with the WYSIWYG, asset
-          list, and tap state orders in the expanded effect details view.
-        </Words>
-        <Window expanded />
-        <div className="flex flex-col gap-10" style={{ width: 300 }}>
-          <Words name="Expandable asset list">
-            Hovering over an effect name gives the user a quick overlook of the
-            sticker: effect ID, sticker collection, sticker type, and a details
-            button.
-          </Words>
-        </div>
-      </div>
-    </Slide>
-  )
-}
-
-function Archive() {
-  return (
-    <Slide name="Wireframe">
-      <div className="stka-wire flex items-center gap-10">
-        <Words name="Archive page">
-          Asset list features a Quick Republish button that, when clicked, opens
-          up the effect’s details page and auto-highlights the GK field for
-          change/confirmation in order to proceed.
-        </Words>
-        <Rows archive />
-        <Words name="View-as">
-          This feature allows users to view sticker trays they wouldn’t normally
-          be able to see. Filter View-As results with Country, Locale, and/or
-          Active Dates (past, present, or future) to see what users in other
-          countries see.
-        </Words>
-      </div>
-    </Slide>
-  )
-}
-
-const TILES: Array<{ id: string; Tile: () => React.ReactNode }> = [
-  { id: "objective", Tile: Objective },
-  { id: "deployment", Tile: Deployment },
-  { id: "challenges", Tile: Challenges },
-  { id: "takeaways", Tile: Takeaways },
-  { id: "opportunities", Tile: Opportunities },
-  { id: "wysiwyg", Tile: Wysiwyg },
-  { id: "dragdrop", Tile: DragDrop },
-  { id: "archive", Tile: Archive },
-]
-
 /**
- * The audit, in one row as wide as the window, which behaves as the other
- * projects' strips do (`useDriftStrip`): it drifts sideways slowly, takes a
- * touch, a trackpad, or a drag and a throw, is endless both ways, and holds
- * still under the pointer, where its words can be selected.
+ * The presentation, in one row as wide as the window, which behaves as the
+ * other projects' strips do (`useDriftStrip`): it drifts sideways slowly,
+ * takes a touch, a trackpad, or a drag and a throw, is endless both ways,
+ * and holds still under the pointer.
  */
 export function AuditStrip() {
-  const { strip, items } = useDriftStrip(TILES)
+  const { strip, items } = useDriftStrip(SLIDES)
   return (
     <figure className="mb-12 flex flex-col gap-3">
       <ul
         ref={strip}
-        aria-label="Audit"
+        aria-label="The team’s research"
         tabIndex={0}
-        className="amor-strip stka-strip bleed scrollbar-hide flex cursor-grab gap-3 overflow-x-auto data-[dragging]:cursor-grabbing data-[dragging]:select-none"
+        className="amor-strip bleed scrollbar-hide flex cursor-grab gap-3 overflow-x-auto data-[dragging]:cursor-grabbing data-[dragging]:select-none"
       >
-        {items.map(({ id, Tile }) => (
-          <Tile key={id} />
+        {items.map((slide) => (
+          <Slide key={slide.id} {...slide} />
         ))}
       </ul>
       <figcaption className="text-xs text-muted-foreground">
-        From the project’s presentation: the old tool’s audit, and what to build
-        in its place
+        The Story Creation team’s UX research, as I received it: the old tool’s
+        audit, and what to build in its place
       </figcaption>
     </figure>
   )
