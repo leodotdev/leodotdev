@@ -13,12 +13,13 @@ import type { DemoStep } from "@/components/work/claude/demo-cursor"
 // Figma file (red), in its own words.
 
 const W = 1366
+const H = 768
 
 /**
  * The tool in its figure: laid out at the file's 1366 by 768 and drawn to
  * fit (`.stkf-*` in src/sticker-tool.css). The figure reaches out of the
  * page's column as far as the window lets it; the tool is never drawn over
- * its true size, never taller than the window has under the docs' bar, and
+ * 80% of its size (Leo, 2026-12-02), never taller than the window has under the docs' bar, and
  * never under half size (a phone scrolls it sideways instead). Its size is
  * the stylesheet's alone, so the page is laid out right before any of this
  * runs (a chapter gone to by its address lands on its line); what is
@@ -27,11 +28,18 @@ const W = 1366
  */
 function Stage({ steps, start }: { steps: Array<DemoStep>; start?: Start }) {
   const box = useRef<HTMLDivElement>(null)
-  const [k, setK] = useState<number | null>(null)
+  // The scale each way: the box is a whole number of pixels both ways, so
+  // the two are a hair apart (src/sticker-tool.css).
+  const [k, setK] = useState<[number, number] | null>(null)
   useLayoutEffect(() => {
     const el = box.current
     if (!el) return
-    const measure = () => setK(el.clientWidth / W || null)
+    const measure = () =>
+      setK(
+        el.clientWidth
+          ? [el.clientWidth / W, el.clientHeight / H || el.clientWidth / W]
+          : null
+      )
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
@@ -47,9 +55,9 @@ function Stage({ steps, start }: { steps: Array<DemoStep>; start?: Start }) {
               k === null
                 ? undefined
                 : ({
-                    scale: k,
-                    "--cds-unscale": 1 / k,
-                    "--cds-hair": `${1 / k}px`,
+                    scale: `${k[0]} ${k[1]}`,
+                    "--cds-unscale": 1 / k[0],
+                    "--cds-hair": `${1 / k[0]}px`,
                   } as React.CSSProperties)
             }
           >

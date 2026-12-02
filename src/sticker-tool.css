@@ -1078,48 +1078,93 @@
 }
 
 /*
- * The tool's figure. The app is 1366px wide, wider than the page's column,
- * so its figure reaches out of the column on both sides, as far as the
- * window has room (24px kept each side), and the app is drawn to fit it
- * (`--stkf-k`, measured by `Stage` in figures.tsx: never over its true
- * size, and never taller than the window has under the docs' bar). On a
- * phone, where that would be too small to read, it stops at half size and
- * the figure scrolls sideways.
+ * The tool's figure. The app is laid out at its own 1366 by 768 and drawn
+ * at 80%, as the other projects' figures are (Leo, 2026-12-02: "can be
+ * smaller, scaled down to 80"; it was drawn up to its true size). That is
+ * still wider than the page's column, so the figure reaches out of the
+ * column on both sides, as far as the window has room (24px kept each
+ * side), and it is never taller than the window has under the docs' bar.
+ * On a phone, where that would be too small to read, it stops at half size
+ * and the figure scrolls sideways.
+ *
+ * Its size is CSS alone, so a chapter gone to by its address lands on its
+ * line (`Stage` in figures.tsx only measures the scale for the demo
+ * cursor). The box is a whole, even number of pixels wide and a whole
+ * number tall, so its four edges fall on whole pixels wherever it is
+ * centered: its ring is one sharp pixel, where a ring on the scaled app,
+ * at a scale like 0.885, was drawn soft and uneven ("something going on
+ * with the borders and corners"). The app is scaled to the box each way on
+ * its own, a hair apart, to fill it exactly.
  */
 .stkf {
+  --stkf-wide: min(1092px, 100vw - 48px);
   position: relative;
-  width: min(1366px, 100vw - 48px);
-  margin: 0 0 0 calc(50% - min(1366px, 100vw - 48px) / 2);
+  width: var(--stkf-wide);
+  margin: 0 0 0 calc(50% - var(--stkf-wide) / 2);
+  container-type: inline-size;
 }
 .stkf-fit {
   overflow-x: auto;
   scrollbar-width: none;
 }
 .stkf-box {
-  position: relative;
-  width: max(
-    683px,
-    min(1366px, 100%, (100vh - var(--docs-bar, 196px) - 24px) * 1366 / 768)
+  --stkf-w: max(
+    682px,
+    min(100cqw, (100vh - var(--docs-bar, 196px) - 24px) * 1366 / 768)
   );
-  aspect-ratio: 1366 / 768;
+  position: relative;
+  width: var(--stkf-w);
+  height: calc(var(--stkf-w) * 768 / 1366);
   margin: 0 auto;
-  container-type: inline-size;
+  overflow: clip;
+  border-radius: 12px;
+  /* A plain arc, like the app's own corners, not the site's squircle. */
+  corner-shape: round;
+  container-type: size;
 }
-/* Scaled by its box's width over its own. The figure's code sets the
-   number once it has measured it; before that, and without it, the same
-   ratio is worked out here (two lengths cannot be divided, but the tangent
-   of the angle they make is their ratio). */
+@supports (width: round(down, 1px, 1px)) {
+  .stkf {
+    --stkf-wide: round(down, min(1092px, 100vw - 48px), 2px);
+  }
+  .stkf-box {
+    --stkf-w: round(
+      down,
+      max(
+        682px,
+        min(100cqw, (100vh - var(--docs-bar, 196px) - 24px) * 1366 / 768)
+      ),
+      2px
+    );
+    height: round(calc(var(--stkf-w) * 768 / 1366), 1px);
+  }
+}
+/* The figure's edge: a ring just inside the box, over the app, at the
+   screen's own size. The app is light whatever the page wears, so the ring
+   is a tone of the app's, not the page's line color. */
+.stkf-box::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  corner-shape: round;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+  content: "";
+  pointer-events: none;
+}
+/* Scaled by its box's size over its own, each way. The figure's code sets
+   the numbers once it has measured them; before that, and without it, the
+   same ratios are worked out here (two lengths cannot be divided, but the
+   tangent of the angle they make is their ratio). */
 .stkf-scale {
   width: 1366px;
-  scale: tan(atan2(100cqw, 1366px));
+  height: 768px;
+  scale: tan(atan2(100cqw, 1366px)) tan(atan2(100cqh, 768px));
   transform-origin: 0 0;
 }
 .stkf-frame {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 12px;
-  box-shadow: 0 0 0 var(--cds-hair, 1px) var(--color-border);
 }
 
 /* The earlier rounds: the file's frames in a row that scrolls sideways,
@@ -1148,7 +1193,10 @@
   max-width: none;
   height: min(440px, 52vh);
   border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--color-border);
+  /* As the tool's figures: a plain arc, and a ring in a tone of the
+     frame's own, which is light whatever the page wears. */
+  corner-shape: round;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14);
 }
 .stkr figcaption {
   color: var(--color-muted-foreground);

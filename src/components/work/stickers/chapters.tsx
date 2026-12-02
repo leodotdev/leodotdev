@@ -1,3 +1,5 @@
+import { useRef } from "react"
+import { useLandOnChapter } from "@/components/work/land"
 import { TabIntro } from "@/components/work/tab-intro"
 import { Link } from "@tanstack/react-router"
 import { AuditStrip } from "@/components/work/stickers/audit"
@@ -89,8 +91,12 @@ export function Overview() {
  * stopping with its top rule on the bar's bottom line when gone to.
  */
 export function Chapters() {
+  // A chapter gone to by its address lands on the bar's line, on a phone
+  // too, where the page goes on settling after the browser has scrolled.
+  const page = useRef<HTMLDivElement>(null)
+  useLandOnChapter(page)
   return (
-    <div className="min-w-0">
+    <div ref={page} className="min-w-0">
       <TabIntro tab="stickers/design" />
       {DESIGN.map((doc) => {
         const Live = LIVE[doc.slug]

@@ -32,7 +32,7 @@ export function GridSwitcher({ className }: { className?: string }) {
         render={
           <button
             type="button"
-            aria-label="Show grid and columns"
+            aria-label="Show grid &amp; columns"
             aria-pressed={on}
             data-wave-manual
             data-wave-hover="off"
@@ -47,7 +47,7 @@ export function GridSwitcher({ className }: { className?: string }) {
           />
         }
       />
-      <TooltipContent>Grid and columns</TooltipContent>
+      <TooltipContent>Grid &amp; columns</TooltipContent>
     </Tooltip>
   )
 }
