@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { NoteLayer } from "@/components/work/plasmic/notes"
+import type { NoteNav } from "@/components/work/plasmic/notes"
 import type { Note, Rect } from "@/components/work/plasmic/types"
 
 /**
@@ -32,6 +33,8 @@ export type Noted = {
   leaving?: boolean
   /** Shown all at once with the guided tour off: there at once, not typed. */
   still?: boolean
+  /** The way to the notes before and after this one (`NoteNav`). */
+  nav?: NoteNav
 }
 
 /**
@@ -177,6 +180,7 @@ export function FigureNotes({ noted }: { noted: Noted }) {
         desk={[geometry.width, geometry.height]}
         browser={geometry.figure}
         list={false}
+        nav={noted.nav}
       />
     </div>
   )

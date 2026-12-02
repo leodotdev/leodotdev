@@ -1,5 +1,20 @@
 import { Fragment, useLayoutEffect, useRef, useState } from "react"
+import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { Note, Rect, Side } from "@/components/work/plasmic/types"
+
+/**
+ * The way from a note to the ones before and after it, where whoever is
+ * telling the notes can go to another (Leo, 2026-12-02: "can
+ * notes/annotations have little left right chevrons so i can jump to the
+ * last or the next"): two small chevrons at the card's top right. `prev`
+ * or `next` is null where there is none; `hold` keeps the note up while
+ * the pointer is on its card.
+ */
+export type NoteNav = {
+  prev: (() => void) | null
+  next: (() => void) | null
+  hold: (on: boolean) => void
+}
 
 /** A note's width, in the page's pixels. */
 const CARD = 232
@@ -72,7 +87,10 @@ export function NoteLayer({
   view = "",
   quick = false,
   list = true,
+  nav,
 }: {
+  /** A way to the notes before and after the one showing (`NoteNav`). */
+  nav?: NoteNav
   /** Each note with the box its part takes up, in the app's pixels. */
   notes: Array<{
     note: Note
@@ -318,6 +336,11 @@ export function NoteLayer({
               className="pl-note pl-hand"
               data-kind={note.kind}
               data-note={keyOf(note, width)}
+              data-nav={nav ? "" : undefined}
+              // Under the pointer the note stays up, so its chevrons can
+              // be reached and it can be read at leisure.
+              onPointerEnter={nav ? () => nav.hold(true) : undefined}
+              onPointerLeave={nav ? () => nav.hold(false) : undefined}
               style={
                 { left: x, top: y, width, "--pl-n": i } as React.CSSProperties
               }
@@ -327,6 +350,26 @@ export function NoteLayer({
                 text={note.text}
                 wait={quick ? 40 : WAIT + i * 120}
               />
+              {nav && (
+                <span className="pl-note-nav">
+                  <button
+                    type="button"
+                    aria-label="Previous note"
+                    disabled={!nav.prev}
+                    onClick={() => nav.prev?.()}
+                  >
+                    <TbChevronLeft />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next note"
+                    disabled={!nav.next}
+                    onClick={() => nav.next?.()}
+                  >
+                    <TbChevronRight />
+                  </button>
+                </span>
+              )}
               {p.more && (
                 <span className="pl-note-more">Press for {p.more} →</span>
               )}

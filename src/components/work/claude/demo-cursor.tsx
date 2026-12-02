@@ -1,4 +1,5 @@
 import { noteTime } from "@/components/work/plasmic/notes"
+import type { NoteNav } from "@/components/work/plasmic/notes"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import {
@@ -237,9 +238,9 @@ export function DemoCursor({
     // box, at the page's size.
     const host = root.closest("figure")
     let fading = 0
-    const say = (items: Noted["items"], still = false) => {
+    const say = (items: Noted["items"], still = false, nav?: NoteNav) => {
       window.clearTimeout(fading)
-      if (host && items.length) setNoted({ host, items, still })
+      if (host && items.length) setNoted({ host, items, still, nav })
     }
     // A note leaves with a short fade, then is taken away.
     const hush = () => {
@@ -347,6 +348,16 @@ export function DemoCursor({
     let comeback = 0
     // The step to carry on from when it comes back.
     let resume = 0
+    // Going to another note (a note's chevrons; `jump`): the steps before
+    // this one are hurried through, with nothing shown or waited for.
+    let until = -1
+    // Asked for by a chevron, the step gets there briskly and says its
+    // note without the usual pause.
+    let prompted = false
+    // The pointer is on the note's card: it stays up.
+    let holding = false
+    // The steps that tell a note, in order.
+    const told_ = steps.flatMap((step, i) => (step.note ? [i] : []))
 
     const scale = () =>
       stage.getBoundingClientRect().width / (stage.offsetWidth || 1)
@@ -608,9 +619,82 @@ export function DemoCursor({
       }
     }
 
+    /**
+     * A step done at once, for what it leaves the figure in: no travel, no
+     * rest, no note. What it presses is pressed, what it drags is where
+     * the drag ends, what it types is typed.
+     */
+    const hurry = async (step: DemoStep, el: Element) => {
+      hover(step.idle ? null : el)
+      if (step.drag !== undefined) {
+        el.dispatchEvent(
+          new CustomEvent("demo-drag", { detail: step.drag, bubbles: true })
+        )
+        // (A figure that reorders on a drag settles a moment after it.)
+        await sleep(240)
+      }
+      if (step.scroll !== undefined)
+        el.scrollTop = (step.scroll / 100) * (el.scrollHeight - el.clientHeight)
+      if (step.type !== undefined) {
+        const field = el.matches("input, textarea")
+          ? el
+          : el.querySelector("input, textarea")
+        if (
+          field instanceof HTMLInputElement ||
+          field instanceof HTMLTextAreaElement
+        ) {
+          if (!typed.has(field)) typed.set(field, field.value)
+          field.value = step.type
+          told(field)
+        }
+      }
+      if (step.click && el.isConnected) {
+        if (step.at) {
+          const point = pointOn(el, step.at)
+          const ground = stage.getBoundingClientRect()
+          const k = scale()
+          el.dispatchEvent(
+            new MouseEvent("click", {
+              bubbles: true,
+              cancelable: true,
+              composed: true,
+              view: window,
+              detail: 1,
+              clientX: ground.left + point.x * k,
+              clientY: ground.top + point.y * k,
+            })
+          )
+        } else (el as HTMLElement).click()
+      }
+      // (What the step did is drawn before the next looks for its part.)
+      await sleep(30)
+    }
+
+    /**
+     * Goes to another note: forward, by hurrying through the steps between;
+     * back, by starting the steps over and hurrying to it, which leaves
+     * the figure as that note found it (a figure's steps begin by putting
+     * back whatever was left open).
+     */
+    const jump = (to: number) => {
+      if (!playing) return
+      holding = false
+      hush()
+      if (to > resume) resume += 1
+      else {
+        restore()
+        resume = 0
+      }
+      until = to
+      prompted = true
+      void play(true)
+    }
+
     const leave = () => {
       run++
       playing = false
+      until = -1
+      holding = false
       tellers.delete(root)
       hover(null)
       restore()
@@ -620,7 +704,7 @@ export function DemoCursor({
       void travel(at.x + 36, at.y - 28, 0)
     }
 
-    const play = async () => {
+    const play = async (keep = false) => {
       playing = true
       if (notes && steps.some((step) => step.note)) tellers.add(root)
       const mine = ++run
@@ -632,11 +716,14 @@ export function DemoCursor({
       const top = Math.max(0, -bounds.top) / zoom
       const bottom =
         Math.min(bounds.height, window.innerHeight - bounds.top) / zoom
-      at = {
-        x: Math.random() * stage.offsetWidth * 0.5,
-        y: top + Math.random() * Math.max(0, bottom - top),
+      // (Going to another note, it carries on from where it is.)
+      if (!keep) {
+        at = {
+          x: Math.random() * stage.offsetWidth * 0.5,
+          y: top + Math.random() * Math.max(0, bottom - top),
+        }
+        shown = false
       }
-      shown = false
       while (live()) {
         for (let i = resume; i < steps.length; i++) {
           // Sent away during this step, it comes back to it.
@@ -664,6 +751,15 @@ export function DemoCursor({
             )
               continue
           }
+          // On the way to another note: done at once, and on.
+          if (i < until) {
+            await hurry(step, el)
+            if (!live()) return
+            continue
+          }
+          until = -1
+          const prompt = prompted
+          prompted = false
           // Cut off by a list that scrolls inside the figure, it is
           // scrolled back into view before the cursor goes to it.
           if (cutOff(el)) {
@@ -678,10 +774,10 @@ export function DemoCursor({
           // Going to rest on nothing, it lets go of what it was on as it
           // leaves, not when it arrives.
           if (step.idle) hover(null)
-          await travel(point.x, point.y, 1, !shown)
+          await travel(point.x, point.y, 1, !shown || prompt)
           if (!live()) return
           hover(step.idle ? null : el)
-          await sleep(step.rest ?? 420)
+          await sleep(prompt ? 120 : (step.rest ?? 420))
           if (!live()) return
           if (step.drag !== undefined && el.isConnected) {
             // Press, pull the control to its new value, let go. The cursor
@@ -815,13 +911,27 @@ export function DemoCursor({
               await bring(part, live)
               if (!live()) return
             }
-            say([{ note: step.note, el: part }])
+            // Its chevrons: to the note before, and the one after (the
+            // last leads round to the first).
+            const k = told_.indexOf(i)
+            const before = told_[k - 1] as number | undefined
+            const after = told_[(k + 1) % told_.length]
+            say([{ note: step.note, el: part }], false, {
+              prev: before === undefined ? null : () => jump(before),
+              next: told_.length > 1 ? () => jump(after) : null,
+              hold: (on) => {
+                holding = on
+              },
+            })
             await sleep(readTime(step.note))
+            // Under the pointer it stays for as long as the pointer does.
+            while (holding && live()) await sleep(120)
             if (!live()) return
             hush()
           }
         }
         resume = 0
+        until = -1
         await sleep(900)
         if (!live()) return
         restore()

@@ -802,6 +802,49 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
   transition: height 0.5s cubic-bezier(0.3, 1.36, 0.5, 1);
   content: "";
 }
+/* A note's chevrons, to the note before and the one after (`NoteNav`): at
+   the card's top right, beside its title, so they are on the card from its
+   first line. The card takes the pointer where it has them (its layer does
+   not), and its title leaves them room. */
+.pl-hand[data-nav] {
+  pointer-events: auto;
+}
+.pl-hand[data-nav] .pl-note-kind {
+  padding-right: 52px;
+}
+.pl-note-nav {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  display: flex;
+  gap: 2px;
+}
+.pl-note-nav button {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 96px;
+  color: color-mix(in srgb, var(--pl-card-fg) 55%, transparent);
+  corner-shape: round;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.pl-note-nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.pl-note-nav svg {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pl-note-nav button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--pl-card-fg) 9%, transparent);
+    color: var(--pl-card-fg);
+  }
+}
 /* What follows the words waits for them. */
 .pl-hand[data-growing] .pl-note-more {
   animation: pl-write 0.4s var(--pl-ease-out) var(--pl-done, 0ms) backwards;
