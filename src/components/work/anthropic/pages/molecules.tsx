@@ -574,7 +574,7 @@ function MetadataPage() {
                       )),
                       ...(list.length > 3
                         ? [
-                            <span key="more" className="ads-meta-more">
+                            <span key="more" className="ads-mol-meta-more">
                               See more…
                             </span>,
                           ]

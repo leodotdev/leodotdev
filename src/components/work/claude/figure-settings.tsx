@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { notify } from "@/components/ui/toast"
+import { keepPlace } from "@/lib/keep-place"
 
 /**
  * The figures' settings, at the end of the docs' bar (Leo, 2026-11-29: "put
@@ -43,7 +44,8 @@ export function FigureSettings({
     <DropdownMenuCheckboxItem
       checked={checked}
       onCheckedChange={(on) => {
-        set(on)
+        // What is being read stays put while the figures change size.
+        keepPlace(() => set(on))
         notify(`${label} turned ${on ? "on" : "off"}`)
       }}
       className="cursor-pointer pr-4 whitespace-nowrap"

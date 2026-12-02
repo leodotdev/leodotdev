@@ -601,7 +601,7 @@
   container: ads-meta-page / inline-size;
   height: 100%;
 }
-.ads-meta-more {
+.ads-mol-meta-more {
   display: none;
 }
 @container ads-meta-page (width < 840px) {
@@ -630,7 +630,7 @@
   .ads-meta-page-info [data-over] {
     display: none;
   }
-  .ads-meta-more {
+  .ads-mol-meta-more {
     display: inline;
   }
 }
