@@ -238,20 +238,15 @@ const SLIDES: Array<Slide> = [
 
 const two = (n: number) => String(n).padStart(2, "0")
 
-function Slide({ n, name, alt, note, grid }: Slide & { grid?: boolean }) {
+function Slide({ n, name, alt, note }: Slide) {
   const file = `/work/stickers/deck/slide-${two(n)}`
-  const label = (
-    <>
-      {two(n)} / {two(SLIDES.length)}&ensp;{name}
-    </>
-  )
   return (
     <li className="stka-item" aria-label={name}>
       <div className="amor-tile stka-slide">
         <img
           src={`${file}.webp`}
           srcSet={`${file}-1024.webp 1024w, ${file}.webp 2048w`}
-          sizes={grid ? "(min-width: 1400px) 25vw, 34vw" : "533px"}
+          sizes="356px"
           width={2048}
           height={1152}
           alt={alt}
@@ -259,19 +254,12 @@ function Slide({ n, name, alt, note, grid }: Slide & { grid?: boolean }) {
           decoding="async"
           draggable={false}
         />
-        {/* In the strip the slide's number and name lie over its empty
-            corner; in the grid, where a slide is small, they go under it. */}
-        {!grid && (
-          <span aria-hidden className="amor-tile-name">
-            {label}
-          </span>
-        )}
       </div>
-      {grid && (
-        <span aria-hidden className="stka-name">
-          {label}
-        </span>
-      )}
+      {/* A slide is small, so its number and name go under it, not over
+          its corner as on /work/amo's board. */}
+      <span aria-hidden className="stka-name">
+        {two(n)} / {two(SLIDES.length)}&ensp;{name}
+      </span>
       {note && (
         <p className="stka-note" data-kind={note.kind}>
           <b>{note.title}</b>
@@ -283,14 +271,14 @@ function Slide({ n, name, alt, note, grid }: Slide & { grid?: boolean }) {
 }
 
 /**
- * The presentation: a grid as wide as the window, every slide in sight
- * (Leo, 2026-12-02: "lets instead make it a full bleed grid. it can
- * be/stay hscroll on mobile"; it was one drifting row at every width). On
- * a phone it is still that row, which behaves as the other projects'
- * strips do (`useDriftStrip`): it drifts sideways slowly, takes a touch or
- * a drag and a throw, is endless both ways, and holds still under the
- * pointer. Both are drawn and the stylesheet shows one; the row's drift
- * does nothing while it is not shown.
+ * The presentation, in one row as wide as the window, which behaves as the
+ * other projects' strips do (`useDriftStrip`): it drifts sideways slowly,
+ * takes a touch, a trackpad, or a drag and a throw, is endless both ways,
+ * and holds still under the pointer. Its slides are small, 200px tall,
+ * with 32px between them (Leo, 2026-12-02: "go back to hscroll overview,
+ * but keep slides small, larger gap btwn"): for an hour that day they were
+ * a grid as wide as the window, which is where the size comes from, and
+ * before that a row of slides 450px tall, 12px apart.
  */
 export function AuditStrip() {
   const { strip, items } = useDriftStrip(SLIDES)
@@ -300,15 +288,10 @@ export function AuditStrip() {
         ref={strip}
         aria-label="The team’s research"
         tabIndex={0}
-        className="amor-strip bleed scrollbar-hide flex cursor-grab gap-3 overflow-x-auto data-[dragging]:cursor-grabbing data-[dragging]:select-none md:hidden"
+        className="amor-strip bleed scrollbar-hide flex cursor-grab gap-8 overflow-x-auto data-[dragging]:cursor-grabbing data-[dragging]:select-none"
       >
         {items.map((slide) => (
           <Slide key={slide.id} {...slide} />
-        ))}
-      </ul>
-      <ul aria-label="The team’s research" className="stka-grid">
-        {SLIDES.map((slide) => (
-          <Slide key={slide.id} grid {...slide} />
         ))}
       </ul>
       <figcaption className="text-xs text-muted-foreground">

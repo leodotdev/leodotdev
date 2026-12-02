@@ -1292,45 +1292,22 @@ img.stk-person {
   display: flex;
   flex: none;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   /* As wide as its slide, so a note wraps under it. */
   width: min-content;
 }
 .amor-tile.stka-slide {
+  height: 200px;
+  border-radius: 12px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   padding: 0;
 }
-/* From a tablet up the slides are a grid as wide as the window, with 24px
-   kept at its sides: as many columns as fit at 320px or more. A slide is
-   small there, so its number and name go under it, over its note. */
-.stka-grid {
-  /* (Not on a phone, which has the row. Set here and not by a utility: a
-     rule in this file wins over one.) */
-  display: none;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 32px 12px;
-  margin: 0 calc(50% - 50vw);
-  padding: 0 24px;
-  list-style: none;
-}
-@media (min-width: 768px) {
-  .stka-grid {
-    display: grid;
-  }
-}
-.stka-grid .stka-item {
-  width: auto;
-  gap: 8px;
-}
-.stka-grid .amor-tile.stka-slide {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
+/* A slide's number and name, under it. */
 .stka-name {
   padding: 0 4px;
   color: var(--color-muted-foreground);
+  cursor: text;
   font: 400 12px/17px var(--font-mono);
 }
 /* A slide's note, under it: a title in its kind's color, as an annotation
@@ -1364,10 +1341,7 @@ html:not(.dark) .stka-note[data-kind="discovery"] {
   color: var(--kt);
   font-weight: 500;
 }
-/* (The row, on a phone.) */
-.amor-strip .amor-tile.stka-slide {
-  height: 300px;
-}
+
 .amor-tile.stka-slide > img {
   display: block;
   width: 100%;
