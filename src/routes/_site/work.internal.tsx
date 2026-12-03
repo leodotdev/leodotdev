@@ -50,7 +50,8 @@ export const Route = createFileRoute("/_site/work/internal")({
 const FACTS: Array<[label: string, value: React.ReactNode]> = [
   ["My Role", "Product Designer"],
   ["Client", "Internal.io"],
-  ["Timeline", "A few days"],
+  // (No Timeline: "timeline doesnt need to be apart of a projects meta",
+  // Leo, 2026-12-03. The introduction says it took a few days.)
   ["Year", "2021"],
 ]
 

@@ -973,12 +973,18 @@ button.int-tr[data-state="hover"] {
   color: var(--int-fg-2);
 }
 
-/* The MacBook, the file's own picture of it, on the black its frames are
-   on; and the browser's window over its screen, which is at 188, 61 and
+/* The MacBook, the file's own picture of it, cut out of the black its
+   frames are on; and the browser's window over its screen, which is at 188, 61 and
    1280 by 800 in the picture. */
 .intf[data-device] .intf-box {
-  background: #000;
-  --intf-ring: rgb(255 255 255 / 0.1);
+  /* No box of its own: the MacBook stands on the page (Leo, 2026-12-03: "i
+     shouldnt see this black box around preview device, the whole preview
+     should be inline, not in a figure or container like others"). */
+  overflow: visible;
+  border-radius: 0;
+}
+.intf[data-device] .intf-box::after {
+  content: none;
 }
 .intf-laptop {
   position: absolute;

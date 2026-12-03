@@ -23,8 +23,11 @@ import type { Shot } from "@/components/work/stickers/lightbox"
 
 const W = 1248
 const H = 689
-// The file's MacBook, a picture exported from it with its screen empty
-// (public/work/internal/laptop.webp), and its size.
+// The file's MacBook, a picture exported from it with its screen empty and
+// cut out of the black the file's frames are on, so it stands on the page
+// (public/work/internal/laptop.webp, and at twice the size), and its size.
+// The cutting is a script kept outside the repo: a new export needs it
+// run again.
 const LAPTOP = "/work/internal/laptop.webp"
 const DEVICE_W = 1656
 const DEVICE_H = 971
@@ -112,6 +115,12 @@ function Stage({
                   ref={picture}
                   className="intf-laptop"
                   src={landed ? LAPTOP : undefined}
+                  srcSet={
+                    landed
+                      ? `${LAPTOP} 1656w, /work/internal/laptop-2x.webp 3312w`
+                      : undefined
+                  }
+                  sizes="min(1324px, 100vw - 48px)"
                   data-arrived={arrived || undefined}
                   width={DEVICE_W}
                   height={DEVICE_H}

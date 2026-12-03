@@ -583,8 +583,11 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
   /* (The outline is drawn 3px out, so its corners are this much rounder:
      about 4px, down from 7px. Leo, 2026-11-29: "lessen the radius".) */
   border-radius: 1px;
-  outline: 1.5px solid var(--pl-decision);
-  outline-offset: 3px;
+  /* No line round the part: the card and its arrow say which part (Leo,
+     2026-12-03: "lets rely on annotations more, I don't like the rectangle
+     outlines very much"). The box is still here for the arrow to come to
+     and, on a phone, for the note's number. Until that day it was outlined
+     in the note's color, 3px out. */
   transition:
     left var(--pl-fly, 0s) var(--pl-ease-move),
     top var(--pl-fly, 0s) var(--pl-ease-move),
@@ -592,12 +595,6 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
     height var(--pl-fly, 0s) var(--pl-ease-move);
   animation: pl-box-in 0.3s var(--pl-ease-out) both;
   animation-delay: calc(var(--pl-n, 0) * 0.12s);
-}
-.pl-note-box[data-kind="concept"] {
-  outline-color: var(--pl-concept);
-}
-.pl-note-box[data-kind="discovery"] {
-  outline-color: var(--pl-discovery);
 }
 @keyframes pl-box-in {
   from {
@@ -863,7 +860,8 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
   overflow: visible;
   fill: none;
   stroke: var(--pl-decision);
-  stroke-width: 1.5;
+  /* (Thicker, with a larger head, since 2026-12-03; it was 1.5px.) */
+  stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

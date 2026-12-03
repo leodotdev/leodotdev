@@ -667,21 +667,32 @@ function arrowOf(p: Placed) {
   const dx = x3 - x0
   const dy = y3 - y0
   const length = Math.hypot(dx, dy) || 1
-  // It bows to one side of the straight way there, more the longer it is.
-  const sag = -Math.min(30, 8 + length * 0.1) * (dx < 0 ? -1 : 1)
-  const sx = (-dy / length) * sag
-  const sy = (dx / length) * sag
-  const c1x = x0 + dx * 0.35 + sx
-  const c1y = y0 + dy * 0.35 + sy
-  const c2x = x0 + dx * 0.72 + sx * 0.9
-  const c2y = y0 + dy * 0.72 + sy * 0.9
+  // The line is drawn with a swing to it (Leo, 2026-12-03: "make the
+  // arrows a little thicker/bigger and their lines more wavy/expressive
+  // (but smooth)"): it leaves the card to one side of the straight way,
+  // crosses it, and comes in to its part from the other, one smooth S,
+  // wider the longer the line is. Which side it leaves by, and how wide
+  // it swings, are the note's own, from its words, so two arrows beside
+  // each other are not copies and a note's arrow is the same every time.
+  // Until that day it was a slight bow to one side.
+  let seed = 0
+  for (const ch of p.note.text) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0
+  const turn = seed % 2 ? 1 : -1
+  const reach = 0.85 + ((seed >>> 3) % 31) / 100
+  const swing = Math.min(58, 14 + length * 0.2) * reach * turn
+  const ux = -dy / length
+  const uy = dx / length
+  const c1x = x0 + dx * 0.28 + ux * swing
+  const c1y = y0 + dy * 0.28 + uy * swing
+  const c2x = x0 + dx * 0.72 - ux * swing * 0.85
+  const c2y = y0 + dy * 0.72 - uy * swing * 0.85
   const line = `M${n(x0)},${n(y0)} C${n(c1x)},${n(c1y)} ${n(c2x)},${n(c2y)} ${n(x3)},${n(y3)}`
 
   // The head: two strokes back from the end, either side of the way in.
   const way = Math.atan2(y3 - c2y, x3 - c2x)
-  const back = (turn: number) =>
-    `${n(x3 - Math.cos(way + turn) * 8)},${n(y3 - Math.sin(way + turn) * 8)}`
-  const head = `M${back(0.5)} L${n(x3)},${n(y3)} L${back(-0.5)}`
+  const back = (side: number) =>
+    `${n(x3 - Math.cos(way + side) * 12)},${n(y3 - Math.sin(way + side) * 12)}`
+  const head = `M${back(0.52)} L${n(x3)},${n(y3)} L${back(-0.52)}`
   return { line, head }
 }
 
