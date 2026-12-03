@@ -574,7 +574,10 @@ export function MediaStrip({
   const { strip, items: clips } = useDriftStrip(items)
 
   return (
-    <figure className="mb-12 flex flex-col gap-3">
+    // (96px under it, before the overview's list of contents: the same on
+    // every project. Leo, 2026-12-03: "bump up the gap above all overview
+    // ToCs, and make them all the same across projects that have them".)
+    <figure className="mb-24 flex flex-col gap-3">
       {/* No scroll snapping: it would fight the drift. */}
       <ul
         ref={strip}

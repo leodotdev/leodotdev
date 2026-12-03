@@ -20,7 +20,11 @@ function Overview() {
   return (
     <>
       <TabIntro tab="plasmic/overview" />
-      <YearList />
+      {/* (96px over the list of contents, as on every project's
+          overview: the introduction's own 48px, and these.) */}
+      <div className="pt-12">
+        <YearList />
+      </div>
       <Threads />
       {first && (
         <NextTab

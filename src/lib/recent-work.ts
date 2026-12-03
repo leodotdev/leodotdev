@@ -26,6 +26,7 @@ export type RecentWork = {
     | "/work/plasmic"
     | "/work/amo"
     | "/work/internal"
+    | "/work/marks"
     | "/work/stickers"
   /** An outside link, for a work without its own page. */
   href?: string
@@ -91,6 +92,17 @@ export const recentWork: Array<RecentWork> = [
     client: "Internal.io",
     year: "2021",
     to: "/work/internal",
+  },
+  {
+    title: "Internal Tools Logo Design",
+    summary:
+      "A family of app logos for the services Facebook’s internal teams work with.",
+    // (The family's first mark, in its blue on white:
+    // public/logo-marks.svg.)
+    logo: "/logo-marks.svg",
+    client: "Facebook",
+    year: "2018–'20",
+    to: "/work/marks",
   },
   {
     // (The row's title, as Leo set it on 2026-12-03; the page's own

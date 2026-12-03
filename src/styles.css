@@ -20,6 +20,7 @@
 @import "./amo.css";
 @import "./sticker-tool.css";
 @import "./internal-app.css";
+@import "./marks.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -314,7 +315,8 @@
  * Contacts exercise's is iOS's system blue; the Sticker Tool's is Facebook's
  * blue as it was in 2019, and the blue of Facebook's dark mode; Internal.io's
  * is its app's violet, the ninth step of its ramp, and the eleventh on the
- * dark page.
+ * dark page; the internal tools' logos' is Core/Blue/60, the blue they are
+ * drawn in, and Facebook's dark mode blue on the dark page.
  */
 :root {
   --accent-anthropic: var(--ads-focus);
@@ -323,12 +325,14 @@
   --accent-amo: #007aff;
   --accent-stickers: #4267b2;
   --accent-internal: #6e56cf;
+  --accent-marks: #1877f2;
 }
 .dark {
   --accent-plasmic: #4c8dff;
   --accent-amo: #0a84ff;
   --accent-stickers: #2d88ff;
   --accent-internal: #baa7ff;
+  --accent-marks: #2d88ff;
 }
 html:has([data-accent="anthropic"]) {
   --tint: var(--accent-anthropic);
@@ -350,6 +354,9 @@ html:has([data-accent="amo"]) {
 }
 html:has([data-accent="stickers"]) {
   --tint: var(--accent-stickers);
+}
+html:has([data-accent="marks"]) {
+  --tint: var(--accent-marks);
 }
 html:has([data-accent="internal"]) {
   --tint: var(--accent-internal);
@@ -380,6 +387,10 @@ html:has([data-accent="internal"]) {
 [data-accent-of="internal"] {
   --color-tint: var(--accent-internal);
   --color-ring: var(--accent-internal);
+}
+[data-accent-of="marks"] {
+  --color-tint: var(--accent-marks);
+  --color-ring: var(--accent-marks);
 }
 
 @layer base {

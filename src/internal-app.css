@@ -1263,8 +1263,13 @@ button.int-tr[data-state="hover"] {
 }
 
 /* The MacBook, the file's own picture of it, cut out of the black its
-   frames are on; and the browser's window over its screen, which is at 188, 61 and
-   1280 by 800 in the picture. */
+   frames are on, with its screen empty (Leo, 2026-12-03: "use this device
+   instead for the internal overview", a picture of the same MacBook with
+   nothing on its screen; until then the screen had the file's wallpaper
+   and the browser was a window over it). The browser fills the screen,
+   which is 1280 by 800 at 188.5, 61.5 in the picture: the window is that
+   and a pixel over, so no edge of the screen shows round it, and the app
+   in it is as wide and as tall as that leaves under the browser's bar. */
 .intf[data-device] .intf-box {
   /* No box of its own: the MacBook stands on the page (Leo, 2026-12-03: "i
      shouldnt see this black box around preview device, the whole preview
@@ -1289,13 +1294,20 @@ button.int-tr[data-state="hover"] {
 }
 .intf-window {
   position: absolute;
-  top: 90px;
-  left: 204px;
-  width: 1248px;
+  top: 61px;
+  left: 188px;
+  width: 1281px;
+  height: 801px;
   overflow: hidden;
-  border-radius: calc(10px * var(--int-k, 1));
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
-  corner-shape: superellipse(1.78);
+  background: #030304;
+}
+.intf[data-device] .int {
+  width: 1281px;
+  height: 749px;
+}
+/* (The app's columns keep their widths, in the middle of the wider page.) */
+.intf[data-device] .int-main {
+  justify-content: center;
 }
 @media (prefers-reduced-motion: reduce) {
   .intf-laptop {

@@ -1,0 +1,143 @@
+/*
+ * /work/marks: the family of product logos, as a grid of tiles (`MarkGrid`
+ * in src/components/work/marks/grid.tsx). A tile is its theme's paper, like
+ * an app's icon, with the mark drawn on it in the theme's ink: the grid sets
+ * `--mk-ink` and `--mk-paper`, and a mark's SVG takes them as `currentColor`
+ * and `var(--mk-paper)`. The product's name is under the tile, in the
+ * page's own small type.
+ */
+.mk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .mk-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .mk-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.mk-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+.mk-tile {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 22%;
+  background: var(--mk-paper);
+  color: var(--mk-ink);
+  /* (A hairline, so a white tile has an edge on the light page.) */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-ink) 10%, transparent);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.mk-mark,
+.mk-frame {
+  grid-area: 1 / 1;
+}
+/* The mark is 24 units in its SVG; the iterations are frames of 32 with
+   the same 24 inside them, so a frame is drawn a third larger than the
+   mark and what is in the two is the same size. */
+.mk-mark {
+  width: 45%;
+  height: 45%;
+  transition:
+    opacity 0.12s ease,
+    scale 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mk-tile[data-playing] .mk-mark {
+  opacity: 0;
+  scale: 0.92;
+  transition-duration: 0.08s;
+}
+.mk-frame {
+  width: 60%;
+  height: 60%;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+/* Which frame is showing, while the iterations play. */
+.mk-count {
+  position: absolute;
+  bottom: 9%;
+  left: 12%;
+  font: 400 12px/17px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+.mk-play {
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 96px;
+  background: color-mix(in srgb, var(--mk-ink) 12%, transparent);
+  color: inherit;
+  corner-shape: round;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+/* (A hit area of 40px round the 24px button.) */
+.mk-play::before {
+  position: absolute;
+  inset: -8px;
+  content: "";
+}
+.mk-play svg {
+  width: 10px;
+  height: 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mk-play {
+    opacity: 0.55;
+  }
+  .mk-tile:hover .mk-play,
+  .mk-play:focus-visible,
+  .mk-tile[data-playing] .mk-play {
+    opacity: 1;
+  }
+  .mk-play:hover {
+    background: color-mix(in srgb, var(--mk-ink) 22%, transparent);
+  }
+}
+/* Where a product's name would be: a bar about as long as the name, in
+   three sizes. The names are hidden (see grid.tsx). */
+.mk-name {
+  width: 44%;
+  height: 8px;
+  margin: 4px auto 5px;
+  border-radius: 96px;
+  background: color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  corner-shape: round;
+}
+.mk-name[data-size="2"] {
+  width: 64%;
+}
+.mk-name[data-size="3"] {
+  width: 84%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-tile,
+  .mk-mark {
+    transition: none;
+  }
+}
