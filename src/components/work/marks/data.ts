@@ -5,75 +5,95 @@
 // (Leo, 2026-12-03: "a bunch are missing, check page 2 of figma file").
 // The products are Facebook's internal tools, and their names are not in
 // this repo or on the page (Leo, 2026-12-03: "hide the names and say why
-// they are hidden"): a mark is known here by a number. What is kept of a
-// name is its shape as set type, for the bars that stand in for it in a
-// lockup (Leo, 2026-12-03: "make them look more real on name view"):
-// `words` is how wide each of its words is, in ems of the type it would be
-// set in (Inter Medium, measured outside the repo), in order. `over` is
-// the same for the small line the file's lockups set over the name of a
-// product that belongs to a larger one. A mark's picture is its SVG
-// (glyphs.ts). A mark with `frames` has that many iterations in the file,
-// the rows of 32px frames beside the sheet (and, for one, the older
-// lockups of the second page), oldest first: each is a vector of its own
-// in public/work/marks/frames/<id>.json, fetched when the mark is played.
-// All of it is cut from the file's exports by a script kept outside the
-// repo.
+// they are hidden"): a mark is known here by a number, and its picture is
+// its SVG (glyphs.ts). `name` is not the product's name: it is one made
+// up to stand in for it, of the same kind and about the same length, set
+// beside the mark when the Names switch is on (Leo, 2026-12-03: "can we
+// show fake names that are similar"; until then the name was drawn as
+// bars). `over` is the small line the file's lockups set over the name of
+// a product that belongs to a larger one, made up too. `wrap` is for a
+// name too long for one line of its lockup: how wide its block is, in ems
+// of its type, for its lines to come out about even (measured in the page, in
+// Inter Medium).
+// A mark with `frames` has that many iterations in the file, the rows of
+// 32px frames beside the sheet (and, for one, the older lockups of the
+// second page), oldest first: each is a vector of its own in
+// public/work/marks/frames/<id>.json, fetched when the mark is played.
+// The pictures are cut from the file's exports by a script kept outside
+// the repo.
 
 export type Mark = {
   id: string
-  /** The name's words: each one's width, in ems. */
-  words: Array<number>
-  /** The small line over the name, where the lockup has one: its words. */
-  over?: Array<number>
+  /** A made-up name that stands in for the product's own. */
+  name: string
+  /** The small line over the name, where the lockup has one: made up too. */
+  over?: string
+  /** A name on two lines: its block's width, in ems. */
+  wrap?: number
   /** How many iterations it can be played back through. */
   frames?: number
 }
 
 export const MARKS: Array<Mark> = [
-  { id: "m01", words: [2.3, 4.1], frames: 7 },
-  { id: "m02", words: [2.3, 4.1, 1, 3.1] },
-  { id: "m03", words: [5.8], frames: 4 },
-  { id: "m04", words: [2.8] },
-  { id: "m05", words: [4.2, 6.3, 6.5, 3] },
-  { id: "m06", words: [2.8, 4.2], frames: 5 },
-  { id: "m07", words: [5.9] },
-  { id: "m08", words: [4.6] },
-  { id: "m09", words: [3.6, 4.5, 6.3, 2.9] },
-  { id: "m10", words: [4.3, 4.5, 2.1], frames: 4 },
-  { id: "m11", words: [4.8], frames: 9 },
-  { id: "m12", words: [5.4], frames: 21 },
-  { id: "m13", words: [3, 1.3, 4.2, 2.7], frames: 5 },
-  { id: "m14", words: [3.6, 1.8], frames: 11 },
-  { id: "m15", words: [3.8], frames: 49 },
-  { id: "m16", words: [3.6, 3.9, 2.8], frames: 17 },
-  { id: "m17", words: [3.6, 4, 2], frames: 11 },
-  { id: "m18", words: [5.1], frames: 4 },
-  { id: "m19", words: [4.9], frames: 9 },
-  { id: "m20", words: [5] },
-  { id: "m21", words: [5.1] },
-  { id: "m22", words: [1.6], frames: 6 },
-  { id: "m23", words: [2.3, 4.1, 2.4, 4.2, 3.3], frames: 4 },
-  { id: "m24", words: [6.4], frames: 3 },
-  { id: "m25", words: [6.1], frames: 7 },
-  { id: "m26", words: [5.6], frames: 3 },
-  { id: "m27", words: [5.3, 5.5, 0.7, 5.5, 3.2], frames: 7 },
-  { id: "m28", words: [5.5, 6, 4], frames: 12 },
-  { id: "m29", words: [3.9], frames: 7 },
-  { id: "m30", words: [3.9, 4.5], frames: 4 },
-  { id: "m31", words: [2.3, 4.2], frames: 4 },
-  { id: "m32", words: [3.9, 3.1, 3.6, 3.5], frames: 31 },
-  { id: "m33", words: [2] },
-  { id: "m34", words: [4.9], frames: 9 },
-  { id: "m35", words: [4.5, 4], over: [1.2, 3.7] },
-  { id: "m36", words: [4.9, 6], frames: 35 },
-  { id: "m37", words: [3.7], frames: 8 },
-  { id: "m38", words: [2.1], frames: 5 },
-  { id: "m39", words: [5.8, 2.3, 5.4, 2.8], frames: 20 },
-  { id: "m40", words: [5], frames: 30 },
-  { id: "m41", words: [5.2, 2.2], frames: 13 },
-  { id: "m42", words: [3.4], over: [1.2, 3.7] },
-  { id: "m43", words: [1, 3.7, 4], over: [1.2, 3.7] },
-  { id: "m44", words: [1.5, 2], over: [1.2, 3.7] },
-  { id: "m45", words: [4.7, 3.6], over: [2.3, 4.1], frames: 7 },
-  { id: "m46", words: [3.9], frames: 71 },
+  { id: "m01", name: "Prime Systems", frames: 7 },
+  { id: "m02", name: "Prime Systems UI (PSUI)" },
+  { id: "m03", name: "Lunchbox", frames: 4 },
+  { id: "m04", name: "fbcrate" },
+  { id: "m05", name: "Service Discovery Configuration (SDC)", wrap: 9.7 },
+  { id: "m06", name: "Segment Manager", frames: 5 },
+  { id: "m07", name: "Allowances" },
+  { id: "m08", name: "Beltway" },
+  { id: "m09", name: "Service Capacity Measurement (SCM)", wrap: 10 },
+  { id: "m10", name: "Headroom Calculator (HC)", wrap: 7.5, frames: 4 },
+  { id: "m11", name: "Sprocket", frames: 9 },
+  { id: "m12", name: "ProbeLab", frames: 21 },
+  { id: "m13", name: "Atlas for Services (AFS)", frames: 5 },
+  { id: "m14", name: "Event Journal", frames: 11 },
+  { id: "m15", name: "Catapult", frames: 49 },
+  { id: "m16", name: "Service Cockpit (SCP)", frames: 17 },
+  { id: "m17", name: "Service Workshop (SW)", frames: 11 },
+  { id: "m18", name: "Gossamer", frames: 4 },
+  { id: "m19", name: "Conifer", frames: 9 },
+  { id: "m20", name: "Thunderhead" },
+  { id: "m21", name: "Rackburst" },
+  { id: "m22", name: "M8", frames: 6 },
+  {
+    id: "m23",
+    name: "Prime Systems Traffic Balancer (PSTB)",
+    wrap: 10.5,
+    frames: 4,
+  },
+  { id: "m24", name: "PocketConfig", frames: 3 },
+  { id: "m25", name: "Optionator", frames: 7 },
+  { id: "m26", name: "TurnStile", frames: 3 },
+  {
+    id: "m27",
+    name: "Fleet Orchestration & Insight (FOI)",
+    wrap: 9.2,
+    frames: 7,
+  },
+  {
+    id: "m28",
+    name: "Numerical Optimization (NumOpt)",
+    wrap: 11.1,
+    frames: 12,
+  },
+  { id: "m29", name: "LiveFlags", frames: 7 },
+  { id: "m30", name: "Outage Response", frames: 4 },
+  { id: "m31", name: "Signal Manager", frames: 4 },
+  { id: "m32", name: "Priority Line Service (FPLS)", wrap: 7.2, frames: 31 },
+  { id: "m33", name: "ZEN" },
+  { id: "m34", name: "Slipstream", frames: 9 },
+  { id: "m35", name: "Prediction Platform", over: "FB Scholar" },
+  { id: "m36", name: "Engineer Workspace", frames: 35 },
+  { id: "m37", name: "Treeline", frames: 8 },
+  { id: "m38", name: "FAQ", frames: 5 },
+  { id: "m39", name: "Lunchbox User Experience (LUX)", wrap: 8.5, frames: 20 },
+  { id: "m40", name: "C.O.C.O.A.", frames: 30 },
+  { id: "m41", name: "Mailroom Infra", frames: 13 },
+  { id: "m42", name: "Spinner", over: "FB Scholar" },
+  { id: "m43", name: "AI Library (Alexandria)", over: "FB Scholar" },
+  { id: "m44", name: "ML Depot", over: "FB Scholar" },
+  { id: "m45", name: "Customer Basecamp", over: "Prime Systems", frames: 7 },
+  { id: "m46", name: "xStudio", frames: 71 },
 ]
