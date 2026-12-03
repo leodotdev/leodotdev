@@ -324,6 +324,13 @@ button.int-b[data-fill="go"][data-state="hover"] {
   flex: none;
   justify-content: space-between;
 }
+/* (The breadcrumb's row: its parts are set on one middle line. As plain
+   inline boxes they sat on their baselines, and the one with an icon,
+   "Leads", sat higher than the rest.) */
+.int-head-left > div {
+  display: flex;
+  align-items: center;
+}
 .int-head-right {
   width: 256px;
   flex: none;
