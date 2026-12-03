@@ -9,8 +9,7 @@ import { BackButton } from "@/components/BackButton"
 import { INTRO } from "@/components/work/intro"
 import { useSettledPath } from "@/components/work/settled-path"
 import { Navigation } from "@/components/Navigation"
-import { DESIGN, PARTS } from "@/components/work/stickers/docs"
-import { ChapterNav } from "@/components/work/claude/chapter-nav"
+import { DESIGN } from "@/components/work/stickers/docs"
 import { FigureSettings } from "@/components/work/claude/figure-settings"
 import {
   CURRENT_TAB,
@@ -55,12 +54,9 @@ const FACTS: Array<[label: string, value: React.ReactNode]> = [
 
 function StickersWork() {
   const pathname = useSettledPath()
-  // The tab showing: none on the overview. A tab of the tool has two
-  // chapters for the bar, Before and After; the rounds' tab has none.
+  // The tab showing: none on the overview.
   const tab = pathname.replace(/\/$/, "").split("/")[3] as string | undefined
   const design = Boolean(tab)
-  const doc = DESIGN.find((d) => d.slug === tab)
-  const parts = doc && tab !== "explorations"
 
   // The bar's place and height, as on the docs: held at the top of the
   // window it draws a line under itself, and its height is handed down as
@@ -208,15 +204,9 @@ function StickersWork() {
                 <FigureSettings spacing={false} browser scale />
               </div>
             )}
-            {/* A tab's two chapters, Before and After. The overview, like
-                the other projects', has none, nor has the rounds' tab. */}
-            {doc && parts && (
-              <ChapterNav
-                key={doc.slug}
-                group={{ slug: doc.slug, name: doc.title, docs: PARTS }}
-                className="max-md:order-last md:col-span-2"
-              />
-            )}
+            {/* (No chapter bar: a tab's two chapters, Before and After,
+                had one until Leo had it taken out, 2026-12-03: "we dont
+                need these on the sticker tools project".) */}
           </div>
           <Outlet />
         </main>

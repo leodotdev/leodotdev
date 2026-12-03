@@ -47,9 +47,3 @@ export const DESIGN: Array<StickerDoc> = [
       "From one sticker and a refresh, to several at once, named and grouped.",
   },
 ]
-
-/** A tool tab's two chapters, for the bar: what was, and what is. */
-export const PARTS = [
-  { slug: "before", title: "Before" },
-  { slug: "after", title: "After" },
-]
