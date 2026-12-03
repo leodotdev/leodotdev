@@ -185,6 +185,22 @@ const TOUR: Array<DemoStep> = [
       on: ".int-bar",
     },
   },
+  // The switcher: to another of the team's apps and back, without going
+  // by My Apps.
+  {
+    on: "[data-apps-menu]",
+    click: "open",
+    rest: 600,
+    note: {
+      kind: "direction",
+      title: "Quick Switch",
+      text: "I put the open app’s name in the middle of the bar as a menu, so anyone can jump between their team’s tools without going back to My Apps.",
+      on: ".int-menu",
+    },
+  },
+  { on: "[data-switch-to='expenses']", click: true, rest: 700 },
+  { on: "[data-apps-menu]", click: "open", rest: 400 },
+  { on: "[data-switch-to='customers']", click: true, rest: 500 },
   // Home: a review's Go opens its lead, and back.
   { on: "[data-review='titus']", click: true, rest: 600 },
   { on: "[data-back]", click: true, rest: 300 },

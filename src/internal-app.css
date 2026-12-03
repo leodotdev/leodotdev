@@ -748,6 +748,53 @@ button.int-tr[data-state="hover"] {
   white-space: nowrap;
 }
 
+/* The switcher's menu: under the open app's name, in the middle of the
+   bar, a row to each of the team's apps and one to My Apps. It comes in
+   from just under the bar and a little small, quickly; going, it is a
+   copy that fades (`shut`). */
+.int-menu {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  width: 248px;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: -124px;
+  padding: 8px;
+  border-radius: calc(12px * var(--int-k, 1));
+  background: var(--int-panel);
+  box-shadow:
+    0 0 0 1px var(--int-line),
+    var(--int-shadow);
+  transform-origin: 50% 0;
+  animation: int-menu-in 0.18s var(--int-ease) backwards;
+}
+.int-menu .int-b {
+  width: 100%;
+}
+.int-menu .int-b > span {
+  flex: 1;
+}
+.int-menu hr {
+  height: 1px;
+  margin: 4px 0;
+  border: 0;
+  background: var(--int-line);
+}
+.int-ghosts > .int-menu {
+  animation: int-out-shrink var(--int-out) var(--int-ease) both;
+  transform-origin: 50% 0;
+}
+@keyframes int-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -4px;
+  }
+}
+
 /* The dialog: the page dimmed and blurred under it. */
 .int-scrim {
   position: absolute;
@@ -911,6 +958,9 @@ button.int-tr[data-state="hover"] {
   flex-direction: column;
   gap: 16px;
 }
+.int[data-in="across"] > .int-main {
+  animation: int-in-settle var(--int-in) var(--int-ease) backwards;
+}
 .int[data-in="swap"] > .int-main .int-swap {
   animation: int-in-settle var(--int-in) var(--int-ease) backwards;
 }
@@ -1005,6 +1055,12 @@ button.int-tr[data-state="hover"] {
 @media (prefers-reduced-motion: reduce) {
   .int-ghosts > *,
   .int-ghosts > .int-scrim .int-dialog {
+    animation-name: int-out-fade;
+  }
+  .int-menu {
+    animation-name: int-fade;
+  }
+  .int-ghosts > .int-menu {
     animation-name: int-out-fade;
   }
   .int[data-in] > .int-main,

@@ -3,6 +3,7 @@ import {
   TbAlertTriangle,
   TbArrowLeft,
   TbArrowUp,
+  TbCheck,
   TbChevronDown,
   TbCircleArrowUp,
   TbClock,
@@ -237,7 +238,9 @@ const NAV: Array<{
  * - `down` / `up`: between the nav's pages, the way the nav runs.
  * - `swap`: the same page shown another way (table or board, a tab, a
  *   status): only the list's own area changes, settling in place.
- * - `close`: the dialog going.
+ * - `across`: from one app to another, by the switcher: the page under the
+ *   bar settles in place, since neither is above the other.
+ * - `close` / `shut`: the dialog going, and the switcher's menu.
  * What leaves does so quickly (150ms) and what arrives takes a little
  * longer (260ms), both easing out, with only `opacity`, `translate`, and
  * `scale` moving. The state changes at once, as before: what was there is
@@ -247,7 +250,16 @@ const NAV: Array<{
  * and `data-out` in src/internal-app.css.
  */
 type Motion =
-  "deeper" | "shallower" | "forward" | "back" | "up" | "down" | "swap" | "close"
+  | "deeper"
+  | "shallower"
+  | "forward"
+  | "back"
+  | "up"
+  | "down"
+  | "swap"
+  | "across"
+  | "close"
+  | "shut"
 
 /** What each motion leaves behind a copy of. */
 const LEAVES: Record<Motion, string> = {
@@ -258,7 +270,9 @@ const LEAVES: Record<Motion, string> = {
   up: ":scope > .int-main > .int-view",
   down: ":scope > .int-main > .int-view",
   swap: ":scope > .int-main > .int-view .int-scroll",
+  across: ":scope > .int-main",
   close: ":scope > .int-scrim",
+  shut: ":scope > .int-menu",
 }
 
 /** The attributes a copy keeps: the ones its looks hang on. The rest are
@@ -345,6 +359,10 @@ export function InternalApp({ start = {} }: { start?: Start }) {
   const [layout, setLayout] = useState(start.layout ?? "table")
   const [tab, setTab] = useState(start.tab ?? "info")
   const [kind, setKind] = useState<Kind>("people")
+  // The app that is open, and whether the switcher's menu is.
+  const [open, setOpen] = useState("customers")
+  const [menu, setMenu] = useState(false)
+  const app = APPS.find((a) => a.id === open) ?? APPS[0]
   const [chosen, setChosen] = useState(0)
   const [dialog, setDialog] = useState(start.dialog ?? false)
   const [leads, setLeads] = useState(LEADS)
@@ -392,6 +410,42 @@ export function InternalApp({ start = {} }: { start?: Start }) {
     change()
     setMoved(motion)
   }
+  const shut = () => menu && move("shut", () => setMenu(false))
+  /** The switcher: to another of the team's apps, at its Home. */
+  const switchTo = (id: string) => {
+    if (id === open) return shut()
+    // (Two things leave at once: the menu, and the page under the bar.)
+    if (root.current && ghosts.current)
+      leave(root.current, ghosts.current, "shut")
+    move("across", () => {
+      setMenu(false)
+      setOpen(id)
+      setView("home")
+    })
+  }
+  // The switcher's menu shuts on Escape and on a press anywhere else.
+  const shutRef = useRef(() => {})
+  useEffect(() => {
+    shutRef.current = () => void shut()
+  })
+  useEffect(() => {
+    if (!menu) return
+    const el = root.current
+    const key = (e: KeyboardEvent) => e.key === "Escape" && shutRef.current()
+    const press = (e: PointerEvent) => {
+      if (
+        e.target instanceof Element &&
+        !e.target.closest(".int-menu, [data-apps-menu]")
+      )
+        shutRef.current()
+    }
+    el?.addEventListener("keydown", key)
+    el?.addEventListener("pointerdown", press)
+    return () => {
+      el?.removeEventListener("keydown", key)
+      el?.removeEventListener("pointerdown", press)
+    }
+  }, [menu])
   const uid = useId()
   const last = useRef<HTMLInputElement>(null)
 
@@ -627,10 +681,18 @@ export function InternalApp({ start = {} }: { start?: Start }) {
             <span className="int-2">Search apps…</span>
           </span>
         ) : (
-          <span className="int-b int-2" data-drop>
-            <span>Customers</span>
+          <button
+            type="button"
+            className="int-b int-2"
+            data-drop
+            data-apps-menu
+            aria-haspopup="menu"
+            aria-expanded={menu}
+            onClick={() => (menu ? shut() : setMenu(true))}
+          >
+            <span>{app.name}</span>
             <TbChevronDown />
-          </span>
+          </button>
         )}
         {view === "apps" ? (
           <div>
@@ -664,7 +726,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
 
       {/* (Keyed: My Apps and an app are two pages under the bar, so one
           leaves and the other arrives.) */}
-      <div className="int-main" key={view === "apps" ? "apps" : "app"}>
+      <div className="int-main" key={view === "apps" ? "apps" : open}>
         {view === "apps" ? (
           <nav className="int-nav" aria-label="Workspace">
             <span className="int-b">
@@ -695,6 +757,18 @@ export function InternalApp({ start = {} }: { start?: Start }) {
             <span className="int-b" data-sub>
               <span>Support Tool</span>
             </span>
+          </nav>
+        ) : app.panels ? (
+          <nav className="int-nav" aria-label={app.name}>
+            <span className="int-b" data-fill="nav">
+              <Emoji name="house" />
+              <span>Home</span>
+            </span>
+            {app.pages?.map((page) => (
+              <span key={page} className="int-b" data-sub>
+                <span>{page}</span>
+              </span>
+            ))}
           </nav>
         ) : (
           <nav className="int-nav" aria-label="Customers">
@@ -747,33 +821,74 @@ export function InternalApp({ start = {} }: { start?: Start }) {
               </div>
             </div>
             <div className="int-apps" data-apps>
-              {APPS.map((app) => (
+              {APPS.map((tile) => (
                 <button
-                  key={app.id}
+                  key={tile.id}
                   type="button"
                   className="int-app"
-                  data-app={app.id}
+                  data-app={tile.id}
                   onClick={(e) =>
-                    move("deeper", () => setView("home"), e.currentTarget)
+                    move(
+                      "deeper",
+                      () => {
+                        setOpen(tile.id)
+                        setView("home")
+                      },
+                      e.currentTarget
+                    )
                   }
                 >
                   <i>
                     <img
-                      src={emoji(app.emoji)}
+                      src={emoji(tile.emoji)}
                       width={36}
                       height={36}
                       alt=""
                       draggable={false}
                     />
                   </i>
-                  <span>{app.name}</span>
+                  <span>{tile.name}</span>
                 </button>
               ))}
             </div>
           </section>
         )}
 
-        {view === "home" && (
+        {app.panels && view !== "apps" && (
+          <section className="int-view">
+            <div className="int-head">
+              <span className="int-b int-title int-l">
+                <Emoji name={app.emoji} />
+                <span>{app.name}</span>
+              </span>
+              <div className="int-tools">
+                <span className="int-b int-search" data-fill="field">
+                  <TbSearch />
+                  <span className="int-2">Search…</span>
+                </span>
+              </div>
+            </div>
+            <div className="int-home">
+              {app.panels.map((panel) => (
+                <div key={panel.title} className="int-card">
+                  <span className="int-b" style={{ padding: 8 }}>
+                    {panel.title}
+                  </span>
+                  {panel.items.map(([name, line]) => (
+                    <Item
+                      key={name}
+                      icon={<Emoji name={app.emoji} />}
+                      name={name}
+                      line={line}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {!app.panels && view === "home" && (
           <section className="int-view">
             <div className="int-head">
               <span className="int-b int-title int-l">
@@ -860,7 +975,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
           </section>
         )}
 
-        {view === "leads" && (
+        {!app.panels && view === "leads" && (
           <section className="int-view">
             <div className="int-head">
               <div className="int-head-left">
@@ -1009,7 +1124,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
           </section>
         )}
 
-        {view === "list" && (
+        {!app.panels && view === "list" && (
           <section className="int-view" key={kind}>
             <div className="int-head">
               <div className="int-head-left">
@@ -1096,7 +1211,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
           </section>
         )}
 
-        {view === "profile" && (
+        {!app.panels && view === "profile" && (
           <section className="int-view">
             <div className="int-head">
               <div className="int-head-left">
@@ -1287,6 +1402,48 @@ export function InternalApp({ start = {} }: { start?: Start }) {
         )}
       </div>
 
+      {menu && (
+        <div className="int-menu" role="menu" aria-label="Switch app">
+          {APPS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="menuitemradio"
+              aria-checked={item.id === open}
+              className="int-b"
+              data-switch-to={item.id}
+              data-fill={item.id === open ? "active" : undefined}
+              onClick={() => switchTo(item.id)}
+            >
+              <Emoji name={item.emoji} />
+              <span>{item.name}</span>
+              {item.id === open && <TbCheck />}
+            </button>
+          ))}
+          <hr />
+          <button
+            type="button"
+            role="menuitem"
+            className="int-b"
+            data-switch-to="apps"
+            onClick={(e) => {
+              if (root.current && ghosts.current)
+                leave(root.current, ghosts.current, "shut")
+              move(
+                "shallower",
+                () => {
+                  setMenu(false)
+                  setView("apps")
+                },
+                e.currentTarget
+              )
+            }}
+          >
+            <TbGridDots />
+            <span>My Apps</span>
+          </button>
+        </div>
+      )}
       <div ref={ghosts} className="int-ghosts" aria-hidden />
       <i ref={thumb} className="scroll-thumb" aria-hidden />
       {dialog && (

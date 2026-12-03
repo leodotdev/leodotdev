@@ -173,10 +173,89 @@ export const ACTIONS = [
   "Send to partner",
 ]
 
-/** My Apps: an app's name, and its emoji in `public/work/internal/emoji/`. */
-export const APPS = [
+/**
+ * My Apps: an app's name, and its emoji in `public/work/internal/emoji/`.
+ * The file draws one app, Customers. The others are named on its My Apps
+ * page and nothing more, so what each opens to is worked out, for the app
+ * switcher to have somewhere to go (Leo, 2026-12-03: "create the top
+ * center quick app switcher dropdown, the idea is people can quickly switch
+ * between all their internal tools"): a Home of the file's own panels and
+ * two-line items, with made-up pages and records.
+ */
+export type App = {
+  id: string
+  name: string
+  emoji: string
+  pages?: Array<string>
+  panels?: Array<{ title: string; items: Array<[name: string, line: string]> }>
+}
+
+export const APPS: Array<App> = [
   { id: "customers", name: "Customers", emoji: "banknote" },
-  { id: "expenses", name: "Expenses", emoji: "airplane" },
-  { id: "documents", name: "Document Approval", emoji: "file-folder" },
-  { id: "rides", name: "Scheduled Rides", emoji: "rv" },
+  {
+    id: "expenses",
+    name: "Expenses",
+    emoji: "airplane",
+    pages: ["Reports", "Receipts", "Approvals"],
+    panels: [
+      {
+        title: "Awaiting Approval",
+        items: [
+          ["Flight to Indianapolis", "$412.00"],
+          ["Team dinner", "$186.40"],
+          ["Conference pass", "$899.00"],
+        ],
+      },
+      {
+        title: "Recently Paid",
+        items: [
+          ["Office supplies", "$64.12"],
+          ["Rideshare", "$23.50"],
+        ],
+      },
+    ],
+  },
+  {
+    id: "documents",
+    name: "Document Approval",
+    emoji: "file-folder",
+    pages: ["Inbox", "Approved", "Rejected"],
+    panels: [
+      {
+        title: "Needs Your Review",
+        items: [
+          ["1535sjd.pdf", "Agreements"],
+          ["Vendor contract", "Legal"],
+          ["Q2 invoice", "Invoice"],
+        ],
+      },
+      {
+        title: "Recently Approved",
+        items: [
+          ["Office lease", "Legal"],
+          ["Partner agreement", "Agreements"],
+        ],
+      },
+    ],
+  },
+  {
+    id: "rides",
+    name: "Scheduled Rides",
+    emoji: "rv",
+    pages: ["Today", "Drivers", "Riders"],
+    panels: [
+      {
+        title: "Today",
+        items: [
+          ["Airport pickup", "9:30 AM"],
+          ["Client visit", "1:00 PM"],
+          ["Evening shuttle", "6:15 PM"],
+        ],
+      },
+      {
+        title: "Unassigned",
+        items: [["Warehouse run", "Tomorrow, 8:00 AM"]],
+      },
+    ],
+  },
 ]

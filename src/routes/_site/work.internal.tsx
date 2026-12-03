@@ -245,7 +245,7 @@ function InternalWork() {
             {/* The app's theme dots, then the figures' menu where the
                 tab has demo cursors (Views). */}
             {themed && (
-              <div className="flex shrink-0 items-center gap-3 max-md:order-last">
+              <div className="flex shrink-0 items-center gap-6 max-md:order-last">
                 <ThemeDots theme={theme} onPick={pick} />
                 {slug === "views" && (
                   <FigureSettings spacing={false} browser scale />
