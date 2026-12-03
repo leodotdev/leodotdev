@@ -69,7 +69,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "internal/overview": {
     title: "Overview",
-    text: "Internal.io reached out as a startup that needed designs for its engineers to build from. The product was already working, so there was nothing to discover first: I took a few days and went straight to high fidelity, every view in dark and in light. This is the app, working: a tour goes through it with a note on each thing I decided.",
+    text: "Internal.io reached out as a startup that needed designs for its engineers to build from. The product was already working, so I took a few days and went straight to high fidelity. I was going for as little chrome as possible, hoping to lessen cognitive load and rely on intuitive visual hierarchy and seamless continuity between views. This is the app, working: a tour goes through it with a note on each thing I decided.",
   },
   "internal/views": {
     title: "Views",

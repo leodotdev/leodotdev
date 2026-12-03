@@ -187,7 +187,7 @@ const TOUR: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Navigation",
-      text: "I marked the open page with a fill and its emoji in full color, and dimmed the others.",
+      text: "I let fill and color carry the hierarchy, not lines: the open page is filled, with its emoji in full color, and the others are dimmed.",
       on: ".int-nav",
     },
   },
@@ -198,7 +198,7 @@ const TOUR: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Rows",
-      text: "I kept the rows borderless: each is a rounded row that fills when it is selected.",
+      text: "I kept the rows borderless, with as little chrome as possible: a row is only a rounded fill once it is selected.",
       on: "[data-row='george']",
     },
   },
@@ -232,7 +232,7 @@ const TOUR: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "A Second View",
-      text: "I gave the list a second view: the same leads as cards, in a column for each status.",
+      text: "I gave the list a second view and kept everything round it where it was, so only the list changes: the same leads as cards, in a column for each status.",
       on: "[data-col='New']",
     },
   },
@@ -243,8 +243,8 @@ const TOUR: Array<DemoStep> = [
     rest: 600,
     note: {
       kind: "direction",
-      title: "Label & Value",
-      text: "I set every field as a label beside its value, in the same element as a table’s cells.",
+      title: "Continuity",
+      text: "I kept a lead’s page in the frame of the list it came from: the nav, the header, and the side column stay where they were.",
       on: "[data-contact]",
     },
   },
@@ -338,7 +338,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         note: {
           kind: "direction",
           title: "Rows",
-          text: "I kept the rows borderless: each is a rounded row that fills when it is selected. A version with lines between them is in Explorations.",
+          text: "I kept the rows borderless, with as little chrome as possible: a row is only a rounded fill once it is selected. A version with lines between them is in Explorations.",
           on: "[data-row='george']",
         },
       },
@@ -372,7 +372,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         note: {
           kind: "direction",
           title: "A Second View",
-          text: "I gave the list a second view: the same leads as cards, in a column for each status.",
+          text: "I gave the list a second view and kept everything round it where it was, so only the list changes: the same leads as cards, in a column for each status.",
           on: "[data-col='New']",
         },
       },
@@ -387,6 +387,16 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
     steps: [
       { on: "[data-open]", click: true, rest: 300 },
       { on: "[data-tab='info']", click: true, rest: 300 },
+      {
+        on: "[data-back]",
+        rest: 600,
+        note: {
+          kind: "direction",
+          title: "Continuity",
+          text: "I kept a lead’s page in the frame of the list it came from: the nav, the header, and the side column stay where they were.",
+          on: ".int-nav",
+        },
+      },
       {
         on: "[data-contact]",
         idle: true,
