@@ -90,16 +90,9 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
     steps: [
       // (Whatever a visitor left open is put back first.)
       { on: "[data-switch]", click: true, rest: 300 },
-      {
-        on: "[data-app='customers']",
-        rest: 700,
-        note: {
-          kind: "direction",
-          title: "Straight to High Fidelity",
-          text: "Internal already had a working product, so I skipped wireframes and went straight to high fidelity.",
-          on: "[data-apps]",
-        },
-      },
+      // (No note here: Leo had "Straight to High Fidelity" removed,
+      // 2026-12-03. The project's introduction says it.)
+      { on: "[data-app='customers']", rest: 700 },
       { on: "[data-app='expenses']", rest: 400 },
       { on: "[data-app='customers']", click: true, rest: 900 },
       { on: "[data-switch]", click: true, rest: 600 },
