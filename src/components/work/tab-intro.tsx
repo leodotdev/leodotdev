@@ -69,7 +69,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "internal/overview": {
     title: "Overview",
-    text: "Internal.io reached out as a startup that needed designs for its engineers to build from. The product was already working, so I took a few days and went straight to high fidelity. I was going for as little chrome as possible, hoping to lessen cognitive load and rely on intuitive visual hierarchy and seamless continuity between views. This is the app, working: a tour goes through it with a note on each thing I decided.",
+    text: "Internal.io’s product already worked. What its engineers needed was a design to build toward, so I spent a few days on one high-fidelity pass and skipped the wireframes. The idea was to take interface away: fewer lines and boxes, so the content sets the hierarchy, and one frame that holds from view to view, so moving through an app never feels like starting over. Below is that design, working. A tour runs through it, with a note at each decision.",
   },
   "internal/views": {
     title: "Views",

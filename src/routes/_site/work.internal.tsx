@@ -180,12 +180,10 @@ function InternalWork() {
               <h1 className={INTRO.title}>Internal.io</h1>
               <p className={INTRO.text}>
                 Internal.io is a startup whose product lets a company build its
-                own internal tools. They reached out needing designs for their
-                engineers. They already had a working product, and what it
-                needed was a design polish, so I took a few days and went
-                straight to high fidelity. I was going for as little chrome as
-                possible, hoping to lessen cognitive load and rely on intuitive
-                visual hierarchy and seamless continuity between views.
+                own internal tools. They already had a working product, and
+                asked for designs their engineers could build from. In a few
+                days I took every view of an app to high fidelity, in dark and
+                in light, with as little interface as each view could do with.
               </p>
             </div>
             <dl className={INTRO.facts}>

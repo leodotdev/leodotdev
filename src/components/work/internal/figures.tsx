@@ -207,7 +207,7 @@ const TOUR: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Rows",
-      text: "I kept the rows borderless, with as little chrome as possible: a row is only a rounded fill once it is selected.",
+      text: "I kept the rows borderless: a row has no box of its own until it is selected, when it fills.",
       on: "[data-row='george']",
     },
   },
@@ -363,7 +363,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         note: {
           kind: "direction",
           title: "Rows",
-          text: "I kept the rows borderless, with as little chrome as possible: a row is only a rounded fill once it is selected. A version with lines between them is in Explorations.",
+          text: "I kept the rows borderless: a row has no box of its own until it is selected, when it fills. A version with lines between them is in Explorations.",
           on: "[data-row='george']",
         },
       },
