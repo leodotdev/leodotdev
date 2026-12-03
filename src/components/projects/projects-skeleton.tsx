@@ -53,17 +53,17 @@ const REFERENCES: Array<Record<"name" | "who" | "quote", Cell>> = [
   {
     name: { wide: [72], narrow: [72] },
     who: { wide: [236], narrow: [196, 38] },
-    quote: { wide: paragraph(6, "58%"), narrow: paragraph(20, "64%") },
+    quote: { wide: paragraph(7, "70%"), narrow: paragraph(20, "64%") },
   },
   {
     name: { wide: [96], narrow: [96] },
     who: { wide: [264], narrow: [170, 92] },
-    quote: { wide: paragraph(7, "44%"), narrow: paragraph(21, "38%") },
+    quote: { wide: paragraph(8, "11%"), narrow: paragraph(21, "38%") },
   },
   {
     name: { wide: [104], narrow: [104] },
     who: { wide: [212], narrow: [176] },
-    quote: { wide: paragraph(4, "30%"), narrow: paragraph(10, "52%") },
+    quote: { wide: paragraph(4, "52%"), narrow: paragraph(10, "52%") },
   },
 ]
 
@@ -168,7 +168,7 @@ export function ProjectsSkeleton({
                     </div>
                     <Lines end cell={row.who} />
                   </div>
-                  <div className="mt-2 max-w-cols-11 pl-11 max-md:pr-11">
+                  <div className="mt-2 max-w-cols-10 pl-11 max-md:pr-11">
                     <Lines cell={row.quote} />
                   </div>
                 </div>

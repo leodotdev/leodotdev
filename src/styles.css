@@ -1072,6 +1072,17 @@ html.arriving #app > * {
     max-width: calc((100% + 24px) * 0.75 - 24px);
   }
 }
+/* The same at 10 of 12 columns (6 of the 8 between 768px and 960px): the
+   home page's reference quotes (Leo, 2026-12-03: "referenc Ps can span 1
+   less col"; they were 11 for a day). */
+@utility max-w-cols-10 {
+  @media (min-width: 768px) {
+    max-width: calc((100% + 24px) * 0.75 - 24px);
+  }
+  @media (min-width: 961px) {
+    max-width: calc((100% + 24px) * 10 / 12 - 24px);
+  }
+}
 /* The same, one column short of the full width: 11 of 12 columns, and 7 of
    the 8 between 768px and 960px. The docs' captions under titles. */
 @utility max-w-cols-11 {
