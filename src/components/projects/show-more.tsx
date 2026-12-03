@@ -14,6 +14,8 @@ type Toggle = {
  */
 export const PAGE_SIZE = 3
 
+/** How far past the window the wave's picture of a section may go, in px. */
+const REACH = 2400
 /** How long the sections round a list take to make room or close up, in milliseconds. */
 const GLIDE = 520
 /** Quick away, long to settle: near `cubic-bezier(0.23, 1, 0.32, 1)`. */
@@ -217,6 +219,13 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
       // gone to the foot of the longer list by the time the wave starts.
       source: button,
       focus: e.nativeEvent,
+      // The whole section is pictured, past the window's foot too: with
+      // only the part in the window, a visitor who scrolled on down while
+      // the wave played came to the picture's edge, a hard line across the
+      // section with the page as it is under it (Leo, 2026-12-03: "if i
+      // click show more on the references section and i quickly scroll
+      // down, i can break the effect and see the clipping").
+      reach: REACH,
       canvas: (made) => {
         canvas = made
         clip()

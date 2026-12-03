@@ -83,7 +83,7 @@ export function Chapters() {
         />
         <div className="flex flex-col gap-1">
           <h2 className="font-semibold">Approach</h2>
-          <p className="max-w-cols-8 text-pretty text-muted-foreground">
+          <p className="max-w-cols-9 text-pretty text-muted-foreground">
             These screens attempt to follow{" "}
             <a
               className="underline decoration-dotted hover:text-tint hover:decoration-solid"

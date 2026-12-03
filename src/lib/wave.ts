@@ -356,6 +356,16 @@ export const isWaving = (el: Element) => active.has(el)
  */
 export type WaveOptions = DistortionWaveOptions & {
   canvas?: (canvas: HTMLCanvasElement) => void
+  /**
+   * How far above and below the window the wave's picture may go, in px
+   * (the patch's `reach`). The picture is of the part of the target that is
+   * in the window, and a target that runs past the window is the real page
+   * there: scrolled into view while the wave plays, the picture ends at a
+   * hard edge with the page under it. With a reach the picture takes in
+   * that much more of the target, for a target short enough to picture
+   * whole (a home page section; not a page).
+   */
+  reach?: number
 }
 
 /**

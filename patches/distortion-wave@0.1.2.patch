@@ -1,5 +1,5 @@
 diff --git a/dist/distortion-wave.js b/dist/distortion-wave.js
-index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dde3f5a885 100644
+index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..0f6d37bded74e73bd52c521c3dc3772f214874ae 100644
 --- a/dist/distortion-wave.js
 +++ b/dist/distortion-wave.js
 @@ -50,7 +50,9 @@ function styleText(cs, def, parentCS, isRoot, onUrl) {
@@ -275,7 +275,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
  }
  var escapeXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 -async function snapshotElement(el, { dpr = 1, clip = null, rootOpacity = null } = {}) {
-+async function snapshotElement(el, { dpr = 1, clip = null, rootOpacity = null, rootClipPath = null } = {}) {
++async function snapshotElement(el, { dpr = 1, clip = null, rootOpacity = null, rootClipPath = null, reach = 0 } = {}) {
    const t0 = performance.now();
    await document.fonts.ready;
    const r = el.getBoundingClientRect();
@@ -288,8 +288,8 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
 +  const c = clip ?? { x: 0, y: 0, w: w * k, h: h * k };
 +  const cullBy = 320;
    const ctx = {
-+    shown: { x: Math.max(r.left, 0), y: Math.max(r.top, 0) },
-+    view: { top: -cullBy, left: -cullBy, right: innerWidth + cullBy, bottom: innerHeight + cullBy },
++    shown: { x: Math.max(r.left, 0), y: Math.max(r.top, -reach) },
++    view: { top: -cullBy - reach, left: -cullBy, right: innerWidth + cullBy, bottom: innerHeight + cullBy + reach },
      tasks: [],
      css: "",
      n: 0,
@@ -462,7 +462,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
        };
        for (const k in fl) gl.uniform1f(u(k), fl[k]);
        const cols = Array.isArray(c.palette) ? c.palette : PALETTES[c.palette] || PALETTES.aurora;
-@@ -1095,6 +1337,18 @@ function clippedShape(el, rect, radii) {
+@@ -1095,23 +1337,45 @@ function clippedShape(el, rect, radii) {
    const f = Math.min(1, fit(w, r.tl, r.tr), fit(w, r.bl, r.br), fit(h, r.tl, r.bl), fit(h, r.tr, r.br));
    return { x: x0, y: y0, w, h, radii: { tl: r.tl * f, tr: r.tr * f, br: r.br * f, bl: r.bl * f }, clipped: changed };
  }
@@ -481,9 +481,16 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
  function isFixed(el) {
    for (let n = el; n && n !== document.documentElement; n = n.parentElement) if (getComputedStyle(n).position === "fixed") return true;
    return false;
-@@ -1104,14 +1358,21 @@ function measure(el) {
+ }
+-function measure(el) {
++// `reach`: how far above and below the window the picture may go (the `reach` option). The picture
++// is of the part of the target in the window; with a reach it also takes in that much of the
++// target on either side, so a page scrolled during the wave still finds the picture there.
++function measure(el, reach = 0) {
+   const rect = el.getBoundingClientRect(), cs = getComputedStyle(el);
    const w = el.offsetWidth ?? rect.width, h = el.offsetHeight ?? rect.height;
-   const x0 = Math.max(rect.left, 0), y0 = Math.max(rect.top, 0), x1 = Math.min(rect.right, innerWidth), y1 = Math.min(rect.bottom, innerHeight);
+-  const x0 = Math.max(rect.left, 0), y0 = Math.max(rect.top, 0), x1 = Math.min(rect.right, innerWidth), y1 = Math.min(rect.bottom, innerHeight);
++  const x0 = Math.max(rect.left, 0), y0 = Math.max(rect.top, -reach), x1 = Math.min(rect.right, innerWidth), y1 = Math.min(rect.bottom, innerHeight + reach);
    const fixed = isFixed(el), sx = fixed ? 0 : scrollX, sy = fixed ? 0 : scrollY;
 -  const radii = parseRadii(cs, w, h), sh = clippedShape(el, rect, radii);
 +  // Under a CSS `zoom` the element is drawn smaller (or larger) than it is laid out, and so are
@@ -504,7 +511,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
      visible: x1 > x0 && y1 > y0,
      shape: { x: sh.x + sx, y: sh.y + sy, w: sh.w, h: sh.h },
      shapeRadii: sh.radii,
-@@ -1141,8 +1402,15 @@ function deferred() {
+@@ -1141,8 +1405,15 @@ function deferred() {
    return { p, res, rej };
  }
  function pickDpr(m, maxTex) {
@@ -522,7 +529,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
  }
  var prepared = /* @__PURE__ */ new WeakMap();
  function prepareWave(target) {
-@@ -1150,8 +1418,10 @@ function prepareWave(target) {
+@@ -1150,8 +1421,10 @@ function prepareWave(target) {
    const m = measure(target);
    if (!m.visible) return Promise.resolve(null);
    const entry = { dirty: false, m, dpr: pickDpr(m, 8192), at: performance.now() };
@@ -535,7 +542,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
    });
    entry.mo.observe(target, { subtree: true, childList: true, attributes: true, characterData: true });
    entry.pending = snapshotElement(target, { dpr: entry.dpr, clip: m.clip }).then((s) => entry.shot = s, () => null);
-@@ -1172,6 +1442,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
+@@ -1172,6 +1445,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
  var WaveTransition = class {
    constructor(target, update, opts) {
      this.target = target;
@@ -544,12 +551,13 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
      this.update = update || (() => {
      });
      this.o = { ...DEFAULTS, ...opts };
-@@ -1210,13 +1482,17 @@ var WaveTransition = class {
+@@ -1210,13 +1485,18 @@ var WaveTransition = class {
      }
      const o = this.o, target = this.target;
      const reduced = o.reducedMotion ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
 -    const before = measure(target);
-+    let before = measure(target);
++    const reach = this._reach = Math.max(0, +o.reach || 0);
++    let before = measure(target, reach);
      const r = before.visible && target !== document.body && target !== document.documentElement ? acquire() : null;
      this.r = r;
      if (!r || this._skipped) return this._plain();
@@ -560,11 +568,11 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
 +    // is waited for, not thrown away and begun again: it is most of the way there.
 +    const early = prepared.get(target);
 +    if (early && !early.shot && !early.dirty && early.pending) await early.pending;
-+    const oldShot = takePrepared(target, before) || await snapshotElement(target, { dpr, clip: before.clip });
++    const oldShot = takePrepared(target, before) || await snapshotElement(target, { dpr, clip: before.clip, reach });
      this.metrics.captureBefore = Math.round(performance.now() - t0);
      if (this._skipped) return this._plain();
      const base = { ...PRESETS[this._variant(before)] || BASE };
-@@ -1231,7 +1507,7 @@ var WaveTransition = class {
+@@ -1231,7 +1511,7 @@ var WaveTransition = class {
      this.dots = new Float32Array(Math.max(this.particles.length, 1) * 4);
      this.origin = this._originPage(before);
      this.canvasPage = before.page;
@@ -573,7 +581,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
      t0 = performance.now();
      r.setLayer("old", oldShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.metrics.upload = Math.round(performance.now() - t0);
-@@ -1241,14 +1517,32 @@ var WaveTransition = class {
+@@ -1241,14 +1521,32 @@ var WaveTransition = class {
      this.fadeOnly = reduced;
      this._d.ready.res();
      this._startLoop();
@@ -596,21 +604,22 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
 +      // the timeout, then jump to the end.
 +      const near = (i) => {
 +        const b = i.getBoundingClientRect();
-+        return b.bottom > -320 && b.top < innerHeight + 320 && b.right > -320 && b.left < innerWidth + 320;
++        return b.bottom > -320 - this._reach && b.top < innerHeight + 320 + this._reach && b.right > -320 && b.left < innerWidth + 320;
 +      };
 +      await Promise.all([...target.querySelectorAll("img")].filter(near).map((i) => i.decode?.().catch(() => {
 +      })));
 +    }
      if (this._done) return;
-     const after = measure(target);
+-    const after = measure(target);
++    const after = measure(target, this._reach);
      t0 = performance.now();
 -    const newShot = after.visible ? await snapshotElement(target, { dpr: this.dpr, clip: after.clip, rootOpacity: before.opacity }) : null;
 +    // a wave with no update (a hover) reuses its first snapshot instead of capturing the same thing twice
-+    const newShot = this._still ? oldShot : after.visible ? await snapshotElement(target, { dpr: this.dpr, clip: after.clip, rootOpacity: before.opacity, rootClipPath: before.clipPath }) : null;
++    const newShot = this._still ? oldShot : after.visible ? await snapshotElement(target, { dpr: this.dpr, clip: after.clip, rootOpacity: before.opacity, rootClipPath: before.clipPath, reach: this._reach }) : null;
      this.metrics.captureAfter = Math.round(performance.now() - t0);
      if (this._done) return;
      if (!newShot) {
-@@ -1258,7 +1552,8 @@ var WaveTransition = class {
+@@ -1258,7 +1556,8 @@ var WaveTransition = class {
      r.setLayer("new", newShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.after = after;
      this.canvasPage = union(before.page, after.page);
@@ -620,7 +629,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
      this.shapes = { from: rel(before.shape, this.canvasPage), to: rel(after.shape, this.canvasPage), r0: before.shapeRadii, r1: after.shapeRadii };
      this._resizeCanvas();
      this.gateOpen = true;
-@@ -1266,6 +1561,8 @@ var WaveTransition = class {
+@@ -1266,6 +1565,8 @@ var WaveTransition = class {
        this.mode = 3;
        this.fadeStart = this.now;
      }
@@ -629,7 +638,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
    }
    _variant(m) {
      if (this.o.variant !== "auto") return this.o.variant;
-@@ -1296,8 +1593,16 @@ var WaveTransition = class {
+@@ -1296,8 +1597,16 @@ var WaveTransition = class {
      };
    }
    _mount() {
@@ -647,7 +656,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
      this._resizeCanvas();
    }
    _resizeCanvas() {
-@@ -1308,19 +1613,66 @@ var WaveTransition = class {
+@@ -1308,19 +1617,67 @@ var WaveTransition = class {
      c.style.height = p.h + "px";
      this._place();
    }
@@ -675,7 +684,8 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
      s.setProperty("transition", "none", "important");
 -    s.setProperty("opacity", "0", "important");
 +    // the window the wave starts in, in the same space as the measures
-+    this._view = { x: m.fixed ? 0 : scrollX, y: m.fixed ? 0 : scrollY, w: innerWidth, h: innerHeight };
++    const reach = this._reach || 0;
++    this._view = { x: m.fixed ? 0 : scrollX, y: (m.fixed ? 0 : scrollY) - reach, w: innerWidth, h: innerHeight + 2 * reach };
 +    this._cover(m);
 +  }
 +  _put(k) {
@@ -719,7 +729,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
        if (v) this.target.style.setProperty(k, v, pr);
        else this.target.style.removeProperty(k);
      }
-@@ -1332,8 +1684,10 @@ var WaveTransition = class {
+@@ -1332,8 +1689,10 @@ var WaveTransition = class {
      this.start = performance.now();
      this.now = this.start;
      this.last = this.start;
@@ -731,7 +741,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..9e87d4f1a7f871014de5100f38c7c6dd
        const dt = Math.min(now - this.last, 100);
        this.last = now;
        this.now = now;
-@@ -1407,8 +1761,17 @@ var WaveTransition = class {
+@@ -1407,8 +1766,17 @@ var WaveTransition = class {
          this._finish();
          return;
        }

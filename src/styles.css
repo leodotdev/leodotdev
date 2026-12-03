@@ -1047,16 +1047,14 @@ html.arriving #app > * {
 }
 
 /* A text block that ends on a column edge of the page grid (the one the grid
-   view draws: 24px gutters): 8 of 12 columns (Leo, 2026-12-03: "all p block
-   should come down 1 col"; it was 9), and 6 of the 8 columns between 768px
-   and 960px. On a phone the block is the full 4 columns. Use it on a child
-   of a full-width box, so 100% is the grid's width. */
-@utility max-w-cols-8 {
+   view draws: 24px gutters): 9 of 12 columns, which is also 6 of the 8 columns
+   between 768px and 960px. On a phone the block is the full 4 columns. Use it
+   on a child of a full-width box, so 100% is the grid's width. (For an hour
+   on 2026-12-03 it was 8 columns; Leo: "go back to headlines and Ps spanning
+   9 cols".) */
+@utility max-w-cols-9 {
   @media (min-width: 768px) {
     max-width: calc((100% + 24px) * 0.75 - 24px);
-  }
-  @media (min-width: 961px) {
-    max-width: calc((100% + 24px) * 8 / 12 - 24px);
   }
 }
 /* The same, one column short of the full width: 11 of 12 columns, and 7 of
