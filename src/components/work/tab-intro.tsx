@@ -61,7 +61,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "amo/overview": {
     title: "Overview",
-    text: "The research behind the exercise, from my FigJam board: notes from using Contacts as it is, where it sits among the apps people keep up with each other in, first sketches, other people’s wishes for it, and the rule I set myself. I worked alone, in one day.",
+    text: "The research behind the exercise, from my FigJam board: notes from using Contacts as it is, where it sits among the apps people keep up with each other in, first sketches, other people’s wishes for it, and the rule I set myself. I worked alone, over a weekend.",
   },
   "amo/design": {
     title: "Design",

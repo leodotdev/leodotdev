@@ -23,7 +23,8 @@ import { wave } from "@/lib/wave"
 
 // leo.dev/work/amo: "what if Apple made the Contacts app better, more
 // powerful", the app to keep up with people in place of the social networks:
-// a one-day design exercise Leo did for Amo, his client (Leo, 2026-11-23;
+// a weekend design exercise Leo did for Amo as part of their hiring, not
+// as a client (he had it as one day and a client until 2026-12-03) (Leo, 2026-11-23;
 // Figma file amo-2023 and its FigJam board). Amo is who it was for, not the
 // app's name: the app is iOS's Contacts. Unlisted, like /work. Built on the
 // docs' shell
@@ -145,7 +146,7 @@ function AmoWork() {
                 <p>
                   What if Apple made the Contacts app better and more powerful:
                   the one place to keep up with people, in place of Facebook,
-                  Instagram, and LinkedIn? A one-day design exercise for Amo as
+                  Instagram, and LinkedIn? A weekend design exercise for Amo as
                   part of their hiring process.
                 </p>
                 <p>
