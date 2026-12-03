@@ -57,7 +57,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "anthropic/templates": {
     title: "Templates",
-    text: "Whole pages, assembled from the organisms: About, Careers, News, a model’s page, and two research pages. I put pages like these together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments.",
+    text: "I put pages like these together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments.",
   },
   "amo/overview": {
     title: "Overview",
