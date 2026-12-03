@@ -222,6 +222,122 @@ const NAV: Array<{
   { id: "opportunities", name: "Opportunities", emoji: "rocket" },
 ]
 
+/**
+ * How a change of view moves (Leo, 2026-12-03: "create humane enter and
+ * exit view transitions between views that improve the user journey
+ * through workflows", for these previews). The motion says where the
+ * visitor is going, so the app's map stays in their head:
+ * - `deeper` / `shallower`: into an app from My Apps, and back out. The
+ *   whole page under the bar grows from, or shrinks back to, what was
+ *   pressed.
+ * - `forward` / `back`: into a record from its list, and back. The view
+ *   comes in from the right and leaves to the left, and the other way
+ *   round; the nav stays put.
+ * - `down` / `up`: between the nav's pages, the way the nav runs.
+ * - `swap`: the same page shown another way (table or board, a tab, a
+ *   status): only the list's own area changes, settling in place.
+ * - `close`: the dialog going.
+ * What leaves does so quickly (150ms) and what arrives takes a little
+ * longer (260ms), both easing out, with only `opacity`, `translate`, and
+ * `scale` moving. The state changes at once, as before: what was there is
+ * left behind as a copy that fades out over the new view (`leave`), so
+ * nothing waits on the motion (the demo cursor, a second press). Under
+ * reduced motion both are plain fades. Styles: `.int-ghosts`, `data-in`,
+ * and `data-out` in src/internal-app.css.
+ */
+type Motion =
+  "deeper" | "shallower" | "forward" | "back" | "up" | "down" | "swap" | "close"
+
+/** What each motion leaves behind a copy of. */
+const LEAVES: Record<Motion, string> = {
+  deeper: ":scope > .int-main",
+  shallower: ":scope > .int-main",
+  forward: ":scope > .int-main > .int-view",
+  back: ":scope > .int-main > .int-view",
+  up: ":scope > .int-main > .int-view",
+  down: ":scope > .int-main > .int-view",
+  swap: ":scope > .int-main > .int-view .int-scroll",
+  close: ":scope > .int-scrim",
+}
+
+/** The attributes a copy keeps: the ones its looks hang on. The rest are
+    the hooks the demo cursor and the notes find things by, which a copy
+    must not answer to. */
+const LOOKS = new Set([
+  "data-fill",
+  "data-status",
+  "data-head",
+  "data-sub",
+  "data-on",
+  "data-square",
+  "data-drop",
+  "data-dim",
+  "data-large",
+  "data-wrap",
+  "data-asc",
+  "data-for",
+])
+
+/**
+ * Leaves a copy of what a motion is about to replace, where it stood, to
+ * fade out over what replaces it; and, for a motion that grows from
+ * something pressed, says where that was.
+ */
+function leave(
+  root: HTMLElement,
+  layer: HTMLElement,
+  motion: Motion,
+  from?: Element | null
+) {
+  const region = root.querySelector<HTMLElement>(LEAVES[motion])
+  if (!region) return
+  const frame = root.getBoundingClientRect()
+  // (The app is drawn scaled in its figure: its own pixels are these.)
+  const k = frame.width / root.offsetWidth || 1
+  const box = region.getBoundingClientRect()
+  const main = root.querySelector(":scope > .int-main")?.getBoundingClientRect()
+  if (from && main?.width) {
+    const f = from.getBoundingClientRect()
+    const x = ((f.left + f.width / 2 - main.left) / main.width) * 100
+    const y = ((f.top + f.height / 2 - main.top) / main.height) * 100
+    root.style.setProperty("--int-ox", `${x.toFixed(1)}%`)
+    root.style.setProperty("--int-oy", `${y.toFixed(1)}%`)
+  }
+  const ghost = region.cloneNode(true) as HTMLElement
+  for (const el of [ghost, ...ghost.querySelectorAll("*")]) {
+    for (const name of el.getAttributeNames())
+      if (
+        name === "id" ||
+        name === "for" ||
+        (name.startsWith("data-") && !LOOKS.has(name))
+      )
+        el.removeAttribute(name)
+  }
+  ghost.setAttribute("data-out", motion)
+  ghost.setAttribute("inert", "")
+  Object.assign(ghost.style, {
+    position: "absolute",
+    left: `${(box.left - frame.left) / k}px`,
+    top: `${(box.top - frame.top) / k}px`,
+    width: `${box.width / k}px`,
+    height: `${box.height / k}px`,
+    margin: "0",
+  })
+  layer.appendChild(ghost)
+  // A copy starts unscrolled: put its lists where the real ones were.
+  const scrolls = (el: HTMLElement) =>
+    el.matches(".int-scroll")
+      ? [el]
+      : [...el.querySelectorAll<HTMLElement>(".int-scroll")]
+  const were = scrolls(region)
+  scrolls(ghost).forEach((el, i) => (el.scrollTop = were[i]?.scrollTop ?? 0))
+  const done = () => ghost.remove()
+  ghost.addEventListener("animationend", (e) => e.target === ghost && done())
+  setTimeout(done, 500)
+}
+
+const KINDS: Array<Kind> = ["people", "companies", "opportunities"]
+
 export function InternalApp({ start = {} }: { start?: Start }) {
   const theme = useIntTheme()
   const [view, setView] = useState<View>(start.view ?? "leads")
@@ -262,10 +378,21 @@ export function InternalApp({ start = {} }: { start?: Start }) {
     return () => el.removeEventListener("input", onInput)
   }, [view])
   const first = useRef<HTMLInputElement>(null)
+  // How the last change of view moved (`Motion`), for what arrives; and
+  // the layer the copies of what left are put in.
+  const root = useRef<HTMLDivElement>(null)
+  const ghosts = useRef<HTMLDivElement>(null)
+  const [moved, setMoved] = useState<Motion>()
+  const move = (motion: Motion, change: () => void, from?: Element | null) => {
+    if (root.current && ghosts.current)
+      leave(root.current, ghosts.current, motion, from)
+    change()
+    setMoved(motion)
+  }
   const uid = useId()
   const last = useRef<HTMLInputElement>(null)
 
-  const close = () => setDialog(false)
+  const close = () => dialog && move("close", () => setDialog(false))
   const submit = () => {
     const name = [first.current?.value, last.current?.value]
       .map((s) => s?.trim())
@@ -291,23 +418,54 @@ export function InternalApp({ start = {} }: { start?: Start }) {
     setOldest(false)
   }
 
+  // Where the page showing is in the nav, top to bottom: Home, Leads (and
+  // a lead's own page), then the three lists.
+  const at = view === "home" ? 0 : view === "list" ? 5 + KINDS.indexOf(kind) : 1
   const go = (id: string) => {
-    if (id === "home") setView("home")
     const item = NAV.find((n) => n.id === id)
-    if (id === "leads" || item?.sub) {
-      setView("leads")
-      setOnly(item?.sub ?? null)
-    }
-    if (id in LISTS) list(id as Kind)
+    if (id === "home") {
+      if (view !== "home") move("up", () => setView("home"))
+    } else if (id === "leads" || item?.sub) {
+      const sub = item?.sub ?? null
+      if (view === "leads" && only === sub) return
+      move(
+        view === "profile"
+          ? "back"
+          : view === "leads"
+            ? "swap"
+            : at > 1
+              ? "up"
+              : "down",
+        () => {
+          setView("leads")
+          setOnly(sub)
+        }
+      )
+    } else if (id in LISTS) list(id as Kind)
   }
-  const list = (to: Kind, at = 0) => {
-    setKind(to)
-    setChosen(at)
-    setView("list")
+  const list = (to: Kind, row = 0) => {
+    if (view === "list" && kind === to) return setChosen(row)
+    move(5 + KINDS.indexOf(to) > at ? "down" : "up", () => {
+      setKind(to)
+      setChosen(row)
+      setView("list")
+    })
   }
   const profile = (to: "info" | "intercom" = "info") => {
-    setTab(to)
-    setView("profile")
+    if (view === "profile") {
+      if (tab !== to) move("swap", () => setTab(to))
+    } else
+      move("forward", () => {
+        setTab(to)
+        setView("profile")
+      })
+  }
+  const shape = (to: "table" | "board") => {
+    if (view === "leads" && layout === to) return
+    move(view === "leads" ? "swap" : "back", () => {
+      setLayout(to)
+      setView("leads")
+    })
   }
   /** A lead pressed: selected, or, selected already, opened. */
   const press = (id: string) => (id === lead.id ? profile() : setPicked(id))
@@ -365,10 +523,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
           }
           aria-pressed={view === "leads" && layout === "table"}
           aria-label="Table"
-          onClick={() => {
-            setLayout("table")
-            setView("leads")
-          }}
+          onClick={() => shape("table")}
         >
           <TbLayoutRows />
         </button>
@@ -382,10 +537,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
           }
           aria-pressed={layout === "board"}
           aria-label="Board"
-          onClick={() => {
-            setLayout("board")
-            setView("leads")
-          }}
+          onClick={() => shape("board")}
         >
           <TbLayoutColumns />
         </button>
@@ -422,7 +574,13 @@ export function InternalApp({ start = {} }: { start?: Start }) {
   )
 
   return (
-    <div className="int" data-theme={theme} data-app-view={view}>
+    <div
+      ref={root}
+      className="int"
+      data-theme={theme}
+      data-app-view={view}
+      data-in={moved}
+    >
       <header className="int-bar">
         <div>
           {view === "apps" ? (
@@ -449,7 +607,9 @@ export function InternalApp({ start = {} }: { start?: Start }) {
               data-drop
               data-switch
               aria-label="My Apps"
-              onClick={() => setView("apps")}
+              onClick={(e) =>
+                move("shallower", () => setView("apps"), e.currentTarget)
+              }
             >
               <TbGridDots />
               <TbChevronDown />
@@ -497,7 +657,9 @@ export function InternalApp({ start = {} }: { start?: Start }) {
         )}
       </header>
 
-      <div className="int-main">
+      {/* (Keyed: My Apps and an app are two pages under the bar, so one
+          leaves and the other arrives.) */}
+      <div className="int-main" key={view === "apps" ? "apps" : "app"}>
         {view === "apps" ? (
           <nav className="int-nav" aria-label="Workspace">
             <span className="int-b">
@@ -586,7 +748,9 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                   type="button"
                   className="int-app"
                   data-app={app.id}
-                  onClick={() => setView("home")}
+                  onClick={(e) =>
+                    move("deeper", () => setView("home"), e.currentTarget)
+                  }
                 >
                   <i>
                     <img
@@ -678,8 +842,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                         data-review={id}
                         onClick={() => {
                           setPicked(id)
-                          setTab("info")
-                          setView("profile")
+                          profile()
                         }}
                       >
                         Go →
@@ -706,102 +869,109 @@ export function InternalApp({ start = {} }: { start?: Start }) {
             </div>
             <div className="int-body">
               <div className="int-scroll" data-list>
-                {layout === "table" ? (
-                  <div className="int-table" role="grid" aria-label="Leads">
-                    <div className="int-tr" data-head role="row">
-                      <span className="int-b">Last Activity</span>
-                      <span className="int-b">Name</span>
-                      <span className="int-b">Email</span>
-                      <button
-                        type="button"
-                        className="int-b"
-                        data-drop
-                        data-sort
-                        data-asc={oldest ? "" : undefined}
-                        aria-label={`First Call, ${oldest ? "oldest" : "newest"} first`}
-                        onClick={() => setOldest((o) => !o)}
-                      >
-                        <span>First Call</span>
-                        <TbArrowUp />
-                      </button>
-                      <span className="int-b">Status</span>
-                      <span className="int-b">Company</span>
+                {/* (Keyed: the list shown another way arrives afresh.) */}
+                <div className="int-swap" key={`${layout}:${only}`}>
+                  {layout === "table" ? (
+                    <div className="int-table" role="grid" aria-label="Leads">
+                      <div className="int-tr" data-head role="row">
+                        <span className="int-b">Last Activity</span>
+                        <span className="int-b">Name</span>
+                        <span className="int-b">Email</span>
+                        <button
+                          type="button"
+                          className="int-b"
+                          data-drop
+                          data-sort
+                          data-asc={oldest ? "" : undefined}
+                          aria-label={`First Call, ${oldest ? "oldest" : "newest"} first`}
+                          onClick={() => setOldest((o) => !o)}
+                        >
+                          <span>First Call</span>
+                          <TbArrowUp />
+                        </button>
+                        <span className="int-b">Status</span>
+                        <span className="int-b">Company</span>
+                      </div>
+                      {shown.map((l) => (
+                        <button
+                          key={l.id}
+                          type="button"
+                          role="row"
+                          className="int-tr"
+                          data-row={l.id}
+                          aria-selected={l.id === lead.id}
+                          onClick={() => press(l.id)}
+                        >
+                          <span className="int-b int-2">{l.lastActivity}</span>
+                          <span className="int-b">
+                            <span>{l.name}</span>
+                          </span>
+                          <span className="int-b int-2">
+                            <span>{l.email}</span>
+                          </span>
+                          <span className="int-b int-2">{l.firstCall}</span>
+                          <span>
+                            <Tag status={l.status} />
+                          </span>
+                          <span className="int-b int-2">
+                            <span>{l.company || "--"}</span>
+                          </span>
+                        </button>
+                      ))}
+                      {!shown.length && (
+                        <p className="int-empty">No leads match.</p>
+                      )}
                     </div>
-                    {shown.map((l) => (
-                      <button
-                        key={l.id}
-                        type="button"
-                        role="row"
-                        className="int-tr"
-                        data-row={l.id}
-                        aria-selected={l.id === lead.id}
-                        onClick={() => press(l.id)}
-                      >
-                        <span className="int-b int-2">{l.lastActivity}</span>
-                        <span className="int-b">
-                          <span>{l.name}</span>
-                        </span>
-                        <span className="int-b int-2">
-                          <span>{l.email}</span>
-                        </span>
-                        <span className="int-b int-2">{l.firstCall}</span>
-                        <span>
-                          <Tag status={l.status} />
-                        </span>
-                        <span className="int-b int-2">
-                          <span>{l.company || "--"}</span>
-                        </span>
-                      </button>
-                    ))}
-                    {!shown.length && (
-                      <p className="int-empty">No leads match.</p>
-                    )}
-                  </div>
-                ) : (
-                  <div className="int-board" style={{ padding: 4 }}>
-                    {STATUSES.map((status) => {
-                      const cards = shown.filter((l) => l.status === status)
-                      return (
-                        <div key={status} className="int-col" data-col={status}>
-                          <Tag status={status} count={cards.length} />
-                          {cards.map((l) => (
-                            <button
-                              key={l.id}
-                              type="button"
-                              className="int-lead"
-                              data-card={l.id}
-                              aria-selected={l.id === lead.id}
-                              onClick={() => press(l.id)}
-                            >
-                              <header>
-                                <Face lead={l} />
-                                <span>
-                                  <span>{l.name}</span>
-                                  <span className="int-2">{l.email}</span>
-                                </span>
-                              </header>
-                              <div>
-                                {l.company && (
-                                  <span
-                                    className={
-                                      l.id === lead.id ? undefined : "int-2"
-                                    }
-                                  >
-                                    {l.company}
+                  ) : (
+                    <div className="int-board" style={{ padding: 4 }}>
+                      {STATUSES.map((status) => {
+                        const cards = shown.filter((l) => l.status === status)
+                        return (
+                          <div
+                            key={status}
+                            className="int-col"
+                            data-col={status}
+                          >
+                            <Tag status={status} count={cards.length} />
+                            {cards.map((l) => (
+                              <button
+                                key={l.id}
+                                type="button"
+                                className="int-lead"
+                                data-card={l.id}
+                                aria-selected={l.id === lead.id}
+                                onClick={() => press(l.id)}
+                              >
+                                <header>
+                                  <Face lead={l} />
+                                  <span>
+                                    <span>{l.name}</span>
+                                    <span className="int-2">{l.email}</span>
                                   </span>
-                                )}
-                                <span>
-                                  <span className="int-2">Assigned to</span>
-                                  <u>{l.owner}</u>
-                                </span>
-                              </div>
-                            </button>
-                          ))}
-                        </div>
-                      )
-                    })}
-                  </div>
-                )}
+                                </header>
+                                <div>
+                                  {l.company && (
+                                    <span
+                                      className={
+                                        l.id === lead.id ? undefined : "int-2"
+                                      }
+                                    >
+                                      {l.company}
+                                    </span>
+                                  )}
+                                  <span>
+                                    <span className="int-2">Assigned to</span>
+                                    <u>{l.owner}</u>
+                                  </span>
+                                </div>
+                              </button>
+                            ))}
+                          </div>
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
               </div>
               <aside className="int-side">
                 <div className="int-card" data-summary>
@@ -811,10 +981,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                     style={{ width: "auto", alignSelf: "flex-start" }}
                     data-open
                     aria-label={`Open ${lead.name}`}
-                    onClick={() => {
-                      setTab("info")
-                      setView("profile")
-                    }}
+                    onClick={() => profile()}
                   >
                     <span>{lead.name}</span>
                   </button>
@@ -838,7 +1005,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
         )}
 
         {view === "list" && (
-          <section className="int-view">
+          <section className="int-view" key={kind}>
             <div className="int-head">
               <div className="int-head-left">
                 <span className="int-b int-title int-l">
@@ -933,7 +1100,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                     type="button"
                     className="int-b int-2"
                     data-back
-                    onClick={() => setView("leads")}
+                    onClick={() => move("back", () => setView("leads"))}
                   >
                     <TbArrowLeft />
                     <span>Leads</span>
@@ -976,121 +1143,125 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                       data-tab={id}
                       aria-selected={tab === id}
                       data-fill={tab === id ? "tab" : undefined}
-                      onClick={() => setTab(id)}
+                      onClick={() =>
+                        tab === id || move("swap", () => setTab(id))
+                      }
                     >
                       <Emoji name={e} dim={tab !== id} />
                       <span>{name}</span>
                     </button>
                   ))}
                 </div>
-                {tab === "info" ? (
-                  <>
-                    <div className="int-card" data-contact>
-                      <div className="int-card-head">
-                        <span className="int-b int-title int-l">Contact</span>
-                        <span className="int-b int-2">
-                          <TbPencil />
-                          <span>Edit</span>
-                        </span>
-                      </div>
-                      <div className="int-cols">
-                        <div>
-                          <Pair label="ID">
-                            <Value>12345</Value>
-                          </Pair>
-                          <Pair label="First name">
-                            <Value>{lead.name.split(" ")[0]}</Value>
-                          </Pair>
-                          <Pair label="Last name">
-                            <Value>{lead.name.split(" ").at(-1)}</Value>
-                          </Pair>
-                          <Pair label="Status">
-                            <Tag status={lead.status} />
-                          </Pair>
+                <div className="int-swap" key={tab}>
+                  {tab === "info" ? (
+                    <>
+                      <div className="int-card" data-contact>
+                        <div className="int-card-head">
+                          <span className="int-b int-title int-l">Contact</span>
+                          <span className="int-b int-2">
+                            <TbPencil />
+                            <span>Edit</span>
+                          </span>
                         </div>
-                        <div>
-                          <Pair label="Email">
-                            <Value>{lead.email}</Value>
-                          </Pair>
-                          <Pair label="Company">
-                            <Value>{lead.company || "--"}</Value>
-                          </Pair>
-                          <Pair label="Added">
-                            <Value>{lead.firstCall}</Value>
-                          </Pair>
-                          <Pair label="Title">
-                            <Value>{lead.title ?? "--"}</Value>
-                          </Pair>
+                        <div className="int-cols">
+                          <div>
+                            <Pair label="ID">
+                              <Value>12345</Value>
+                            </Pair>
+                            <Pair label="First name">
+                              <Value>{lead.name.split(" ")[0]}</Value>
+                            </Pair>
+                            <Pair label="Last name">
+                              <Value>{lead.name.split(" ").at(-1)}</Value>
+                            </Pair>
+                            <Pair label="Status">
+                              <Tag status={lead.status} />
+                            </Pair>
+                          </div>
+                          <div>
+                            <Pair label="Email">
+                              <Value>{lead.email}</Value>
+                            </Pair>
+                            <Pair label="Company">
+                              <Value>{lead.company || "--"}</Value>
+                            </Pair>
+                            <Pair label="Added">
+                              <Value>{lead.firstCall}</Value>
+                            </Pair>
+                            <Pair label="Title">
+                              <Value>{lead.title ?? "--"}</Value>
+                            </Pair>
+                          </div>
                         </div>
                       </div>
+                      <div className="int-card">
+                        <div className="int-card-head">
+                          <span className="int-b int-title int-l">Details</span>
+                          <span className="int-b int-2">
+                            <TbPencil />
+                            <span>Edit</span>
+                          </span>
+                        </div>
+                        <div className="int-cols">
+                          <div>
+                            <Pair label="Size">
+                              <Value>100 seats</Value>
+                            </Pair>
+                            <Pair label="Use case">
+                              <Value>
+                                A hac montes a posuere ornare a mauris quam ad
+                                cum cum a nunc parturient.
+                              </Value>
+                            </Pair>
+                          </div>
+                          <div>
+                            <Pair label="Notes">
+                              <Value>
+                                Parturient interdum mus suspendisse nec nunc
+                                quam felis iaculis ligula aliquet donec.
+                              </Value>
+                            </Pair>
+                            <Pair label="Next steps">
+                              <Value>
+                                Vestibulum dictumst sit hac ad a nullam.
+                              </Value>
+                            </Pair>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  ) : tab === "intercom" ? (
+                    <div className="int-card int-docs" data-intercoms>
+                      <Intercoms n={INTERCOMS.length} />
                     </div>
-                    <div className="int-card">
-                      <div className="int-card-head">
-                        <span className="int-b int-title int-l">Details</span>
-                        <span className="int-b int-2">
-                          <TbPencil />
-                          <span>Edit</span>
-                        </span>
-                      </div>
-                      <div className="int-cols">
-                        <div>
-                          <Pair label="Size">
-                            <Value>100 seats</Value>
-                          </Pair>
-                          <Pair label="Use case">
-                            <Value>
-                              A hac montes a posuere ornare a mauris quam ad cum
-                              cum a nunc parturient.
-                            </Value>
-                          </Pair>
+                  ) : (
+                    <div className="int-card int-docs" data-docs>
+                      {DOCUMENTS.map(([file, sort, date], i) => (
+                        <div key={i} className="int-doc">
+                          <span className="int-b">{file}</span>
+                          <span className="int-b int-2">{sort}</span>
+                          <span className="int-b int-2">{date}</span>
+                          <button
+                            type="button"
+                            className="int-b"
+                            data-square
+                            aria-label={`View ${file}`}
+                          >
+                            <TbEye />
+                          </button>
+                          <button
+                            type="button"
+                            className="int-b"
+                            data-square
+                            aria-label={`Download ${file}`}
+                          >
+                            <TbDownload />
+                          </button>
                         </div>
-                        <div>
-                          <Pair label="Notes">
-                            <Value>
-                              Parturient interdum mus suspendisse nec nunc quam
-                              felis iaculis ligula aliquet donec.
-                            </Value>
-                          </Pair>
-                          <Pair label="Next steps">
-                            <Value>
-                              Vestibulum dictumst sit hac ad a nullam.
-                            </Value>
-                          </Pair>
-                        </div>
-                      </div>
+                      ))}
                     </div>
-                  </>
-                ) : tab === "intercom" ? (
-                  <div className="int-card int-docs" data-intercoms>
-                    <Intercoms n={INTERCOMS.length} />
-                  </div>
-                ) : (
-                  <div className="int-card int-docs" data-docs>
-                    {DOCUMENTS.map(([file, sort, date], i) => (
-                      <div key={i} className="int-doc">
-                        <span className="int-b">{file}</span>
-                        <span className="int-b int-2">{sort}</span>
-                        <span className="int-b int-2">{date}</span>
-                        <button
-                          type="button"
-                          className="int-b"
-                          data-square
-                          aria-label={`View ${file}`}
-                        >
-                          <TbEye />
-                        </button>
-                        <button
-                          type="button"
-                          className="int-b"
-                          data-square
-                          aria-label={`Download ${file}`}
-                        >
-                          <TbDownload />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
               <aside className="int-side">
                 <div className="int-card" data-actions>
@@ -1111,6 +1282,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
         )}
       </div>
 
+      <div ref={ghosts} className="int-ghosts" aria-hidden />
       {dialog && (
         <div
           className="int-scrim"

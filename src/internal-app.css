@@ -837,6 +837,182 @@ button.int-tr[data-state="hover"] {
     inset 0 0 0 1.5px var(--int-radio),
     inset 0 0 0 5px #fff;
 }
+/*
+ * The views' motion (`Motion` and `leave` in app.tsx): what arrives is
+ * animated by the app's `data-in`, and what left is a copy in `.int-ghosts`
+ * that fades out over it, by its own `data-out`. Only `opacity`,
+ * `translate`, and `scale` move. Leaving is quick and arriving a little
+ * longer, both easing out; the distances are small, since this is an app
+ * and not a show.
+ */
+.int {
+  --int-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --int-in: 260ms;
+  --int-out: 150ms;
+  --int-ox: 50%;
+  --int-oy: 50%;
+}
+.int-ghosts {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.int-ghosts > * {
+  animation: int-out-fade var(--int-out) var(--int-ease) both;
+}
+/* Into an app, and out of it: from, and back to, what was pressed. */
+.int-ghosts > [data-out="deeper"] {
+  animation-name: int-out-grow;
+  transform-origin: var(--int-ox) var(--int-oy);
+}
+.int-ghosts > [data-out="shallower"] {
+  animation-name: int-out-shrink;
+  transform-origin: var(--int-ox) var(--int-oy);
+}
+.int[data-in="deeper"] > .int-main {
+  animation: int-in-grow var(--int-in) var(--int-ease) backwards;
+  transform-origin: var(--int-ox) var(--int-oy);
+}
+.int[data-in="shallower"] > .int-main {
+  animation: int-in-shrink var(--int-in) var(--int-ease) backwards;
+  transform-origin: var(--int-ox) var(--int-oy);
+}
+/* Into a record and back: across. Between the nav's pages: the way the
+   nav runs. */
+.int-ghosts > [data-out="forward"] {
+  animation-name: int-out-left;
+}
+.int-ghosts > [data-out="back"] {
+  animation-name: int-out-right;
+}
+.int-ghosts > [data-out="down"] {
+  animation-name: int-out-up;
+}
+.int-ghosts > [data-out="up"] {
+  animation-name: int-out-down;
+}
+.int[data-in="forward"] > .int-main > .int-view {
+  animation: int-in-from-right var(--int-in) var(--int-ease) backwards;
+}
+.int[data-in="back"] > .int-main > .int-view {
+  animation: int-in-from-left var(--int-in) var(--int-ease) backwards;
+}
+.int[data-in="down"] > .int-main > .int-view {
+  animation: int-in-from-below var(--int-in) var(--int-ease) backwards;
+}
+.int[data-in="up"] > .int-main > .int-view {
+  animation: int-in-from-above var(--int-in) var(--int-ease) backwards;
+}
+/* The same page another way: it settles in place. */
+.int-swap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.int[data-in="swap"] > .int-main .int-swap {
+  animation: int-in-settle var(--int-in) var(--int-ease) backwards;
+}
+/* The dialog going: its sheet draws back a little as the page clears. */
+.int-ghosts > .int-scrim .int-dialog {
+  animation: int-out-shrink var(--int-out) var(--int-ease) both;
+}
+@keyframes int-out-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes int-out-grow {
+  to {
+    opacity: 0;
+    scale: 1.04;
+  }
+}
+@keyframes int-out-shrink {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes int-out-left {
+  to {
+    opacity: 0;
+    translate: -16px 0;
+  }
+}
+@keyframes int-out-right {
+  to {
+    opacity: 0;
+    translate: 16px 0;
+  }
+}
+@keyframes int-out-up {
+  to {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes int-out-down {
+  to {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes int-in-grow {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes int-in-shrink {
+  from {
+    opacity: 0;
+    scale: 1.04;
+  }
+}
+@keyframes int-in-from-right {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+@keyframes int-in-from-left {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+@keyframes int-in-from-below {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes int-in-from-above {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+@keyframes int-in-settle {
+  from {
+    opacity: 0;
+    scale: 0.985;
+  }
+}
+/* With less motion asked for, both are plain fades. */
+@media (prefers-reduced-motion: reduce) {
+  .int-ghosts > *,
+  .int-ghosts > .int-scrim .int-dialog {
+    animation-name: int-out-fade;
+  }
+  .int[data-in] > .int-main,
+  .int[data-in] > .int-main > .int-view,
+  .int[data-in] > .int-main .int-swap {
+    animation-name: int-fade;
+  }
+}
 @keyframes int-fade {
   from {
     opacity: 0;

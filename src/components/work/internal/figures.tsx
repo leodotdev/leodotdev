@@ -181,7 +181,7 @@ const TOUR: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Dark & Light",
-      text: "I designed every view twice, in dark and in light. The button above switches this one.",
+      text: "I designed every view twice, in dark and in light. The two dots above switch this one.",
       on: ".int-bar",
     },
   },

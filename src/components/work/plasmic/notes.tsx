@@ -1,5 +1,4 @@
 import { Fragment, useLayoutEffect, useRef, useState } from "react"
-import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { Note, Rect, Side } from "@/components/work/plasmic/types"
 
 /**
@@ -16,6 +15,9 @@ export type NoteNav = {
   prev: (() => void) | null
   next: (() => void) | null
   hold: (on: boolean) => void
+  /** Which note this is, from 1, and how many the figure has. */
+  at?: number
+  of?: number
 }
 
 /** A note's width, in the page's pixels. */
@@ -347,26 +349,6 @@ export function NoteLayer({
                 { left: x, top: y, width, "--pl-n": i } as React.CSSProperties
               }
             >
-              {nav && (
-                <span className="pl-note-nav">
-                  <button
-                    type="button"
-                    aria-label="Previous note"
-                    disabled={!nav.prev}
-                    onClick={() => nav.prev?.()}
-                  >
-                    <TbChevronLeft />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next note"
-                    disabled={!nav.next}
-                    onClick={() => nav.next?.()}
-                  >
-                    <TbChevronRight />
-                  </button>
-                </span>
-              )}
               <Written
                 title={note.title}
                 text={note.text}

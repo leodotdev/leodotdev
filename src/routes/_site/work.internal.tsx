@@ -96,7 +96,11 @@ function InternalWork() {
   // for the bar, and figures that wear the app's theme.
   const slug = pathname.replace(/\/$/, "").split("/")[3] as string | undefined
   const tab = TABS.find((d) => d.slug === slug)
-  const themed = Boolean(tab?.chapters)
+  // (The overview's demo wears it too, so the dots show there as well:
+  // Leo, 2026-12-03, "remove the light theme switcher from the internal io
+  // overview, and move it to the regular subtheme switcher we use on other
+  // projects, in this case we can show it on the overview tab".)
+  const themed = !slug || Boolean(tab?.chapters)
 
   // The app's theme, for every figure on these pages: dark, the one the
   // file puts first, until a dot is pressed.
@@ -246,6 +250,8 @@ function InternalWork() {
                 {slug === "views" && (
                   <FigureSettings spacing={false} browser scale />
                 )}
+                {/* (The demo is always in its browser, at its own size.) */}
+                {!slug && <FigureSettings spacing={false} />}
               </div>
             )}
             {tab?.chapters && (

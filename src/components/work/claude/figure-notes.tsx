@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import { NoteLayer } from "@/components/work/plasmic/notes"
 import type { NoteNav } from "@/components/work/plasmic/notes"
 import type { Note, Rect } from "@/components/work/plasmic/types"
@@ -182,6 +183,53 @@ export function FigureNotes({ noted }: { noted: Noted }) {
         list={false}
         nav={noted.nav}
       />
+    </div>
+  )
+}
+
+/**
+ * The way to a figure's note before and the one after, under the figure's
+ * bottom right corner, outside it (Leo, 2026-12-03: "move the annotation
+ * note left right arrow to be outside preview, maybe bottom right of
+ * preview (this is so users dont have to chase down the option to go to
+ * the next)"). Two chevrons after the note's number, in one place for as
+ * long as the figure's tour is on screen, whichever note is up and between
+ * notes too. Until that day they were on each note's card, which is in a
+ * different place for every note. The pointer on them keeps the note up,
+ * as the pointer on its card does. Styled by `.fig-pager` in
+ * src/plasmic.css.
+ */
+export function NotePager({ nav }: { nav: NoteNav }) {
+  const two = (n: number) => String(n).padStart(2, "0")
+  return (
+    <div
+      className="fig-pager"
+      role="group"
+      aria-label="Notes"
+      onPointerEnter={() => nav.hold(true)}
+      onPointerLeave={() => nav.hold(false)}
+    >
+      {nav.at && nav.of ? (
+        <span>
+          {two(nav.at)} / {two(nav.of)}
+        </span>
+      ) : null}
+      <button
+        type="button"
+        aria-label="Previous note"
+        disabled={!nav.prev}
+        onClick={() => nav.prev?.()}
+      >
+        <TbChevronLeft />
+      </button>
+      <button
+        type="button"
+        aria-label="Next note"
+        disabled={!nav.next}
+        onClick={() => nav.next?.()}
+      >
+        <TbChevronRight />
+      </button>
     </div>
   )
 }

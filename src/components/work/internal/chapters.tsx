@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router"
 import { useRef } from "react"
-import { Button } from "@/components/ui/button"
 import { NextTab } from "@/components/work/claude/next-tab"
 import { TABS } from "@/components/work/internal/docs"
 import {
@@ -9,7 +8,6 @@ import {
   SystemFigure,
   ViewFigure,
 } from "@/components/work/internal/figures"
-import { useIntTheme, useIntThemePick } from "@/components/work/internal/theme"
 import { useLandOnChapter } from "@/components/work/land"
 import { OtherProjects } from "@/components/work/next-project"
 import { TabIntro } from "@/components/work/tab-intro"
@@ -20,30 +18,15 @@ import { TabIntro } from "@/components/work/tab-intro"
  * device, browserchrome, and preview. lets have a whole demo right here";
  * for an hour it was a strip of the file's frames): the working app in a
  * browser on the file's MacBook, toured by a demo cursor with a note on
- * each thing he decided, and a button to the right of the description that
- * switches the app's theme ("maybe with button to the right of the
- * overview description to quick switch the theme in the preview"). Then
- * the tabs, a row to each of their chapters, linked.
+ * each thing he decided. The app's theme is switched by the two dots in
+ * the bar, which show on this tab too (for an hour it was a button to the
+ * right of the description). Then the tabs, a row to each of their
+ * chapters, linked.
  */
 export function Overview() {
-  const theme = useIntTheme()
-  const pick = useIntThemePick()
-  const other = theme === "dark" ? "light" : "dark"
   return (
     <>
-      <TabIntro
-        tab="internal/overview"
-        aside={
-          <Button variant="pill" className="gap-2" onClick={() => pick(other)}>
-            <span
-              aria-hidden
-              className="h-3 w-3 rounded-full outline outline-1 outline-[color:var(--color-border)] [corner-shape:round]"
-              style={{ background: other === "dark" ? "#111113" : "#fff" }}
-            />
-            {other === "dark" ? "Dark theme" : "Light theme"}
-          </Button>
-        }
-      />
+      <TabIntro tab="internal/overview" />
       <div className="pb-12">
         <OverviewDemo />
       </div>

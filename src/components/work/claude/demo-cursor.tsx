@@ -5,6 +5,7 @@ import { createPortal } from "react-dom"
 import {
   FigureNoteList,
   FigureNotes,
+  NotePager,
 } from "@/components/work/claude/figure-notes"
 import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { useFrame } from "@/components/work/claude/frame"
@@ -221,6 +222,13 @@ export function DemoCursor({
   const frame = useFrame().el
   // The notes showing beside the figure, set from the cursor's own loop.
   const [noted, setNoted] = useState<Noted | null>(null)
+  // The way between this figure's notes (`NotePager`), under the figure:
+  // there from the first note told until the cursor is taken off screen,
+  // and between notes too, so it is always in one place.
+  const [pager, setPager] = useState<{
+    host: HTMLElement
+    nav: NoteNav
+  } | null>(null)
   // The bar's settings (figure-prefs.ts): whether the cursor plays, and
   // whether the notes show. Not guided, or under reduced motion: no cursor,
   // and the notes of the figure being read all at once.
@@ -241,6 +249,7 @@ export function DemoCursor({
     const say = (items: Noted["items"], still = false, nav?: NoteNav) => {
       window.clearTimeout(fading)
       if (host && items.length) setNoted({ host, items, still, nav })
+      if (host && nav) setPager({ host, nav })
     }
     // A note leaves with a short fade, then is taken away.
     const hush = () => {
@@ -326,6 +335,7 @@ export function DemoCursor({
         window.clearTimeout(fading)
         tellers.delete(root)
         setNoted(null)
+        setPager(null)
       }
     }
     const arrow = tip.firstElementChild
@@ -922,6 +932,8 @@ export function DemoCursor({
               hold: (on) => {
                 holding = on
               },
+              at: k + 1,
+              of: told_.length,
             })
             await sleep(readTime(step.note))
             // Under the pointer it stays for as long as the pointer does.
@@ -1020,6 +1032,7 @@ export function DemoCursor({
       window.clearTimeout(turn)
       window.clearTimeout(fading)
       setNoted(null)
+      setPager(null)
       tellers.delete(root)
       stage.removeEventListener("pointerdown", onDown)
       stage.removeEventListener("click", onTap)
@@ -1070,6 +1083,7 @@ export function DemoCursor({
       {children}
       {frame ? createPortal(tip, frame) : tip}
       {noted && createPortal(<FigureNotes noted={noted} />, noted.host)}
+      {pager && createPortal(<NotePager nav={pager.nav} />, pager.host)}
       {listed && createPortal(<FigureNoteList listed={listed} />, listed.host)}
     </div>
   )
