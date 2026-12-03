@@ -64,7 +64,9 @@ export const recentWork: Array<RecentWork> = [
   //   to: "/work/plasmic",
   // },
   {
-    title: "iOS Contacts, Reimagined",
+    // (The row's title, as Leo set it on 2026-12-03; the page's own
+    // headline is unchanged.)
+    title: "iOS Contacts Product Design Exercise",
     summary:
       "A weekend design exercise as part of hiring for a French-based startup.",
     // (Amo's own mark: its whole wordmark, from its site's icon file at
@@ -91,7 +93,9 @@ export const recentWork: Array<RecentWork> = [
     to: "/work/internal",
   },
   {
-    title: "Stories Sticker Tool",
+    // (The row's title, as Leo set it on 2026-12-03; the page's own
+    // headline is unchanged.)
+    title: "Stories Sticker Tool Product Design",
     summary:
       "The internal tool for managing global stickers in Facebook and Instagram Stories.",
     // The same mark as Facebook's row in the Experience list (Leo,
