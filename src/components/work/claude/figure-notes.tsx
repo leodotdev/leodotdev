@@ -195,9 +195,14 @@ export function FigureNotes({ noted }: { noted: Noted }) {
  * the next)"). Two chevrons after the note's number, in one place for as
  * long as the figure's tour is on screen, whichever note is up and between
  * notes too. Until that day they were on each note's card, which is in a
- * different place for every note. The pointer on them keeps the note up,
- * as the pointer on its card does. Styled by `.fig-pager` in
- * src/plasmic.css.
+ * different place for every note. They sit under the middle of the figure
+ * (they were under its right corner for a few hours), and the pointer on
+ * them is the visitor's turn, as the pointer in the figure is: the demo
+ * cursor leaves, and comes back when the pointer goes ("hovering this
+ * should disrupt demo cursor just like hovering over the preview itself
+ * does"). A press on a chevron brings the tour back at that note, which
+ * then stays up for as long as the pointer stays on them. Styled by
+ * `.fig-pager` in src/plasmic.css.
  */
 export function NotePager({ nav }: { nav: NoteNav }) {
   const two = (n: number) => String(n).padStart(2, "0")
@@ -206,8 +211,8 @@ export function NotePager({ nav }: { nav: NoteNav }) {
       className="fig-pager"
       role="group"
       aria-label="Notes"
-      onPointerEnter={() => nav.hold(true)}
-      onPointerLeave={() => nav.hold(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && nav.enter?.()}
+      onPointerLeave={(e) => e.pointerType === "mouse" && nav.leave?.()}
     >
       {nav.at && nav.of ? (
         <span>

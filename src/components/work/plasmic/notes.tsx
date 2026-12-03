@@ -18,6 +18,10 @@ export type NoteNav = {
   /** Which note this is, from 1, and how many the figure has. */
   at?: number
   of?: number
+  /** The pointer coming onto the chevrons under the figure, and going:
+      the visitor's turn, as the pointer in the figure is (`NotePager`). */
+  enter?: () => void
+  leave?: () => void
 }
 
 /** A note's width, in the page's pixels. */

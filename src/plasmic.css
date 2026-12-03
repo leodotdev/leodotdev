@@ -472,12 +472,13 @@ html:not(.dark) .fig-notes {
 .fig-notes[data-leaving] {
   opacity: 0;
 }
-/* The way between a figure's notes (`NotePager`): under the figure's
-   bottom right corner, outside it, in the page's own colors. */
+/* The way between a figure's notes (`NotePager`): under the middle of the
+   figure, outside it, in the page's own colors. */
 .fig-pager {
   position: absolute;
   top: 100%;
-  right: 0;
+  left: 50%;
+  translate: -50% 0;
   z-index: 3;
   display: flex;
   align-items: center;

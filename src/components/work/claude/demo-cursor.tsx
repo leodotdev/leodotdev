@@ -356,6 +356,10 @@ export function DemoCursor({
     // The visitor has just left the figure.
     let away = false
     let comeback = 0
+    // The pointer is on the chevrons under the figure (`NotePager`).
+    let onPager = false
+    // The mouse is in the figure.
+    let inStage = false
     // The step to carry on from when it comes back.
     let resume = 0
     // Going to another note (a note's chevrons; `jump`): the steps before
@@ -687,11 +691,16 @@ export function DemoCursor({
      * back whatever was left open).
      */
     const jump = (to: number) => {
-      if (!playing) return
+      // (Asked for from the chevrons under the figure, with the cursor
+      // sent away by the pointer on them: it comes back for this note,
+      // from the step it was sent away at, which it has still to do.)
+      window.clearTimeout(comeback)
+      visitor = inStage
       holding = false
       hush()
-      if (to > resume) resume += 1
-      else {
+      if (to > resume) {
+        if (playing) resume += 1
+      } else {
         restore()
         resume = 0
       }
@@ -934,10 +943,22 @@ export function DemoCursor({
               },
               at: k + 1,
               of: told_.length,
+              enter: () => {
+                onPager = true
+                visitor = true
+                decide()
+              },
+              leave: () => {
+                onPager = false
+                visitor = inStage
+                away = true
+                decide()
+              },
             })
             await sleep(readTime(step.note))
-            // Under the pointer it stays for as long as the pointer does.
-            while (holding && live()) await sleep(120)
+            // Under the pointer it stays for as long as the pointer does,
+            // on its card or on the chevrons under the figure.
+            while ((holding || onPager) && live()) await sleep(120)
             if (!live()) return
             hush()
           }
@@ -962,12 +983,16 @@ export function DemoCursor({
 
     const onEnter = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return
+      inStage = true
       visitor = true
       decide()
     }
     const onLeave = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return
-      visitor = false
+      inStage = false
+      // (Gone to the chevrons under the figure, it is still their turn:
+      // the two arrive in either order.)
+      visitor = onPager
       away = true
       decide()
     }
