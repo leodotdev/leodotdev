@@ -115,7 +115,10 @@ export function Tab({ slug }: { slug: string }) {
       <TabIntro tab={`stickers/${slug}`} />
       {after ? (
         <>
-          <section id="before" data-chapter className={CHAPTER}>
+          {/* (An `<article>`: it is what the chapter bar looks for. As
+              `<section>`s, the bar never measured them, and since
+              2026-12-02 stayed hidden for it.) */}
+          <article id="before" data-chapter className={CHAPTER}>
             <div className="flex flex-col gap-1 pb-6">
               <h2 className="font-semibold">Before</h2>
               <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
@@ -123,8 +126,8 @@ export function Tab({ slug }: { slug: string }) {
               </p>
             </div>
             <Before slug={slug} />
-          </section>
-          <section id="after" data-chapter className={CHAPTER}>
+          </article>
+          <article id="after" data-chapter className={CHAPTER}>
             <div className="flex flex-col gap-1 pb-6">
               <h2 className="font-semibold">After</h2>
               <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
@@ -132,7 +135,7 @@ export function Tab({ slug }: { slug: string }) {
               </p>
             </div>
             <Live />
-          </section>
+          </article>
         </>
       ) : (
         <div className="pb-12">
