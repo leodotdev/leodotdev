@@ -3,8 +3,8 @@
  * in src/components/work/marks/grid.tsx). A tile is its theme's paper, like
  * an app's icon, with the mark drawn on it in the theme's ink: the grid sets
  * `--mk-ink` and `--mk-paper`, and a mark's SVG takes them as `currentColor`
- * and `var(--mk-paper)`. The product's name is under the tile, in the
- * page's own small type.
+ * and `var(--mk-paper)`. Under the tile is a bar where the product's name
+ * would be (the names are hidden).
  */
 .mk-grid {
   display: grid;
@@ -45,16 +45,30 @@
     background-color 0.2s ease,
     color 0.2s ease;
 }
+/* A tile's contents: the art, and beside it (only as a lockup, below) the
+   bars for the name. The art is a box the size of an iteration's frame,
+   32 units, with the mark, 24 units, in its middle: so what is in the two
+   is drawn the same size. */
+.mk-lock {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.mk-art {
+  display: grid;
+  width: 60%;
+  flex: none;
+  aspect-ratio: 1;
+  place-items: center;
+}
 .mk-mark,
 .mk-frame {
   grid-area: 1 / 1;
 }
-/* The mark is 24 units in its SVG; the iterations are frames of 32 with
-   the same 24 inside them, so a frame is drawn a third larger than the
-   mark and what is in the two is the same size. */
 .mk-mark {
-  width: 45%;
-  height: 45%;
+  width: 75%;
+  height: 75%;
   transition:
     opacity 0.12s ease,
     scale 0.24s cubic-bezier(0.23, 1, 0.32, 1);
@@ -64,12 +78,13 @@
   scale: 0.92;
   transition-duration: 0.08s;
 }
+/* An iteration: a vector like the mark, in the same ink and paper. */
 .mk-frame {
-  width: 60%;
-  height: 60%;
-  background: currentColor;
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
+  width: 100%;
+  height: 100%;
+}
+.mk-words {
+  display: none;
 }
 /* Which frame is showing, while the iterations play. */
 .mk-count {
@@ -134,6 +149,80 @@
 }
 .mk-name[data-size="3"] {
   width: 84%;
+}
+/* The lockups (the Names switch): each mark as the file sets it with its
+   name, the mark at the left of a wide tile and the name to its right, as
+   bars. A product that belongs to a larger one has a small line over its
+   name. Sizes are in the tile's own width (`cqw`), so a lockup is the same
+   picture at any size. */
+.mk-tile {
+  container-type: inline-size;
+}
+.mk-grid[data-names] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .mk-grid[data-names] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .mk-grid[data-names] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.mk-grid[data-names] .mk-tile {
+  aspect-ratio: 5 / 2;
+  /* (The same arc across and down: 8% of the width is 20% of the height.) */
+  border-radius: 8% / 20%;
+}
+.mk-grid[data-names] .mk-lock {
+  justify-content: flex-start;
+  gap: 2cqw;
+  padding-left: 8cqw;
+}
+.mk-grid[data-names] .mk-art {
+  width: 21cqw;
+}
+.mk-grid[data-names] .mk-words {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+}
+.mk-word,
+.mk-over {
+  display: block;
+  border-radius: 96px;
+  corner-shape: round;
+}
+.mk-word {
+  width: 24cqw;
+  height: 4.4cqw;
+  background: color-mix(in srgb, var(--mk-text) 24%, transparent);
+}
+.mk-words[data-size="2"] .mk-word {
+  width: 36cqw;
+}
+.mk-words[data-size="3"] .mk-word {
+  width: 48cqw;
+}
+.mk-over {
+  width: 15cqw;
+  height: 2.2cqw;
+  background: color-mix(in srgb, var(--mk-text) 16%, transparent);
+}
+.mk-grid[data-names] .mk-name {
+  display: none;
+}
+.mk-grid[data-names] .mk-play {
+  right: 8px;
+  bottom: 8px;
+}
+.mk-grid[data-names] .mk-count {
+  bottom: 6px;
+  left: 10px;
 }
 @media (prefers-reduced-motion: reduce) {
   .mk-tile,

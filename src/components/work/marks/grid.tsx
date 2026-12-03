@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { TbPlayerPlayFilled, TbPlayerStopFilled } from "react-icons/tb"
 import { MARKS } from "@/components/work/marks/data"
 import type { Mark } from "@/components/work/marks/data"
 import { GLYPHS } from "@/components/work/marks/glyphs"
+import { notify } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 
 // /work/marks' grid (styles in src/marks.css): every mark of the family as
@@ -13,116 +14,164 @@ import { cn } from "@/lib/utils"
 // is its SVG, drawn in the tile's ink on the tile's paper, which the theme
 // dots at the top right of the grid set. A mark with iterations in the
 // file has a play button: its frames are stepped through in the tile,
-// oldest to newest, and the finished mark comes back at the end.
+// oldest to newest, and the finished mark comes back at the end. The
+// frames are vectors too (Leo, 2026-12-03: "playing through the
+// iteractions, they should be vector too"), in the tile's ink and paper
+// like the mark: a mark's are one JSON file of SVG markup
+// (public/work/marks/frames/<id>.json), fetched when it is first played.
 //
 // The products' names are hidden (Leo, later that day: "hide the names and
 // say why they are hidden"): they are Facebook's internal tools. Under a
 // tile, where its name would be, is a bar about as long as the name, and
 // the line over the grid says why. The names are not in the page's source
 // either (data.ts): a mark is known by its number.
+//
+// A switch beside the theme dots shows each mark as the file's lockups set
+// it (Leo, 2026-12-03: "add a switch by the subthemes to enable skeleton
+// text of the product name to the right of the mark, like in the file,
+// some are 2 lines"): the tile becomes a wide one, the mark at its left
+// and a bar where the name is set, with a small bar over it where the
+// file's lockup has a second line. The names stay hidden either way.
 
-/** The tiles' themes: an ink on a paper. The first is the family's own:
-    Core/Blue/60, the blue Leo named for all of them, on white. */
+/** The tiles' themes: an ink on a paper, and the tone a lockup's name is
+    set in. The first is the family's own: Core/Blue/60, the blue Leo named
+    for all of them, on white. */
 export const THEMES = [
-  { id: "white", name: "Blue on White", ink: "#1877f2", paper: "#ffffff" },
-  { id: "blue", name: "White on Blue", ink: "#ffffff", paper: "#1877f2" },
-  { id: "gray", name: "Black on Gray", ink: "#1c1e21", paper: "#f0f2f5" },
-  { id: "dark", name: "White on Black", ink: "#ffffff", paper: "#1c1e21" },
+  {
+    id: "white",
+    name: "Blue on White",
+    ink: "#1877f2",
+    paper: "#ffffff",
+    text: "#444950",
+  },
+  {
+    id: "blue",
+    name: "White on Blue",
+    ink: "#ffffff",
+    paper: "#1877f2",
+    text: "#ffffff",
+  },
+  {
+    id: "gray",
+    name: "Black on Gray",
+    ink: "#1c1e21",
+    paper: "#f0f2f5",
+    text: "#1c1e21",
+  },
+  {
+    id: "dark",
+    name: "White on Black",
+    ink: "#ffffff",
+    paper: "#1c1e21",
+    text: "#ffffff",
+  },
 ] as const
 
 export type MarkTheme = (typeof THEMES)[number]["id"]
 
-type Frame = { file: string; of: number; at: number }
+// A mark's iterations: SVG markup for a 32 by 32 box each, oldest first.
+// Fetched once, when the mark is first played (or its button pointed at).
+const fetched = new Map<string, Promise<Array<string>>>()
 
-const strip = (file: string) => `/work/marks/rows/${file}.webp`
-
-const load = (src: string) =>
-  new Promise<void>((done) => {
-    const img = new Image()
-    img.onload = img.onerror = () => done()
-    img.src = src
-  })
+function framesOf(id: string) {
+  let got = fetched.get(id)
+  if (!got) {
+    got = fetch(`/work/marks/frames/${id}.json`)
+      .then((r): Promise<Array<string>> | Array<string> =>
+        r.ok ? r.json<Array<string>>() : []
+      )
+      .catch((): Array<string> => [])
+      .then((frames) => {
+        // (A fetch that failed is tried again at the next press.)
+        if (frames.length === 0) fetched.delete(id)
+        return frames
+      })
+    fetched.set(id, got)
+  }
+  return got
+}
 
 const two = (n: number) => String(n).padStart(2, "0")
 
 function Tile({ mark }: { mark: Mark }) {
-  const frames = useMemo<Array<Frame>>(
-    () =>
-      (mark.frames ?? []).flatMap(([file, of, start, count]) =>
-        Array.from({ length: count }, (_, i) => ({ file, of, at: start + i }))
-      ),
-    [mark]
-  )
+  const count = mark.frames ?? 0
+  const [frames, setFrames] = useState<Array<string> | null>(null)
   // The frame showing while its iterations play; none at rest.
   const [at, setAt] = useState<number | null>(null)
   const run = useRef(0)
+  const total = frames?.length ?? count
   useEffect(() => {
     if (at === null) return
     // The whole run takes about four seconds, however many frames it has:
     // a few are lingered on, many go by quickly. The last one is held.
-    const step = Math.min(280, Math.max(60, 4200 / frames.length))
-    const last = at === frames.length - 1
+    const step = Math.min(280, Math.max(60, 4200 / total))
+    const last = at >= total - 1
     const timer = window.setTimeout(
       () => setAt(last ? null : at + 1),
       last ? 520 : step
     )
     return () => window.clearTimeout(timer)
-  }, [at, frames.length])
+  }, [at, total])
 
   const play = async () => {
-    if (at !== null) return setAt(null)
     const mine = ++run.current
-    // (The strips are fetched first, so no frame is a blank.)
-    await Promise.all(
-      [...new Set(frames.map((f) => f.file))].map((f) => load(strip(f)))
-    )
-    if (mine === run.current) setAt(0)
+    if (at !== null) return setAt(null)
+    const got = await framesOf(mark.id)
+    if (mine !== run.current || got.length === 0) return
+    setFrames(got)
+    setAt(0)
   }
 
-  const frame = at === null ? null : frames[at]
+  const frame = at === null ? undefined : frames?.[at]
   const n = Number(mark.id.slice(1))
   return (
     <li className="mk-item">
       <div className="mk-tile" data-playing={frame ? "" : undefined}>
-        <svg
-          className="mk-mark"
-          viewBox="0 0 24 24"
-          // (As the file's own SVGs have it: a path with only a stroke is
-          // not filled.)
-          fill="none"
-          role="img"
-          aria-label={`Logo ${n} of ${MARKS.length}`}
-          // (Its own SVG, from the file: src/components/work/marks/glyphs.ts.)
-          dangerouslySetInnerHTML={{ __html: GLYPHS[mark.id] }}
-        />
-        {frame && (
-          <i
-            aria-hidden
-            className="mk-frame"
-            style={{
-              maskImage: `url(${strip(frame.file)})`,
-              WebkitMaskImage: `url(${strip(frame.file)})`,
-              maskSize: `${frame.of * 100}% 100%`,
-              WebkitMaskSize: `${frame.of * 100}% 100%`,
-              maskPosition: `${frame.of > 1 ? (frame.at / (frame.of - 1)) * 100 : 0}% 0`,
-              WebkitMaskPosition: `${frame.of > 1 ? (frame.at / (frame.of - 1)) * 100 : 0}% 0`,
-            }}
-          />
-        )}
+        <div className="mk-lock">
+          <div className="mk-art">
+            <svg
+              className="mk-mark"
+              viewBox="0 0 24 24"
+              // (As the file's own SVGs have it: a path with only a stroke
+              // is not filled.)
+              fill="none"
+              role="img"
+              aria-label={`Logo ${n} of ${MARKS.length}`}
+              // (Its own SVG, from the file: glyphs.ts.)
+              dangerouslySetInnerHTML={{ __html: GLYPHS[mark.id] }}
+            />
+            {frame && (
+              <svg
+                aria-hidden
+                className="mk-frame"
+                viewBox="0 0 32 32"
+                fill="none"
+                dangerouslySetInnerHTML={{ __html: frame }}
+              />
+            )}
+          </div>
+          {/* (Where the name is set in a lockup: bars, since the names are
+              hidden. Only with the switch on.) */}
+          <span aria-hidden className="mk-words" data-size={mark.name}>
+            {mark.over && <i className="mk-over" />}
+            <i className="mk-word" />
+          </span>
+        </div>
         {at !== null && (
           <span aria-hidden className="mk-count">
-            {two(at + 1)} / {two(frames.length)}
+            {two(at + 1)} / {two(total)}
           </span>
         )}
-        {frames.length > 2 && (
+        {count > 2 && (
           <button
             type="button"
             className="mk-play"
             aria-label={
               at === null
-                ? `Play logo ${n}’s ${frames.length} iterations`
+                ? `Play logo ${n}’s ${count} iterations`
                 : `Stop logo ${n}’s iterations`
             }
+            onPointerEnter={() => void framesOf(mark.id)}
             onClick={() => void play()}
           >
             {at === null ? <TbPlayerPlayFilled /> : <TbPlayerStopFilled />}
@@ -138,8 +187,10 @@ function Tile({ mark }: { mark: Mark }) {
 /** The family, with its theme dots. */
 export function MarkGrid() {
   const [theme, setTheme] = useState<MarkTheme>("white")
+  // The lockups: each mark with its name's bars beside it.
+  const [names, setNames] = useState(false)
   const picked = THEMES.find((t) => t.id === theme) ?? THEMES[0]
-  const played = MARKS.filter((m) => (m.frames?.length ?? 0) > 0).length
+  const played = MARKS.filter((m) => (m.frames ?? 0) > 2).length
   return (
     <section className="pb-12">
       {/* The theme dots at the top right, beside the section's name, as the
@@ -148,28 +199,59 @@ export function MarkGrid() {
           to the right of the family)"). */}
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 gap-y-1 pb-8">
         <h2 className="font-semibold">The Family</h2>
-        <div
-          className="flex shrink-0 items-center gap-2.5"
-          role="group"
-          aria-label="Theme"
-        >
-          {THEMES.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              aria-label={t.name}
-              aria-pressed={theme === t.id}
-              title={t.name}
-              onClick={() => setTheme(t.id)}
+        <div className="flex shrink-0 items-center gap-6">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={names}
+            onClick={() => {
+              setNames(!names)
+              notify(`Name placeholders turned ${names ? "off" : "on"}`)
+            }}
+            className={cn(
+              "flex items-center gap-2 text-xs",
+              names ? "text-foreground" : "text-muted-foreground"
+            )}
+          >
+            Names
+            <span
+              aria-hidden
               className={cn(
-                "h-5 w-5 rounded-full outline outline-1 -outline-offset-1 outline-[color:var(--color-border)] [corner-shape:round]",
-                theme === t.id && "outline-2 outline-offset-1 outline-tint"
+                "relative h-4 w-7 rounded-full transition-colors duration-150 [corner-shape:round]",
+                names ? "bg-tint" : "bg-border"
               )}
-              style={{
-                background: `linear-gradient(135deg, ${t.paper} 50%, ${t.ink} 50%)`,
-              }}
-            />
-          ))}
+            >
+              <span
+                className={cn(
+                  "absolute top-0.5 left-0.5 h-3 w-3 rounded-full bg-background transition-[translate] duration-150 ease-out [corner-shape:round]",
+                  names && "translate-x-3"
+                )}
+              />
+            </span>
+          </button>
+          <div
+            className="flex shrink-0 items-center gap-2.5"
+            role="group"
+            aria-label="Theme"
+          >
+            {THEMES.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-label={t.name}
+                aria-pressed={theme === t.id}
+                title={t.name}
+                onClick={() => setTheme(t.id)}
+                className={cn(
+                  "h-5 w-5 rounded-full outline outline-1 -outline-offset-1 outline-[color:var(--color-border)] [corner-shape:round]",
+                  theme === t.id && "outline-2 outline-offset-1 outline-tint"
+                )}
+                style={{
+                  background: `linear-gradient(135deg, ${t.paper} 50%, ${t.ink} 50%)`,
+                }}
+              />
+            ))}
+          </div>
         </div>
         <p className="col-span-2 max-w-cols-9 text-xs text-pretty text-muted-foreground">
           {MARKS.length} logos, one for each product. {played} of them can be
@@ -180,10 +262,12 @@ export function MarkGrid() {
       </div>
       <ul
         className="mk-grid"
+        data-names={names ? "" : undefined}
         style={
           {
             "--mk-ink": picked.ink,
             "--mk-paper": picked.paper,
+            "--mk-text": picked.text,
           } as React.CSSProperties
         }
       >
