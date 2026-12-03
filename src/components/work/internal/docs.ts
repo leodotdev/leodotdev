@@ -8,6 +8,10 @@
 // sets beside the views as alternatives. A chapter's figure is in
 // figures.tsx.
 
+// The tabs run Explorations, System, Views (Leo, 2026-12-03: "system should
+// come before view", then "explorations should come before system"): what
+// was tried, what it is made of, then the views themselves.
+
 export type IntDoc = { slug: string; title: string; summary: string }
 
 export const VIEWS: Array<IntDoc> = [
@@ -72,10 +76,9 @@ export const SYSTEM: Array<IntDoc> = [
 
 export const TABS: Array<IntDoc & { chapters?: Array<IntDoc> }> = [
   {
-    slug: "views",
-    title: "Views",
-    summary: "Every view of the app as a working copy, in dark and in light.",
-    chapters: VIEWS,
+    slug: "explorations",
+    title: "Explorations",
+    summary: "Three alternatives the file keeps beside the views.",
   },
   {
     slug: "system",
@@ -84,8 +87,9 @@ export const TABS: Array<IntDoc & { chapters?: Array<IntDoc> }> = [
     chapters: SYSTEM,
   },
   {
-    slug: "explorations",
-    title: "Explorations",
-    summary: "Three alternatives the file keeps beside the views.",
+    slug: "views",
+    title: "Views",
+    summary: "Every view of the app as a working copy, in dark and in light.",
+    chapters: VIEWS,
   },
 ]

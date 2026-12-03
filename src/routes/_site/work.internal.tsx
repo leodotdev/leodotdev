@@ -32,7 +32,7 @@ import { wave } from "@/lib/wave"
 // and needed a design polish, so he took a few days and went straight to
 // high fidelity. Unlisted, like /work. Built on the docs' shell, as
 // /work/stickers is: the introduction, then a bar held at the top of the
-// window with the tabs (Overview, Views, System, Explorations), the app's
+// window with the tabs (Overview, Explorations, System, Views), the app's
 // two theme dots, the figures' menu, and the open tab's chapters in the
 // chapter bar. The app is the file's views rebuilt as one working copy
 // (src/components/work/internal/).
