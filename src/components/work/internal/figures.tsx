@@ -636,10 +636,49 @@ function Buttons() {
   )
 }
 
+// The file's emoji, which are Twemoji (Twitter's open source set; the
+// note of their source is beside the files), named as the file names them.
+const EMOJI = [
+  ["banknote", "Banknote with dollar sign"],
+  ["airplane", "Airplane"],
+  ["file-folder", "File folder"],
+  ["rv", "Recreational vehicle"],
+  ["house", "House building"],
+  ["direct-hit", "Direct hit"],
+  ["man", "Man"],
+  ["department-store", "Department store"],
+  ["rocket", "Rocket"],
+  ["waving-hand", "Waving hand"],
+  ["page", "Page facing up"],
+  ["speech-bubble", "Left speech bubble"],
+]
+
+function EmojiSet() {
+  const theme = useIntTheme()
+  return (
+    <div className="int ints" data-theme={theme}>
+      <div className="ints-row">
+        {EMOJI.map(([file, name]) => (
+          <span key={file} className="ints-emoji" title={name}>
+            <img
+              src={`/work/internal/emoji/${file}.svg`}
+              width={36}
+              height={36}
+              alt={name}
+              draggable={false}
+            />
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 const SYSTEM: Record<string, () => React.ReactNode> = {
   colors: Colors,
   type: Type,
   element: Buttons,
+  emoji: EmojiSet,
 }
 
 /** A System chapter's figure. */

@@ -1024,3 +1024,12 @@ button.int-tr[data-state="hover"] {
     transition: none;
   }
 }
+/* An emoji on its tile, as My Apps shows an app. */
+.ints-emoji {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--int-field);
+}

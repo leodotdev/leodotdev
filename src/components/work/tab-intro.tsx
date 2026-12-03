@@ -77,7 +77,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "internal/system": {
     title: "System",
-    text: "What the views are made of. The colors are Radix Colors’ ramps; my part was deciding which step does what in each theme. Everything else is one interactive element, in two sizes of type.",
+    text: "What the views are made of. The colors are Radix Colors’ ramps, and the emoji are Twemoji, both open source; my part was deciding which step does what in each theme, and using an emoji as each app’s and each page’s icon. Everything else is one interactive element, in two sizes of type.",
   },
   "internal/explorations": {
     title: "Explorations",

@@ -74,6 +74,14 @@ export const SYSTEM: Array<IntDoc> = [
     summary:
       "The one component every view is made of. A nav item, a table cell, a tag, a tab, and a field are all its variants, twenty-one in the file.",
   },
+  {
+    // (Leo, 2026-12-03: "system should mention i'm using open source
+    // twemoji".)
+    slug: "emoji",
+    title: "Emoji",
+    summary:
+      "Open source Twemoji, used as each app’s and each page’s icon in place of a drawn one.",
+  },
 ]
 
 export const TABS: Array<IntDoc & { chapters?: Array<IntDoc> }> = [
