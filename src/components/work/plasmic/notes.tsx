@@ -679,13 +679,21 @@ function arrowOf(p: Placed) {
   for (const ch of p.note.text) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0
   const turn = seed % 2 ? 1 : -1
   const reach = 0.85 + ((seed >>> 3) % 31) / 100
-  const swing = Math.min(58, 14 + length * 0.2) * reach * turn
+  // Some arch instead (Leo, later that day: "i like the wavy annotation
+  // arrows, but they should also arch sometimes too"): about two in five
+  // bow to one side the whole way, a little further out than an S swings.
+  const arch = (seed >>> 8) % 5 < 2
+  const swing =
+    Math.min(arch ? 66 : 58, (arch ? 16 : 14) + length * (arch ? 0.24 : 0.2)) *
+    reach *
+    turn
   const ux = -dy / length
   const uy = dx / length
+  const far = arch ? 0.9 : -0.85
   const c1x = x0 + dx * 0.28 + ux * swing
   const c1y = y0 + dy * 0.28 + uy * swing
-  const c2x = x0 + dx * 0.72 - ux * swing * 0.85
-  const c2y = y0 + dy * 0.72 - uy * swing * 0.85
+  const c2x = x0 + dx * 0.72 + ux * swing * far
+  const c2y = y0 + dy * 0.72 + uy * swing * far
   const line = `M${n(x0)},${n(y0)} C${n(c1x)},${n(c1y)} ${n(c2x)},${n(c2y)} ${n(x3)},${n(y3)}`
 
   // The head: two strokes back from the end, either side of the way in.
