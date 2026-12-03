@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react"
 import { TbChevronDown, TbPlus, TbSearch, TbUserPlus } from "react-icons/tb"
 import { BROWSER_BAR, BrowserBar } from "@/components/work/browser-bar"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
-import { usePicture } from "@/components/work/claude/media"
+import { useDriftStrip, usePicture } from "@/components/work/claude/media"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { InternalApp } from "@/components/work/internal/app"
@@ -735,6 +735,8 @@ const ALTS = [
 export function Explorations() {
   // A press on a frame opens it large, as the other projects' frames do.
   const [open, setOpen] = useState<number | null>(null)
+  // (The row drifts, as every row of pictures does: `useDriftStrip`.)
+  const { strip } = useDriftStrip(ALTS)
   const shots: Array<Shot> = ALTS.map((alt) => ({
     src: `/work/internal/screens/${alt.file}.webp`,
     width: W,
@@ -749,6 +751,7 @@ export function Explorations() {
       <ul
         tabIndex={0}
         aria-label="Explorations"
+        ref={strip}
         className="stkr bleed scrollbar-hide"
       >
         {ALTS.map((alt, i) => (

@@ -601,10 +601,13 @@ export function InternalApp({ start = {} }: { start?: Start }) {
               />
             </span>
           ) : (
+            // (No chevron after the grid, though the file has one: Leo,
+            // 2026-12-03, "get rid of the down chevron next too the top
+            // left appgrid icon".)
             <button
               type="button"
               className="int-b"
-              data-drop
+              data-square
               data-switch
               aria-label="My Apps"
               onClick={(e) =>
@@ -612,7 +615,6 @@ export function InternalApp({ start = {} }: { start?: Start }) {
               }
             >
               <TbGridDots />
-              <TbChevronDown />
             </button>
           )}
         </div>

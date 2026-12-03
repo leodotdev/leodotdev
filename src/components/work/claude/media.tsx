@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { TbPlayerPauseFilled, TbPlayerPlayFilled } from "react-icons/tb"
 import { useHydrating } from "@/lib/hydrating"
 import { cn } from "@/lib/utils"
@@ -335,34 +335,28 @@ const HOLD = 4000
 
 /**
  * What makes a row of tiles a strip: it drifts sideways on its own, scrolls
- * by touch or trackpad, and can be grabbed with the mouse and thrown. It is
- * endless both ways: whenever the row has moved off center, a tile that is
- * out of sight on the long side moves to the other end, and the row scrolls
- * by that tile's width in the same commit, so nothing on screen moves. The
- * drift stops under the mouse, while the keyboard is inside the row and for
- * a while after any touch, wheel or drag, and never runs for a visitor who
- * asked for reduced motion. A row whose text can be selected (no
- * `select-none` on it) leaves a press on words to the selection. Put `strip`
- * on the row's `<ul>` and draw `items`
- * in it, in their order, each keyed. (The docs' clips and /work/amo's
- * research both use it.)
+ * by touch or trackpad, and can be grabbed with the mouse and thrown. The
+ * drift starts once the page has landed, after the wave that carried it in
+ * (Leo, 2026-12-03: "once they load (and after the wave effect probably)
+ * all hscrolls should auto scroll"), and runs from the row's start to its
+ * end, where it stops: the row does not go round ("lets actually get rid
+ * of the looping"; until that day it was endless both ways, a tile out of
+ * sight on the long side moving to the other end). The drift stops under
+ * the mouse, while the keyboard is inside the row and for a while after any
+ * touch, wheel or drag, after which it carries on from wherever the row was
+ * left; it never runs for a visitor who asked for reduced motion. A row
+ * whose text can be selected (no `select-none` on it) leaves a press on
+ * words to the selection, and a press on a button to the button. Put
+ * `strip` on the row's `<ul>` and draw `items` in it, in their order, each
+ * keyed. Every row of pictures that scrolls sideways uses it: the docs'
+ * clips, /work/amo's research, /work/stickers' deck, and the two projects'
+ * Explorations.
  */
 export function useDriftStrip<T>(all: Array<T>) {
   const strip = useRef<HTMLUListElement>(null)
-  const [items, setItems] = useState(all)
-  // Where the drift has got to. Kept here, not read back each frame: a browser
-  // may round scrollLeft, and a fraction of a pixel a frame would round away.
+  // Where the drift has got to. Kept here, not read back each frame: a
+  // browser may round `scrollLeft`, and a slow drift read back would stall.
   const position = useRef(0)
-  // How far to scroll back once a clip has moved from one end to the other.
-  const owed = useRef(0)
-
-  useLayoutEffect(() => {
-    const row = strip.current
-    if (!row || !owed.current) return
-    row.scrollLeft -= owed.current
-    position.current -= owed.current
-    owed.current = 0
-  }, [items])
 
   useEffect(() => {
     const row = strip.current
@@ -370,36 +364,6 @@ export function useDriftStrip<T>(all: Array<T>) {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
-
-    // Keeps clips waiting on both sides: one move per call, and only of a
-    // clip that is out of sight.
-    const balance = () => {
-      const tiles = row.children
-      const max = row.scrollWidth - row.clientWidth
-      if (owed.current || max <= 0 || tiles.length < 2) return
-      const view = row.getBoundingClientRect()
-      const first = tiles[0].getBoundingClientRect()
-      const last = tiles[tiles.length - 1].getBoundingClientRect()
-      // A clip's width plus the gap after (or before) it.
-      const head = tiles[1].getBoundingClientRect().left - first.left
-      const tail =
-        last.right - tiles[tiles.length - 2].getBoundingClientRect().right
-      if (row.scrollLeft > (max + head) / 2 && first.right < view.left - 1) {
-        owed.current = head
-        setItems(([lead, ...rest]) => [...rest, lead])
-      } else if (
-        row.scrollLeft < (max - tail) / 2 &&
-        last.left > view.right + 1
-      ) {
-        owed.current = -tail
-        setItems((now) => [now[now.length - 1], ...now.slice(0, -1)])
-      }
-    }
-    // Several moves, a frame apart, until the row is centred again.
-    const rebalance = () => {
-      balance()
-      if (owed.current) requestAnimationFrame(rebalance)
-    }
 
     let frame = 0
     let last = 0
@@ -422,7 +386,6 @@ export function useDriftStrip<T>(all: Array<T>) {
         held ||
         now < stillUntil ||
         max <= 0 ||
-        owed.current ||
         row.contains(document.activeElement)
       ) {
         moving = false
@@ -436,17 +399,27 @@ export function useDriftStrip<T>(all: Array<T>) {
         max
       )
       row.scrollLeft = position.current
-      balance()
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
+    // In sight, and the page landed (not while a wave is carrying it in).
+    let seen = false
+    let landed = false
+    const start = () => {
       cancelAnimationFrame(frame)
       moving = false
-      if (!entry.isIntersecting || reduced) return
+      if (!seen || !landed || reduced) return
       last = performance.now()
       frame = requestAnimationFrame(step)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting
+      start()
     })
     observer.observe(row)
+    const unwait = afterWave(row, () => {
+      landed = true
+      start()
+    })
 
     // Grab and throw, with the mouse. Touch and trackpads scroll the row
     // themselves.
@@ -495,7 +468,6 @@ export function useDriftStrip<T>(all: Array<T>) {
       lastX = e.clientX
       lastTime = e.timeStamp
       row.scrollLeft -= dx
-      balance()
     }
     const release = () => {
       held = false
@@ -519,7 +491,6 @@ export function useDriftStrip<T>(all: Array<T>) {
         before = now
         row.scrollLeft -= velocity * dt
         velocity *= Math.pow(0.95, dt / 16.7)
-        balance()
         if (Math.abs(velocity) > 0.02) glide = requestAnimationFrame(coast)
         else release()
       }
@@ -533,13 +504,6 @@ export function useDriftStrip<T>(all: Array<T>) {
 
     // After a scroll the row did not make itself (touch, trackpad), centre it
     // once the scroll has come to rest; moving clips mid-fling would stop it.
-    let settle = 0
-    const scrolled = () => {
-      if (moving || held) return
-      clearTimeout(settle)
-      settle = window.setTimeout(rebalance, 150)
-    }
-
     const enter = (e: PointerEvent) => {
       if (e.pointerType === "mouse") hovering = true
     }
@@ -556,13 +520,12 @@ export function useDriftStrip<T>(all: Array<T>) {
     row.addEventListener("pointerup", up)
     row.addEventListener("pointercancel", up)
     row.addEventListener("click", click, true)
-    row.addEventListener("scroll", scrolled, { passive: true })
 
     return () => {
       cancelAnimationFrame(frame)
       cancelAnimationFrame(glide)
-      clearTimeout(settle)
       observer.disconnect()
+      unwait()
       for (const type of taken) row.removeEventListener(type, hold)
       row.removeEventListener("pointerenter", enter)
       row.removeEventListener("pointerleave", leave)
@@ -571,11 +534,10 @@ export function useDriftStrip<T>(all: Array<T>) {
       row.removeEventListener("pointerup", up)
       row.removeEventListener("pointercancel", up)
       row.removeEventListener("click", click, true)
-      row.removeEventListener("scroll", scrolled)
     }
   }, [])
 
-  return { strip, items }
+  return { strip, items: all }
 }
 
 /**

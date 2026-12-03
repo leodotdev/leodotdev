@@ -5,6 +5,7 @@ import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { useLayoutEffect, useRef, useState } from "react"
 import { StickerTool } from "@/components/work/stickers/tool"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
+import { useDriftStrip } from "@/components/work/claude/media"
 import type { Start } from "@/components/work/stickers/tool"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 
@@ -520,6 +521,8 @@ const ROUNDS: Array<{
 export function RoundsDoc() {
   // A press on a frame opens it large, as a Before screen does.
   const [open, setOpen] = useState<number | null>(null)
+  // (The row drifts, as every row of pictures does: `useDriftStrip`.)
+  const { strip } = useDriftStrip(ROUNDS)
   const shots: Array<Shot> = ROUNDS.map((round) => ({
     src: round.src,
     width: round.width,
@@ -536,6 +539,7 @@ export function RoundsDoc() {
       <ul
         tabIndex={0}
         aria-label="Explorations"
+        ref={strip}
         className="stkr bleed scrollbar-hide"
       >
         {ROUNDS.map((round, i) => (
