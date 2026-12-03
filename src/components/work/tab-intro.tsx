@@ -37,7 +37,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "claude/templates": {
     title: "Templates",
-    text: "I put these pages together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments. Once they were built, I did their Quality Assurance.",
+    text: "I put these pages together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments. Once they were implemented, I did extensive QA with the team, testing across browsers and devices.",
   },
   "anthropic/overview": {
     title: "Overview",
