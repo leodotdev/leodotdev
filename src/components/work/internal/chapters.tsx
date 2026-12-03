@@ -27,7 +27,10 @@ export function Overview() {
   return (
     <>
       <TabIntro tab="internal/overview" />
-      <div className="pb-12">
+      {/* (96px under the preview, where the notes' chevrons sit, before the
+          list of tabs: Leo, 2026-12-03, "increase space between preview
+          and table of content on the overview tab"; it was 48px.) */}
+      <div className="pb-24">
         <OverviewDemo />
       </div>
       {TABS.map((tab, t) => (
