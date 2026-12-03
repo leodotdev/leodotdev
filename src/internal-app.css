@@ -81,17 +81,30 @@
   --int-scrim: rgb(255 255 255 / 0.7);
   --int-shadow: 0 16px 24px rgb(0 0 0 / 0.12), 0 0 0 1px #e0e1e6;
 }
-/* Every rounded rectangle in the app is a squircle (Leo, 2026-12-03: "make
-   all the rounded rectangles (not full rounded or circles) css squircles
-   (with safari fallback) in the internal.io previews"; until then they
-   were the file's plain arcs). Where `corner-shape` is not supported, as
-   in Safari, the same radii are drawn as plain arcs, which is the
-   fallback. What is fully round stays round: a pill, a face, a dot. */
+/* Every rounded rectangle in the app has Figma's corner smoothing at 60%
+   (Leo, 2026-12-03: "make all the rounded rectangles (not full rounded or
+   circles) css squircles (with safari fallback) in the internal.io
+   previews", then "corner smoothing 60"; until then they were the file's
+   plain arcs). Figma's smoothing leaves the corner passing where its
+   plain arc did and reaches the curve further along each edge, 1.6 times
+   as far at 60%. Here that is a radius 1.6 times the file's (`--int-k`)
+   drawn as a superellipse whose middle is where the plain arc's was:
+   |x|^n + |y|^n = 1 with n near 3.43, which CSS writes as
+   superellipse(1.78), the power of two that is. Where `corner-shape` is
+   not supported, as in Safari, `--int-k` stays 1 and the file's own radii
+   are drawn as plain arcs, which is the fallback. What is fully round
+   stays round: a pill, a face, a dot. */
 .int,
 .int *,
 .int *::before,
 .int *::after {
-  corner-shape: squircle;
+  corner-shape: superellipse(1.78);
+}
+@supports (corner-shape: superellipse(1.78)) {
+  .int,
+  .intf {
+    --int-k: 1.6;
+  }
 }
 .int .int-tag,
 .int .int-face,
@@ -118,7 +131,7 @@
   gap: 8px;
   padding: 6px 8px;
   border: 0;
-  border-radius: 6px;
+  border-radius: calc(6px * var(--int-k, 1));
   background: none;
   color: inherit;
   white-space: nowrap;
@@ -387,7 +400,7 @@ button.int-b[data-fill="go"][data-state="hover"] {
   flex-direction: column;
   gap: 8px;
   padding: 8px;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--int-k, 1));
   background: var(--int-card);
 }
 .int-card > .int-b {
@@ -464,7 +477,7 @@ button.int-b[data-fill="go"][data-state="hover"] {
   gap: 8px;
   padding: 4px;
   border: 0;
-  border-radius: 6px;
+  border-radius: calc(6px * var(--int-k, 1));
   background: none;
   color: inherit;
 }
@@ -521,7 +534,7 @@ button.int-tr[data-state="hover"] {
   width: 220px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--int-k, 1));
   background: var(--int-card);
   color: inherit;
   cursor: pointer;
@@ -643,7 +656,7 @@ button.int-tr[data-state="hover"] {
   align-items: center;
   gap: 8px;
   padding: 4px;
-  border-radius: 6px;
+  border-radius: calc(6px * var(--int-k, 1));
 }
 .int-docs {
   gap: 4px;
@@ -673,7 +686,7 @@ button.int-tr[data-state="hover"] {
   align-items: center;
   gap: 8px;
   padding: 4px;
-  border-radius: 6px;
+  border-radius: calc(6px * var(--int-k, 1));
 }
 .int-mini[data-head] {
   height: 36px;
@@ -712,7 +725,7 @@ button.int-tr[data-state="hover"] {
   width: 68px;
   height: 68px;
   place-items: center;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--int-k, 1));
   background: var(--int-field);
   transition: scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -749,7 +762,7 @@ button.int-tr[data-state="hover"] {
 .int-dialog {
   width: 428px;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--int-k, 1));
   background: var(--int-bg);
   box-shadow: var(--int-shadow);
   animation: int-pop 0.2s cubic-bezier(0.23, 1, 0.32, 1);
@@ -891,8 +904,8 @@ button.int-tr[data-state="hover"] {
   height: calc(var(--intf-w) * var(--intf-high) / var(--intf-base));
   margin: 0 auto;
   overflow: clip;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: calc(12px * var(--int-k, 1));
+  corner-shape: superellipse(1.78);
   container-type: size;
   /* The browser's bar (`BrowserBar`), in Safari's dark tones. */
   --pl-bar: #28292c;
@@ -938,7 +951,7 @@ button.int-tr[data-state="hover"] {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  corner-shape: squircle;
+  corner-shape: superellipse(1.78);
   box-shadow: inset 0 0 0 1px var(--intf-ring);
   content: "";
   pointer-events: none;
@@ -964,10 +977,10 @@ button.int-tr[data-state="hover"] {
   flex-direction: column;
   gap: 24px;
   padding: 32px;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--int-k, 1));
   background: var(--int-bg);
   box-shadow: inset 0 0 0 1px var(--int-line);
-  corner-shape: squircle;
+  corner-shape: superellipse(1.78);
   width: auto;
   height: auto;
   overflow-x: auto;
@@ -982,7 +995,7 @@ button.int-tr[data-state="hover"] {
 .ints-ramp > i {
   display: block;
   height: 40px;
-  border-radius: 6px;
+  border-radius: calc(6px * var(--int-k, 1));
   box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.2);
 }
 .ints-ramp > b {
@@ -1037,9 +1050,9 @@ button.int-tr[data-state="hover"] {
   left: 204px;
   width: 1248px;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: calc(10px * var(--int-k, 1));
   box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
-  corner-shape: squircle;
+  corner-shape: superellipse(1.78);
 }
 @media (prefers-reduced-motion: reduce) {
   .intf-laptop {
@@ -1052,6 +1065,6 @@ button.int-tr[data-state="hover"] {
   width: 68px;
   height: 68px;
   place-items: center;
-  border-radius: 12px;
+  border-radius: calc(12px * var(--int-k, 1));
   background: var(--int-field);
 }
