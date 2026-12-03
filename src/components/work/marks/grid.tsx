@@ -19,6 +19,9 @@ import { cn } from "@/lib/utils"
 // iteractions, they should be vector too"), in the tile's ink and paper
 // like the mark: a mark's are one JSON file of SVG markup
 // (public/work/marks/frames/<id>.json), fetched when it is first played.
+// The nested rings he drew under some frames as a guide are not in them
+// (Leo, 2026-12-03: "you can get rid of the nested circle rings"): the
+// script that cuts the frames leaves them out.
 //
 // The products' names are hidden (Leo, later that day: "hide the names and
 // say why they are hidden"): they are Facebook's internal tools, and the
