@@ -35,8 +35,9 @@ export function WaveSwitcher({ className }: { className?: string }) {
         render={
           <button
             type="button"
-            aria-label="Waves"
-            aria-pressed={on}
+            // (What a press does, which the tooltip says too. No
+            // `aria-pressed` beside a label that already says the state.)
+            aria-label={on ? "Turn waves off" : "Turn waves on"}
             data-wave-manual
             data-wave-hover="off"
             onClick={(e) => {
@@ -66,7 +67,7 @@ export function WaveSwitcher({ className }: { className?: string }) {
           </button>
         }
       />
-      <TooltipContent>Waves</TooltipContent>
+      <TooltipContent>{on ? "Turn waves off" : "Turn waves on"}</TooltipContent>
     </Tooltip>
   )
 }

@@ -75,7 +75,12 @@ export const ThemeSwitcher = forwardRef<
           </button>
         }
       />
-      <TooltipContent>Light switch</TooltipContent>
+      {/* What a press does, not what the dot is (Leo, 2026-12-03: "improve
+          the tooltips on these to be action based"; it read "Light
+          switch"). The same words as the button's own label. */}
+      <TooltipContent>
+        Switch to {currentTheme === "dark" ? "light" : "dark"} mode
+      </TooltipContent>
     </Tooltip>
   )
 })

@@ -32,8 +32,8 @@ export function GridSwitcher({ className }: { className?: string }) {
         render={
           <button
             type="button"
-            aria-label="Show grid &amp; columns"
-            aria-pressed={on}
+            // (What a press does, which the tooltip says too.)
+            aria-label={on ? "Hide grid & columns" : "Show grid & columns"}
             data-wave-manual
             data-wave-hover="off"
             onClick={() => {
@@ -47,7 +47,9 @@ export function GridSwitcher({ className }: { className?: string }) {
           />
         }
       />
-      <TooltipContent>Grid &amp; columns</TooltipContent>
+      <TooltipContent>
+        {on ? "Hide grid & columns" : "Show grid & columns"}
+      </TooltipContent>
     </Tooltip>
   )
 }
