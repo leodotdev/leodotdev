@@ -1,0 +1,966 @@
+/*
+ * /work/internal: Internal.io's app, rebuilt from the Figma file ("Internal.io
+ * Q3 2021", its page "Views, New Colors") as one working app. It is laid out
+ * at the file's own size, 1248 by 689 (the browser's body in its frames),
+ * and drawn to fit its figure (`.intf-*`, at the end of this file), as the
+ * Sticker Tool's is. Everything is `.int-*`, inside an `.int` box, in the
+ * file's own sizes and colors whatever the page wears: Inter at 14px on
+ * lines of 20px, and 20px on 28px for a title (its text styles, "Regular"
+ * and "Large").
+ *
+ * The colors are the file's ramps (twelve steps each: slate, violet, green
+ * or grass, red, and blue), named here for what each step does in the app.
+ * The app has two themes, as the file draws every view twice: dark, the
+ * default, and light (`data-theme` on the box, from the dots in the bar).
+ */
+.int {
+  --int-bg: #111113;
+  --int-panel: #18191b;
+  --int-field: #212225;
+  --int-go: #212225;
+  --int-active: #2e3135;
+  --int-tab: #2e3135;
+  --int-line: #363a3f;
+  --int-fg: #edeef0;
+  --int-fg-2: rgb(237 238 240 / 0.6);
+  --int-accent: #6e56cf;
+  --int-on-accent: #edeef0;
+  --int-nav: #3c2e69;
+  --int-row: #291f44;
+  --int-card: #18191b;
+  --int-card-ring: #3c2e69;
+  --int-card-line: #473876;
+  --int-new: #132d21;
+  --int-new-fg: #edeef0;
+  --int-working: #291f44;
+  --int-working-fg: #edeef0;
+  --int-follow: #0d2847;
+  --int-follow-fg: #edeef0;
+  --int-alert-bg: #3b1219;
+  --int-alert: #e5484d;
+  --int-focus: #205d9e;
+  --int-radio: #0090ff;
+  --int-scrim: rgb(0 0 0 / 0.8);
+  --int-shadow: 0 16px 8px rgb(0 0 0 / 0.25);
+
+  position: relative;
+  display: grid;
+  width: 1248px;
+  height: 689px;
+  grid-template-rows: 52px minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--int-bg);
+  color: var(--int-fg);
+  font: 400 14px/20px var(--font-sans);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.int[data-theme="light"] {
+  --int-bg: #ffffff;
+  --int-panel: #f9f9fb;
+  --int-field: #f0f0f3;
+  --int-go: #f2f2f7;
+  --int-active: #e0e1e6;
+  --int-tab: #f2f2f7;
+  --int-line: #d9d9e0;
+  --int-fg: #1c2024;
+  --int-fg-2: rgb(28 32 36 / 0.6);
+  --int-nav: #e1d9ff;
+  --int-row: #e1d9ff;
+  --int-card: #f9f9fb;
+  --int-card-ring: #e1d9ff;
+  --int-card-line: #d4cafe;
+  --int-new: #e9f6e9;
+  --int-new-fg: #203c25;
+  --int-working: #f4f0fe;
+  --int-working-fg: #2f265f;
+  --int-follow: #e6f4fe;
+  --int-follow-fg: #113264;
+  --int-alert-bg: #feebec;
+  --int-focus: #8ec8f6;
+  --int-scrim: rgb(255 255 255 / 0.7);
+  --int-shadow: 0 16px 24px rgb(0 0 0 / 0.12), 0 0 0 1px #e0e1e6;
+}
+/* The file's corners are plain arcs, not the site's squircles. */
+.int,
+.int *,
+.int *::before,
+.int *::after {
+  corner-shape: round;
+}
+.int button {
+  font: inherit;
+  text-align: inherit;
+}
+
+/* The file's one component: the Button. A nav item, a table cell, a tag, a
+   tab, and a field are all variants of it: 36px tall, 8px of padding at
+   its sides, 8px between an icon and a label, corners of 6px. `data-fill`
+   picks its ground; with none it is flat. */
+.int-b {
+  display: inline-flex;
+  min-width: 0;
+  height: 36px;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  white-space: nowrap;
+}
+.int-b > svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  stroke-width: 1.5;
+}
+.int-b > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+button.int-b,
+a.int-b {
+  cursor: pointer;
+}
+button.int-b:not([data-fill]):hover,
+button.int-b:not([data-fill])[data-state="hover"] {
+  background: var(--int-field);
+}
+.int-b[data-fill="field"] {
+  background: var(--int-field);
+}
+.int-b[data-fill="go"] {
+  background: var(--int-go);
+}
+.int-b[data-fill="active"] {
+  background: var(--int-active);
+}
+.int-b[data-fill="tab"] {
+  background: var(--int-tab);
+}
+.int-b[data-fill="nav"] {
+  background: var(--int-nav);
+}
+.int-b[data-fill="alert"] {
+  background: var(--int-alert-bg);
+  color: var(--int-alert);
+}
+.int-b[data-fill="accent"] {
+  padding-right: 14px;
+  background: var(--int-accent);
+  color: var(--int-on-accent);
+}
+button.int-b[data-fill="accent"]:hover,
+button.int-b[data-fill="accent"][data-state="hover"] {
+  background: #7d66d9;
+}
+button.int-b[data-fill="field"]:hover,
+button.int-b[data-fill="go"]:hover,
+button.int-b[data-fill="field"][data-state="hover"],
+button.int-b[data-fill="go"][data-state="hover"] {
+  background: var(--int-active);
+}
+.int-b[data-square] {
+  width: 40px;
+  justify-content: center;
+}
+.int-b[data-drop] {
+  gap: 0;
+}
+.int-2 {
+  color: var(--int-fg-2);
+}
+/* A title: the file's "Large" style. */
+.int .int-l {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+/* An emoji before a label, 24px; dimmed where its item is not the current
+   one, as the file has it. */
+.int-e {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.int-e[data-dim] {
+  opacity: 0.6;
+}
+/* A status: a pill of its ramp's third step. */
+.int-tag {
+  display: inline-flex;
+  height: 28px;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  white-space: nowrap;
+}
+.int-tag[data-status="New"] {
+  background: var(--int-new);
+  color: var(--int-new-fg);
+}
+.int-tag[data-status="Working"] {
+  background: var(--int-working);
+  color: var(--int-working-fg);
+}
+.int-tag[data-status="Follow-up"] {
+  background: var(--int-follow);
+  color: var(--int-follow-fg);
+}
+.int-tag > i {
+  padding: 0 4px 0 4px;
+  font-style: normal;
+  opacity: 0.6;
+}
+.int-tag:has(> i) {
+  padding: 4px 4px 4px 12px;
+}
+
+/* The bar: the app switcher, the app's name, and what can be done to it. */
+.int-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  padding: 8px;
+  background: var(--int-panel);
+}
+.int-bar > :last-child {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.int-logo {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  padding: 0 8px;
+}
+.int-logo img {
+  display: block;
+  width: 76px;
+  height: 16px;
+}
+.int[data-theme="light"] .int-logo img[data-for="dark"],
+.int:not([data-theme="light"]) .int-logo img[data-for="light"] {
+  display: none;
+}
+.int-search {
+  width: 256px;
+}
+.int-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.int-search input::placeholder {
+  color: var(--int-fg-2);
+  opacity: 1;
+}
+.int-search > svg {
+  color: var(--int-fg);
+}
+.int-search[data-state="focus"],
+.int-search:focus-within,
+.int-field[data-state="focus"],
+.int-field:focus-within {
+  box-shadow: 0 0 0 3px var(--int-focus);
+}
+
+/* Under the bar: the nav down the left, and the view. */
+.int-main {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 140px 1013px;
+  column-gap: 31px;
+  padding: 32px 32px 0;
+}
+.int-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.int-nav .int-b {
+  width: 140px;
+}
+.int-nav .int-b[data-sub] {
+  padding-left: 40px;
+  color: var(--int-fg-2);
+}
+.int-nav .int-b[data-sub][data-on] {
+  color: var(--int-fg);
+}
+.int-view {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 32px;
+}
+.int-head {
+  display: flex;
+  height: 36px;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.int-head > div {
+  display: flex;
+  align-items: center;
+}
+.int-head-left {
+  width: 725px;
+  flex: none;
+  justify-content: space-between;
+}
+.int-head-right {
+  width: 256px;
+  flex: none;
+}
+.int-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.int-title {
+  height: 36px;
+  padding: 4px 8px;
+}
+.int-body {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: 725px 256px;
+  gap: 32px;
+}
+.int-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 32px;
+  scrollbar-width: none;
+}
+.int-scroll::-webkit-scrollbar {
+  display: none;
+}
+.int-side {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 32px;
+  overflow: hidden;
+}
+
+/* A card: a panel with 8px of padding round its buttons. */
+.int-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--int-card);
+}
+.int-card > .int-b {
+  width: 100%;
+}
+.int-pair {
+  display: flex;
+  align-items: flex-start;
+}
+.int-pair > :first-child {
+  width: var(--int-label, 80px);
+  flex: none;
+  color: var(--int-fg-2);
+}
+.int-pair > :last-child:not(.int-tag) {
+  min-width: 0;
+  flex: 1;
+}
+.int-pair > .int-tag {
+  margin: 4px 0 4px 8px;
+}
+/* A value that runs to more lines than one. */
+.int-b[data-wrap] {
+  height: auto;
+  min-height: 36px;
+  align-items: flex-start;
+  padding-block: 8px;
+  white-space: normal;
+}
+/* An item of two lines: a name over a line about it, after an icon. */
+.int-item {
+  height: 48px;
+  padding: 4px 8px;
+}
+.int-item > span {
+  display: flex;
+  flex-direction: column;
+}
+.int-item > span > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.int-item > span > span:last-child {
+  color: var(--int-fg-2);
+}
+.int-mark {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background: currentColor;
+  mask: url("/work/internal/emoji/intercom.svg") center / contain no-repeat;
+}
+
+/* The table: its head a panel, its rows rounded and borderless, the
+   selected one filled. */
+.int-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.int-tr {
+  display: grid;
+  width: 100%;
+  height: 40px;
+  flex: none;
+  grid-template-columns: 100px 135px 135px 100px 88px 119px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+}
+.int-tr .int-b {
+  height: 32px;
+  /* (A cell's words run to its edge, as the file's do.) */
+  padding-right: 0;
+}
+button.int-tr {
+  cursor: pointer;
+}
+button.int-tr:hover,
+button.int-tr[data-state="hover"] {
+  background: var(--int-panel);
+}
+.int-tr[data-head] {
+  height: 36px;
+  background: var(--int-panel);
+}
+.int-tr[data-head] .int-b {
+  height: 28px;
+  padding-block: 4px;
+}
+.int-tr[data-head] .int-b svg {
+  transition: rotate 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.int-tr[data-head] .int-b[data-asc] svg {
+  rotate: 180deg;
+}
+.int-tr[aria-selected="true"],
+.int-tr[aria-selected="true"]:hover {
+  background: var(--int-row);
+}
+.int-empty {
+  padding: 12px;
+  color: var(--int-fg-2);
+}
+
+/* The board: the same leads as cards, a column to a status. */
+.int-board {
+  display: grid;
+  grid-template-columns: repeat(3, 220px);
+  align-items: start;
+  gap: 32px;
+}
+.int-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.int-lead {
+  display: block;
+  width: 220px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--int-card);
+  color: inherit;
+  cursor: pointer;
+}
+.int-lead[aria-selected="true"] {
+  box-shadow: 0 0 0 4px var(--int-card-ring);
+}
+.int-lead > header {
+  display: flex;
+  height: 64px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--int-line);
+}
+.int-lead[aria-selected="true"] > header {
+  border-color: var(--int-card-line);
+}
+.int-lead > header > span:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0 8px;
+}
+.int-lead > header > span:last-child > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.int-lead > div {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+.int-lead > div > span {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 8px;
+}
+.int-lead u {
+  margin-left: 8px;
+  text-underline-offset: 3px;
+}
+.int-face {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--int-active);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+}
+.int-face[data-large] {
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+}
+.int-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A lead's own page. */
+.int-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.int-who {
+  display: flex;
+  height: 56px;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+.int-who > span:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0 8px;
+}
+.int-tabs {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+.int-tabs .int-b {
+  padding-right: 12px;
+}
+.int-card-head {
+  display: flex;
+  justify-content: space-between;
+}
+.int-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 350px);
+  gap: 8px;
+}
+.int-cols > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  --int-label: 100px;
+}
+.int-doc {
+  display: grid;
+  height: 44px;
+  grid-template-columns: 196px 196px 196px 40px 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 6px;
+}
+.int-docs {
+  gap: 4px;
+}
+.int-act {
+  display: flex;
+}
+.int-act > :first-child {
+  flex: 1;
+}
+.int-act > :last-child {
+  width: 80px;
+  justify-content: center;
+}
+
+/* Home: three panels. */
+.int-home {
+  display: grid;
+  grid-template-columns: 229px 229px 490px;
+  align-items: start;
+  gap: 32px;
+}
+.int-mini {
+  display: grid;
+  height: 44px;
+  grid-template-columns: 141px 141px 80px 80px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 6px;
+}
+.int-mini[data-head] {
+  height: 36px;
+  background: var(--int-field);
+}
+.int-mini[data-head] .int-b {
+  height: 28px;
+}
+.int-mini .int-b[data-fill] {
+  justify-content: center;
+}
+
+/* My Apps: an app is its emoji on a tile, over its name. */
+.int-apps {
+  display: flex;
+  gap: 32px;
+}
+.int-app {
+  display: flex;
+  width: 128px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.int-app > i {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--int-field);
+  transition: scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.int-app > i img {
+  width: 36px;
+  height: 36px;
+}
+.int-app:hover > i,
+.int-app[data-state="hover"] > i {
+  background: var(--int-active);
+}
+.int-app:active > i {
+  scale: 0.97;
+}
+.int-app > span {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+/* The dialog: the page dimmed and blurred under it. */
+.int-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: var(--int-scrim);
+  backdrop-filter: blur(8px);
+  animation: int-fade 0.16s ease-out;
+}
+.int-dialog {
+  width: 428px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--int-bg);
+  box-shadow: var(--int-shadow);
+  animation: int-pop 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.int-dialog > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+.int-dialog > footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  background: var(--int-panel);
+}
+.int-dialog > footer .int-b {
+  justify-content: center;
+  padding: 8px;
+}
+.int-close {
+  width: 36px;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 18px;
+}
+.int-form {
+  display: grid;
+  grid-template-columns: 100px 288px;
+  align-items: center;
+  gap: 8px;
+}
+.int-form > label,
+.int-form > span:first-child {
+  padding: 8px;
+}
+.int-field {
+  width: 288px;
+  justify-content: space-between;
+  padding: 8px;
+}
+.int-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.int-field input::placeholder {
+  color: var(--int-fg-2);
+  opacity: 1;
+}
+.int-radios {
+  display: flex;
+  gap: 8px;
+}
+.int-radio > i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 4px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--int-fg);
+}
+.int-radio[aria-checked="true"] > i {
+  background: var(--int-radio);
+  box-shadow:
+    inset 0 0 0 1.5px var(--int-radio),
+    inset 0 0 0 5px #fff;
+}
+@keyframes int-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes int-pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .int-scrim,
+  .int-dialog {
+    animation: none;
+  }
+}
+
+/*
+ * The app in its figure, as the Sticker Tool is in its own (`.stkf-*` in
+ * src/sticker-tool.css, which says why each thing is as it is): laid out
+ * at 1248 by 689, or 741 with the browser's bar, drawn at 80% at most (or
+ * its full size, from the figures' menu), never taller than the window has
+ * under the docs' bar, never under half size, and sized by the stylesheet
+ * alone.
+ */
+.intf {
+  --intf-high: 689;
+  --intf-max: 998px;
+  --intf-wide: min(var(--intf-max), 100vw - 48px);
+  position: relative;
+  width: var(--intf-wide);
+  margin: 0 0 0 calc(50% - var(--intf-wide) / 2);
+  container-type: inline-size;
+}
+.intf[data-chrome] {
+  --intf-high: 741;
+}
+.intf[data-full] {
+  --intf-max: 1248px;
+}
+.intf-fit {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.intf-box {
+  --intf-w: max(
+    624px,
+    min(
+      100cqw,
+      (100vh - var(--docs-bar, 196px) - 24px) * 1248 / var(--intf-high)
+    )
+  );
+  position: relative;
+  width: var(--intf-w);
+  height: calc(var(--intf-w) * var(--intf-high) / 1248);
+  margin: 0 auto;
+  overflow: clip;
+  border-radius: 12px;
+  corner-shape: round;
+  container-type: size;
+  /* The browser's bar (`BrowserBar`), in Safari's dark tones. */
+  --pl-bar: #28292c;
+  --pl-bar-fg: #a3a5ab;
+  --pl-bar-field: #1a1b1d;
+  --pl-bar-line: #0c0c0d;
+  --intf-ring: rgb(255 255 255 / 0.14);
+}
+.intf-box[data-theme="light"] {
+  --pl-bar: #f6f6f6;
+  --pl-bar-fg: #5f5f62;
+  --pl-bar-field: #e9e9eb;
+  --pl-bar-line: #d9d9db;
+  --intf-ring: rgb(0 0 0 / 0.14);
+}
+@supports (width: round(down, 1px, 1px)) {
+  .intf {
+    --intf-wide: round(down, min(var(--intf-max), 100vw - 48px), 2px);
+  }
+  .intf-box {
+    --intf-w: round(
+      down,
+      max(
+        624px,
+        min(
+          100cqw,
+          (100vh - var(--docs-bar, 196px) - 24px) * 1248 / var(--intf-high)
+        )
+      ),
+      2px
+    );
+    height: round(calc(var(--intf-w) * var(--intf-high) / 1248), 1px);
+  }
+}
+/* The figure's edge: a ring just inside the box, over the app, in a tone
+   that shows on the app's own theme. */
+.intf-box::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  corner-shape: round;
+  box-shadow: inset 0 0 0 1px var(--intf-ring);
+  content: "";
+  pointer-events: none;
+}
+.intf-scale {
+  width: 1248px;
+  height: calc(var(--intf-high) * 1px);
+  scale: tan(atan2(100cqw, 1248px))
+    tan(atan2(100cqh, calc(var(--intf-high) * 1px)));
+  transform-origin: 0 0;
+}
+.intf-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* The System tab's figures: the ramps, the type, and the Button, each in a
+   box of the app's own theme. */
+.ints {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 12px;
+  background: var(--int-bg);
+  box-shadow: inset 0 0 0 1px var(--int-line);
+  corner-shape: round;
+  width: auto;
+  height: auto;
+  overflow-x: auto;
+}
+.ints-ramp {
+  display: grid;
+  grid-template-columns: 96px repeat(12, minmax(36px, 1fr));
+  align-items: center;
+  gap: 4px;
+  min-width: 600px;
+}
+.ints-ramp > i {
+  display: block;
+  height: 40px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.2);
+}
+.ints-ramp > b {
+  color: var(--int-fg-2);
+  font-weight: 400;
+  text-align: center;
+}
+.ints-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.ints-type {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+.ints-type > span:nth-child(even) {
+  color: var(--int-fg-2);
+}
+
+/* The overview strip's tiles (strip.tsx): the Sticker Tool's, in the
+   shape of the app's own frame. */
+.amor-tile.stka-slide.int-shot {
+  aspect-ratio: 1248 / 689;
+}

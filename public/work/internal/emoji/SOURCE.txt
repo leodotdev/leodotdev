@@ -1,0 +1,5 @@
+These emoji were exported from the project's Figma file ("Internal.io Q3
+2021", its page "Icons and Emoji"), where they are vector components. They
+are Twemoji, Twitter's open emoji (graphics licensed CC-BY 4.0:
+https://creativecommons.org/licenses/by/4.0/). intercom.svg is Intercom's
+mark as the file draws it, set in black so it can be used as a mask.

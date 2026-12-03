@@ -19,6 +19,7 @@
 @import "./plasmic-kit.css";
 @import "./amo.css";
 @import "./sticker-tool.css";
+@import "./internal-app.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -311,7 +312,9 @@
  * the dark: Anthropic.com's is its system's focus blue, which is also the
  * site's; Claude.com's is its Clay; Plasmic's is the studio's accent; the
  * Contacts exercise's is iOS's system blue; the Sticker Tool's is Facebook's
- * blue as it was in 2019, and the blue of Facebook's dark mode.
+ * blue as it was in 2019, and the blue of Facebook's dark mode; Internal.io's
+ * is its app's violet, the ninth step of its ramp, and the eleventh on the
+ * dark page.
  */
 :root {
   --accent-anthropic: var(--ads-focus);
@@ -319,11 +322,13 @@
   --accent-plasmic: #2f7cf6;
   --accent-amo: #007aff;
   --accent-stickers: #4267b2;
+  --accent-internal: #6e56cf;
 }
 .dark {
   --accent-plasmic: #4c8dff;
   --accent-amo: #0a84ff;
   --accent-stickers: #2d88ff;
+  --accent-internal: #baa7ff;
 }
 html:has([data-accent="anthropic"]) {
   --tint: var(--accent-anthropic);
@@ -346,6 +351,12 @@ html:has([data-accent="amo"]) {
 html:has([data-accent="stickers"]) {
   --tint: var(--accent-stickers);
 }
+html:has([data-accent="internal"]) {
+  --tint: var(--accent-internal);
+  /* (A press's ring is drawn over the app, dark or light whatever the page
+     wears: the ramp's ninth step shows on both.) */
+  --demo-ring: #6e56cf;
+}
 [data-accent-of="anthropic"] {
   --color-tint: var(--accent-anthropic);
   --color-ring: var(--accent-anthropic);
@@ -365,6 +376,10 @@ html:has([data-accent="stickers"]) {
 [data-accent-of="stickers"] {
   --color-tint: var(--accent-stickers);
   --color-ring: var(--accent-stickers);
+}
+[data-accent-of="internal"] {
+  --color-tint: var(--accent-internal);
+  --color-ring: var(--accent-internal);
 }
 
 @layer base {

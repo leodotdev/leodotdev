@@ -25,6 +25,7 @@ export type RecentWork = {
     | "/work/anthropic"
     | "/work/plasmic"
     | "/work/amo"
+    | "/work/internal"
     | "/work/stickers"
   /** An outside link, for a work without its own page. */
   href?: string
@@ -74,6 +75,19 @@ export const recentWork: Array<RecentWork> = [
     client: "Amo",
     year: "2023",
     to: "/work/amo",
+  },
+  {
+    title: "Internal.io Design Polish",
+    summary:
+      "A few days of high-fidelity design for a startup’s working product.",
+    // Its mark as its X account shows it (Leo, 2026-12-03: "use something
+    // more like this for the internal.io avatar", with the picture): a
+    // purple square and a white dot on a dark tile, drawn from his picture
+    // (public/logo-internal.svg). For an hour it was the file's wordmark.
+    logo: "/logo-internal.svg",
+    client: "Internal.io",
+    year: "2021",
+    to: "/work/internal",
   },
   {
     title: "Stories Sticker Tool",

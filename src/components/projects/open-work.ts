@@ -53,6 +53,10 @@ export function useOpenWork() {
       void import("@/components/work/stickers/audit").then((m) =>
         m.warmSlides()
       )
+    if (to === "/work/internal")
+      void import("@/components/work/internal/strip").then((m) =>
+        m.warmScreens()
+      )
   }
   const ready = (e: React.PointerEvent) => {
     if (e.button === 0 && e.pointerType === "mouse")

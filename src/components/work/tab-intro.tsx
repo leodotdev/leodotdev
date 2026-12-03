@@ -65,7 +65,23 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "amo/design": {
     title: "Design",
-    text: "The ten screens I designed that day, two phones to a figure, each one a working copy you can use. A demo cursor goes through them with the notes I wrote under each screen.",
+    text: "The ten screens I designed that weekend, two phones to a figure, each one a working copy you can use. A demo cursor goes through them with the notes I wrote under each screen.",
+  },
+  "internal/overview": {
+    title: "Overview",
+    text: "Internal.io reached out as a startup that needed designs for its engineers to build from. The product was already working, so there was nothing to discover first: I took a few days and went straight to high fidelity, every view in dark and in light.",
+  },
+  "internal/views": {
+    title: "Views",
+    text: "Every view I designed, each a working copy you can use: the apps a team has, an app’s first page, its records as a table and as a board, one record’s page, and the form for a new one. The two dots switch the app between dark and light.",
+  },
+  "internal/system": {
+    title: "System",
+    text: "What the views are made of. The colors are Radix Colors’ ramps; my part was deciding which step does what in each theme. Everything else is one button, in two sizes of type.",
+  },
+  "internal/explorations": {
+    title: "Explorations",
+    text: "Three alternatives I kept in the file beside the views: another set of colors, a table with lines between its rows, and tabs on a track.",
   },
   "stickers/overview": {
     title: "Overview",

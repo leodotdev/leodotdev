@@ -1,0 +1,1023 @@
+import { useEffect, useId, useMemo, useRef, useState } from "react"
+import {
+  TbAlertTriangle,
+  TbArrowLeft,
+  TbArrowUp,
+  TbChevronDown,
+  TbCircleArrowUp,
+  TbClock,
+  TbCurrencyDollar,
+  TbDownload,
+  TbEye,
+  TbGridDots,
+  TbLayoutColumns,
+  TbLayoutRows,
+  TbPencil,
+  TbPlus,
+  TbSearch,
+  TbSettings,
+  TbUserPlus,
+  TbX,
+} from "react-icons/tb"
+import {
+  ACTIONS,
+  APPS,
+  DOCUMENTS,
+  INTERCOMS,
+  LEADS,
+  OPPORTUNITIES,
+  STATUSES,
+} from "@/components/work/internal/data"
+import type { Lead, Status } from "@/components/work/internal/data"
+import { useIntTheme } from "@/components/work/internal/theme"
+
+// Internal.io's app as one working copy (styles in src/internal-app.css):
+// the file's views (My Apps, Home, Leads as a table and as a board, a
+// lead's profile and its documents, and the Add new lead dialog), drawn
+// from one small state, so a figure starts wherever its chapter is and can
+// be used from there. The app switcher goes to My Apps and an app opens to
+// Home; a row or a card selects its lead, whose summary stays beside the
+// list; the lead's name there opens its profile; the list is searched,
+// narrowed to a status from the nav, and sorted by First Call; and the
+// dialog adds a lead.
+//
+// The file's line icons are stood in for by Tabler's nearest (the site's
+// icon set); its emoji, its logo, and its people's pictures are its own,
+// exported into public/work/internal/. The Intercom tab has no frame in
+// the file, so it is there and does nothing.
+
+export type View = "apps" | "home" | "leads" | "profile"
+
+/** Where a figure's app starts. */
+export type Start = {
+  view?: View
+  layout?: "table" | "board"
+  tab?: "info" | "documents"
+  dialog?: boolean
+}
+
+const emoji = (name: string) => `/work/internal/emoji/${name}.svg`
+
+function Emoji({ name, dim }: { name: string; dim?: boolean }) {
+  return (
+    <img
+      className="int-e"
+      data-dim={dim || undefined}
+      src={emoji(name)}
+      width={24}
+      height={24}
+      alt=""
+      draggable={false}
+    />
+  )
+}
+
+function Face({ lead, large }: { lead: Lead; large?: boolean }) {
+  return (
+    <span className="int-face" data-large={large || undefined} aria-hidden>
+      {lead.photo ? (
+        <img
+          src={`/work/internal/people/${lead.photo}.webp`}
+          width={112}
+          height={112}
+          alt=""
+          draggable={false}
+        />
+      ) : (
+        lead.name[0]
+      )}
+    </span>
+  )
+}
+
+const Tag = ({ status, count }: { status: Status; count?: number }) => (
+  <span className="int-tag" data-status={status}>
+    {status}
+    {count !== undefined && <i>{count}</i>}
+  </span>
+)
+
+/** A card's two-line item: an opportunity, or an Intercom conversation. */
+function Item({
+  icon,
+  name,
+  line,
+}: {
+  icon: React.ReactNode
+  name: string
+  line: string
+}) {
+  return (
+    <span className="int-b int-item">
+      {icon}
+      <span>
+        <span>{name}</span>
+        <span>{line}</span>
+      </span>
+    </span>
+  )
+}
+
+const Opportunities = ({ n = 2 }: { n?: number }) =>
+  OPPORTUNITIES.slice(0, n).map(([name, sum], i) => (
+    <Item key={i} icon={<TbCurrencyDollar />} name={name} line={sum} />
+  ))
+
+const Intercoms = ({ n = 1 }: { n?: number }) =>
+  INTERCOMS.slice(0, n).map(([name, line], i) => (
+    <Item key={i} icon={<i className="int-mark" />} name={name} line={line} />
+  ))
+
+const Pair = ({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) => (
+  <div className="int-pair">
+    <span className="int-b">{label}</span>
+    {children}
+  </div>
+)
+
+const Value = ({ children }: { children: React.ReactNode }) => (
+  <span className="int-b" data-wrap>
+    {children}
+  </span>
+)
+
+const NAV: Array<{
+  id: string
+  name: string
+  emoji?: string
+  sub?: Status
+}> = [
+  { id: "home", name: "Home", emoji: "house" },
+  { id: "leads", name: "Leads", emoji: "direct-hit" },
+  { id: "new", name: "New", sub: "New" },
+  { id: "working", name: "Working", sub: "Working" },
+  { id: "follow-up", name: "Follow-up", sub: "Follow-up" },
+  { id: "people", name: "People", emoji: "man" },
+  { id: "companies", name: "Companies", emoji: "department-store" },
+  { id: "opportunities", name: "Opportunities", emoji: "rocket" },
+]
+
+export function InternalApp({ start = {} }: { start?: Start }) {
+  const theme = useIntTheme()
+  const [view, setView] = useState<View>(start.view ?? "leads")
+  const [layout, setLayout] = useState(start.layout ?? "table")
+  const [tab, setTab] = useState(start.tab ?? "info")
+  const [dialog, setDialog] = useState(start.dialog ?? false)
+  const [leads, setLeads] = useState(LEADS)
+  const [picked, setPicked] = useState("april")
+  const [only, setOnly] = useState<Status | null>(null)
+  const [query, setQuery] = useState("")
+  const [oldest, setOldest] = useState(false)
+  const [yes, setYes] = useState(true)
+
+  const lead = leads.find((l) => l.id === picked) ?? leads[0]
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return leads
+      .filter((l) => !only || l.status === only)
+      .filter(
+        (l) =>
+          !q ||
+          [l.name, l.email, l.company].some((s) => s.toLowerCase().includes(q))
+      )
+      .sort((a, b) => (oldest ? a.at - b.at : b.at - a.at))
+  }, [leads, only, query, oldest])
+
+  // The fields are the browser's own, read when they change: a value set
+  // from script (the demo cursor's typing) tells the field with an `input`
+  // event, which React's own handler does not hear.
+  const search = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const el = search.current
+    if (!el) return
+    const onInput = () => setQuery(el.value)
+    el.addEventListener("input", onInput)
+    return () => el.removeEventListener("input", onInput)
+  }, [view])
+  const first = useRef<HTMLInputElement>(null)
+  const uid = useId()
+  const last = useRef<HTMLInputElement>(null)
+
+  const close = () => setDialog(false)
+  const submit = () => {
+    const name = [first.current?.value, last.current?.value]
+      .map((s) => s?.trim())
+      .filter(Boolean)
+      .join(" ")
+    close()
+    if (!name) return
+    const added: Lead = {
+      id: "added",
+      name,
+      email: `${name.split(" ")[0].toLowerCase()}@parks.gov`,
+      lastActivity: "Today",
+      firstCall: "6/15/2020",
+      at: 615,
+      status: "New",
+      company: "",
+      owner: "Kimmy S.",
+    }
+    // (One added lead at a time: a figure's steps add one each round.)
+    setLeads((all) => [added, ...all.filter((l) => l.id !== "added")])
+    setPicked("added")
+    setOnly(null)
+    setOldest(false)
+  }
+
+  const go = (id: string) => {
+    if (id === "home") setView("home")
+    const item = NAV.find((n) => n.id === id)
+    if (id === "leads" || item?.sub) {
+      setView("leads")
+      setOnly(item?.sub ?? null)
+    }
+  }
+
+  const tools = (
+    <div className="int-tools">
+      <label className="int-b int-search" data-fill="field">
+        <TbSearch />
+        <input
+          ref={search}
+          data-search
+          type="search"
+          placeholder="Search…"
+          defaultValue={query}
+          aria-label="Search leads"
+          autoComplete="off"
+        />
+      </label>
+      <div className="flex" role="group" aria-label="View">
+        <button
+          type="button"
+          className="int-b"
+          data-square
+          data-view="table"
+          data-fill={
+            view === "leads" && layout === "table" ? "active" : undefined
+          }
+          aria-pressed={view === "leads" && layout === "table"}
+          aria-label="Table"
+          onClick={() => {
+            setLayout("table")
+            setView("leads")
+          }}
+        >
+          <TbLayoutRows />
+        </button>
+        <button
+          type="button"
+          className="int-b"
+          data-square
+          data-view="board"
+          data-fill={
+            view === "profile" || layout === "board" ? "active" : undefined
+          }
+          aria-pressed={layout === "board"}
+          aria-label="Board"
+          onClick={() => {
+            setLayout("board")
+            setView("leads")
+          }}
+        >
+          <TbLayoutColumns />
+        </button>
+      </div>
+    </div>
+  )
+
+  const newLead = (
+    <div className="int-head-right">
+      <button
+        type="button"
+        className="int-b"
+        data-fill="accent"
+        data-new
+        onClick={() => setDialog(true)}
+      >
+        <TbPlus />
+        <span>New lead</span>
+      </button>
+    </div>
+  )
+
+  const side = (
+    <>
+      <div className="int-card">
+        <span className="int-b int-title int-l">Related Opportunities</span>
+        <Opportunities />
+      </div>
+      <div className="int-card">
+        <span className="int-b int-title int-l">Recent Intercoms</span>
+        <Intercoms />
+      </div>
+    </>
+  )
+
+  return (
+    <div className="int" data-theme={theme} data-app-view={view}>
+      <header className="int-bar">
+        <div>
+          {view === "apps" ? (
+            <span className="int-logo">
+              <img
+                data-for="dark"
+                src="/work/internal/logo-dark.svg"
+                width={76}
+                height={16}
+                alt="Internal"
+              />
+              <img
+                data-for="light"
+                src="/work/internal/logo-light.svg"
+                width={76}
+                height={16}
+                alt="Internal"
+              />
+            </span>
+          ) : (
+            <button
+              type="button"
+              className="int-b"
+              data-drop
+              data-switch
+              aria-label="My Apps"
+              onClick={() => setView("apps")}
+            >
+              <TbGridDots />
+              <TbChevronDown />
+            </button>
+          )}
+        </div>
+        {view === "apps" ? (
+          <span className="int-b int-search" data-fill="field">
+            <TbSearch />
+            <span className="int-2">Search apps…</span>
+          </span>
+        ) : (
+          <span className="int-b int-2" data-drop>
+            <span>Customers</span>
+            <TbChevronDown />
+          </span>
+        )}
+        {view === "apps" ? (
+          <div>
+            <span className="int-b" data-drop>
+              <span>Kimmy S.</span>
+              <TbChevronDown />
+            </span>
+          </div>
+        ) : (
+          <div>
+            {view === "leads" && layout === "table" && (
+              <span className="int-b" data-square data-fill="alert">
+                <TbAlertTriangle />
+              </span>
+            )}
+            <span className="int-b">
+              <TbUserPlus />
+              <span>Share</span>
+            </span>
+            <span className="int-b">
+              <TbPencil />
+              <span>Edit</span>
+            </span>
+            <span className="int-b" data-drop>
+              <TbSettings />
+              <TbChevronDown />
+            </span>
+          </div>
+        )}
+      </header>
+
+      <div className="int-main">
+        {view === "apps" ? (
+          <nav className="int-nav" aria-label="Workspace">
+            <span className="int-b">
+              <TbUserPlus />
+              <span>Invite</span>
+            </span>
+            <span className="int-b">
+              <TbCircleArrowUp />
+              <span>Upgrade</span>
+            </span>
+            <span className="int-b">
+              <TbClock />
+              <span>Recent</span>
+            </span>
+            <span className="int-b" data-sub>
+              <span>Customers</span>
+            </span>
+            <span className="int-b" data-sub>
+              <span>Document…</span>
+            </span>
+            <span className="int-b">
+              <TbClock />
+              <span>Unpublished</span>
+            </span>
+            <span className="int-b" data-sub>
+              <span>Approval Tool</span>
+            </span>
+            <span className="int-b" data-sub>
+              <span>Support Tool</span>
+            </span>
+          </nav>
+        ) : (
+          <nav className="int-nav" aria-label="Customers">
+            {NAV.map((item) => {
+              const on =
+                item.id === "home"
+                  ? view === "home"
+                  : item.id === "leads" && view !== "home"
+              const live = item.id === "home" || item.id === "leads" || item.sub
+              const Box = live ? "button" : "span"
+              return (
+                <Box
+                  key={item.id}
+                  {...(live
+                    ? { type: "button", onClick: () => go(item.id) }
+                    : {})}
+                  className="int-b"
+                  data-nav={item.id}
+                  data-sub={item.sub ? "" : undefined}
+                  data-on={
+                    item.sub && view === "leads" && only === item.sub
+                      ? ""
+                      : undefined
+                  }
+                  data-fill={on ? "nav" : undefined}
+                >
+                  {item.emoji && <Emoji name={item.emoji} dim={!on} />}
+                  <span>{item.name}</span>
+                </Box>
+              )
+            })}
+          </nav>
+        )}
+
+        {view === "apps" && (
+          <section className="int-view">
+            <div className="int-head">
+              <span className="int-b int-title int-l">
+                <TbGridDots />
+                <span>My Apps</span>
+              </span>
+              <div style={{ gap: 8 }}>
+                <span className="int-b" data-fill="accent">
+                  <TbPlus />
+                  <span>New app</span>
+                </span>
+                <span className="int-b" data-drop>
+                  <TbSettings />
+                  <TbChevronDown />
+                </span>
+              </div>
+            </div>
+            <div className="int-apps" data-apps>
+              {APPS.map((app) => (
+                <button
+                  key={app.id}
+                  type="button"
+                  className="int-app"
+                  data-app={app.id}
+                  onClick={() => setView("home")}
+                >
+                  <i>
+                    <img
+                      src={emoji(app.emoji)}
+                      width={36}
+                      height={36}
+                      alt=""
+                      draggable={false}
+                    />
+                  </i>
+                  <span>{app.name}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {view === "home" && (
+          <section className="int-view">
+            <div className="int-head">
+              <span className="int-b int-title int-l">
+                <Emoji name="house" />
+                <span>Home</span>
+              </span>
+              <div className="int-tools">
+                <span className="int-b int-search" data-fill="field">
+                  <TbSearch />
+                  <span className="int-2">Search…</span>
+                </span>
+                <span
+                  className="int-b"
+                  data-drop
+                  data-fill="accent"
+                  style={{ paddingRight: 8 }}
+                >
+                  <TbPlus />
+                  <TbChevronDown />
+                </span>
+              </div>
+            </div>
+            <div className="int-home">
+              <div className="int-card" data-panel="opportunities">
+                <span className="int-b" style={{ padding: 8 }}>
+                  Opportunities
+                </span>
+                <Opportunities n={3} />
+              </div>
+              <div className="int-card" data-panel="intercoms">
+                <span className="int-b" style={{ padding: 8 }}>
+                  Recent Intercoms
+                </span>
+                <Intercoms n={5} />
+              </div>
+              <div className="int-card" data-panel="review">
+                <span className="int-b" style={{ padding: 8 }}>
+                  Accounts Requiring Review
+                </span>
+                <div className="int-mini" data-head>
+                  <span className="int-b">Name</span>
+                  <span className="int-b">Email</span>
+                  <span className="int-b">Status</span>
+                  <span className="int-b">Action</span>
+                </div>
+                {["titus", "donna", "john"].map((id) => {
+                  const l = LEADS.find((x) => x.id === id)
+                  if (!l) return null
+                  return (
+                    <div key={id} className="int-mini">
+                      <span className="int-b">
+                        <span>{l.name}</span>
+                      </span>
+                      <span className="int-b int-2">
+                        <span>{l.email}</span>
+                      </span>
+                      <span>
+                        <Tag status="New" />
+                      </span>
+                      <button
+                        type="button"
+                        className="int-b"
+                        data-fill="go"
+                        data-review={id}
+                        onClick={() => {
+                          setPicked(id)
+                          setTab("info")
+                          setView("profile")
+                        }}
+                      >
+                        Go →
+                      </button>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {view === "leads" && (
+          <section className="int-view">
+            <div className="int-head">
+              <div className="int-head-left">
+                <span className="int-b int-title int-l">
+                  <Emoji name="direct-hit" />
+                  <span>Leads</span>
+                </span>
+                {tools}
+              </div>
+              {newLead}
+            </div>
+            <div className="int-body">
+              <div className="int-scroll" data-list>
+                {layout === "table" ? (
+                  <div className="int-table" role="grid" aria-label="Leads">
+                    <div className="int-tr" data-head role="row">
+                      <span className="int-b">Last Activity</span>
+                      <span className="int-b">Name</span>
+                      <span className="int-b">Email</span>
+                      <button
+                        type="button"
+                        className="int-b"
+                        data-drop
+                        data-sort
+                        data-asc={oldest ? "" : undefined}
+                        aria-label={`First Call, ${oldest ? "oldest" : "newest"} first`}
+                        onClick={() => setOldest((o) => !o)}
+                      >
+                        <span>First Call</span>
+                        <TbArrowUp />
+                      </button>
+                      <span className="int-b">Status</span>
+                      <span className="int-b">Company</span>
+                    </div>
+                    {shown.map((l) => (
+                      <button
+                        key={l.id}
+                        type="button"
+                        role="row"
+                        className="int-tr"
+                        data-row={l.id}
+                        aria-selected={l.id === lead.id}
+                        onClick={() => setPicked(l.id)}
+                      >
+                        <span className="int-b int-2">{l.lastActivity}</span>
+                        <span className="int-b">
+                          <span>{l.name}</span>
+                        </span>
+                        <span className="int-b int-2">
+                          <span>{l.email}</span>
+                        </span>
+                        <span className="int-b int-2">{l.firstCall}</span>
+                        <span>
+                          <Tag status={l.status} />
+                        </span>
+                        <span className="int-b int-2">
+                          <span>{l.company || "--"}</span>
+                        </span>
+                      </button>
+                    ))}
+                    {!shown.length && (
+                      <p className="int-empty">No leads match.</p>
+                    )}
+                  </div>
+                ) : (
+                  <div className="int-board" style={{ padding: 4 }}>
+                    {STATUSES.map((status) => {
+                      const cards = shown.filter((l) => l.status === status)
+                      return (
+                        <div key={status} className="int-col" data-col={status}>
+                          <Tag status={status} count={cards.length} />
+                          {cards.map((l) => (
+                            <button
+                              key={l.id}
+                              type="button"
+                              className="int-lead"
+                              data-card={l.id}
+                              aria-selected={l.id === lead.id}
+                              onClick={() => setPicked(l.id)}
+                            >
+                              <header>
+                                <Face lead={l} />
+                                <span>
+                                  <span>{l.name}</span>
+                                  <span className="int-2">{l.email}</span>
+                                </span>
+                              </header>
+                              <div>
+                                {l.company && (
+                                  <span
+                                    className={
+                                      l.id === lead.id ? undefined : "int-2"
+                                    }
+                                  >
+                                    {l.company}
+                                  </span>
+                                )}
+                                <span>
+                                  <span className="int-2">Assigned to</span>
+                                  <u>{l.owner}</u>
+                                </span>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+              <aside className="int-side">
+                <div className="int-card" data-summary>
+                  <button
+                    type="button"
+                    className="int-b int-title int-l"
+                    style={{ width: "auto", alignSelf: "flex-start" }}
+                    data-open
+                    aria-label={`Open ${lead.name}`}
+                    onClick={() => {
+                      setTab("info")
+                      setView("profile")
+                    }}
+                  >
+                    <span>{lead.name}</span>
+                  </button>
+                  <Pair label="ID">
+                    <Value>12345</Value>
+                  </Pair>
+                  <Pair label="Company">
+                    <Value>{lead.company || "--"}</Value>
+                  </Pair>
+                  <Pair label="First Call">
+                    <Value>{lead.firstCall}</Value>
+                  </Pair>
+                  <Pair label="Status">
+                    <Tag status={lead.status} />
+                  </Pair>
+                </div>
+                {side}
+              </aside>
+            </div>
+          </section>
+        )}
+
+        {view === "profile" && (
+          <section className="int-view">
+            <div className="int-head">
+              <div className="int-head-left">
+                <div>
+                  <button
+                    type="button"
+                    className="int-b int-2"
+                    data-back
+                    onClick={() => setView("leads")}
+                  >
+                    <TbArrowLeft />
+                    <span>Leads</span>
+                  </button>
+                  <span className="int-b int-2">/</span>
+                  <span className="int-b">
+                    {lead.name.split(" ")[0]} {lead.name.split(" ").at(-1)?.[0]}
+                    .
+                  </span>
+                </div>
+                {tools}
+              </div>
+              {newLead}
+            </div>
+            <div className="int-body">
+              <div className="int-scroll int-profile" data-list>
+                <div className="int-who">
+                  <Face lead={lead} large />
+                  <span>
+                    <span className="int-l">{lead.name}</span>
+                    <span className="int-2">
+                      {[lead.title, lead.company].filter(Boolean).join(" @ ") ||
+                        lead.email}
+                    </span>
+                  </span>
+                </div>
+                <div className="int-tabs" role="tablist">
+                  {(
+                    [
+                      ["info", "Basic info", "waving-hand"],
+                      ["documents", "Documents", "page"],
+                      ["intercom", "Intercom", "speech-bubble"],
+                    ] as const
+                  ).map(([id, name, e]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      role="tab"
+                      className="int-b"
+                      data-tab={id}
+                      aria-selected={tab === id}
+                      aria-disabled={id === "intercom" || undefined}
+                      data-fill={tab === id ? "tab" : undefined}
+                      onClick={() => id !== "intercom" && setTab(id)}
+                    >
+                      <Emoji name={e} dim={tab !== id} />
+                      <span>{name}</span>
+                    </button>
+                  ))}
+                </div>
+                {tab === "info" ? (
+                  <>
+                    <div className="int-card" data-contact>
+                      <div className="int-card-head">
+                        <span className="int-b int-title int-l">Contact</span>
+                        <span className="int-b int-2">
+                          <TbPencil />
+                          <span>Edit</span>
+                        </span>
+                      </div>
+                      <div className="int-cols">
+                        <div>
+                          <Pair label="ID">
+                            <Value>12345</Value>
+                          </Pair>
+                          <Pair label="First name">
+                            <Value>{lead.name.split(" ")[0]}</Value>
+                          </Pair>
+                          <Pair label="Last name">
+                            <Value>{lead.name.split(" ").at(-1)}</Value>
+                          </Pair>
+                          <Pair label="Status">
+                            <Tag status={lead.status} />
+                          </Pair>
+                        </div>
+                        <div>
+                          <Pair label="Email">
+                            <Value>{lead.email}</Value>
+                          </Pair>
+                          <Pair label="Company">
+                            <Value>{lead.company || "--"}</Value>
+                          </Pair>
+                          <Pair label="Added">
+                            <Value>{lead.firstCall}</Value>
+                          </Pair>
+                          <Pair label="Title">
+                            <Value>{lead.title ?? "--"}</Value>
+                          </Pair>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="int-card">
+                      <div className="int-card-head">
+                        <span className="int-b int-title int-l">Details</span>
+                        <span className="int-b int-2">
+                          <TbPencil />
+                          <span>Edit</span>
+                        </span>
+                      </div>
+                      <div className="int-cols">
+                        <div>
+                          <Pair label="Size">
+                            <Value>100 seats</Value>
+                          </Pair>
+                          <Pair label="Use case">
+                            <Value>
+                              A hac montes a posuere ornare a mauris quam ad cum
+                              cum a nunc parturient.
+                            </Value>
+                          </Pair>
+                        </div>
+                        <div>
+                          <Pair label="Notes">
+                            <Value>
+                              Parturient interdum mus suspendisse nec nunc quam
+                              felis iaculis ligula aliquet donec.
+                            </Value>
+                          </Pair>
+                          <Pair label="Next steps">
+                            <Value>
+                              Vestibulum dictumst sit hac ad a nullam.
+                            </Value>
+                          </Pair>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className="int-card int-docs" data-docs>
+                    {DOCUMENTS.map(([file, kind, date], i) => (
+                      <div key={i} className="int-doc">
+                        <span className="int-b">{file}</span>
+                        <span className="int-b int-2">{kind}</span>
+                        <span className="int-b int-2">{date}</span>
+                        <button
+                          type="button"
+                          className="int-b"
+                          data-square
+                          aria-label={`View ${file}`}
+                        >
+                          <TbEye />
+                        </button>
+                        <button
+                          type="button"
+                          className="int-b"
+                          data-square
+                          aria-label={`Download ${file}`}
+                        >
+                          <TbDownload />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <aside className="int-side">
+                <div className="int-card" data-actions>
+                  <span className="int-b int-title int-l">Actions</span>
+                  {ACTIONS.map((action) => (
+                    <div key={action} className="int-act">
+                      <span className="int-b">{action}</span>
+                      <button type="button" className="int-b" data-fill="go">
+                        Go →
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                {side}
+              </aside>
+            </div>
+          </section>
+        )}
+      </div>
+
+      {dialog && (
+        <div
+          className="int-scrim"
+          onClick={(e) => e.target === e.currentTarget && close()}
+        >
+          <div
+            className="int-dialog"
+            role="dialog"
+            aria-label="Add new lead"
+            data-dialog
+          >
+            <div>
+              <div className="int-card-head">
+                <span className="int-b int-title int-l">Add new lead</span>
+                <button
+                  type="button"
+                  className="int-b int-close"
+                  data-fill="field"
+                  data-close
+                  aria-label="Close"
+                  onClick={close}
+                >
+                  <TbX />
+                </button>
+              </div>
+              <div className="int-form">
+                <label htmlFor={`${uid}first`}>First name</label>
+                <span className="int-b int-field" data-fill="field">
+                  <input
+                    ref={first}
+                    id={`${uid}first`}
+                    data-first
+                    placeholder="Enter name…"
+                    autoComplete="off"
+                  />
+                </span>
+              </div>
+              <div className="int-form">
+                <label htmlFor={`${uid}last`}>Last name</label>
+                <span className="int-b int-field" data-fill="field">
+                  <input
+                    ref={last}
+                    id={`${uid}last`}
+                    data-last
+                    placeholder="Enter name…"
+                    autoComplete="off"
+                  />
+                </span>
+              </div>
+              {["Role", "Permissions"].map((name) => (
+                <div key={name} className="int-form">
+                  <span>{name}</span>
+                  <span className="int-b int-field int-2" data-fill="field">
+                    <span>Select…</span>
+                    <TbChevronDown style={{ color: "var(--int-fg)" }} />
+                  </span>
+                </div>
+              ))}
+              <div className="int-form">
+                <span>Radio</span>
+                <div
+                  className="int-radios"
+                  role="radiogroup"
+                  aria-label="Radio"
+                >
+                  {[true, false].map((value) => (
+                    <button
+                      key={String(value)}
+                      type="button"
+                      role="radio"
+                      className="int-b int-radio"
+                      data-radio={value ? "yes" : "no"}
+                      aria-checked={yes === value}
+                      onClick={() => setYes(value)}
+                    >
+                      <i />
+                      <span>{value ? "Yes" : "No"}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <footer>
+              <button
+                type="button"
+                className="int-b int-2"
+                data-cancel
+                onClick={close}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="int-b"
+                data-fill="accent"
+                data-submit
+                onClick={submit}
+              >
+                Submit
+              </button>
+            </footer>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

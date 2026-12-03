@@ -1,0 +1,505 @@
+import { useLayoutEffect, useRef, useState } from "react"
+import { TbChevronDown, TbPlus, TbSearch, TbUserPlus } from "react-icons/tb"
+import { BROWSER_BAR, BrowserBar } from "@/components/work/browser-bar"
+import { DemoCursor } from "@/components/work/claude/demo-cursor"
+import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
+import { InternalApp } from "@/components/work/internal/app"
+import type { Start } from "@/components/work/internal/app"
+import { useIntTheme } from "@/components/work/internal/theme"
+import { Lightbox } from "@/components/work/stickers/lightbox"
+import type { Shot } from "@/components/work/stickers/lightbox"
+
+// /work/internal's figures. A view's figure is the working app started at
+// that view, in a browser's window, tried out by a demo cursor. Its notes
+// say only what Leo contributed, in his first person, and only what he has
+// said of the project or what his file shows: Internal reached out as a
+// startup needing designs for its engineers, already had a working product,
+// and needed a design polish, so he went straight to high fidelity over a
+// few days (Leo, 2026-12-03); and the file's own structure (every part an
+// instance of one Button component, each view drawn in dark and in light,
+// three alternatives kept beside the views). A draft he has not read yet.
+
+const W = 1248
+const H = 689
+
+/**
+ * The app in its figure: laid out at the file's 1248 by 689 and drawn to
+ * fit, as the Sticker Tool is in its own (`Stage` in stickers/figures.tsx,
+ * which this follows; `.intf-*` in src/internal-app.css). The stylesheet
+ * alone sizes it; what is measured here is how far the app is scaled, for
+ * what is drawn at its true size inside it (the demo cursor).
+ */
+function Stage({ steps, start }: { steps: Array<DemoStep>; start: Start }) {
+  const { chrome, full } = useFigurePrefs()
+  const theme = useIntTheme()
+  const high = H + (chrome ? BROWSER_BAR : 0)
+  const box = useRef<HTMLDivElement>(null)
+  const [k, setK] = useState<[number, number] | null>(null)
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const measure = () =>
+      setK(
+        el.clientWidth
+          ? [el.clientWidth / W, el.clientHeight / high || el.clientWidth / W]
+          : null
+      )
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [high])
+  return (
+    <figure
+      className="intf"
+      data-chrome={chrome || undefined}
+      data-full={full || undefined}
+    >
+      <div className="intf-fit">
+        <div ref={box} className="intf-box" data-theme={theme}>
+          <div
+            className="intf-scale"
+            style={
+              k === null
+                ? undefined
+                : ({
+                    scale: `${k[0]} ${k[1]}`,
+                    "--cds-unscale": 1 / k[0],
+                    "--cds-hair": `${1 / k[0]}px`,
+                  } as React.CSSProperties)
+            }
+          >
+            {/* (The address the file's own browser frames show.) */}
+            {chrome && <BrowserBar url="secure.internal.io" />}
+            <div className="intf-frame" data-figure data-clear-pill>
+              <DemoCursor steps={steps}>
+                <InternalApp start={start} />
+              </DemoCursor>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  )
+}
+
+const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
+  apps: {
+    start: { view: "apps" },
+    steps: [
+      // (Whatever a visitor left open is put back first.)
+      { on: "[data-switch]", click: true, rest: 300 },
+      {
+        on: "[data-app='customers']",
+        rest: 700,
+        note: {
+          kind: "direction",
+          title: "Straight to High Fidelity",
+          text: "Internal already had a working product, so I skipped wireframes and went straight to high fidelity.",
+          on: "[data-apps]",
+        },
+      },
+      { on: "[data-app='expenses']", rest: 400 },
+      { on: "[data-app='customers']", click: true, rest: 900 },
+      { on: "[data-switch]", click: true, rest: 600 },
+    ],
+  },
+  home: {
+    start: { view: "home" },
+    steps: [
+      { on: "[data-nav='home']", click: true, rest: 300 },
+      {
+        on: "[data-panel='opportunities']",
+        idle: true,
+        rest: 600,
+        note: {
+          kind: "direction",
+          title: "Panels",
+          text: "I set an app’s first page as panels on one grid, each a list of the same two-line items.",
+          on: "[data-panel='intercoms']",
+        },
+      },
+      { on: "[data-review='titus']", click: true, rest: 900 },
+      { on: "[data-nav='home']", click: true, rest: 500 },
+    ],
+  },
+  leads: {
+    start: { view: "leads", layout: "table" },
+    steps: [
+      { on: "[data-view='table']", click: true, rest: 200 },
+      { on: "[data-nav='leads']", click: true, rest: 200 },
+      {
+        on: "[data-row='george']",
+        click: true,
+        rest: 700,
+        note: {
+          kind: "direction",
+          title: "Rows",
+          text: "I kept the rows borderless: each is a rounded row that fills when it is selected. A version with lines between them is in Explorations.",
+          on: "[data-row='george']",
+        },
+      },
+      {
+        on: "[data-row='donna']",
+        click: true,
+        rest: 700,
+        note: {
+          kind: "direction",
+          title: "Summary",
+          text: "I kept the selected lead’s summary beside the list, so a row can be read without leaving it.",
+          on: "[data-summary]",
+        },
+      },
+      { on: "[data-sort]", click: true, rest: 600 },
+      { on: "[data-sort]", click: true, rest: 400 },
+      { on: "[data-search]", type: "parks", rest: 900 },
+      { on: "[data-search]", type: "", rest: 300 },
+      { on: "[data-nav='working']", click: true, rest: 700 },
+      { on: "[data-nav='leads']", click: true, rest: 400 },
+    ],
+  },
+  board: {
+    start: { view: "leads", layout: "board" },
+    steps: [
+      { on: "[data-view='board']", click: true, rest: 200 },
+      {
+        on: "[data-card='titus']",
+        click: true,
+        rest: 700,
+        note: {
+          kind: "direction",
+          title: "A Second View",
+          text: "I gave the list a second view: the same leads as cards, in a column for each status.",
+          on: "[data-col='New']",
+        },
+      },
+      { on: "[data-card='max']", click: true, rest: 600 },
+      { on: "[data-view='table']", click: true, rest: 800 },
+      { on: "[data-view='board']", click: true, rest: 500 },
+      { on: "[data-card='april']", click: true, rest: 400 },
+    ],
+  },
+  profile: {
+    start: { view: "profile", tab: "info" },
+    steps: [
+      { on: "[data-open]", click: true, rest: 300 },
+      { on: "[data-tab='info']", click: true, rest: 300 },
+      {
+        on: "[data-contact]",
+        idle: true,
+        rest: 700,
+        note: {
+          kind: "direction",
+          title: "Label & Value",
+          text: "I set every field as a label beside its value, in the same buttons as a table’s cells.",
+          on: "[data-contact]",
+        },
+      },
+      { on: "[data-list]", scroll: 60, rest: 600 },
+      { on: "[data-list]", scroll: 0, rest: 300 },
+      {
+        on: "[data-actions] button",
+        rest: 700,
+        note: {
+          kind: "direction",
+          title: "Actions",
+          text: "I put what can be done to a lead in a panel of its own, beside whichever tab is open.",
+          on: "[data-actions]",
+        },
+      },
+      { on: "[data-back]", click: true, rest: 700 },
+      { on: "[data-open]", click: true, rest: 500 },
+    ],
+  },
+  documents: {
+    start: { view: "profile", tab: "documents" },
+    steps: [
+      { on: "[data-open]", click: true, rest: 300 },
+      { on: "[data-tab='info']", click: true, rest: 500 },
+      {
+        on: "[data-tab='documents']",
+        click: true,
+        rest: 700,
+        note: {
+          kind: "direction",
+          title: "Tabs",
+          text: "I set the tabs as the app’s own buttons, each with an emoji. A version with a track behind them is in Explorations.",
+          on: ".int-tabs",
+        },
+      },
+      { on: "[data-docs] button", rest: 500 },
+    ],
+  },
+  "new-lead": {
+    start: { view: "leads", layout: "table", dialog: true },
+    steps: [
+      { on: "[data-new]", click: true, rest: 500 },
+      {
+        // (A name of my own, after the file's: its people are named for
+        // characters in television comedies.)
+        on: "[data-first]",
+        type: "Leslie",
+        rest: 300,
+        note: {
+          kind: "direction",
+          title: "One Button",
+          text: "I drew the form from the same button as everything else: a field, a select, and a radio are its variants.",
+          on: "[data-dialog]",
+        },
+      },
+      { on: "[data-last]", type: "Knope", rest: 300 },
+      { on: "[data-radio='no']", click: true, rest: 300 },
+      { on: "[data-radio='yes']", click: true, rest: 300 },
+      { on: "[data-submit]", click: true, rest: 1200 },
+    ],
+  },
+}
+
+/** A view's figure, by its chapter. */
+export function ViewFigure({ slug }: { slug: string }) {
+  const view = VIEWS[slug]
+  return <Stage steps={view.steps} start={view.start} />
+}
+
+// The ramps on the file's page "Views, New Colors", as it names them, five
+// to a theme, twelve steps each. (They are Radix Colors' scales: not Leo's,
+// so the page only says which step he used for what.)
+const RAMPS: Record<"dark" | "light", Array<[name: string, steps: string]>> = {
+  dark: [
+    [
+      "slate",
+      "111113 18191b 212225 272a2d 2e3135 363a3f 43484e 5a6169 696e77 777b84 afb3ba edeef0",
+    ],
+    [
+      "violet",
+      "14121f 1b1525 291f44 33255b 3c2e69 473876 56468b 6958ad 6e56cf 7d66d9 baa7ff e2ddfe",
+    ],
+    [
+      "green",
+      "0e1512 131b17 132d21 123b29 184933 20573e 28684a 2f7c57 30a46c 33b074 3dd68c b1f1cb",
+    ],
+    [
+      "red",
+      "191111 201314 3b1219 500f1c 611623 72232d 8c333a b54548 e5484d ec5d5e ff9592 ffd1d9",
+    ],
+    [
+      "blue",
+      "0d1520 111927 0d2847 003362 004074 104d87 205d9e 2870bd 0090ff 3b9eff 70b8ff c2e6ff",
+    ],
+  ],
+  light: [
+    [
+      "slate",
+      "fcfcfd f9f9fb f0f0f3 e8e8ec e0e1e6 d9d9e0 cdced6 b9bbc6 8b8d98 80838d 60646c 1c2024",
+    ],
+    [
+      "violet",
+      "fdfcfe faf8ff f4f0fe ebe4ff e1d9ff d4cafe c2b5f5 aa99ec 6e56cf 654dc4 6550b9 2f265f",
+    ],
+    [
+      "grass",
+      "fbfefb f5fbf5 e9f6e9 daf1db c9e8ca b2ddb5 94ce9a 65ba74 46a758 3e9b4f 2a7e3b 203c25",
+    ],
+    [
+      "red",
+      "fffcfc fff7f7 feebec ffdbdc ffcdce fdbdbe f4a9aa eb8e90 e5484d dc3e42 ce2c31 641723",
+    ],
+    [
+      "blue",
+      "fbfdff f4faff e6f4fe d5efff c2e5ff acd8fc 8ec8f6 5eb1ef 0090ff 0588f0 0d74ce 113264",
+    ],
+  ],
+}
+
+function Colors() {
+  const theme = useIntTheme()
+  return (
+    <div className="int ints" data-theme={theme}>
+      <div className="ints-ramp" aria-hidden>
+        <span />
+        {Array.from({ length: 12 }, (_, i) => (
+          <b key={i}>{i + 1}</b>
+        ))}
+      </div>
+      {RAMPS[theme].map(([name, steps]) => (
+        <div key={name} className="ints-ramp">
+          <span>{name}</span>
+          {steps.split(" ").map((hex, i) => (
+            <i
+              key={i}
+              style={{ background: `#${hex}` }}
+              title={`${name} ${i + 1}: #${hex}`}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Type() {
+  const theme = useIntTheme()
+  return (
+    <div className="int ints" data-theme={theme}>
+      <div className="ints-type">
+        <span style={{ font: "400 20px/28px var(--font-sans)" }}>
+          Related Opportunities
+        </span>
+        <span>Large, 20 / 28</span>
+        <span style={{ font: "500 20px/28px var(--font-sans)" }}>
+          Related Opportunities
+        </span>
+        <span>Large Medium, 20 / 28</span>
+        <span>Department of Parks and Recreation</span>
+        <span>Regular, 14 / 20</span>
+        <span style={{ fontWeight: 500 }}>
+          Department of Parks and Recreation
+        </span>
+        <span>Regular Medium, 14 / 20</span>
+      </div>
+    </div>
+  )
+}
+
+function Buttons() {
+  const theme = useIntTheme()
+  return (
+    <div className="int ints" data-theme={theme}>
+      <div className="ints-row">
+        <span className="int-b">
+          <TbUserPlus />
+          <span>Share</span>
+        </span>
+        <span className="int-b int-2" data-drop>
+          <span>Customers</span>
+          <TbChevronDown />
+        </span>
+        <span className="int-b" data-fill="accent">
+          <TbPlus />
+          <span>New lead</span>
+        </span>
+        <span className="int-b int-search" data-fill="field">
+          <TbSearch />
+          <span className="int-2">Search…</span>
+        </span>
+        <span className="int-b" data-fill="go">
+          Go →
+        </span>
+      </div>
+      <div className="ints-row">
+        <span className="int-b" data-fill="nav" style={{ width: 140 }}>
+          <img
+            className="int-e"
+            src="/work/internal/emoji/direct-hit.svg"
+            width={24}
+            height={24}
+            alt=""
+          />
+          <span>Leads</span>
+        </span>
+        <span className="int-b" data-fill="tab" style={{ paddingRight: 12 }}>
+          <img
+            className="int-e"
+            src="/work/internal/emoji/waving-hand.svg"
+            width={24}
+            height={24}
+            alt=""
+          />
+          <span>Basic info</span>
+        </span>
+        <span className="int-b int-2">Last Activity</span>
+        <span className="int-b">April Ludgate</span>
+        <span className="int-tag" data-status="New">
+          New
+        </span>
+        <span className="int-tag" data-status="Working">
+          Working
+        </span>
+        <span className="int-tag" data-status="Follow-up">
+          Follow-up
+        </span>
+      </div>
+    </div>
+  )
+}
+
+const SYSTEM: Record<string, () => React.ReactNode> = {
+  colors: Colors,
+  type: Type,
+  button: Buttons,
+}
+
+/** A System chapter's figure. */
+export function SystemFigure({ slug }: { slug: string }) {
+  const Figure = SYSTEM[slug]
+  return <Figure />
+}
+
+// The three frames the file keeps beside the views, named as it names
+// them, as pictures exported from it (public/work/internal/screens/).
+const ALTS = [
+  {
+    file: "alt-color",
+    name: "Alt Color Test",
+    text: "The Leads table on a bluer ground, its tags in solid color.",
+  },
+  {
+    file: "row-separators",
+    name: "With Row Separators",
+    text: "The Leads table in light, with a line between its rows.",
+  },
+  {
+    file: "better-tabs",
+    name: "Profile, Better Tabs Alt 1",
+    text: "The profile’s tabs on a track, the open one raised.",
+  },
+]
+
+export function Explorations() {
+  // A press on a frame opens it large, as the other projects' frames do.
+  const [open, setOpen] = useState<number | null>(null)
+  const shots: Array<Shot> = ALTS.map((alt) => ({
+    src: `/work/internal/screens/${alt.file}.webp`,
+    width: W,
+    height: H,
+    alt: `${alt.name}: ${alt.text}`,
+    label: alt.name,
+    text: alt.text,
+    most: W,
+  }))
+  return (
+    <div>
+      <ul
+        tabIndex={0}
+        aria-label="Explorations"
+        className="stkr bleed scrollbar-hide"
+      >
+        {ALTS.map((alt, i) => (
+          <li key={alt.file}>
+            <figure>
+              <button
+                type="button"
+                aria-label={`Open large: ${alt.name}`}
+                onClick={() => setOpen(i)}
+              >
+                <img
+                  src={`/work/internal/screens/${alt.file}.webp`}
+                  width={W}
+                  height={H}
+                  loading="lazy"
+                  alt={`${alt.name}: ${alt.text}`}
+                />
+              </button>
+              <figcaption>
+                <b>{alt.name}</b>
+                {alt.text}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <Lightbox shots={shots} at={open} go={setOpen} />
+    </div>
+  )
+}
