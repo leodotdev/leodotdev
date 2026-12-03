@@ -33,7 +33,8 @@ export type RecentWork = {
 export const recentWork: Array<RecentWork> = [
   {
     title: "Anthropic.com Design System & Web Design",
-    summary: "Components and pages for the Anthropic.com website.",
+    summary:
+      "Components, patterns, and pages for the new Anthropic.com website.",
     logo: "/logo-anthropic.svg",
     client: "Design Business Company",
     year: "2026",
