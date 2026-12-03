@@ -81,11 +81,23 @@
   --int-scrim: rgb(255 255 255 / 0.7);
   --int-shadow: 0 16px 24px rgb(0 0 0 / 0.12), 0 0 0 1px #e0e1e6;
 }
-/* The file's corners are plain arcs, not the site's squircles. */
+/* Every rounded rectangle in the app is a squircle (Leo, 2026-12-03: "make
+   all the rounded rectangles (not full rounded or circles) css squircles
+   (with safari fallback) in the internal.io previews"; until then they
+   were the file's plain arcs). Where `corner-shape` is not supported, as
+   in Safari, the same radii are drawn as plain arcs, which is the
+   fallback. What is fully round stays round: a pill, a face, a dot. */
 .int,
 .int *,
 .int *::before,
 .int *::after {
+  corner-shape: squircle;
+}
+.int .int-tag,
+.int .int-face,
+.int .int-face img,
+.int .int-close,
+.int .int-radio > i {
   corner-shape: round;
 }
 .int button {
@@ -407,8 +419,14 @@ button.int-b[data-fill="go"][data-state="hover"] {
 }
 /* An item of two lines: a name over a line about it, after an icon. */
 .int-item {
+  width: 100%;
   height: 48px;
   padding: 4px 8px;
+}
+/* (On a card, an item under the pointer is a step up from the card.) */
+.int-card button.int-item:hover,
+.int-card button.int-item[data-state="hover"] {
+  background: var(--int-active);
 }
 .int-item > span {
   display: flex;
@@ -507,6 +525,10 @@ button.int-tr[data-state="hover"] {
   background: var(--int-card);
   color: inherit;
   cursor: pointer;
+}
+.int-lead:hover,
+.int-lead[data-state="hover"] {
+  background: var(--int-field);
 }
 .int-lead[aria-selected="true"] {
   box-shadow: 0 0 0 4px var(--int-card-ring);
@@ -870,7 +892,7 @@ button.int-tr[data-state="hover"] {
   margin: 0 auto;
   overflow: clip;
   border-radius: 12px;
-  corner-shape: round;
+  corner-shape: squircle;
   container-type: size;
   /* The browser's bar (`BrowserBar`), in Safari's dark tones. */
   --pl-bar: #28292c;
@@ -916,7 +938,7 @@ button.int-tr[data-state="hover"] {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  corner-shape: round;
+  corner-shape: squircle;
   box-shadow: inset 0 0 0 1px var(--intf-ring);
   content: "";
   pointer-events: none;
@@ -945,7 +967,7 @@ button.int-tr[data-state="hover"] {
   border-radius: 12px;
   background: var(--int-bg);
   box-shadow: inset 0 0 0 1px var(--int-line);
-  corner-shape: round;
+  corner-shape: squircle;
   width: auto;
   height: auto;
   overflow-x: auto;
@@ -1017,7 +1039,7 @@ button.int-tr[data-state="hover"] {
   overflow: hidden;
   border-radius: 10px;
   box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
-  corner-shape: round;
+  corner-shape: squircle;
 }
 @media (prefers-reduced-motion: reduce) {
   .intf-laptop {

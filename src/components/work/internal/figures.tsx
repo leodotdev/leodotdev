@@ -142,12 +142,17 @@ function Stage({
 // The overview's demo (Leo, 2026-12-03: "lets have a whole demo right
 // here, with demo cursor going quickly through workflows, and
 // notes/anotations explaining everything I decided"): one round of the
-// whole app, from My Apps into an app, through its list both ways, into a
-// lead, and out through the new-lead form, a note at each thing decided.
+// whole app, a note at each thing decided. It goes through every workflow,
+// major and minor (later that day: "the overview demo should essentially
+// demo the whole product, showcasing the major (and minor) workflows"):
+// into an app, a review opened from Home, the list selected, sorted,
+// searched, and narrowed, the board, a lead's page and its three tabs, an
+// opportunity followed to its page, the nav's other pages, and a lead added.
 const TOUR: Array<DemoStep> = [
   // (Whatever a visitor left open is put back first.)
   { on: "[data-cancel]", click: true, rest: 200 },
   { on: "[data-switch]", click: true, rest: 300 },
+  // My Apps, and into an app.
   {
     on: "[data-app='expenses']",
     rest: 500,
@@ -180,6 +185,10 @@ const TOUR: Array<DemoStep> = [
       on: ".int-bar",
     },
   },
+  // Home: a review's Go opens its lead, and back.
+  { on: "[data-review='titus']", click: true, rest: 600 },
+  { on: "[data-back]", click: true, rest: 300 },
+  // Leads: select, sort, search, narrow by status.
   {
     on: "[data-nav='leads']",
     click: true,
@@ -213,6 +222,10 @@ const TOUR: Array<DemoStep> = [
       on: "[data-summary]",
     },
   },
+  { on: "[data-sort]", click: true, rest: 450 },
+  { on: "[data-sort]", click: true, rest: 300 },
+  { on: "[data-search]", type: "parks", rest: 700 },
+  { on: "[data-search]", type: "", rest: 200 },
   {
     on: "[data-nav='working']",
     click: true,
@@ -225,6 +238,7 @@ const TOUR: Array<DemoStep> = [
     },
   },
   { on: "[data-nav='leads']", click: true, rest: 300 },
+  // The board, and into a lead: its tabs, and what can be done to it.
   {
     on: "[data-view='board']",
     click: true,
@@ -269,7 +283,15 @@ const TOUR: Array<DemoStep> = [
       on: ".int-tabs",
     },
   },
-  { on: "[data-back]", click: true, rest: 400 },
+  { on: "[data-tab='intercom']", click: true, rest: 500 },
+  // From a lead's opportunity to the pages the nav names besides Leads.
+  // (These are worked out from the file's pages, not drawn in it, so
+  // they have no notes: see `Kind` in app.tsx.)
+  { on: ".int-side .int-item", click: true, rest: 600 },
+  { on: "[data-nav='people']", click: true, rest: 500 },
+  { on: "[data-nav='companies']", click: true, rest: 500 },
+  // A new lead, then out to My Apps again.
+  { on: "[data-nav='leads']", click: true, rest: 300 },
   { on: "[data-view='table']", click: true, rest: 300 },
   {
     on: "[data-new]",
@@ -284,7 +306,10 @@ const TOUR: Array<DemoStep> = [
   },
   { on: "[data-first]", type: "Leslie", rest: 200 },
   { on: "[data-last]", type: "Knope", rest: 200 },
+  { on: "[data-radio='no']", click: true, rest: 200 },
+  { on: "[data-radio='yes']", click: true, rest: 200 },
   { on: "[data-submit]", click: true, rest: 900 },
+  { on: "[data-nav='home']", click: true, rest: 400 },
   { on: "[data-switch]", click: true, rest: 700 },
 ]
 

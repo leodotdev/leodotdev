@@ -46,13 +46,27 @@ import { useIntTheme } from "@/components/work/internal/theme"
 // exported into public/work/internal/. The Intercom tab has no frame in
 // the file, so it is there and does nothing.
 
-export type View = "apps" | "home" | "leads" | "profile"
+export type View = "apps" | "home" | "leads" | "profile" | "list"
+
+/**
+ * The three pages of the nav the file names but does not draw: People,
+ * Companies, and Opportunities. They are worked out from the pages it does
+ * draw (Leo, 2026-12-03: "list items in boards in the internal previews
+ * should have hover states, and if possible, clickable (if you can
+ * interpolate how the whole product works)"): each is the Leads page's
+ * frame again, a table of its records with the selected one's summary
+ * beside it. Also worked out, not drawn in the file: the profile's Intercom
+ * tab, a list of the two-line items the file's panels have; that a card's
+ * opportunity goes to the Opportunities page and a conversation to that
+ * tab; and that a lead already selected, pressed again, opens.
+ */
+type Kind = "people" | "companies" | "opportunities"
 
 /** Where a figure's app starts. */
 export type Start = {
   view?: View
   layout?: "table" | "board"
-  tab?: "info" | "documents"
+  tab?: "info" | "documents" | "intercom"
   dialog?: boolean
 }
 
@@ -102,31 +116,76 @@ function Item({
   icon,
   name,
   line,
+  onClick,
 }: {
   icon: React.ReactNode
   name: string
   line: string
+  onClick?: () => void
 }) {
   return (
-    <span className="int-b int-item">
+    <button type="button" className="int-b int-item" onClick={onClick}>
       {icon}
       <span>
         <span>{name}</span>
         <span>{line}</span>
       </span>
-    </span>
+    </button>
   )
 }
 
-const Opportunities = ({ n = 2 }: { n?: number }) =>
+type Pick = { n?: number; onPick?: (i: number) => void }
+
+const Opportunities = ({ n = 2, onPick }: Pick) =>
   OPPORTUNITIES.slice(0, n).map(([name, sum], i) => (
-    <Item key={i} icon={<TbCurrencyDollar />} name={name} line={sum} />
+    <Item
+      key={i}
+      icon={<TbCurrencyDollar />}
+      name={name}
+      line={sum}
+      onClick={() => onPick?.(i)}
+    />
   ))
 
-const Intercoms = ({ n = 1 }: { n?: number }) =>
+const Intercoms = ({ n = 1, onPick }: Pick) =>
   INTERCOMS.slice(0, n).map(([name, line], i) => (
-    <Item key={i} icon={<i className="int-mark" />} name={name} line={line} />
+    <Item
+      key={i}
+      icon={<i className="int-mark" />}
+      name={name}
+      line={line}
+      onClick={() => onPick?.(i)}
+    />
   ))
+
+// The worked-out pages' columns (four, in the table's width), and who an
+// opportunity belongs to and where it stands, which the file does not say.
+const GRID = "190px 190px 190px 123px"
+const LISTS: Record<
+  Kind,
+  { title: string; emoji: string; cols: [string, string, string, string] }
+> = {
+  people: {
+    title: "People",
+    emoji: "man",
+    cols: ["Name", "Email", "Company", "Assigned to"],
+  },
+  companies: {
+    title: "Companies",
+    emoji: "department-store",
+    cols: ["Company", "Leads", "Assigned to", "Last Activity"],
+  },
+  opportunities: {
+    title: "Opportunities",
+    emoji: "rocket",
+    cols: ["Opportunity", "Amount", "Lead", "Status"],
+  },
+}
+const DEALS: Array<[lead: string, status: Status]> = [
+  ["April Ludgate", "New"],
+  ["Donna Marie Meagle", "Working"],
+  ["Max Blum", "Follow-up"],
+]
 
 const Pair = ({
   label,
@@ -168,6 +227,8 @@ export function InternalApp({ start = {} }: { start?: Start }) {
   const [view, setView] = useState<View>(start.view ?? "leads")
   const [layout, setLayout] = useState(start.layout ?? "table")
   const [tab, setTab] = useState(start.tab ?? "info")
+  const [kind, setKind] = useState<Kind>("people")
+  const [chosen, setChosen] = useState(0)
   const [dialog, setDialog] = useState(start.dialog ?? false)
   const [leads, setLeads] = useState(LEADS)
   const [picked, setPicked] = useState("april")
@@ -237,7 +298,47 @@ export function InternalApp({ start = {} }: { start?: Start }) {
       setView("leads")
       setOnly(item?.sub ?? null)
     }
+    if (id in LISTS) list(id as Kind)
   }
+  const list = (to: Kind, at = 0) => {
+    setKind(to)
+    setChosen(at)
+    setView("list")
+  }
+  const profile = (to: "info" | "intercom" = "info") => {
+    setTab(to)
+    setView("profile")
+  }
+  /** A lead pressed: selected, or, selected already, opened. */
+  const press = (id: string) => (id === lead.id ? profile() : setPicked(id))
+
+  // The worked-out pages' rows, from the same leads.
+  const records: Array<{ id: string; cells: Array<string> }> =
+    kind === "people"
+      ? leads.map((l) => ({
+          id: l.id,
+          cells: [l.name, l.email, l.company || "--", l.owner],
+        }))
+      : kind === "companies"
+        ? [...new Set(leads.map((l) => l.company).filter(Boolean))].map(
+            (company) => {
+              const its = leads.filter((l) => l.company === company)
+              return {
+                id: company,
+                cells: [
+                  company,
+                  String(its.length),
+                  its[0].owner,
+                  its[0].lastActivity,
+                ],
+              }
+            }
+          )
+        : OPPORTUNITIES.map(([name, sum], i) => ({
+            id: String(i),
+            cells: [name, sum, ...DEALS[i % DEALS.length]],
+          }))
+  const record = records[Math.min(chosen, records.length - 1)]
 
   const tools = (
     <div className="int-tools">
@@ -311,11 +412,11 @@ export function InternalApp({ start = {} }: { start?: Start }) {
     <>
       <div className="int-card">
         <span className="int-b int-title int-l">Related Opportunities</span>
-        <Opportunities />
+        <Opportunities onPick={(i) => list("opportunities", i)} />
       </div>
       <div className="int-card">
         <span className="int-b int-title int-l">Recent Intercoms</span>
-        <Intercoms />
+        <Intercoms onPick={() => profile("intercom")} />
       </div>
     </>
   )
@@ -434,15 +535,14 @@ export function InternalApp({ start = {} }: { start?: Start }) {
               const on =
                 item.id === "home"
                   ? view === "home"
-                  : item.id === "leads" && view !== "home"
-              const live = item.id === "home" || item.id === "leads" || item.sub
-              const Box = live ? "button" : "span"
+                  : item.id === "leads"
+                    ? view === "leads" || view === "profile"
+                    : view === "list" && item.id === kind
               return (
-                <Box
+                <button
                   key={item.id}
-                  {...(live
-                    ? { type: "button", onClick: () => go(item.id) }
-                    : {})}
+                  type="button"
+                  onClick={() => go(item.id)}
                   className="int-b"
                   data-nav={item.id}
                   data-sub={item.sub ? "" : undefined}
@@ -455,7 +555,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                 >
                   {item.emoji && <Emoji name={item.emoji} dim={!on} />}
                   <span>{item.name}</span>
-                </Box>
+                </button>
               )
             })}
           </nav>
@@ -532,13 +632,20 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                 <span className="int-b" style={{ padding: 8 }}>
                   Opportunities
                 </span>
-                <Opportunities n={3} />
+                <Opportunities n={3} onPick={(i) => list("opportunities", i)} />
               </div>
               <div className="int-card" data-panel="intercoms">
                 <span className="int-b" style={{ padding: 8 }}>
                   Recent Intercoms
                 </span>
-                <Intercoms n={5} />
+                <Intercoms
+                  n={5}
+                  onPick={(i) => {
+                    // (Whose conversation each is, the file does not say.)
+                    setPicked(LEADS[i % LEADS.length].id)
+                    profile("intercom")
+                  }}
+                />
               </div>
               <div className="int-card" data-panel="review">
                 <span className="int-b" style={{ padding: 8 }}>
@@ -628,7 +735,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                         className="int-tr"
                         data-row={l.id}
                         aria-selected={l.id === lead.id}
-                        onClick={() => setPicked(l.id)}
+                        onClick={() => press(l.id)}
                       >
                         <span className="int-b int-2">{l.lastActivity}</span>
                         <span className="int-b">
@@ -664,7 +771,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                               className="int-lead"
                               data-card={l.id}
                               aria-selected={l.id === lead.id}
-                              onClick={() => setPicked(l.id)}
+                              onClick={() => press(l.id)}
                             >
                               <header>
                                 <Face lead={l} />
@@ -730,6 +837,93 @@ export function InternalApp({ start = {} }: { start?: Start }) {
           </section>
         )}
 
+        {view === "list" && (
+          <section className="int-view">
+            <div className="int-head">
+              <div className="int-head-left">
+                <span className="int-b int-title int-l">
+                  <Emoji name={LISTS[kind].emoji} />
+                  <span>{LISTS[kind].title}</span>
+                </span>
+                <span className="int-b int-search" data-fill="field">
+                  <TbSearch />
+                  <span className="int-2">Search…</span>
+                </span>
+              </div>
+              <div className="int-head-right" />
+            </div>
+            <div className="int-body">
+              <div className="int-scroll" data-list>
+                <div
+                  className="int-table"
+                  role="grid"
+                  aria-label={LISTS[kind].title}
+                >
+                  <div
+                    className="int-tr"
+                    data-head
+                    role="row"
+                    style={{ gridTemplateColumns: GRID }}
+                  >
+                    {LISTS[kind].cols.map((col) => (
+                      <span key={col} className="int-b">
+                        {col}
+                      </span>
+                    ))}
+                  </div>
+                  {records.map((r, i) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      role="row"
+                      className="int-tr"
+                      data-record={r.id}
+                      style={{ gridTemplateColumns: GRID }}
+                      aria-selected={r === record}
+                      onClick={() => {
+                        // (A person selected already, pressed again, opens.)
+                        if (kind === "people" && r === record) {
+                          setPicked(r.id)
+                          profile()
+                        } else setChosen(i)
+                      }}
+                    >
+                      {r.cells.map((cell, c) =>
+                        kind === "opportunities" && c === 3 ? (
+                          <span key={c}>
+                            <Tag status={cell as Status} />
+                          </span>
+                        ) : (
+                          <span key={c} className={c ? "int-b int-2" : "int-b"}>
+                            <span>{cell}</span>
+                          </span>
+                        )
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <aside className="int-side">
+                <div className="int-card" data-summary>
+                  <span className="int-b int-title int-l">
+                    <span>{record.cells[0]}</span>
+                  </span>
+                  {record.cells.slice(1).map((cell, c) => (
+                    <Pair key={c} label={LISTS[kind].cols[c + 1]}>
+                      {kind === "opportunities" && c === 2 ? (
+                        <Tag status={cell as Status} />
+                      ) : (
+                        <Value>{cell}</Value>
+                      )}
+                    </Pair>
+                  ))}
+                </div>
+                {side}
+              </aside>
+            </div>
+          </section>
+        )}
+
         {view === "profile" && (
           <section className="int-view">
             <div className="int-head">
@@ -781,9 +975,8 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                       className="int-b"
                       data-tab={id}
                       aria-selected={tab === id}
-                      aria-disabled={id === "intercom" || undefined}
                       data-fill={tab === id ? "tab" : undefined}
-                      onClick={() => id !== "intercom" && setTab(id)}
+                      onClick={() => setTab(id)}
                     >
                       <Emoji name={e} dim={tab !== id} />
                       <span>{name}</span>
@@ -867,12 +1060,16 @@ export function InternalApp({ start = {} }: { start?: Start }) {
                       </div>
                     </div>
                   </>
+                ) : tab === "intercom" ? (
+                  <div className="int-card int-docs" data-intercoms>
+                    <Intercoms n={INTERCOMS.length} />
+                  </div>
                 ) : (
                   <div className="int-card int-docs" data-docs>
-                    {DOCUMENTS.map(([file, kind, date], i) => (
+                    {DOCUMENTS.map(([file, sort, date], i) => (
                       <div key={i} className="int-doc">
                         <span className="int-b">{file}</span>
-                        <span className="int-b int-2">{kind}</span>
+                        <span className="int-b int-2">{sort}</span>
                         <span className="int-b int-2">{date}</span>
                         <button
                           type="button"
