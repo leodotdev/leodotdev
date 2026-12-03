@@ -14,6 +14,11 @@ export const INT_THEMES: Array<{ id: IntTheme; name: string; swatch: string }> =
     { id: "light", name: "Light", swatch: "#ffffff" },
   ]
 
-export const IntThemeContext = createContext<IntTheme>("dark")
+export const IntThemeContext = createContext<{
+  theme: IntTheme
+  /** Picks a theme (the bar's dots, and the overview's button). */
+  pick: (theme: IntTheme) => void
+}>({ theme: "dark", pick: () => {} })
 
-export const useIntTheme = () => useContext(IntThemeContext)
+export const useIntTheme = () => useContext(IntThemeContext).theme
+export const useIntThemePick = () => useContext(IntThemeContext).pick

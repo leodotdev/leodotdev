@@ -54,9 +54,8 @@ export function useOpenWork() {
         m.warmSlides()
       )
     if (to === "/work/internal")
-      void import("@/components/work/internal/strip").then((m) =>
-        m.warmScreens()
-      )
+      // (The MacBook its overview's demo sits on.)
+      new Image().src = "/work/internal/laptop.webp"
   }
   const ready = (e: React.PointerEvent) => {
     if (e.button === 0 && e.pointerType === "mouse")

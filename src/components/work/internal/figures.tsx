@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react"
 import { TbChevronDown, TbPlus, TbSearch, TbUserPlus } from "react-icons/tb"
 import { BROWSER_BAR, BrowserBar } from "@/components/work/browser-bar"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
+import { usePicture } from "@/components/work/claude/media"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { InternalApp } from "@/components/work/internal/app"
@@ -22,6 +23,11 @@ import type { Shot } from "@/components/work/stickers/lightbox"
 
 const W = 1248
 const H = 689
+// The file's MacBook, a picture exported from it with its screen empty
+// (public/work/internal/laptop.webp), and its size.
+const LAPTOP = "/work/internal/laptop.webp"
+const DEVICE_W = 1656
+const DEVICE_H = 971
 
 /**
  * The app in its figure: laid out at the file's 1248 by 689 and drawn to
@@ -30,10 +36,25 @@ const H = 689
  * alone sizes it; what is measured here is how far the app is scaled, for
  * what is drawn at its true size inside it (the demo cursor).
  */
-function Stage({ steps, start }: { steps: Array<DemoStep>; start: Start }) {
-  const { chrome, full } = useFigurePrefs()
+function Stage({
+  steps,
+  start,
+  device,
+}: {
+  steps: Array<DemoStep>
+  start: Start
+  /** On the file's MacBook, always in its browser (the overview's demo). */
+  device?: boolean
+}) {
+  const prefs = useFigurePrefs()
+  const chrome = device || prefs.chrome
+  const full = !device && prefs.full
   const theme = useIntTheme()
-  const high = H + (chrome ? BROWSER_BAR : 0)
+  const wide = device ? DEVICE_W : W
+  const high = device ? DEVICE_H : H + (chrome ? BROWSER_BAR : 0)
+  // The MacBook's picture has no address until the page has landed, as
+  // the other projects' pictures have none (`usePicture`).
+  const { picture, landed, arrived } = usePicture(LAPTOP, LAPTOP)
   const box = useRef<HTMLDivElement>(null)
   const [k, setK] = useState<[number, number] | null>(null)
   useLayoutEffect(() => {
@@ -42,17 +63,32 @@ function Stage({ steps, start }: { steps: Array<DemoStep>; start: Start }) {
     const measure = () =>
       setK(
         el.clientWidth
-          ? [el.clientWidth / W, el.clientHeight / high || el.clientWidth / W]
+          ? [
+              el.clientWidth / wide,
+              el.clientHeight / high || el.clientWidth / wide,
+            ]
           : null
       )
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [high])
+  }, [wide, high])
+  const app = (
+    <>
+      {/* (The address the file's own browser frames show.) */}
+      {chrome && <BrowserBar url="secure.internal.io" />}
+      <div className="intf-frame" data-figure data-clear-pill>
+        <DemoCursor steps={steps}>
+          <InternalApp start={start} />
+        </DemoCursor>
+      </div>
+    </>
+  )
   return (
     <figure
       className="intf"
+      data-device={device || undefined}
       data-chrome={chrome || undefined}
       data-full={full || undefined}
     >
@@ -70,18 +106,182 @@ function Stage({ steps, start }: { steps: Array<DemoStep>; start: Start }) {
                   } as React.CSSProperties)
             }
           >
-            {/* (The address the file's own browser frames show.) */}
-            {chrome && <BrowserBar url="secure.internal.io" />}
-            <div className="intf-frame" data-figure data-clear-pill>
-              <DemoCursor steps={steps}>
-                <InternalApp start={start} />
-              </DemoCursor>
-            </div>
+            {device ? (
+              <>
+                <img
+                  ref={picture}
+                  className="intf-laptop"
+                  src={landed ? LAPTOP : undefined}
+                  data-arrived={arrived || undefined}
+                  width={DEVICE_W}
+                  height={DEVICE_H}
+                  alt=""
+                  draggable={false}
+                />
+                <div className="intf-window">{app}</div>
+              </>
+            ) : (
+              app
+            )}
           </div>
         </div>
       </div>
     </figure>
   )
+}
+
+// The overview's demo (Leo, 2026-12-03: "lets have a whole demo right
+// here, with demo cursor going quickly through workflows, and
+// notes/anotations explaining everything I decided"): one round of the
+// whole app, from My Apps into an app, through its list both ways, into a
+// lead, and out through the new-lead form, a note at each thing decided.
+const TOUR: Array<DemoStep> = [
+  // (Whatever a visitor left open is put back first.)
+  { on: "[data-cancel]", click: true, rest: 200 },
+  { on: "[data-switch]", click: true, rest: 300 },
+  {
+    on: "[data-app='expenses']",
+    rest: 500,
+    note: {
+      kind: "direction",
+      title: "Apps as Emoji",
+      text: "I gave each app an emoji on a tile, in place of a drawn icon.",
+      on: "[data-apps]",
+    },
+  },
+  {
+    on: "[data-app='customers']",
+    click: true,
+    rest: 600,
+    note: {
+      kind: "direction",
+      title: "Panels",
+      text: "I set an app’s first page as panels on one grid, each a list of the same two-line items.",
+      on: "[data-panel='intercoms']",
+    },
+  },
+  {
+    on: "[data-panel='review']",
+    idle: true,
+    rest: 400,
+    note: {
+      kind: "direction",
+      title: "Dark & Light",
+      text: "I designed every view twice, in dark and in light. The button above switches this one.",
+      on: ".int-bar",
+    },
+  },
+  {
+    on: "[data-nav='leads']",
+    click: true,
+    rest: 500,
+    note: {
+      kind: "direction",
+      title: "Navigation",
+      text: "I marked the open page with a fill and its emoji in full color, and dimmed the others.",
+      on: ".int-nav",
+    },
+  },
+  {
+    on: "[data-row='george']",
+    click: true,
+    rest: 500,
+    note: {
+      kind: "direction",
+      title: "Rows",
+      text: "I kept the rows borderless: each is a rounded row that fills when it is selected.",
+      on: "[data-row='george']",
+    },
+  },
+  {
+    on: "[data-row='donna']",
+    click: true,
+    rest: 500,
+    note: {
+      kind: "direction",
+      title: "Summary",
+      text: "I kept the selected lead’s summary beside the list, so a row can be read without leaving it.",
+      on: "[data-summary]",
+    },
+  },
+  {
+    on: "[data-nav='working']",
+    click: true,
+    rest: 500,
+    note: {
+      kind: "direction",
+      title: "Status",
+      text: "I gave each status a tinted pill in a color of its own, and put the statuses in the nav to narrow the list.",
+      on: "[data-row='donna'] .int-tag",
+    },
+  },
+  { on: "[data-nav='leads']", click: true, rest: 300 },
+  {
+    on: "[data-view='board']",
+    click: true,
+    rest: 600,
+    note: {
+      kind: "direction",
+      title: "A Second View",
+      text: "I gave the list a second view: the same leads as cards, in a column for each status.",
+      on: "[data-col='New']",
+    },
+  },
+  { on: "[data-card='april']", click: true, rest: 400 },
+  {
+    on: "[data-open]",
+    click: true,
+    rest: 600,
+    note: {
+      kind: "direction",
+      title: "Label & Value",
+      text: "I set every field as a label beside its value, in the same buttons as a table’s cells.",
+      on: "[data-contact]",
+    },
+  },
+  {
+    on: "[data-actions] button",
+    rest: 500,
+    note: {
+      kind: "direction",
+      title: "Actions",
+      text: "I put what can be done to a lead in a panel of its own, beside whichever tab is open.",
+      on: "[data-actions]",
+    },
+  },
+  {
+    on: "[data-tab='documents']",
+    click: true,
+    rest: 500,
+    note: {
+      kind: "direction",
+      title: "Tabs",
+      text: "I set the tabs as the app’s own buttons, each with an emoji.",
+      on: ".int-tabs",
+    },
+  },
+  { on: "[data-back]", click: true, rest: 400 },
+  { on: "[data-view='table']", click: true, rest: 300 },
+  {
+    on: "[data-new]",
+    click: true,
+    rest: 400,
+    note: {
+      kind: "direction",
+      title: "One Button",
+      text: "I drew the form from the same button as everything else: a field, a select, and a radio are its variants.",
+      on: "[data-dialog]",
+    },
+  },
+  { on: "[data-first]", type: "Leslie", rest: 200 },
+  { on: "[data-last]", type: "Knope", rest: 200 },
+  { on: "[data-submit]", click: true, rest: 900 },
+  { on: "[data-switch]", click: true, rest: 700 },
+]
+
+/** The overview's demo: the whole app on the file's MacBook, toured. */
+export function OverviewDemo() {
+  return <Stage device steps={TOUR} start={{ view: "apps" }} />
 }
 
 const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {

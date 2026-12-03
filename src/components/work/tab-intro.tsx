@@ -69,7 +69,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "internal/overview": {
     title: "Overview",
-    text: "Internal.io reached out as a startup that needed designs for its engineers to build from. The product was already working, so there was nothing to discover first: I took a few days and went straight to high fidelity, every view in dark and in light.",
+    text: "Internal.io reached out as a startup that needed designs for its engineers to build from. The product was already working, so there was nothing to discover first: I took a few days and went straight to high fidelity, every view in dark and in light. This is the app, working: a tour goes through it with a note on each thing I decided.",
   },
   "internal/views": {
     title: "Views",
@@ -137,17 +137,34 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
 }
 
-export function TabIntro({ tab }: { tab: string }) {
+export function TabIntro({
+  tab,
+  aside,
+}: {
+  tab: string
+  /** Something set to the right of the paragraph (under it on a phone). */
+  aside?: React.ReactNode
+}) {
   const intro = INTROS[tab]
   if (!intro) return null
+  const text = (
+    <p className="max-w-cols-9 text-pretty text-muted-foreground">
+      {intro.text}
+    </p>
+  )
   return (
     <header className="flex flex-col gap-3 pb-12">
       <h2 className="text-headline font-semibold text-balance">
         {intro.title}
       </h2>
-      <p className="max-w-cols-9 text-pretty text-muted-foreground">
-        {intro.text}
-      </p>
+      {aside ? (
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+          {text}
+          {aside}
+        </div>
+      ) : (
+        text
+      )}
     </header>
   )
 }

@@ -1,27 +1,52 @@
 import { Link } from "@tanstack/react-router"
 import { useRef } from "react"
+import { Button } from "@/components/ui/button"
 import { NextTab } from "@/components/work/claude/next-tab"
 import { TABS } from "@/components/work/internal/docs"
 import {
   Explorations,
+  OverviewDemo,
   SystemFigure,
   ViewFigure,
 } from "@/components/work/internal/figures"
-import { ScreensStrip } from "@/components/work/internal/strip"
+import { useIntTheme, useIntThemePick } from "@/components/work/internal/theme"
 import { useLandOnChapter } from "@/components/work/land"
 import { OtherProjects } from "@/components/work/next-project"
 import { TabIntro } from "@/components/work/tab-intro"
 
 /**
- * /work/internal's overview, like the other projects': the file's views in
- * one strip where they have their clips, then the tabs, a row to each of
- * their chapters, linked.
+ * /work/internal's overview: one demo where the other projects have their
+ * strip (Leo, 2026-12-03: "for the overview, no hscroll, but yes to
+ * device, browserchrome, and preview. lets have a whole demo right here";
+ * for an hour it was a strip of the file's frames): the working app in a
+ * browser on the file's MacBook, toured by a demo cursor with a note on
+ * each thing he decided, and a button to the right of the description that
+ * switches the app's theme ("maybe with button to the right of the
+ * overview description to quick switch the theme in the preview"). Then
+ * the tabs, a row to each of their chapters, linked.
  */
 export function Overview() {
+  const theme = useIntTheme()
+  const pick = useIntThemePick()
+  const other = theme === "dark" ? "light" : "dark"
   return (
     <>
-      <TabIntro tab="internal/overview" />
-      <ScreensStrip />
+      <TabIntro
+        tab="internal/overview"
+        aside={
+          <Button variant="pill" className="gap-2" onClick={() => pick(other)}>
+            <span
+              aria-hidden
+              className="h-3 w-3 rounded-full outline outline-1 outline-[color:var(--color-border)] [corner-shape:round]"
+              style={{ background: other === "dark" ? "#111113" : "#fff" }}
+            />
+            {other === "dark" ? "Dark theme" : "Light theme"}
+          </Button>
+        }
+      />
+      <div className="pb-12">
+        <OverviewDemo />
+      </div>
       {TABS.map((tab, t) => (
         <section
           key={tab.slug}

@@ -254,7 +254,7 @@ function InternalWork() {
               />
             )}
           </div>
-          <IntThemeContext value={theme}>
+          <IntThemeContext value={{ theme, pick }}>
             <Outlet />
           </IntThemeContext>
         </main>
