@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { TbArrowsMaximize } from "react-icons/tb"
 import { BackButton } from "@/components/BackButton"
+import { INTRO } from "@/components/work/intro"
 import { useSettledPath } from "@/components/work/settled-path"
 import { Navigation } from "@/components/Navigation"
 import { ChapterNav } from "@/components/work/claude/chapter-nav"
@@ -276,12 +277,10 @@ function PlasmicWork() {
           (src/styles.css). */}
       <div data-no-wave data-accent="plasmic" className="contents">
         <div className="bleed border-b bg-gray-6">
-          <header className="flex flex-col gap-6 px-6 py-12 md:px-12">
-            <div className="flex flex-col gap-3">
-              <h1 className="text-headline font-semibold text-balance">
-                Plasmic
-              </h1>
-              <p className="max-w-cols-9 text-pretty text-muted-foreground">
+          <header className={INTRO.header}>
+            <div className={INTRO.lead}>
+              <h1 className={INTRO.title}>Plasmic</h1>
+              <p className={INTRO.text}>
                 I was Plasmic’s founding designer, from 2020 to 2024. This is
                 the work, year by year, rebuilt from my design files: scroll
                 through the app as it was designed, with the directions taken,
@@ -289,7 +288,7 @@ function PlasmicWork() {
                 yourself.
               </p>
             </div>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
+            <dl className={INTRO.facts}>
               {FACTS.map(([label, values]) => (
                 <div key={label}>
                   <dt className="text-xs text-muted-foreground">{label}</dt>

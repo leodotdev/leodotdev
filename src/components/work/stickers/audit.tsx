@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Lightbox } from "@/components/work/stickers/lightbox"
 import type { Shot } from "@/components/work/stickers/lightbox"
-import { useDriftStrip } from "@/components/work/claude/media"
+import { useDriftStrip, usePicture } from "@/components/work/claude/media"
 
 // /work/stickers' overview strip: the project's presentation, slide by
 // slide, where the other projects' overviews have their clips. The slides
@@ -145,8 +145,42 @@ const SLIDES: Array<Slide> = [
 
 const two = (n: number) => String(n).padStart(2, "0")
 
+// Each slide's own color, the average of its picture, which its tile wears
+// until the picture is there (as the other projects' clips do: `tone` in
+// src/components/work/claude/media.tsx). A new export of the deck needs
+// these worked out again.
+const TONES =
+  "dbd8d7 f6f6f6 f3f5f6 f1f3f4 f2f4f5 f1f3f4 eff1f5 f2f4f5 dbd7d6 bfbbba f6f6f6 f8f8f9 f7f7f8 f8f8f9 f8f8f9 f7f7f8 f3f1ee f1f1f1 f9f9f9 f8f8f8 f7f7f7 f4f4f4 f7f7f7 f5f5f5".split(
+    " "
+  )
+
+const fileOf = (n: number) => `/work/stickers/deck/slide-${two(n)}`
+/** The picture a slide's tile is drawn from at its size in the strip. */
+const small = (n: number) => `${fileOf(n)}-1024.webp`
+/** How many slides are in sight when the page opens, and a few to spare. */
+const FIRST = 6
+
+/**
+ * Fetches the slides the page opens with, off the page: called when the
+ * pointer comes onto the project's row, so they are in the browser's cache
+ * by the time the page has landed and asks for them.
+ */
+export function warmSlides() {
+  for (let n = 1; n <= FIRST; n++) new Image().src = small(n)
+}
+
 function Slide({ n, name, alt, onOpen }: Slide & { onOpen: () => void }) {
-  const file = `/work/stickers/deck/slide-${two(n)}`
+  const file = fileOf(n)
+  // The picture has no address until the page has landed: on a page
+  // arriving in a wave (the project's row, pressed) the wave's picture of
+  // the page waited for every slide in sight, and the wave stood still for
+  // a second and more before it set off (Leo, 2026-12-03: "freezes mid
+  // effect, snap loads the page after a sec"). The tile is its slide's
+  // color meanwhile, and the slide fades in over it.
+  const { picture, landed, arrived } = usePicture(
+    file,
+    n <= FIRST ? small(n) : undefined
+  )
   return (
     <li className="stka-item" aria-label={name}>
       {/* A slide is small, so its number and name go over it, on a line
@@ -164,6 +198,7 @@ function Slide({ n, name, alt, onOpen }: Slide & { onOpen: () => void }) {
         tabIndex={0}
         aria-label={`Open slide ${n}, ${name}, large`}
         className="amor-tile stka-slide"
+        style={{ backgroundColor: `#${TONES[n - 1]}` }}
         onClick={onOpen}
         onKeyDown={(e) => {
           if (e.key !== "Enter" && e.key !== " ") return
@@ -172,8 +207,10 @@ function Slide({ n, name, alt, onOpen }: Slide & { onOpen: () => void }) {
         }}
       >
         <img
-          src={`${file}.webp`}
-          srcSet={`${file}-1024.webp 1024w, ${file}.webp 2048w`}
+          ref={picture}
+          src={landed ? `${file}.webp` : undefined}
+          srcSet={landed ? `${small(n)} 1024w, ${file}.webp 2048w` : undefined}
+          data-arrived={arrived || undefined}
           sizes="356px"
           width={2048}
           height={1152}

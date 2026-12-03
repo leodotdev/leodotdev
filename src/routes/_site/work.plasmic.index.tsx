@@ -104,7 +104,7 @@ function Threads() {
     <div className="flex flex-col pt-12">
       <div className="flex flex-col gap-1 pb-6">
         <h2 className="font-semibold">Threads</h2>
-        <p className="max-w-cols-9 text-pretty text-muted-foreground">
+        <p className="max-w-cols-8 text-pretty text-muted-foreground">
           One part of the app, followed across the years.
         </p>
       </div>

@@ -1329,6 +1329,14 @@ img.stk-person {
   font: 400 12px/17px var(--font-mono);
 }
 /* A slide can be pressed to see it large. */
+.amor-tile.stka-slide > img[data-arrived] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .amor-tile.stka-slide > img {
+    transition: none;
+  }
+}
 .amor-strip:not([data-dragging]) .stka-slide {
   cursor: zoom-in;
 }
@@ -1443,6 +1451,9 @@ img.stk-person {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Clear until it has arrived, then faded in over the tile's color. */
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
   zoom: 1;
   -webkit-user-drag: none;
 }

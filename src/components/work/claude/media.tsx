@@ -126,7 +126,7 @@ const loaded = (img: HTMLImageElement) =>
  * named in `ahead` is fetched off the page while the wave plays, so it is
  * in the browser's cache by the time it is asked for.
  */
-function usePicture(key: string, ahead?: string) {
+export function usePicture(key: string, ahead?: string) {
   const picture = useRef<HTMLImageElement>(null)
   // Taking over the server's HTML, the picture has the address the server
   // wrote, whatever is playing by then.

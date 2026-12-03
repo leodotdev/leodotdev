@@ -41,7 +41,7 @@ export function Overview() {
       <section className="grid gap-x-6 gap-y-4 pb-12 lg:grid-cols-12">
         <h3 className="font-medium lg:col-span-3">Outcome</h3>
         <figure className="flex min-w-0 flex-col gap-3 lg:col-span-9">
-          <blockquote className="max-w-cols-9 text-pretty">
+          <blockquote className="max-w-cols-8 text-pretty">
             “Leo volunteered to design for the Sticker Admin Tool for the Story
             Creation Team, which is one of our most important tools, to be used
             to deploy/manage sticker assets in sticker tray for public users.

@@ -6,6 +6,7 @@ import {
 } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import { BackButton } from "@/components/BackButton"
+import { INTRO } from "@/components/work/intro"
 import { useSettledPath } from "@/components/work/settled-path"
 import { DOCS_FONTS } from "@/components/work/claude/fonts"
 import { Navigation } from "@/components/Navigation"
@@ -247,12 +248,12 @@ function ClaudeDocs() {
         {/* The work's introduction, on every tab: a section of its own, a
             step darker than the page, in a band as wide as the window. */}
         <div className="bleed border-b bg-gray-6">
-          <header className="flex flex-col gap-6 px-6 py-12 md:px-12">
-            <div className="flex flex-col gap-3">
-              <h1 className="text-headline font-semibold text-balance">
+          <header className={INTRO.header}>
+            <div className={INTRO.lead}>
+              <h1 className={INTRO.title}>
                 Claude.com Design System &amp; Web Design
               </h1>
-              <p className="max-w-cols-9 text-pretty text-muted-foreground">
+              <p className={INTRO.text}>
                 We designed the pages and atomic design system for the new{" "}
                 <a
                   className={PERSON}
@@ -267,7 +268,7 @@ function ClaudeDocs() {
                 together.
               </p>
             </div>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
+            <dl className={INTRO.facts}>
               {FACTS.map(([label, values]) => (
                 <div key={label}>
                   <dt className="text-xs text-muted-foreground">{label}</dt>

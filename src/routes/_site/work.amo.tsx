@@ -6,6 +6,8 @@ import {
 } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import { BackButton } from "@/components/BackButton"
+import { cn } from "@/lib/utils"
+import { INTRO } from "@/components/work/intro"
 import { useSettledPath } from "@/components/work/settled-path"
 import { Navigation } from "@/components/Navigation"
 import { DESIGN } from "@/components/work/amo/docs"
@@ -46,8 +48,9 @@ export const Route = createFileRoute("/_site/work/amo")({
 // The same facts as the other projects give, less a team: there was none.
 const FACTS: Array<[label: string, value: React.ReactNode]> = [
   ["My Role", "Product Designer"],
+  // Not a client: the team he was interviewing with (Leo, 2026-12-03).
   [
-    "Client",
+    "Hiring team",
     <a
       key="amo"
       className="underline decoration-dotted hover:text-tint hover:decoration-solid"
@@ -133,21 +136,26 @@ function AmoWork() {
           (src/styles.css). */}
       <div data-no-wave data-accent="amo" className="contents">
         <div className="bleed border-b bg-gray-6">
-          <header className="flex flex-col gap-6 px-6 py-12 md:px-12">
-            <div className="flex flex-col gap-3">
-              <h1 className="text-headline font-semibold text-balance">
-                iOS Contacts, Reimagined
-              </h1>
-              <p className="max-w-cols-9 text-pretty text-muted-foreground">
-                What if Apple made the Contacts app better and more powerful:
-                the one place to keep up with people, in place of Facebook,
-                Instagram, and the likes of LinkedIn? A one-day design exercise
-                for Amo. It starts from notes on the app as it is today, and
-                ends in ten screens that follow one rule: make it the new native
-                iOS Contacts app.
-              </p>
+          <header className={INTRO.header}>
+            <div className={INTRO.lead}>
+              <h1 className={INTRO.title}>iOS Contacts, Reimagined</h1>
+              {/* Two paragraphs in the paragraph's place (Leo, 2026-12-03:
+                  "put this in its own p"). */}
+              <div className={cn(INTRO.text, "flex flex-col gap-3")}>
+                <p>
+                  What if Apple made the Contacts app better and more powerful:
+                  the one place to keep up with people, in place of Facebook,
+                  Instagram, and LinkedIn? A one-day design exercise for Amo as
+                  part of their hiring process.
+                </p>
+                <p>
+                  It starts from notes on the app as it is today, and ends in
+                  ten screens that follow one rule: make it the new native iOS
+                  Contacts app.
+                </p>
+              </div>
             </div>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
+            <dl className={INTRO.facts}>
               {FACTS.map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-xs text-muted-foreground">{label}</dt>

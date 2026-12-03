@@ -6,6 +6,7 @@ import {
 } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import { BackButton } from "@/components/BackButton"
+import { INTRO } from "@/components/work/intro"
 import { useSettledPath } from "@/components/work/settled-path"
 import { Navigation } from "@/components/Navigation"
 import { DESIGN, PARTS } from "@/components/work/stickers/docs"
@@ -129,12 +130,10 @@ function StickersWork() {
           (src/styles.css). */}
       <div data-no-wave data-accent="stickers" className="contents">
         <div className="bleed border-b bg-gray-6">
-          <header className="flex flex-col gap-6 px-6 py-12 md:px-12">
-            <div className="flex flex-col gap-3">
-              <h1 className="text-headline font-semibold text-balance">
-                Stories Sticker Tool
-              </h1>
-              <p className="max-w-cols-9 text-pretty text-muted-foreground">
+          <header className={INTRO.header}>
+            <div className={INTRO.lead}>
+              <h1 className={INTRO.title}>Stories Sticker Tool</h1>
+              <p className={INTRO.text}>
                 The internal tool behind the stickers in Facebook and Instagram
                 Stories: how internal teams managed every sticker available to
                 the people using them, from its upload and targeting to its
@@ -146,7 +145,7 @@ function StickersWork() {
                 as people will see it.
               </p>
             </div>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
+            <dl className={INTRO.facts}>
               {FACTS.map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-xs text-muted-foreground">{label}</dt>

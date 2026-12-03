@@ -65,7 +65,7 @@ export const recentWork: Array<RecentWork> = [
   {
     title: "iOS Contacts, Reimagined",
     summary:
-      "What if Apple made the Contacts app better and more powerful? A one-day design exercise.",
+      "A weekend design exercise as part of hiring for a French-based startup.",
     // (Amo's own mark: its whole wordmark, from its site's icon file at
     // amo.co, set across a white tile. The icon itself shows only the
     // first letter, cut off at the tile's edge, which Leo did not want:
@@ -78,7 +78,7 @@ export const recentWork: Array<RecentWork> = [
   {
     title: "Stories Sticker Tool",
     summary:
-      "The internal tool behind the stickers in Facebook and Instagram Stories, redesigned.",
+      "The internal tool for managing global stickers in Facebook and Instagram Stories.",
     // The same mark as Facebook's row in the Experience list (Leo,
     // 2026-12-02); it was the 2019 mark from the design file's own rail.
     logo: "/logo-fb.svg",

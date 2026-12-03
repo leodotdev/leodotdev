@@ -69,7 +69,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "stickers/overview": {
     title: "Overview",
-    text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I was dispatched to them, a team with no designer of its own. Under the deck, what the team’s engineer said of the result.",
+    text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I was dispatched to them, a team with no designer of its own.",
   },
   "stickers/catalog": {
     title: "Catalog",
@@ -129,7 +129,7 @@ export function TabIntro({ tab }: { tab: string }) {
       <h2 className="text-headline font-semibold text-balance">
         {intro.title}
       </h2>
-      <p className="max-w-cols-9 text-pretty text-muted-foreground">
+      <p className="max-w-cols-8 text-pretty text-muted-foreground">
         {intro.text}
       </p>
     </header>

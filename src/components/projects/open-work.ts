@@ -49,6 +49,10 @@ export function useOpenWork() {
         import("@/components/work/claude/media"),
         import("@/components/work/anthropic/media"),
       ]).then(([m, a]) => m.warmStrip(a.ANTHROPIC_MEDIA))
+    if (to === "/work/stickers")
+      void import("@/components/work/stickers/audit").then((m) =>
+        m.warmSlides()
+      )
   }
   const ready = (e: React.PointerEvent) => {
     if (e.button === 0 && e.pointerType === "mouse")

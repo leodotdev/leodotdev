@@ -3818,6 +3818,18 @@ figure:has(.cds-resize[data-sized]) > .fig-size:empty {
    border in a figure drawn at 80% is 0.8px, between pixels. */
 .cds-resize > .pl-safari-box .pl-safari {
   border-bottom-width: var(--cds-hair, 1px);
+  /* Its ends keep clear of the figure's corners: a figure narrowed to a
+     tablet or a phone rounds its corners like the device (48px, 64px:
+     `--cds-figure-r`), and the bar's lights and last button, 16px in, were
+     cut by the curve (Leo, 2026-12-03: "our minimal safari browser chrome
+     should work when figure resizes too"). It moves with the corner. */
+  padding-inline: max(16px, calc(var(--cds-figure-r, 0px) * 0.625));
+  transition: padding 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cds-resize > .pl-safari-box .pl-safari {
+    transition: none;
+  }
 }
 /* A grip straddles the figure's border, as tall as the figure: it is
    centered on the border's line, which lies just inside the frame's edge.
