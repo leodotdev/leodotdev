@@ -960,7 +960,7 @@ button.int-tr[data-state="hover"] {
 }
 
 /* The overview strip's tiles (strip.tsx): the Sticker Tool's, in the
-   shape of the app's own frame. */
+   shape of the file's device frames. */
 .amor-tile.stka-slide.int-shot {
-  aspect-ratio: 1248 / 689;
+  aspect-ratio: 1656 / 971;
 }

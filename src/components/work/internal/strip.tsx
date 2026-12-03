@@ -4,14 +4,17 @@ import { Lightbox } from "@/components/work/stickers/lightbox"
 import type { Shot } from "@/components/work/stickers/lightbox"
 
 // /work/internal's overview strip, where the other projects have their
-// clips: the Figma file's views as pictures exported from it, each in dark
-// and in light as the file draws them (public/work/internal/screens/, at
-// two widths), in one drifting row. A tile, its number and name over it,
-// its own color until its picture is there, and the lightbox are the
-// Sticker Tool's strip's (stickers/audit.tsx, `.stka-*`).
+// clips: the Figma file's own frames, each view on its device as the file
+// presents it (Leo, 2026-12-03: "can the overview hscroll show them with
+// their devices like in the figma file"; for an hour they were the views
+// alone): a MacBook on black with the app open in a browser, in dark and in
+// light, as pictures exported from the file (public/work/internal/devices/,
+// at two widths), in one drifting row. A tile, its number and name over it,
+// and the lightbox are the Sticker Tool's strip's (stickers/audit.tsx,
+// `.stka-*`); a tile is the frames' black until its picture is there.
 
-const W = 1248
-const H = 689
+const W = 1656
+const H = 971
 
 const VIEWS = [
   ["apps", "My Apps"],
@@ -22,41 +25,33 @@ const VIEWS = [
   ["documents", "Documents"],
 ] as const
 
-// Each picture's average color (worked out when the pictures were cut: a
-// new export needs them again).
-const TONES: Record<string, string> = {
-  "apps-dark": "#141417",
-  "apps-light": "#fcfcfe",
-  "board-dark": "#1a1b1e",
-  "board-light": "#f6f6f8",
-  "documents-dark": "#1b1b1e",
-  "documents-light": "#f5f5f8",
-  "home-dark": "#17181a",
-  "home-light": "#f9f9fa",
-  "leads-dark": "#1c1c20",
-  "leads-light": "#f4f4f7",
-  "profile-dark": "#1c1d20",
-  "profile-light": "#f4f4f6",
-}
-
 type Screen = { id: string; n: number; name: string; alt: string }
 
-// Dark and light by turns, so the row shows both from its start.
-const SCREENS: Array<Screen> = [0, 1].flatMap((round) =>
-  VIEWS.map(([slug, name], i) => {
-    const theme = (i + round) % 2 ? "light" : "dark"
-    return {
-      id: `${slug}-${theme}`,
-      n: round * VIEWS.length + i + 1,
-      name: `${name}, ${theme}`,
-      alt: `Internal’s ${name} view in its ${theme} theme, as the design file draws it.`,
-    }
-  })
-)
+// Dark and light by turns, so the row shows both from its start; then the
+// dialog, which the file draws in dark alone.
+const SCREENS: Array<Screen> = [
+  ...[0, 1].flatMap((round) =>
+    VIEWS.map(([slug, name], i) => {
+      const theme = (i + round) % 2 ? "light" : "dark"
+      return {
+        id: `${slug}-${theme}`,
+        n: round * VIEWS.length + i + 1,
+        name: `${name}, ${theme}`,
+        alt: `Internal’s ${name} view in its ${theme} theme, in a browser on a MacBook, as the design file presents it.`,
+      }
+    })
+  ),
+  {
+    id: "new-lead-dark",
+    n: VIEWS.length * 2 + 1,
+    name: "New Lead, dark",
+    alt: "Internal’s Add new lead dialog in its dark theme, in a browser on a MacBook, as the design file presents it.",
+  },
+]
 
 const two = (n: number) => String(n).padStart(2, "0")
-const fileOf = (id: string) => `/work/internal/screens/${id}`
-const small = (id: string) => `${fileOf(id)}-640.webp`
+const fileOf = (id: string) => `/work/internal/devices/${id}`
+const small = (id: string) => `${fileOf(id)}-720.webp`
 const FIRST = 5
 
 /** Fetches the screens the page opens with, off the page (the row's hover). */
@@ -82,7 +77,7 @@ function Tile({ id, n, name, alt, onOpen }: Screen & { onOpen: () => void }) {
         tabIndex={0}
         aria-label={`Open ${name}, large`}
         className="amor-tile stka-slide int-shot"
-        style={{ backgroundColor: TONES[id] }}
+        style={{ backgroundColor: "#000" }}
         onClick={onOpen}
         onKeyDown={(e) => {
           if (e.key !== "Enter" && e.key !== " ") return
@@ -93,9 +88,9 @@ function Tile({ id, n, name, alt, onOpen }: Screen & { onOpen: () => void }) {
         <img
           ref={picture}
           src={landed ? `${file}.webp` : undefined}
-          srcSet={landed ? `${small(id)} 640w, ${file}.webp 1248w` : undefined}
+          srcSet={landed ? `${small(id)} 720w, ${file}.webp 1656w` : undefined}
           data-arrived={arrived || undefined}
-          sizes="362px"
+          sizes="341px"
           width={W}
           height={H}
           alt={alt}
@@ -137,7 +132,7 @@ export function ScreensStrip() {
         ))}
       </ul>
       <figcaption className="text-xs text-muted-foreground">
-        The views as I designed them, each in dark and in light
+        The views as I presented them, each in dark and in light
       </figcaption>
       <Lightbox shots={SHOTS} at={open} go={setOpen} />
     </figure>
