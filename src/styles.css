@@ -1126,6 +1126,16 @@ html.arriving #app > * {
     pointer-events: none;
   }
 }
+/* Inside a work project the lines keep to the page's column (Leo,
+   2026-12-03: "dividers _w/in_ a project shouldnt be edge to edge full
+   bleed"): between its chapters, its overview's sections, and before its
+   Next tab and Other projects. The lines that edge the project's bands
+   still cross the window: under the header, under its introduction, and
+   under its bar while that is held at the top. */
+[data-accent] main .rule-t::before,
+[data-accent] main .rule-b::after {
+  inset-inline: 0;
+}
 
 /* Hide scrollbar (Chrome, Safari, Opera; IE, Edge, Firefox) */
 @utility scrollbar-hide {
