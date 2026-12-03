@@ -67,8 +67,10 @@ export const SYSTEM: Array<IntDoc> = [
       "Two sizes, each in two weights: Regular for everything, and Large for a title.",
   },
   {
-    slug: "button",
-    title: "Button",
+    // (Not "Button", as the file names the component: Leo, 2026-12-03,
+    // "call this something else, like Interactive Element".)
+    slug: "element",
+    title: "Interactive Element",
     summary:
       "The one component every view is made of. A nav item, a table cell, a tag, a tab, and a field are all its variants, twenty-one in the file.",
   },
@@ -83,7 +85,8 @@ export const TABS: Array<IntDoc & { chapters?: Array<IntDoc> }> = [
   {
     slug: "system",
     title: "System",
-    summary: "What the views are made of: colors, type, and one button.",
+    summary:
+      "What the views are made of: colors, type, and one interactive element.",
     chapters: SYSTEM,
   },
   {

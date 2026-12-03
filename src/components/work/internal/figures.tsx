@@ -235,7 +235,7 @@ const TOUR: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Label & Value",
-      text: "I set every field as a label beside its value, in the same buttons as a table’s cells.",
+      text: "I set every field as a label beside its value, in the same element as a table’s cells.",
       on: "[data-contact]",
     },
   },
@@ -256,7 +256,7 @@ const TOUR: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Tabs",
-      text: "I set the tabs as the app’s own buttons, each with an emoji.",
+      text: "I set the tabs as the same element as the nav’s items, each with an emoji.",
       on: ".int-tabs",
     },
   },
@@ -268,8 +268,8 @@ const TOUR: Array<DemoStep> = [
     rest: 400,
     note: {
       kind: "direction",
-      title: "One Button",
-      text: "I drew the form from the same button as everything else: a field, a select, and a radio are its variants.",
+      title: "One Element",
+      text: "I drew the form from the same interactive element as everything else: a field, a select, and a radio are its variants.",
       on: "[data-dialog]",
     },
   },
@@ -385,7 +385,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         note: {
           kind: "direction",
           title: "Label & Value",
-          text: "I set every field as a label beside its value, in the same buttons as a table’s cells.",
+          text: "I set every field as a label beside its value, in the same element as a table’s cells.",
           on: "[data-contact]",
         },
       },
@@ -417,7 +417,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         note: {
           kind: "direction",
           title: "Tabs",
-          text: "I set the tabs as the app’s own buttons, each with an emoji. A version with a track behind them is in Explorations.",
+          text: "I set the tabs as the same element as the nav’s items, each with an emoji. A version with a track behind them is in Explorations.",
           on: ".int-tabs",
         },
       },
@@ -436,8 +436,8 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         rest: 300,
         note: {
           kind: "direction",
-          title: "One Button",
-          text: "I drew the form from the same button as everything else: a field, a select, and a radio are its variants.",
+          title: "One Element",
+          text: "I drew the form from the same interactive element as everything else: a field, a select, and a radio are its variants.",
           on: "[data-dialog]",
         },
       },
@@ -620,7 +620,7 @@ function Buttons() {
 const SYSTEM: Record<string, () => React.ReactNode> = {
   colors: Colors,
   type: Type,
-  button: Buttons,
+  element: Buttons,
 }
 
 /** A System chapter's figure. */

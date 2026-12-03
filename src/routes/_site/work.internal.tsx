@@ -181,7 +181,7 @@ function InternalWork() {
                 engineers. They already had a working product, and what it
                 needed was a design polish, so I took a few days and went
                 straight to high fidelity: every view of an app, in dark and in
-                light, made from one button.
+                light, made from one interactive element.
               </p>
             </div>
             <dl className={INTRO.facts}>
