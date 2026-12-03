@@ -21,17 +21,23 @@ import { cn } from "@/lib/utils"
 // (public/work/marks/frames/<id>.json), fetched when it is first played.
 //
 // The products' names are hidden (Leo, later that day: "hide the names and
-// say why they are hidden"): they are Facebook's internal tools. Under a
-// tile, where its name would be, is a bar about as long as the name, and
-// the line over the grid says why. The names are not in the page's source
-// either (data.ts): a mark is known by its number.
+// say why they are hidden"): they are Facebook's internal tools, and the
+// line over the grid says so. The names are not in the page's source
+// either (data.ts): a mark is known by its number. The grid shows the
+// marks alone, with nothing where a name would be (Leo, 2026-12-03: "no
+// need for skeleton names on grid view"; a bar under each tile until then).
 //
 // A switch beside the theme dots shows each mark as the file's lockups set
 // it (Leo, 2026-12-03: "add a switch by the subthemes to enable skeleton
 // text of the product name to the right of the mark, like in the file,
-// some are 2 lines"): the tile becomes a wide one, the mark at its left
-// and a bar where the name is set, with a small bar over it where the
-// file's lockup has a second line. The names stay hidden either way.
+// some are 2 lines"): the tile becomes the lockup's own frame, 200 by 80
+// in the file, with everything in it at the file's sizes: the mark 24, the
+// name beside it in type half that. The name is drawn as type would be
+// set, a bar to a word (Leo, later: "make them look more real on name
+// view"; it was one pill in three lengths): each bar as wide as its word,
+// a space apart, breaking onto a second line where the name is too long
+// for one, with the small line some lockups have over the name in smaller
+// type. The names stay hidden either way.
 
 /** The tiles' themes: an ink on a paper, and the tone a lockup's name is
     set in. The first is the family's own: Core/Blue/60, the blue Leo named
@@ -93,6 +99,57 @@ function framesOf(id: string) {
 
 const two = (n: number) => String(n).padStart(2, "0")
 
+// A name's bars are set like type: a space apart, in lines no longer than
+// the lockup has room for (both in ems of the name's type).
+const SPACE = 0.27
+const MEASURE = 12
+
+/** How wide a name's block is: the narrowest it can be without taking more
+    lines than it needs, so its lines come out about even and the lockup
+    can be centered on what is really there. */
+function measureOf(words: Array<number>) {
+  const linesAt = (limit: number) => {
+    let lines = 1
+    let at = 0
+    for (const w of words) {
+      const next = at === 0 ? w : at + SPACE + w
+      if (at > 0 && next > limit) {
+        lines += 1
+        at = w
+      } else at = next
+    }
+    return lines
+  }
+  const lines = linesAt(MEASURE)
+  const longest = Math.max(...words)
+  let best = MEASURE
+  for (let i = 0; i < words.length; i++) {
+    let run = 0
+    for (let j = i; j < words.length; j++) {
+      run += words[j] + (j > i ? SPACE : 0)
+      if (run < best && run >= longest && linesAt(run + 0.001) <= lines)
+        best = run
+    }
+  }
+  return Math.round(best * 100) / 100 + 0.02
+}
+
+function Words({
+  words,
+  className,
+}: {
+  words: Array<number>
+  className: string
+}) {
+  return (
+    <span className={className} style={{ maxWidth: `${measureOf(words)}em` }}>
+      {words.map((w, i) => (
+        <i key={i} style={{ width: `${w}em` }} />
+      ))}
+    </span>
+  )
+}
+
 function Tile({ mark }: { mark: Mark }) {
   const count = mark.frames ?? 0
   const [frames, setFrames] = useState<Array<string> | null>(null)
@@ -150,11 +207,11 @@ function Tile({ mark }: { mark: Mark }) {
               />
             )}
           </div>
-          {/* (Where the name is set in a lockup: bars, since the names are
-              hidden. Only with the switch on.) */}
-          <span aria-hidden className="mk-words" data-size={mark.name}>
-            {mark.over && <i className="mk-over" />}
-            <i className="mk-word" />
+          {/* (Where the name is set in a lockup: a bar to a word, since the
+              names are hidden. Only with the switch on.) */}
+          <span aria-hidden className="mk-words">
+            {mark.over && <Words className="mk-over" words={mark.over} />}
+            <Words className="mk-line" words={mark.words} />
           </span>
         </div>
         {at !== null && (
@@ -178,8 +235,6 @@ function Tile({ mark }: { mark: Mark }) {
           </button>
         )}
       </div>
-      {/* (Where the product's name would be: hidden, see above.) */}
-      <span aria-hidden className="mk-name" data-size={mark.name} />
     </li>
   )
 }

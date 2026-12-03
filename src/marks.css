@@ -9,7 +9,7 @@
 .mk-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 16px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -17,7 +17,7 @@
 @media (min-width: 640px) {
   .mk-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px 24px;
+    gap: 24px;
   }
 }
 @media (min-width: 1024px) {
@@ -26,10 +26,7 @@
   }
 }
 .mk-item {
-  display: flex;
   min-width: 0;
-  flex-direction: column;
-  gap: 12px;
 }
 .mk-tile {
   position: relative;
@@ -134,38 +131,26 @@
     background: color-mix(in srgb, var(--mk-ink) 22%, transparent);
   }
 }
-/* Where a product's name would be: a bar about as long as the name, in
-   three sizes. The names are hidden (see grid.tsx). */
-.mk-name {
-  width: 44%;
-  height: 8px;
-  margin: 4px auto 5px;
-  border-radius: 96px;
-  background: color-mix(in srgb, var(--color-foreground) 10%, transparent);
-  corner-shape: round;
-}
-.mk-name[data-size="2"] {
-  width: 64%;
-}
-.mk-name[data-size="3"] {
-  width: 84%;
-}
 /* The lockups (the Names switch): each mark as the file sets it with its
-   name, the mark at the left of a wide tile and the name to its right, as
-   bars. A product that belongs to a larger one has a small line over its
-   name. Sizes are in the tile's own width (`cqw`), so a lockup is the same
-   picture at any size. */
+   name. A tile is as wide as the lockup's own frame, 200 in the file, and
+   what is in it is at the file's sizes, written in the tile's own width
+   (`cqw`, so 1cqw is the file's 2px): the mark 24 (the art's box, 32, is
+   16cqw), 8 from the name, and the name in type of 12. The tile is taller
+   than that frame's 80, 100, so the play button in its corner is clear of
+   a name on two lines. The names are hidden, so a name is drawn as its
+   type would be set: a bar to a word, as tall as the type's capitals, a
+   space apart, a second line a line's pitch under the first. A product
+   that belongs to a larger one has a small line over its name, in smaller,
+   quieter type. */
 .mk-tile {
   container-type: inline-size;
 }
 .mk-grid[data-names] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
 }
 @media (min-width: 640px) {
   .mk-grid[data-names] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
   }
 }
 @media (min-width: 1024px) {
@@ -174,51 +159,67 @@
   }
 }
 .mk-grid[data-names] .mk-tile {
-  aspect-ratio: 5 / 2;
-  /* (The same arc across and down: 8% of the width is 20% of the height.) */
-  border-radius: 8% / 20%;
+  aspect-ratio: 2 / 1;
+  /* (The same arc across and down: 8% of the width is 16% of the height.) */
+  border-radius: 8% / 16%;
 }
 .mk-grid[data-names] .mk-lock {
-  justify-content: flex-start;
   gap: 2cqw;
-  padding-left: 8cqw;
+  /* (The art's box has 2cqw of air round the mark, so less on its side.) */
+  padding: 0 6cqw 0 4cqw;
 }
 .mk-grid[data-names] .mk-art {
-  width: 21cqw;
+  width: 16cqw;
 }
 .mk-grid[data-names] .mk-words {
   display: flex;
+  min-width: 0;
   flex-direction: column;
+  align-items: flex-start;
   gap: 2.4cqw;
+  color: var(--mk-text);
+  font-size: 6cqw;
 }
-.mk-word,
+.mk-line,
 .mk-over {
+  display: flex;
+  flex-wrap: wrap;
+  /* (Lines 1.3em apart, less the bar; words a space apart.) */
+  gap: 0.6em 0.27em;
+}
+.mk-over {
+  font-size: 0.6em;
+}
+.mk-words i {
   display: block;
-  border-radius: 96px;
+  height: 0.7em;
+  border-radius: 0.2em;
+  background: color-mix(in srgb, currentColor 30%, transparent);
   corner-shape: round;
 }
-.mk-word {
-  width: 24cqw;
-  height: 4.4cqw;
-  background: color-mix(in srgb, var(--mk-text) 24%, transparent);
+.mk-over i {
+  background: color-mix(in srgb, currentColor 18%, transparent);
 }
-.mk-words[data-size="2"] .mk-word {
-  width: 36cqw;
-}
-.mk-words[data-size="3"] .mk-word {
-  width: 48cqw;
-}
-.mk-over {
-  width: 15cqw;
-  height: 2.2cqw;
-  background: color-mix(in srgb, var(--mk-text) 16%, transparent);
-}
-.mk-grid[data-names] .mk-name {
-  display: none;
-}
+/* (On a phone's small tile the button is 20px, to stay clear of the name.) */
 .mk-grid[data-names] .mk-play {
-  right: 8px;
-  bottom: 8px;
+  right: 6px;
+  bottom: 6px;
+  width: 20px;
+  height: 20px;
+}
+.mk-grid[data-names] .mk-play::before {
+  inset: -10px;
+}
+@media (min-width: 640px) {
+  .mk-grid[data-names] .mk-play {
+    right: 8px;
+    bottom: 8px;
+    width: 24px;
+    height: 24px;
+  }
+  .mk-grid[data-names] .mk-play::before {
+    inset: -8px;
+  }
 }
 .mk-grid[data-names] .mk-count {
   bottom: 6px;
