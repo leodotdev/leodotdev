@@ -196,6 +196,17 @@ button.int-b[data-fill="go"][data-state="hover"] {
 .int-b[data-drop] {
   gap: 0;
 }
+/* A down chevron is smaller than the icon or the name it follows, 16px to
+   their 24px (Leo, 2026-12-03: "the down chevron next to cutomers down
+   center should be smaller. all down chevron look like they shoul dbe
+   smaller"; the file draws them at the icons' size). It is always the last
+   thing in its button. */
+.int-b[data-drop] > svg:last-child,
+.int-field > svg:last-child {
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+}
 .int-2 {
   color: var(--int-fg-2);
 }
