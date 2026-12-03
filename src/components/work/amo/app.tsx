@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useScrollThumb } from "@/components/work/scroll-thumb"
 import {
   TbAdjustmentsHorizontal,
   TbArrowBigUp,
@@ -66,6 +67,10 @@ export function Phone({
   name: string
   children: React.ReactNode
 }) {
+  // The thumb shown while one of the screen's lists scrolls, as iOS shows
+  // its own.
+  const screen = useRef<HTMLDivElement>(null)
+  const thumb = useScrollThumb(screen)
   return (
     <div className="amo-shot" data-phone={id}>
       <div className="amo-shot-name">
@@ -73,7 +78,10 @@ export function Phone({
         <strong>{name}</strong>
       </div>
       <div className="amo-phone">
-        <div className="amo-screen">{children}</div>
+        <div ref={screen} className="amo-screen">
+          {children}
+          <i ref={thumb} className="scroll-thumb" aria-hidden />
+        </div>
         {/* The file's device, an iPhone 15 Pro in Black Titanium, over the
             screen: its glass is clear, and the island is part of it. */}
         <img

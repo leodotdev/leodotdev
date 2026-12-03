@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
+import { useScrollThumb } from "@/components/work/scroll-thumb"
 import {
   TbBell,
   TbCheck,
@@ -517,6 +518,8 @@ export function StickerTool({ start = {} }: { start?: Start }) {
   // `input` event, which React's own handlers do not hear: the fields that
   // do something as they are typed in are listened to here instead.
   const root = useRef<HTMLDivElement>(null)
+  // The thumb shown while one of the tool's lists scrolls.
+  const thumb = useScrollThumb(root)
   useEffect(() => {
     const el = root.current
     if (!el) return
@@ -552,6 +555,7 @@ export function StickerTool({ start = {} }: { start?: Start }) {
       data-preview={preview || undefined}
       data-details={details ? "" : undefined}
     >
+      <i ref={thumb} className="scroll-thumb" aria-hidden />
       {/* The rail. */}
       <nav aria-label="Tools" className="stk-rail">
         <svg aria-hidden width="32" height="32" viewBox="0 0 30 30">

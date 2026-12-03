@@ -77,7 +77,8 @@ export const recentWork: Array<RecentWork> = [
     to: "/work/amo",
   },
   {
-    title: "Internal.io Design Polish",
+    // ("Design Sprint", not "Design Polish": Leo, 2026-12-03.)
+    title: "Internal.io Design Sprint",
     summary:
       "A few days of high-fidelity design for a startup’s working product.",
     // Its mark as its X account shows it (Leo, 2026-12-03: "use something

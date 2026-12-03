@@ -30,6 +30,7 @@ import {
 } from "@/components/work/internal/data"
 import type { Lead, Status } from "@/components/work/internal/data"
 import { useIntTheme } from "@/components/work/internal/theme"
+import { useScrollThumb } from "@/components/work/scroll-thumb"
 
 // Internal.io's app as one working copy (styles in src/internal-app.css):
 // the file's views (My Apps, Home, Leads as a table and as a board, a
@@ -383,6 +384,8 @@ export function InternalApp({ start = {} }: { start?: Start }) {
   const root = useRef<HTMLDivElement>(null)
   const ghosts = useRef<HTMLDivElement>(null)
   const [moved, setMoved] = useState<Motion>()
+  // The thumb shown while one of the app's lists scrolls.
+  const thumb = useScrollThumb(root)
   const move = (motion: Motion, change: () => void, from?: Element | null) => {
     if (root.current && ghosts.current)
       leave(root.current, ghosts.current, motion, from)
@@ -1285,6 +1288,7 @@ export function InternalApp({ start = {} }: { start?: Start }) {
       </div>
 
       <div ref={ghosts} className="int-ghosts" aria-hidden />
+      <i ref={thumb} className="scroll-thumb" aria-hidden />
       {dialog && (
         <div
           className="int-scrim"

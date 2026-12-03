@@ -1201,3 +1201,30 @@ html.show-grid body::after {
     --cols: 12;
   }
 }
+
+/* A preview's scrollbar (`useScrollThumb` in src/components/work/
+   scroll-thumb.ts): one thumb over a preview, moved to whichever of its
+   lists is scrolling, there while it scrolls and gone a moment after, in
+   the preview's own text color. */
+.scroll-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 6px;
+  border-radius: 96px;
+  background: color-mix(in srgb, currentColor 42%, transparent);
+  corner-shape: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.scroll-thumb[data-on] {
+  opacity: 1;
+  transition-duration: 0.12s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-thumb {
+    transition: none;
+  }
+}
