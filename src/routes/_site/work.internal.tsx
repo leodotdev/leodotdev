@@ -30,7 +30,9 @@ import { wave } from "@/lib/wave"
 // file, `l0b1jiy6Zsn22OD4mPFp0t`, "Internal.io Q3 2021"). They reached out
 // needing designs for their engineers; they already had a working product
 // and needed a design polish, so he took a few days and went straight to
-// high fidelity. Unlisted, like /work. Built on the docs' shell, as
+// high fidelity. What he was after (later that day): "as little chrome as
+// possible. hoping to lessen cognitive load and rely on intuitive visual
+// hierarchies and seamless continuity between views". Unlisted, like /work. Built on the docs' shell, as
 // /work/stickers is: the introduction, then a bar held at the top of the
 // window with the tabs (Overview, Explorations, System, Views), the app's
 // two theme dots, the figures' menu, and the open tab's chapters in the
@@ -181,8 +183,9 @@ function InternalWork() {
                 own internal tools. They reached out needing designs for their
                 engineers. They already had a working product, and what it
                 needed was a design polish, so I took a few days and went
-                straight to high fidelity: every view of an app, in dark and in
-                light, made from one interactive element.
+                straight to high fidelity. I was going for as little chrome as
+                possible, hoping to lessen cognitive load and rely on intuitive
+                visual hierarchy and seamless continuity between views.
               </p>
             </div>
             <dl className={INTRO.facts}>
