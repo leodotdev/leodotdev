@@ -357,6 +357,13 @@ export const isWaving = (el: Element) => active.has(el)
 export type WaveOptions = DistortionWaveOptions & {
   canvas?: (canvas: HTMLCanvasElement) => void
   /**
+   * Called once the wave has both its pictures, the second taken of the
+   * target as `update` left it. From then on the wave shows only pictures,
+   * so the target's own layout is free to change under it (Show less puts
+   * the page as it will be left, and moves the wave's canvas by as much).
+   */
+  pictured?: () => void
+  /**
    * How far above and below the window the wave's picture may go, in px
    * (the patch's `reach`). The picture is of the part of the target that is
    * in the window, and a target that runs past the window is the real page
@@ -414,7 +421,7 @@ export function wave(
     // easing toward its new color would be captured half-way, then snap.
     target.setAttribute("data-waving", "")
     const colors = sitePalette()
-    const { canvas: onCanvas, ...rest } = options ?? {}
+    const { canvas: onCanvas, pictured: onPictured, ...rest } = options ?? {}
     const t = w.distortionWave(target, update, {
       ...DEFAULTS,
       // Waves are on, so the visitor wants them, whatever the system says
@@ -431,6 +438,17 @@ export function wave(
         const made = (t as { r?: { canvas?: HTMLCanvasElement } }).r?.canvas
         if (made?.isConnected) onCanvas(made)
       })
+    // (The library has no promise for this: its gate opens when the second
+    // picture is in place, which is looked for each frame.)
+    if (onPictured) {
+      const state = t as { gateOpen?: boolean; _done?: boolean }
+      const look = () => {
+        if (state._done) return
+        if (state.gateOpen) return onPictured()
+        requestAnimationFrame(look)
+      }
+      requestAnimationFrame(look)
+    }
     active.set(target, t)
     if (update) changing.add(target)
     return t.finished.finally(() => {

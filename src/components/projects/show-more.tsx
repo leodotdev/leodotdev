@@ -153,8 +153,13 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
     }
 
     let swapped = false
-    // Show less: how far the page is scrolled back once the wave is over.
+    // Show less: how far the page is scrolled back, and how much the list
+    // lost (more than that only near the top of the page, where the window
+    // cannot be scrolled back so far).
     let back = 0
+    let gone = 0
+    // Show less: the page has been put as it will be left (`settle`).
+    let settled = false
     const swap = () => {
       // (Already done, by a press that finished the change early.)
       if (swapped) return
@@ -175,12 +180,47 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
       flushSync(() => setCount(next))
       const lost = Math.round(top - button.getBoundingClientRect().top)
       if (lost <= 0) return
+      gone = lost
       back = Math.max(0, Math.min(lost, window.scrollY))
       style.setProperty("padding-top", `${pad + back}px`)
       glide([
         { els: before, from: 0, to: back },
         { els: after, from: 0, to: back - lost },
       ])
+    }
+    /**
+     * Show less: puts the page as it will be left, the moment the wave has
+     * its second picture and no longer needs the section held tall: the
+     * section takes its short height and the page is scrolled back by as
+     * much. Nothing moves on screen for it: the glides carry on from where
+     * they are, measured from the sections' new places, and the wave's
+     * canvas is moved up the page by as much as the page was scrolled.
+     * Until this, the sections above are held down the page by a
+     * `translate`, and a visitor who scrolled to the top found the room
+     * they had left, an empty band over the header as tall as the rows that
+     * went, until the wave ended (Leo, 2026-12-03: "if i click show less
+     * and scroll up really quick, i see this giant gap, but then it snaps
+     * into place"). That is now a few frames, not the length of the wave.
+     */
+    const settle = () => {
+      if (settled || more || !swapped || !gone || flight.current !== end)
+        return
+      settled = true
+      const y = window.scrollY - back
+      for (const g of glides) {
+        const shift = g.els === before ? back : back - gone
+        g.from -= shift
+        g.to -= shift
+      }
+      const p = ease(Math.min(1, (performance.now() - started) / GLIDE))
+      for (const g of glides) put(g.els, g.from + (g.to - g.from) * p)
+      style.removeProperty("min-height")
+      style.removeProperty("padding-top")
+      if (back) {
+        window.scrollTo({ top: y, behavior: "instant" })
+        canvas?.style.setProperty("translate", `0 ${-back}px`)
+      }
+      clip()
     }
     /** Finishes the change at once; says whether the list had been swapped. */
     const end = () => {
@@ -195,9 +235,12 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
       put(after, 0)
       style.removeProperty("min-height")
       style.removeProperty("padding-top")
-      if (back) window.scrollTo({ top: y, behavior: "instant" })
-      // The canvases are reused: the next wave on this one starts unclipped.
+      // (Unless the page was already put as it is left: `settle`.)
+      if (back && !settled) window.scrollTo({ top: y, behavior: "instant" })
+      // The canvases are reused: the next wave on this one starts unclipped
+      // and where the library puts it.
       canvas?.style.removeProperty("clip-path")
+      canvas?.style.removeProperty("translate")
       return had
     }
     flight.current = end
@@ -230,6 +273,7 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
         canvas = made
         clip()
       },
+      pictured: settle,
     }).then(end, end)
   }
 
