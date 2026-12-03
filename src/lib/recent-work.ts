@@ -42,7 +42,7 @@ export const recentWork: Array<RecentWork> = [
   {
     title: "Claude.com Design System & Web Design",
     summary:
-      "The design system, patterns and pages of the Claude marketing website.",
+      "Components, patterns, pages, and templates for the Claude.com website.",
     logo: "/logo-claude.svg",
     client: "Design Business Company",
     year: "2025–'26",
