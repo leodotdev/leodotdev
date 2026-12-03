@@ -67,7 +67,7 @@ function ThemeDots({
 }) {
   return (
     <div
-      className="flex items-center gap-1.5"
+      className="flex items-center gap-2.5"
       role="group"
       aria-label="App theme"
     >

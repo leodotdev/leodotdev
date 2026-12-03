@@ -110,7 +110,7 @@ function ThemePicker({ pair }: { pair?: boolean }) {
   // Of the pair, the dot for the kind of theme picked on another tab.
   const on = (id: string) => (pair ? (id === "dark-3") === dark : theme === id)
   return (
-    <div className="flex items-center gap-1.5" role="group" aria-label="Theme">
+    <div className="flex items-center gap-2.5" role="group" aria-label="Theme">
       {dots.map(({ id, name }) => (
         <button
           key={id}
