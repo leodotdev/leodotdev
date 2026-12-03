@@ -667,6 +667,10 @@ button.int-tr[data-state="hover"] {
 /* My Apps: an app is its emoji on a tile, over its name. */
 .int-apps {
   display: flex;
+  /* Only as wide as its apps, so a note's arrow comes to them and not to
+     the far edge of an empty row (Leo, 2026-12-03: "apps as emoji notes
+     arrow points too far away from apps"). */
+  align-self: flex-start;
   gap: 32px;
 }
 .int-app {
