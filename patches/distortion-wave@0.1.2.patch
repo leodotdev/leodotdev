@@ -1,5 +1,5 @@
 diff --git a/dist/distortion-wave.js b/dist/distortion-wave.js
-index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f6187715bffa32 100644
+index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b66129a484 100644
 --- a/dist/distortion-wave.js
 +++ b/dist/distortion-wave.js
 @@ -50,7 +50,9 @@ function styleText(cs, def, parentCS, isRoot, onUrl) {
@@ -339,7 +339,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
  // src/core.js
  var TAU = Math.PI * 2;
  var clamp = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b);
-@@ -388,8 +596,23 @@ var BASE = {
+@@ -388,8 +596,24 @@ var BASE = {
    rimStrength: 0.85,
    uneven: 1,
    hairWidth: 1.5,
@@ -352,10 +352,11 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
 +  // which reads as a round bite out of the outline on anything taller than that circle. With evenFade
 +  // the whole outline fades out together instead, over the same times.
 +  evenFade: false,
-+  // A look (the local patch): 0 none, 1 pixels, 2 ordered dither, 3 ASCII, 4 all three (ASCII at
-+  // the front, pixels in the band, dither in its tail), in the band; 5 ASCII over everything behind
-+  // the front, 6 the same inked in the palette, 7 scrambled first, 8 in finer cells; then 9 glitch,
-+  // 10 glass shards, 11 thermal, in the band.
++  // A look for the band (the local patch): the page recolored by its lightness as the wave
++  // passes. 0 none, 1 thermal (six steps round the palette), 2 the same unstepped, 3 ironbow (a
++  // thermal camera's black, violet, red, orange, yellow, white), 4 contours (thermal steps with
++  // lines between them), 5 duotone (plum shadows, clay highlights), 6 X-ray (inverted, in cold
++  // blues), 7 heat glow (thermal on what stands out from the page's ground, the ground left alone).
 +  fx: 0,
    lean: 0.9,
    margin: 60,
@@ -363,7 +364,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
    seam: 48,
    particles: 64,
    particleSize: 1.8,
-@@ -522,12 +745,18 @@ function frameState(t, c, g) {
+@@ -522,12 +746,18 @@ function frameState(t, c, g) {
      radius,
      swell: c.swell * smooth(0, 0.3, e),
      energy,
@@ -386,7 +387,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
      launched: fly > 0,
      covered,
      settled: covered && prog >= 0.55
-@@ -609,8 +838,10 @@ uniform bool uLaunched, uRing;
+@@ -609,8 +839,10 @@ uniform bool uLaunched, uRing;
  uniform vec2 uOrigin;
  uniform float uTilt, uSpine, uRadius, uSquash, uTime, uSwell, uEnergy, uPull, uGlow, uRim, uClear, uHairClear, uHold, uK, uSeam;
  uniform float uAmp, uLensW, uAberr, uBlurMax, uBlurNear, uBlurAhead, uBlurBehind;
@@ -394,11 +395,11 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
 +uniform float uLead, uTail, uBand, uRimW, uRimSoft, uUneven, uHairW, uHairTone, uHairLean, uRimKeep, uHairKeep;
 +uniform vec4 uCornerN;                              // corner exponents (br, tr, bl, tl): 2 = circular, 4 = CSS squircle
  uniform vec3 uPal[8]; uniform int uPalN;
-+uniform int uFx;                                    // a look: 0 none \xB7 1 pixels \xB7 2 dither \xB7 3 ASCII \xB7 4 all three \xB7 5\u20138 full ASCII \xB7 9 glitch \xB7 10 glass \xB7 11 thermal
++uniform int uFx;                                    // a look for the band (BASE.fx): 0 none \xB7 1\u20137 recolorings by lightness
  out vec4 outColor;
  const float TAU = 6.28318530718;
  
-@@ -620,7 +851,12 @@ float h11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+@@ -620,7 +852,12 @@ float h11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
  float vnoise(float x) { float i = floor(x), f = fract(x); return mix(h11(i), h11(i + 1.0), f * f * (3.0 - 2.0 * f)) * 2.0 - 1.0; }
  float sdRoundBox(vec2 p, vec2 b, vec4 r) {         // y-down space: r = (bottom-right, top-right, bottom-left, top-left)
    r.xy = (p.x > 0.0) ? r.xy : r.zw; r.x = (p.y > 0.0) ? r.x : r.y;
@@ -412,7 +413,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
  }
  struct Front { float d; vec2 n; vec2 q; float g; };
  Front front(vec2 p) {
-@@ -637,6 +873,12 @@ Front front(vec2 p) {
+@@ -637,6 +874,12 @@ Front front(vec2 p) {
  vec4 tap(sampler2D s, vec4 rect, vec2 p, vec2 sp) {
    vec2 q = (p - rect.xy) / rect.zw;
    if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) return vec4(0.0);
@@ -425,170 +426,70 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
    return textureLod(s, clamp((sp - rect.xy) / rect.zw, 0.0, 1.0), 0.0);
  }
  vec4 fetch3(sampler2D s0, sampler2D s1, sampler2D s2, vec4 rect, vec2 p, vec2 sp, float tn, float tf) {
-@@ -665,6 +907,86 @@ vec3 oklabToSrgb(vec3 c) {
+@@ -665,6 +908,49 @@ vec3 oklabToSrgb(vec3 c) {
    vec3 lin = clamp(vec3(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), 0.0, 1.0);
    return mix(12.92 * lin, 1.055 * pow(lin, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), lin));
  }
-+// The looks (uFx): how strongly the band's look applies at a front distance d, ahead of the
-+// front a little and well behind it, fading at both ends.
++// The look (uFx): how strongly it applies at a front distance d, ahead of the front a little and
++// well behind it, fading at both ends.
 +float fxBand(float d) {
 +  float e = clamp(max(uEnergy, uGlow) * 1.6, 0.0, 1.0);
 +  return smoothstep(uLead * 1.1, uLead * 0.2, d) * smoothstep(-uTail * 1.2, -uTail * 0.3, d) * e;
 +}
-+float bayer4(vec2 q) {
-+  ivec2 i = ivec2(mod(q, 4.0));
-+  int b[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
-+  return (float(b[i.y * 4 + i.x]) + 0.5) / 16.0;
-+}
-+// A 5 by 5 glyph, its bits from the bottom right (after movAX13h's ASCII shader); u in [0, 1) across
-+// its cell, y down, with a dot of margin round it.
-+float glyph(int n, vec2 u) {
-+  vec2 g = floor(u * 7.0) - 1.0;
-+  if (g.x < 0.0 || g.y < 0.0 || g.x > 4.0 || g.y > 4.0) return 0.0;
-+  int a = int(4.0 - g.x) + 5 * int(4.0 - g.y);
-+  return float((n >> a) & 1);
-+}
-+// The full looks behind the front (5 to 8): every cell the front has passed, for as long as the
-+// wave has energy.
-+float fxField(float d) {
-+  float e = clamp(max(uEnergy, uGlow) * 1.6, 0.0, 1.0);
-+  return smoothstep(uLead * 1.1, uLead * 0.2, d) * e;
-+}
-+float h21(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
 +float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
-+int ramp(float v) {
-+  return v > 0.85 ? 11512810 : v > 0.75 ? 13199452 : v > 0.65 ? 15252014 : v > 0.55 ? 23385164
-+       : v > 0.45 ? 15255086 : v > 0.35 ? 332772 : v > 0.25 ? 65600 : v > 0.12 ? 4096 : 0;
++// The page's own ground (the target's top left corner), for heat glow.
++vec3 fxPaper = vec3(0.08);
++vec3 thermal(float q) {
++  vec3 lab = paletteAt(q * 0.85 + uTime * 0.08); lab.x = mix(0.3, 0.95, q); lab.yz *= 1.15;
++  return oklabToSrgb(lab);
 +}
-+// Set by main for the looks that need them: the page's own ground (the target's top left corner),
-+// the ASCII cell, a glass shard's edge, an extra color split, and how much of the near blur to take
-+// (a cell's average color, so thin text still lights its cell).
-+vec3 fxPaper = vec3(0.08); vec2 fxCell = vec2(0.0); float fxEdge = 0.0; vec2 fxSl = vec2(0.0); float fxNear = 0.0;
-+vec4 fxPost(vec4 o, int z, float s, vec2 within, float cs, vec2 p0) {
-+  if (z == 0 || o.a < 0.002) return o;
-+  vec3 cc = o.rgb / o.a;
-+  if (z == 2) {
-+    // ordered dither in 2px dots: three levels a channel, and the look itself dissolves in by the
-+    // same matrix where the band fades
-+    float t = bayer4(floor(p0 / 2.0));
-+    if (s * 1.25 < t) return o;
-+    cc = floor(cc * 2.0 + t) / 2.0;
-+    return vec4(cc * o.a, o.a);
++vec3 ironbow(float v) {
++  vec3 k[7] = vec3[7](vec3(0.0, 0.0, 0.02), vec3(0.16, 0.02, 0.38), vec3(0.55, 0.03, 0.55), vec3(0.88, 0.16, 0.12),
++                      vec3(1.0, 0.52, 0.02), vec3(1.0, 0.86, 0.2), vec3(1.0, 1.0, 0.92));
++  float x = clamp(v, 0.0, 1.0) * 6.0; int i = min(int(x), 5);
++  return mix(k[i], k[i + 1], fract(x) + (x >= 6.0 ? 1.0 : 0.0));
++}
++vec4 fxPost(vec4 o, float s) {
++  if (uFx == 0 || s < 0.02 || o.a < 0.002) return o;
++  vec3 cc = o.rgb / o.a, g = cc;
++  float l = luma(cc);
++  if (uFx == 1) g = thermal(floor(l * 5.99) / 5.0);
++  else if (uFx == 2) g = thermal(l);
++  else if (uFx == 3) g = ironbow(floor(l * 9.99) / 9.0);
++  else if (uFx == 4) {
++    float x = l * 7.0, q = floor(x) / 6.0, w = max(fwidth(x), 1e-3);
++    float edge = 1.0 - smoothstep(0.0, w * 1.6, min(fract(x), 1.0 - fract(x)));
++    g = mix(thermal(min(q, 1.0)), vec3(1.0, 0.98, 0.94), edge * 0.85);
++  } else if (uFx == 5) {
++    vec3 sh = uPal[min(6, uPalN - 1)], hi = uPal[min(1, uPalN - 1)];
++    sh.x = 0.24; hi.x = 0.92; hi.yz *= 0.8;
++    g = oklabToSrgb(mix(sh, hi, smoothstep(0.0, 1.0, l)));
++  } else if (uFx == 6) {
++    float v = 1.0 - l;
++    g = mix(vec3(0.02, 0.05, 0.13), vec3(0.8, 0.92, 1.0), pow(v, 1.3));
++  } else if (uFx == 7) {
++    float k = clamp((abs(l - luma(fxPaper)) * 3.0 + length(cc - fxPaper)), 0.0, 1.0);
++    g = mix(cc, thermal(floor(l * 5.99) / 5.0), k);
 +  }
-+  if (z == 3) {
-+    float lum = dot(cc, vec3(0.299, 0.587, 0.114)) * mix(0.35, 1.0, s);
-+    int n = lum > 0.85 ? 11512810 : lum > 0.75 ? 13199452 : lum > 0.65 ? 15252014 : lum > 0.55 ? 23385164
-+          : lum > 0.45 ? 15255086 : lum > 0.35 ? 332772 : lum > 0.25 ? 65600 : lum > 0.12 ? 4096 : 0;
-+    float on = glyph(n, within / cs + 0.5);
-+    return vec4(mix(cc * 0.28, cc, on) * o.a, o.a);
-+  }
-+  if (z >= 5 && z <= 8) {
-+    // ASCII on the page's own ground: a cell's character by how far its color is from the ground,
-+    // drawn in that color pushed further from it, so text and the wave's glow become characters
-+    // and the ground stays blank. 6 inks them in the wave's palette; 7 scrambles them first.
-+    vec3 pap = fxPaper;
-+    float ink = clamp(abs(luma(cc) - luma(pap)) * 4.0 + length(cc - pap) * 1.0, 0.0, 1.0);
-+    bool scr = z == 7 && s > 0.3;
-+    int n;
-+    if (scr) {
-+      int GL[8] = int[8](11512810, 13199452, 15252014, 23385164, 15255086, 332772, 65600, 4096);
-+      n = GL[int(h21(fxCell + floor(uTime * 14.0)) * 7.99)];
-+    } else n = ramp(ink * mix(0.55, 1.0, s));
-+    float on = glyph(n, within / cs + 0.5);
-+    vec3 ink3 = clamp(pap + (cc - pap) * 1.5, 0.0, 1.0);
-+    if (z == 6) ink3 = oklabToSrgb(paletteAt(dot(fxCell, vec2(0.021, 0.034)) + uTime * 0.25));
-+    if (scr) ink3 = mix(mix(pap, 1.0 - pap, 0.35), ink3, step(0.12, ink));
-+    return vec4(mix(pap, ink3, on) * o.a, o.a);
-+  }
-+  if (z == 10) return vec4(o.rgb + vec3(0.9) * fxEdge * 0.6 * o.a, o.a);
-+  if (z == 11) {
-+    // thermal: the page's lightness, in six steps, mapped round the wave's palette
-+    float l = luma(cc), q = floor(l * 5.99) / 5.0;
-+    vec3 lab = paletteAt(q * 0.85 + uTime * 0.08); lab.x = mix(0.3, 0.95, q); lab.yz *= 1.15;
-+    return vec4(mix(cc, oklabToSrgb(lab), s) * o.a, o.a);
-+  }
-+  return o;
++  return vec4(mix(cc, g, s) * o.a, o.a);
 +}
  void main() {
    vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) * (uSize.x / uRes.x);
    float dn = (ign(gl_FragCoord.xy) - 0.5) / 255.0;
-@@ -673,6 +995,62 @@ void main() {
+@@ -673,6 +959,12 @@ void main() {
    float sd = sdRoundBox(c, uShape.zw * 0.5, uRadii);
    float mask = clamp(0.5 - sd * (uRes.x / uSize.x), 0.0, 1.0);
    float clipM = uClip ? mask : 1.0;
-+  // The band's look: which, how strong, and for pixels and ASCII the cell this pixel draws from.
-+  // Its strength is read once for every 16px block, so the cells change size block by block.
-+  vec2 p0 = p; int fxZone = 0; float fxS = 0.0, fxSize = 0.0; vec2 fxIn = vec2(0.0);
-+  if (uFx >= 5 && uFx <= 8 && (uMode == 1 || uMode == 4)) {
-+    // the full ASCII looks: each cell's strength read at its own center, and each cell going back
-+    // to the page at a moment of its own (7: spread over the whole wave)
-+    float cs = uFx == 8 ? 8.0 : 12.0;
-+    vec2 cp = (floor(p / cs) + 0.5) * cs;
-+    float bs = fxField(front(cp).d), h = h21(floor(p / cs));
-+    float thr = uFx == 7 ? 0.05 + 0.85 * h : 0.04 + 0.2 * h;
-+    if (bs > thr) {
-+      fxZone = uFx; fxS = clamp((bs - thr) / max(1.0 - thr, 0.05), 0.0, 1.0); fxSize = cs;
-+      fxIn = p - cp; fxCell = floor(p / cs); p = cp; fxNear = uFx == 8 ? 0.6 : 1.0;
-+      vec4 pp = tap(uOld0, uOldRect, uOldRect.xy + 2.0, uOldRect.xy + 2.0);
-+      fxPaper = pp.a > 0.5 ? pp.rgb / pp.a : vec3(0.08);
-+    }
-+  } else if (uFx >= 9 && (uMode == 1 || uMode == 4)) {
-+    float bs = fxBand(front(p).d);
-+    if (bs > 0.02) {
-+      fxZone = uFx; fxS = bs;
-+      if (uFx == 9) {
-+        // glitch: rows of the page slip sideways, a new set twelve times a second, split in color
-+        float tick = floor(uTime * 12.0);
-+        float rowH = 6.0 + 30.0 * h21(vec2(floor(p.y / 24.0), tick));
-+        float row = floor(p.y / rowH);
-+        float r1 = h21(vec2(row, tick + 3.1)), r2 = h21(vec2(row * 1.7, tick + 9.2));
-+        float slip = step(0.45, r1) * bs;
-+        p.x += (r2 - 0.5) * 120.0 * slip;
-+        fxSl = vec2((r1 - 0.5) * 18.0 * bs + 3.0 * bs, 0.0);
-+      } else if (uFx == 10) {
-+        // glass: the page in shards, each showing it moved and a little enlarged, with a lit edge
-+        float sz = 56.0; vec2 g = p / sz, gi = floor(g);
-+        float d1 = 9.0, d2 = 9.0; vec2 best = vec2(0.0), bestId = vec2(0.0);
-+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-+          vec2 id = gi + vec2(float(i), float(j));
-+          vec2 pt = id + vec2(h21(id), h21(id + 7.3));
-+          float dd = length(g - pt);
-+          if (dd < d1) { d2 = d1; d1 = dd; best = pt; bestId = id; } else if (dd < d2) d2 = dd;
-+        }
-+        vec2 ctr = best * sz;
-+        vec2 off = (vec2(h21(bestId + 1.7), h21(bestId + 4.1)) - 0.5) * 36.0;
-+        p = mix(p, ctr + (p - ctr) * 0.82 + off, bs);
-+        fxEdge = (1.0 - smoothstep(0.0, 0.06, d2 - d1)) * bs;
-+        fxSl = off * 0.08 * bs;
-+      }
-+    }
-+  } else if (uFx > 0 && (uMode == 1 || uMode == 4)) {
-+    vec2 big = (floor(p / 16.0) + 0.5) * 16.0;
-+    float bd = front(big).d, bs = fxBand(bd);
-+    if (bs > 0.04) {
-+      int z = uFx == 4 ? (bd > uLead * 0.1 ? 3 : bd > -uTail * 0.4 ? 1 : 2) : uFx;
-+      fxZone = z; fxS = bs;
-+      fxSize = z == 3 ? 12.0 : z == 1 ? (bs > 0.66 ? 16.0 : bs > 0.33 ? 8.0 : 4.0) : 0.0;
-+      if (fxSize > 0.0) { vec2 cp = (floor(p / fxSize) + 0.5) * fxSize; fxIn = p - cp; p = cp; }
-+    }
++  // The band's look: how strongly it applies here.
++  float fxS = 0.0;
++  if (uFx > 0 && (uMode == 1 || uMode == 4)) {
++    fxS = fxBand(front(p).d);
++    if (uFx == 7) { vec4 pp = tap(uOld0, uOldRect, uOldRect.xy + 2.0, uOldRect.xy + 2.0); if (pp.a > 0.5) fxPaper = pp.rgb / pp.a; }
 +  }
    if (uMode == 0 || uMode == 2 || uMode == 3) {
      vec4 a = tap(uOld0, uOldRect, p, p), b = tap(uNew0, uNewRect, p, p);
      vec4 v = (uMode == 0 ? a : uMode == 2 ? b : mix(a, b, uFade)) * clipM;
-@@ -687,10 +1065,10 @@ void main() {
-     vec2 bulge = f.n * (uEnergy * uAmp * exp(-k * k) * held);
-     vec2 suck = (r / rl) * (uPull * (rl / (rl + 60.0 * uK)) * exp(-rl / (700.0 * uK)) * held);
-     vec2 sp = p - bulge + suck;
--    vec2 sl = (bulge * 0.5 - suck * exp(-rl / (240.0 * uK))) * uAberr;
-+    vec2 sl = (bulge * 0.5 - suck * exp(-rl / (240.0 * uK))) * uAberr + fxSl;
-     float kb = f.d / (f.d > 0.0 ? uBlurAhead : uBlurBehind);
-     float bpx = uEnergy * uBlurMax * exp(-kb * kb) * held;
--    float tn = smoothstep(0.0, uBlurNear, bpx);
-+    float tn = max(smoothstep(0.0, uBlurNear, bpx), fxNear);
-     float tf = uBlurMax > uBlurNear ? smoothstep(uBlurNear, uBlurMax, bpx) : 0.0;
-     float cover = uLaunched ? smoothstep(-uSeam, uSeam, f.d) : 1.0;
-     if (cover >= 0.999) col = layerOld(p, sp, sl, tn, tf);
-@@ -725,14 +1103,14 @@ void main() {
+@@ -725,14 +1017,14 @@ void main() {
      float reached = 1.0 - smoothstep(-uLead * 0.6, uLead * 0.4, f.d);
      float kept = smoothstep(-uRimSoft, uRimSoft, f.d + (uRadius - uClear) / f.g);
      shimmer = 0.5 + 0.5 * sin(uTime * 3.2 - around * 4.0);
@@ -602,22 +503,22 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
    float a = (1.0 - (1.0 - bandA) * (1.0 - rimA)) * mask;
    hairA *= mask;
 -  if (a + hairA < 0.0005) { outColor = vec4(col.rgb + dn * col.a, col.a); return; }
-+  if (a + hairA < 0.0005) { outColor = fxPost(vec4(col.rgb + dn * col.a, col.a), fxZone, fxS, fxIn, fxSize, p0); return; }
++  if (a + hairA < 0.0005) { outColor = fxPost(vec4(col.rgb + dn * col.a, col.a), fxS); return; }
    float flow = 0.6 + (uRing ? ang / TAU : along * 0.22) + uTime * 0.12 + f.d * 0.0016 / uK;
    vec3 lab = paletteAt(flow);
    lab.x += 0.10 * exp(-pow((f.d - 28.0 * uK) / (48.0 * uK), 2.0)) - 0.12 * exp(-pow((f.d + 90.0 * uK) / (70.0 * uK), 2.0));
-@@ -743,8 +1121,8 @@ void main() {
+@@ -743,8 +1035,8 @@ void main() {
    float ea = clamp(a, 0.0, 1.0);
    vec4 o = vec4(oklabToSrgb(lab) * ea, ea) + col * (1.0 - ea);
    float ha = clamp(hairA, 0.0, 1.0);
 -  o = vec4(mix(oklabToSrgb(rimLab), vec3(1.0), 0.6 + 0.35 * shimmer) * ha, ha) + o * (1.0 - ha);
 -  outColor = vec4(o.rgb + dn * 2.0 * o.a, o.a);
 +  o = vec4(mix(oklabToSrgb(rimLab), vec3(uHairTone), (0.6 + 0.35 * shimmer) * uHairLean) * ha, ha) + o * (1.0 - ha);
-+  outColor = fxPost(vec4(o.rgb + dn * 2.0 * o.a, o.a), fxZone, fxS, fxIn, fxSize, p0);
++  outColor = fxPost(vec4(o.rgb + dn * 2.0 * o.a, o.a), fxS);
  }`;
  var VS_DOTS = `#version 300 es
  layout(location = 0) in vec4 aDot; uniform vec2 uSize; uniform float uDpr; out float vA; out float vR; out float vPt;
-@@ -895,6 +1273,8 @@ var Renderer = class {
+@@ -895,6 +1187,8 @@ var Renderer = class {
      v4("uNewRect", R.new || R.old);
      v4("uShape", R.shape);
      gl.uniform4f(u("uRadii"), R.radii.br, R.radii.tr, R.radii.bl, R.radii.tl);
@@ -626,7 +527,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
      gl.uniform1i(u("uMode"), f.mode);
      gl.uniform1f(u("uFade"), f.fade || 0);
      gl.uniform1f(u("uBoxless"), R.boxless ? 1 : 0);
-@@ -903,6 +1283,7 @@ var Renderer = class {
+@@ -903,6 +1197,7 @@ var Renderer = class {
      if (s) {
        gl.uniform1i(u("uLaunched"), s.launched ? 1 : 0);
        gl.uniform1i(u("uRing"), s.ring ? 1 : 0);
@@ -634,7 +535,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
        gl.uniform2f(u("uOrigin"), s.ox, s.oy);
        const fl = {
          uTilt: s.tilt,
-@@ -933,7 +1314,11 @@ var Renderer = class {
+@@ -933,7 +1228,11 @@ var Renderer = class {
          uRimW: c.rimWidth,
          uRimSoft: c.rimSoftness,
          uUneven: c.uneven,
@@ -647,7 +548,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
        };
        for (const k in fl) gl.uniform1f(u(k), fl[k]);
        const cols = Array.isArray(c.palette) ? c.palette : PALETTES[c.palette] || PALETTES.aurora;
-@@ -1095,23 +1480,45 @@ function clippedShape(el, rect, radii) {
+@@ -1095,23 +1394,45 @@ function clippedShape(el, rect, radii) {
    const f = Math.min(1, fit(w, r.tl, r.tr), fit(w, r.bl, r.br), fit(h, r.tl, r.bl), fit(h, r.tr, r.br));
    return { x: x0, y: y0, w, h, radii: { tl: r.tl * f, tr: r.tr * f, br: r.br * f, bl: r.bl * f }, clipped: changed };
  }
@@ -696,7 +597,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
      visible: x1 > x0 && y1 > y0,
      shape: { x: sh.x + sx, y: sh.y + sy, w: sh.w, h: sh.h },
      shapeRadii: sh.radii,
-@@ -1141,8 +1548,15 @@ function deferred() {
+@@ -1141,8 +1462,15 @@ function deferred() {
    return { p, res, rej };
  }
  function pickDpr(m, maxTex) {
@@ -714,7 +615,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
  }
  var prepared = /* @__PURE__ */ new WeakMap();
  function prepareWave(target) {
-@@ -1150,8 +1564,10 @@ function prepareWave(target) {
+@@ -1150,8 +1478,10 @@ function prepareWave(target) {
    const m = measure(target);
    if (!m.visible) return Promise.resolve(null);
    const entry = { dirty: false, m, dpr: pickDpr(m, 8192), at: performance.now() };
@@ -727,7 +628,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
    });
    entry.mo.observe(target, { subtree: true, childList: true, attributes: true, characterData: true });
    entry.pending = snapshotElement(target, { dpr: entry.dpr, clip: m.clip }).then((s) => entry.shot = s, () => null);
-@@ -1172,6 +1588,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
+@@ -1172,6 +1502,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
  var WaveTransition = class {
    constructor(target, update, opts) {
      this.target = target;
@@ -736,7 +637,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
      this.update = update || (() => {
      });
      this.o = { ...DEFAULTS, ...opts };
-@@ -1210,13 +1628,18 @@ var WaveTransition = class {
+@@ -1210,13 +1542,18 @@ var WaveTransition = class {
      }
      const o = this.o, target = this.target;
      const reduced = o.reducedMotion ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -757,7 +658,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
      this.metrics.captureBefore = Math.round(performance.now() - t0);
      if (this._skipped) return this._plain();
      const base = { ...PRESETS[this._variant(before)] || BASE };
-@@ -1231,7 +1654,7 @@ var WaveTransition = class {
+@@ -1231,7 +1568,7 @@ var WaveTransition = class {
      this.dots = new Float32Array(Math.max(this.particles.length, 1) * 4);
      this.origin = this._originPage(before);
      this.canvasPage = before.page;
@@ -766,7 +667,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
      t0 = performance.now();
      r.setLayer("old", oldShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.metrics.upload = Math.round(performance.now() - t0);
-@@ -1241,14 +1664,32 @@ var WaveTransition = class {
+@@ -1241,14 +1578,32 @@ var WaveTransition = class {
      this.fadeOnly = reduced;
      this._d.ready.res();
      this._startLoop();
@@ -804,7 +705,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
      this.metrics.captureAfter = Math.round(performance.now() - t0);
      if (this._done) return;
      if (!newShot) {
-@@ -1258,7 +1699,8 @@ var WaveTransition = class {
+@@ -1258,7 +1613,8 @@ var WaveTransition = class {
      r.setLayer("new", newShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.after = after;
      this.canvasPage = union(before.page, after.page);
@@ -814,7 +715,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
      this.shapes = { from: rel(before.shape, this.canvasPage), to: rel(after.shape, this.canvasPage), r0: before.shapeRadii, r1: after.shapeRadii };
      this._resizeCanvas();
      this.gateOpen = true;
-@@ -1266,6 +1708,8 @@ var WaveTransition = class {
+@@ -1266,6 +1622,8 @@ var WaveTransition = class {
        this.mode = 3;
        this.fadeStart = this.now;
      }
@@ -823,7 +724,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
    }
    _variant(m) {
      if (this.o.variant !== "auto") return this.o.variant;
-@@ -1296,8 +1740,16 @@ var WaveTransition = class {
+@@ -1296,8 +1654,16 @@ var WaveTransition = class {
      };
    }
    _mount() {
@@ -841,7 +742,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
      this._resizeCanvas();
    }
    _resizeCanvas() {
-@@ -1308,19 +1760,67 @@ var WaveTransition = class {
+@@ -1308,19 +1674,67 @@ var WaveTransition = class {
      c.style.height = p.h + "px";
      this._place();
    }
@@ -914,7 +815,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
        if (v) this.target.style.setProperty(k, v, pr);
        else this.target.style.removeProperty(k);
      }
-@@ -1332,8 +1832,10 @@ var WaveTransition = class {
+@@ -1332,8 +1746,10 @@ var WaveTransition = class {
      this.start = performance.now();
      this.now = this.start;
      this.last = this.start;
@@ -926,7 +827,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6a5a3158a1d47ee67e13d925a4f61877
        const dt = Math.min(now - this.last, 100);
        this.last = now;
        this.now = now;
-@@ -1407,8 +1909,17 @@ var WaveTransition = class {
+@@ -1407,8 +1823,17 @@ var WaveTransition = class {
          this._finish();
          return;
        }

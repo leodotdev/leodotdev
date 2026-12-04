@@ -26,29 +26,25 @@ const DEFAULTS: DistortionWaveOptions = {
  * pixelation or all effects to our wave effect. put a temp admin control for
  * me to cycle through our option and i'll pick the best and we can discard
  * the rest before shipping"): a look for the wave's band, from the local
- * patch's `fx` (0 none, 1 pixels, 2 ordered dither, 3 ASCII, 4 all three:
- * ASCII at the front, pixels in the band, dither in its tail; then, on "try
- * more full ascii ones", 5 to 8, ASCII over everything the wave has crossed,
- * plain, inked in the palette, scrambled first, and in finer cells; and on
- * "try 3 more of your own completely new and different wave distortion
- * effects", 9 glitch, 10 glass shards, and 11 thermal). The pick is
- * kept in the browser and set by `WaveFxPicker`, which only shows in dev.
+ * patch's `fx`. Of the first twelve tried (pixels, dither, and ASCII looks,
+ * glitch, glass, and thermal) Leo kept thermal ("keep thermal, remove the
+ * rest, and make more options like thermal to try out"), so these are its
+ * family, each recoloring the page by its lightness as the band passes: 1
+ * thermal, 2 smooth, 3 ironbow, 4 contours, 5 duotone, 6 X-ray, 7 heat glow.
+ * The pick is kept in the browser and set by `WaveFxPicker`, which only
+ * shows in dev.
  * Once he has picked, keep that look as a plain default here and take the
  * picker, this, and the looks not chosen (in the patch's shader) out.
  */
 export const WAVE_LOOKS = [
   "None",
-  "Pixels",
-  "Dither",
-  "ASCII",
-  "All three",
-  "ASCII field",
-  "ASCII ink",
-  "ASCII decode",
-  "ASCII fine",
-  "Glitch",
-  "Glass",
   "Thermal",
+  "Thermal smooth",
+  "Ironbow",
+  "Contours",
+  "Duotone",
+  "X-ray",
+  "Heat glow",
 ]
 const FX_KEY = "wave-fx"
 export function waveFx(): number {
