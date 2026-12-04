@@ -53,7 +53,17 @@ const FACTS: Array<[label: string, value: React.ReactNode]> = [
   ["My Role", "Product Designer"],
   // (His README thanks "the Goldsky team" for their time: a hiring
   // exercise, as Amo's was. Mine to confirm.)
-  ["Hiring team", "Goldsky"],
+  [
+    "Hiring team",
+    <a
+      key="goldsky"
+      className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+      href="https://goldsky.com/"
+      target="_blank"
+    >
+      Goldsky
+    </a>,
+  ],
   ["Type", "Design Exercise"],
   // (The README's date.)
   ["Year", "2024"],
