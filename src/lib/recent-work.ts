@@ -104,6 +104,8 @@ export const recentWork: Array<RecentWork> = [
     // more like this for the internal.io avatar", with the picture): a
     // purple square and a white dot on a dark tile, drawn from his picture
     // (public/logo-internal.svg). For an hour it was the file's wordmark.
+    // The tile is about 26px across in the row's 32px avatar, with corners
+    // of its own (Leo, 2026-12-04: "and this one smaller"; it filled it).
     logo: "/logo-internal.svg",
     client: "Internal.io",
     year: "2021",
@@ -114,8 +116,9 @@ export const recentWork: Array<RecentWork> = [
     summary:
       "A family of app logos for the services Facebook’s internal teams work with.",
     // (The family's first mark, in its blue, on no tile of its own, about
-    // 22px across in the row's 32px avatar: public/logo-marks.svg; Leo,
-    // 2026-12-04: "just use the logo, dont put it in a box here".)
+    // 27px across in the row's 32px avatar: public/logo-marks.svg; Leo,
+    // 2026-12-04: "just use the logo, dont put it in a box here", then
+    // "make this logo avatar bigger", from 22px.)
     logo: "/logo-marks.svg",
     client: "Facebook",
     year: "2018–'20",
