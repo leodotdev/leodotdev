@@ -19,9 +19,11 @@
     gap: 24px;
   }
 }
+/* (Five across on a desktop: Leo, 2026-12-03, "show 5 col on grid view and
+   make the marks bigger"; six until then.) */
 @media (min-width: 1024px) {
   .mk-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 .mk-item {
@@ -53,7 +55,8 @@
 }
 .mk-art {
   display: grid;
-  width: 60%;
+  /* (The mark is three quarters of this box: 54% of the tile. It was 45%.) */
+  width: 72%;
   flex: none;
   aspect-ratio: 1;
   place-items: center;
@@ -85,19 +88,21 @@
 /* Which frame is showing, while the iterations play. */
 .mk-count {
   position: absolute;
-  bottom: 9%;
-  left: 12%;
+  bottom: 8px;
+  left: 12px;
   font: 400 12px/17px var(--font-mono);
   font-variant-numeric: tabular-nums;
   opacity: 0.6;
 }
+/* (In the tile's corner, a fixed way in, so it is clear of the mark at any
+   size of tile: 20px on a phone's small tiles, 24px from a tablet up.) */
 .mk-play {
   position: absolute;
-  right: 8%;
-  bottom: 8%;
+  right: 6px;
+  bottom: 6px;
   display: grid;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   place-items: center;
   border-radius: 96px;
   background: color-mix(in srgb, var(--mk-ink) 12%, transparent);
@@ -107,11 +112,25 @@
     background-color 0.15s ease,
     opacity 0.15s ease;
 }
-/* (A hit area of 40px round the 24px button.) */
+/* (A hit area of 40px round the button.) */
 .mk-play::before {
   position: absolute;
-  inset: -8px;
+  inset: -10px;
   content: "";
+}
+@media (min-width: 640px) {
+  .mk-count {
+    bottom: 12px;
+  }
+  .mk-play {
+    right: 8px;
+    bottom: 8px;
+    width: 24px;
+    height: 24px;
+  }
+  .mk-play::before {
+    inset: -8px;
+  }
 }
 .mk-play svg {
   width: 10px;
@@ -191,31 +210,6 @@
   letter-spacing: 0;
   white-space: nowrap;
   opacity: 0.7;
-}
-/* (On a phone's small tile the button is 20px, to stay clear of the name.) */
-.mk-grid[data-names] .mk-play {
-  right: 6px;
-  bottom: 6px;
-  width: 20px;
-  height: 20px;
-}
-.mk-grid[data-names] .mk-play::before {
-  inset: -10px;
-}
-@media (min-width: 640px) {
-  .mk-grid[data-names] .mk-play {
-    right: 8px;
-    bottom: 8px;
-    width: 24px;
-    height: 24px;
-  }
-  .mk-grid[data-names] .mk-play::before {
-    inset: -8px;
-  }
-}
-.mk-grid[data-names] .mk-count {
-  bottom: 6px;
-  left: 10px;
 }
 @media (prefers-reduced-motion: reduce) {
   .mk-tile,

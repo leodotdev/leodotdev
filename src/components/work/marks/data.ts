@@ -54,7 +54,7 @@ export const MARKS: Array<Mark> = [
   { id: "m17", name: "Service Workshop (SW)", frames: 11 },
   { id: "m18", name: "Gossamer", frames: 4 },
   { id: "m19", name: "Conifer", frames: 9 },
-  { id: "m20", name: "Thunderhead" },
+  { id: "m20", name: "Thunderhead", frames: 25 },
   { id: "m21", name: "Rackburst" },
   { id: "m22", name: "M8", frames: 6 },
   {
