@@ -33,7 +33,8 @@ import { wave } from "@/lib/wave"
 // own README in the file says (its page "ReadMe"), written afresh: built
 // that night and not yet read by him. Unlisted, like /work. On the docs'
 // shell, as /work/internal is: the introduction, then a bar held at the top
-// of the window with the tabs (Overview, Research, Views), the app's two
+// of the window with the tabs (Overview, Views; his research is on the
+// overview, in a strip that scrolls sideways), the app's two
 // theme dots, the figures' menu, and the Views tab's chapters in the
 // chapter bar. The explorer is rebuilt from the file as one working copy
 // (src/components/work/goldsky/).

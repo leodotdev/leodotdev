@@ -5,7 +5,6 @@ import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { GoldskyApp } from "@/components/work/goldsky/app"
 import type { Start } from "@/components/work/goldsky/app"
 import { useGsTheme } from "@/components/work/goldsky/theme"
-import { Lightbox } from "@/components/work/stickers/lightbox"
 
 // /work/goldsky's figures: the working explorer in a browser's window,
 // tried out by a demo cursor. Its notes say only what Leo contributed, in
@@ -245,44 +244,4 @@ const STATES: Record<string, { start: Start; steps: Array<DemoStep> }> = {
 export function ViewFigure({ slug }: { slug: string }) {
   const state = STATES[slug]
   return <Stage steps={state.steps} start={state.start} />
-}
-
-// Leo's board for the exercise: his notes, and wireframes of the idle,
-// focus, and partial results states and an address's page, from the PDF
-// he sent with the file (rendered from it, public/work/goldsky/research/).
-const BOARD = {
-  src: "/work/goldsky/research/wireframes-2x.webp",
-  width: 5120,
-  height: 3680,
-  alt: "Leo’s board: notes on where an explorer belongs and what it is like elsewhere, then wireframes of the idle, focus, and partial results states, and an address’s page.",
-  label: "Notes & Wireframes",
-  text: "From the research for the exercise.",
-  most: 2560,
-}
-
-/** The Research tab: the board, one picture, which opens large. */
-export function Research() {
-  const [open, setOpen] = useState<number | null>(null)
-  return (
-    <figure className="m-0">
-      <button
-        type="button"
-        className="gsr"
-        aria-label="Open the board large"
-        onClick={() => setOpen(0)}
-      >
-        <img
-          src="/work/goldsky/research/wireframes.webp"
-          srcSet="/work/goldsky/research/wireframes.webp 2560w, /work/goldsky/research/wireframes-2x.webp 5120w"
-          sizes="min(1280px, 100vw - 48px)"
-          width={2560}
-          height={1840}
-          loading="lazy"
-          alt={BOARD.alt}
-          draggable={false}
-        />
-      </button>
-      <Lightbox shots={[BOARD]} at={open} go={setOpen} />
-    </figure>
-  )
 }

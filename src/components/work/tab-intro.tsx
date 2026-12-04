@@ -87,11 +87,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   // the exercise says, written afresh.)
   "goldsky/overview": {
     title: "Overview",
-    text: "The explorer at work, in a browser on Goldsky’s site. A tour runs through it with a note at each thing I decided: a page that opens ready to search, a dropdown that helps before anything is typed, results as you type, and an address’s own page.",
-  },
-  "goldsky/research": {
-    title: "Research",
-    text: "I started with where a tool like this belongs. The explorers I looked at keep their search public, not behind a login, so I moved this one out of the app and onto the website. These are my notes and first wireframes of each state, from my FigJam board.",
+    text: "The explorer at work, in a browser on Goldsky’s site. A tour runs through it with a note at each thing I decided: a page that opens ready to search, a dropdown that helps before anything is typed, results as you type, and an address’s own page. Under it is where it started: the explorers I looked at keep their search public, not behind a login, so I moved this one out of the app and onto the website, and wireframed each state on my FigJam board.",
   },
   "goldsky/views": {
     title: "Views",

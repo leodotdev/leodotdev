@@ -661,18 +661,16 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
 }
 
-/* The Research tab's wireframes: Leo's board, as one picture. */
-.gsr {
-  display: block;
-  width: 100%;
-  border-radius: 12px;
-  background: #fff;
+/* The overview's research strip (research.tsx): the stickers' strip, its
+   tiles taller and each at its own piece's shape, edged in the page's line
+   color, since the board is white on a white page. */
+.amor-tile.stka-slide.gsr-tile {
+  height: 320px;
   box-shadow: inset 0 0 0 1px var(--color-border);
-  cursor: zoom-in;
 }
-.gsr img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
+/* A tile's name on one line over it, so the tiles' tops line up. */
+.gsr-item .stka-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

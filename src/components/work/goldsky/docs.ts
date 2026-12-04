@@ -1,7 +1,7 @@
-// /work/goldsky's tabs after the overview, and their chapters. Research is
-// Leo's board of wireframes and notes (a PDF of his FigJam, which he sent
-// with the file); Views has a chapter per state of the explorer, the file's
-// two views and the partial results his wireframes add between them.
+// /work/goldsky's tabs after the overview, and their chapters: Views, a
+// chapter per state of the explorer, the file's two views and the partial
+// results his wireframes add between them. Leo's research is on the
+// overview (research.tsx); it was a tab of its own until 2026-12-04.
 
 export type GsDoc = { slug: string; title: string; summary: string }
 
@@ -26,12 +26,7 @@ export const VIEWS: Array<GsDoc> = [
   },
 ]
 
-export const TABS: Array<GsDoc & { chapters?: Array<GsDoc> }> = [
-  {
-    slug: "research",
-    title: "Research",
-    summary: "The wireframes and notes the design started from.",
-  },
+export const TABS: Array<GsDoc & { chapters: Array<GsDoc> }> = [
   {
     slug: "views",
     title: "Views",
