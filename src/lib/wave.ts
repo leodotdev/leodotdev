@@ -22,6 +22,35 @@ const DEFAULTS: DistortionWaveOptions = {
 }
 
 /**
+ * TEMPORARY (Leo, 2026-12-04: "can we try a few dither or ascii or
+ * pixelation or all effects to our wave effect. put a temp admin control for
+ * me to cycle through our option and i'll pick the best and we can discard
+ * the rest before shipping"): a look for the wave's band, from the local
+ * patch's `fx` (0 none, 1 pixels, 2 ordered dither, 3 ASCII, 4 all three:
+ * ASCII at the front, pixels in the band, dither in its tail). The pick is
+ * kept in the browser and set by `WaveFxPicker`, which only shows in dev.
+ * Once he has picked, keep that look as a plain default here and take the
+ * picker, this, and the looks not chosen (in the patch's shader) out.
+ */
+export const WAVE_LOOKS = ["None", "Pixels", "Dither", "ASCII", "All three"]
+const FX_KEY = "wave-fx"
+export function waveFx(): number {
+  try {
+    const n = Number(localStorage.getItem(FX_KEY))
+    return n >= 0 && n < WAVE_LOOKS.length ? n : 0
+  } catch {
+    return 0
+  }
+}
+export function setWaveFx(n: number) {
+  try {
+    localStorage.setItem(FX_KEY, String(n))
+  } catch {
+    // (Private browsing: the pick lasts only as long as the page.)
+  }
+}
+
+/**
  * The outline a wave leaves on its element, at the library's own pace. Once
  * the wave has passed, a soft glow and a thin line stay on the element's edge
  * and clear slowly, so an element with no border of its own wears one for a
@@ -429,6 +458,7 @@ export function wave(
       // would otherwise play a quieter version for reduced motion.
       reducedMotion: false,
       ...(colors && { palette: colors }),
+      fx: waveFx(),
       ...rest,
     })
     // `ready` settles the moment the canvas is on the page, before that
