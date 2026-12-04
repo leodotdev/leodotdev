@@ -31,7 +31,7 @@ export function WaveFxPicker() {
     const next = (at + step + WAVE_LOOKS.length) % WAVE_LOOKS.length
     setWaveFx(next)
     window.dispatchEvent(new Event(CHANGED))
-    notify(`Wave look: ${WAVE_LOOKS[next]}`)
+    notify(`Wave look: ${WAVE_LOOKS[next].name}`)
     if (!wavesOn()) return
     const source = e.currentTarget
     const focus = e.nativeEvent
@@ -62,7 +62,7 @@ export function WaveFxPicker() {
         <TbChevronLeft aria-hidden />
       </button>
       <span className="min-w-24 text-center">
-        {WAVE_LOOKS[at]}
+        {WAVE_LOOKS[at].name}
         <span className="text-muted-foreground">
           {" "}
           {at + 1}/{WAVE_LOOKS.length}

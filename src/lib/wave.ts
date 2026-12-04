@@ -27,24 +27,82 @@ const DEFAULTS: DistortionWaveOptions = {
  * me to cycle through our option and i'll pick the best and we can discard
  * the rest before shipping"): a look for the wave's band, from the local
  * patch's `fx`. Of the first twelve tried (pixels, dither, and ASCII looks,
- * glitch, glass, and thermal) Leo kept thermal ("keep thermal, remove the
- * rest, and make more options like thermal to try out"), so these are its
- * family, each recoloring the page by its lightness as the band passes: 1
- * thermal, 2 smooth, 3 ironbow, 4 contours, 5 duotone, 6 X-ray, 7 heat glow.
+ * glitch, glass, and thermal) Leo kept thermal; of thermal's family, only
+ * thermal ("keep none and thermal, remove the rest, and then try some
+ * attempts at just improving the original"). So the rest are the original
+ * wave retuned, each an idea for making it better: `tune` multiplies the
+ * library's own values for the wave's kind (the patch's `tune`), so an edge
+ * sweep and a ring from a point both change by as much.
  * The pick is kept in the browser and set by `WaveFxPicker`, which only
- * shows in dev.
- * Once he has picked, keep that look as a plain default here and take the
- * picker, this, and the looks not chosen (in the patch's shader) out.
+ * shows in dev. Once he has picked, keep that look as a plain default here
+ * and take the picker, this, and the looks not chosen out (thermal is in
+ * the patch's shader).
  */
-export const WAVE_LOOKS = [
-  "None",
-  "Thermal",
-  "Thermal smooth",
-  "Ironbow",
-  "Contours",
-  "Duotone",
-  "X-ray",
-  "Heat glow",
+export const WAVE_LOOKS: Array<{
+  name: string
+  fx?: number
+  tune?: Record<string, number>
+}> = [
+  { name: "Original" },
+  { name: "Thermal", fx: 1 },
+  // A sharper lens: less smear, more of a prism's color split.
+  {
+    name: "Glassier",
+    tune: {
+      blur: 0.45,
+      blurNear: 0.6,
+      aberration: 1.8,
+      amplitude: 1.2,
+      lensWidth: 0.85,
+    },
+  },
+  // Gentler: a smaller bulge, less wobble along the front, less pull.
+  {
+    name: "Calmer",
+    tune: {
+      amplitude: 0.65,
+      swell: 0.55,
+      aberration: 0.5,
+      band: 0.8,
+      pull: 0.6,
+      inhale: 0.6,
+    },
+  },
+  // A wider, rounder bulge, like water, with less glow over it.
+  {
+    name: "Liquid",
+    tune: { amplitude: 1.6, lensWidth: 1.5, swell: 1.5, blur: 0.8, band: 0.7 },
+  },
+  // A brighter band with a longer trail behind it.
+  {
+    name: "Luminous",
+    tune: {
+      band: 1.3,
+      lead: 1.25,
+      tail: 1.4,
+      rimStrength: 1.15,
+      aberration: 1.2,
+    },
+  },
+  // Less wait before it sets off, and a quicker sweep.
+  {
+    name: "Snappier",
+    tune: { anticipation: 0.5, travel: 0.85, linger: 1.5 },
+  },
+  // Some of each: a sharper lens, a calmer front, a brighter but shorter
+  // band, and a quicker start.
+  {
+    name: "Refined",
+    tune: {
+      blur: 0.6,
+      aberration: 1.4,
+      swell: 0.7,
+      band: 1.1,
+      tail: 0.9,
+      anticipation: 0.7,
+      travel: 0.9,
+    },
+  },
 ]
 const FX_KEY = "wave-fx"
 export function waveFx(): number {
@@ -471,7 +529,8 @@ export function wave(
       // would otherwise play a quieter version for reduced motion.
       reducedMotion: false,
       ...(colors && { palette: colors }),
-      fx: waveFx(),
+      fx: WAVE_LOOKS[waveFx()].fx ?? 0,
+      tune: WAVE_LOOKS[waveFx()].tune,
       ...rest,
     })
     // `ready` settles the moment the canvas is on the page, before that

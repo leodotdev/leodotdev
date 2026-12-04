@@ -1,5 +1,5 @@
 diff --git a/dist/distortion-wave.js b/dist/distortion-wave.js
-index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b66129a484 100644
+index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..71c696515c9ec448617d70804fcca4da2da485a8 100644
 --- a/dist/distortion-wave.js
 +++ b/dist/distortion-wave.js
 @@ -50,7 +50,9 @@ function styleText(cs, def, parentCS, isRoot, onUrl) {
@@ -339,7 +339,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
  // src/core.js
  var TAU = Math.PI * 2;
  var clamp = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b);
-@@ -388,8 +596,24 @@ var BASE = {
+@@ -388,8 +596,21 @@ var BASE = {
    rimStrength: 0.85,
    uneven: 1,
    hairWidth: 1.5,
@@ -352,11 +352,8 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
 +  // which reads as a round bite out of the outline on anything taller than that circle. With evenFade
 +  // the whole outline fades out together instead, over the same times.
 +  evenFade: false,
-+  // A look for the band (the local patch): the page recolored by its lightness as the wave
-+  // passes. 0 none, 1 thermal (six steps round the palette), 2 the same unstepped, 3 ironbow (a
-+  // thermal camera's black, violet, red, orange, yellow, white), 4 contours (thermal steps with
-+  // lines between them), 5 duotone (plum shadows, clay highlights), 6 X-ray (inverted, in cold
-+  // blues), 7 heat glow (thermal on what stands out from the page's ground, the ground left alone).
++  // A look for the band (the local patch): 0 none, 1 thermal (the page's lightness, in six
++  // steps, mapped round the palette as the band passes).
 +  fx: 0,
    lean: 0.9,
    margin: 60,
@@ -364,7 +361,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
    seam: 48,
    particles: 64,
    particleSize: 1.8,
-@@ -522,12 +746,18 @@ function frameState(t, c, g) {
+@@ -522,12 +743,18 @@ function frameState(t, c, g) {
      radius,
      swell: c.swell * smooth(0, 0.3, e),
      energy,
@@ -387,7 +384,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
      launched: fly > 0,
      covered,
      settled: covered && prog >= 0.55
-@@ -609,8 +839,10 @@ uniform bool uLaunched, uRing;
+@@ -609,8 +836,10 @@ uniform bool uLaunched, uRing;
  uniform vec2 uOrigin;
  uniform float uTilt, uSpine, uRadius, uSquash, uTime, uSwell, uEnergy, uPull, uGlow, uRim, uClear, uHairClear, uHold, uK, uSeam;
  uniform float uAmp, uLensW, uAberr, uBlurMax, uBlurNear, uBlurAhead, uBlurBehind;
@@ -395,11 +392,11 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
 +uniform float uLead, uTail, uBand, uRimW, uRimSoft, uUneven, uHairW, uHairTone, uHairLean, uRimKeep, uHairKeep;
 +uniform vec4 uCornerN;                              // corner exponents (br, tr, bl, tl): 2 = circular, 4 = CSS squircle
  uniform vec3 uPal[8]; uniform int uPalN;
-+uniform int uFx;                                    // a look for the band (BASE.fx): 0 none \xB7 1\u20137 recolorings by lightness
++uniform int uFx;                                    // a look for the band (BASE.fx): 0 none \xB7 1 thermal
  out vec4 outColor;
  const float TAU = 6.28318530718;
  
-@@ -620,7 +852,12 @@ float h11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+@@ -620,7 +849,12 @@ float h11(float x) { return fract(sin(x * 127.1) * 43758.5453); }
  float vnoise(float x) { float i = floor(x), f = fract(x); return mix(h11(i), h11(i + 1.0), f * f * (3.0 - 2.0 * f)) * 2.0 - 1.0; }
  float sdRoundBox(vec2 p, vec2 b, vec4 r) {         // y-down space: r = (bottom-right, top-right, bottom-left, top-left)
    r.xy = (p.x > 0.0) ? r.xy : r.zw; r.x = (p.y > 0.0) ? r.x : r.y;
@@ -413,7 +410,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
  }
  struct Front { float d; vec2 n; vec2 q; float g; };
  Front front(vec2 p) {
-@@ -637,6 +874,12 @@ Front front(vec2 p) {
+@@ -637,6 +871,12 @@ Front front(vec2 p) {
  vec4 tap(sampler2D s, vec4 rect, vec2 p, vec2 sp) {
    vec2 q = (p - rect.xy) / rect.zw;
    if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) return vec4(0.0);
@@ -426,7 +423,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
    return textureLod(s, clamp((sp - rect.xy) / rect.zw, 0.0, 1.0), 0.0);
  }
  vec4 fetch3(sampler2D s0, sampler2D s1, sampler2D s2, vec4 rect, vec2 p, vec2 sp, float tn, float tf) {
-@@ -665,6 +908,49 @@ vec3 oklabToSrgb(vec3 c) {
+@@ -665,6 +905,22 @@ vec3 oklabToSrgb(vec3 c) {
    vec3 lin = clamp(vec3(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), 0.0, 1.0);
    return mix(12.92 * lin, 1.055 * pow(lin, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), lin));
  }
@@ -437,46 +434,19 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
 +  return smoothstep(uLead * 1.1, uLead * 0.2, d) * smoothstep(-uTail * 1.2, -uTail * 0.3, d) * e;
 +}
 +float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
-+// The page's own ground (the target's top left corner), for heat glow.
-+vec3 fxPaper = vec3(0.08);
 +vec3 thermal(float q) {
 +  vec3 lab = paletteAt(q * 0.85 + uTime * 0.08); lab.x = mix(0.3, 0.95, q); lab.yz *= 1.15;
 +  return oklabToSrgb(lab);
 +}
-+vec3 ironbow(float v) {
-+  vec3 k[7] = vec3[7](vec3(0.0, 0.0, 0.02), vec3(0.16, 0.02, 0.38), vec3(0.55, 0.03, 0.55), vec3(0.88, 0.16, 0.12),
-+                      vec3(1.0, 0.52, 0.02), vec3(1.0, 0.86, 0.2), vec3(1.0, 1.0, 0.92));
-+  float x = clamp(v, 0.0, 1.0) * 6.0; int i = min(int(x), 5);
-+  return mix(k[i], k[i + 1], fract(x) + (x >= 6.0 ? 1.0 : 0.0));
-+}
 +vec4 fxPost(vec4 o, float s) {
 +  if (uFx == 0 || s < 0.02 || o.a < 0.002) return o;
-+  vec3 cc = o.rgb / o.a, g = cc;
-+  float l = luma(cc);
-+  if (uFx == 1) g = thermal(floor(l * 5.99) / 5.0);
-+  else if (uFx == 2) g = thermal(l);
-+  else if (uFx == 3) g = ironbow(floor(l * 9.99) / 9.0);
-+  else if (uFx == 4) {
-+    float x = l * 7.0, q = floor(x) / 6.0, w = max(fwidth(x), 1e-3);
-+    float edge = 1.0 - smoothstep(0.0, w * 1.6, min(fract(x), 1.0 - fract(x)));
-+    g = mix(thermal(min(q, 1.0)), vec3(1.0, 0.98, 0.94), edge * 0.85);
-+  } else if (uFx == 5) {
-+    vec3 sh = uPal[min(6, uPalN - 1)], hi = uPal[min(1, uPalN - 1)];
-+    sh.x = 0.24; hi.x = 0.92; hi.yz *= 0.8;
-+    g = oklabToSrgb(mix(sh, hi, smoothstep(0.0, 1.0, l)));
-+  } else if (uFx == 6) {
-+    float v = 1.0 - l;
-+    g = mix(vec3(0.02, 0.05, 0.13), vec3(0.8, 0.92, 1.0), pow(v, 1.3));
-+  } else if (uFx == 7) {
-+    float k = clamp((abs(l - luma(fxPaper)) * 3.0 + length(cc - fxPaper)), 0.0, 1.0);
-+    g = mix(cc, thermal(floor(l * 5.99) / 5.0), k);
-+  }
++  vec3 cc = o.rgb / o.a, g = thermal(floor(luma(cc) * 5.99) / 5.0);
 +  return vec4(mix(cc, g, s) * o.a, o.a);
 +}
  void main() {
    vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) * (uSize.x / uRes.x);
    float dn = (ign(gl_FragCoord.xy) - 0.5) / 255.0;
-@@ -673,6 +959,12 @@ void main() {
+@@ -673,6 +929,11 @@ void main() {
    float sd = sdRoundBox(c, uShape.zw * 0.5, uRadii);
    float mask = clamp(0.5 - sd * (uRes.x / uSize.x), 0.0, 1.0);
    float clipM = uClip ? mask : 1.0;
@@ -484,12 +454,11 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
 +  float fxS = 0.0;
 +  if (uFx > 0 && (uMode == 1 || uMode == 4)) {
 +    fxS = fxBand(front(p).d);
-+    if (uFx == 7) { vec4 pp = tap(uOld0, uOldRect, uOldRect.xy + 2.0, uOldRect.xy + 2.0); if (pp.a > 0.5) fxPaper = pp.rgb / pp.a; }
 +  }
    if (uMode == 0 || uMode == 2 || uMode == 3) {
      vec4 a = tap(uOld0, uOldRect, p, p), b = tap(uNew0, uNewRect, p, p);
      vec4 v = (uMode == 0 ? a : uMode == 2 ? b : mix(a, b, uFade)) * clipM;
-@@ -725,14 +1017,14 @@ void main() {
+@@ -725,14 +986,14 @@ void main() {
      float reached = 1.0 - smoothstep(-uLead * 0.6, uLead * 0.4, f.d);
      float kept = smoothstep(-uRimSoft, uRimSoft, f.d + (uRadius - uClear) / f.g);
      shimmer = 0.5 + 0.5 * sin(uTime * 3.2 - around * 4.0);
@@ -507,7 +476,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
    float flow = 0.6 + (uRing ? ang / TAU : along * 0.22) + uTime * 0.12 + f.d * 0.0016 / uK;
    vec3 lab = paletteAt(flow);
    lab.x += 0.10 * exp(-pow((f.d - 28.0 * uK) / (48.0 * uK), 2.0)) - 0.12 * exp(-pow((f.d + 90.0 * uK) / (70.0 * uK), 2.0));
-@@ -743,8 +1035,8 @@ void main() {
+@@ -743,8 +1004,8 @@ void main() {
    float ea = clamp(a, 0.0, 1.0);
    vec4 o = vec4(oklabToSrgb(lab) * ea, ea) + col * (1.0 - ea);
    float ha = clamp(hairA, 0.0, 1.0);
@@ -518,7 +487,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
  }`;
  var VS_DOTS = `#version 300 es
  layout(location = 0) in vec4 aDot; uniform vec2 uSize; uniform float uDpr; out float vA; out float vR; out float vPt;
-@@ -895,6 +1187,8 @@ var Renderer = class {
+@@ -895,6 +1156,8 @@ var Renderer = class {
      v4("uNewRect", R.new || R.old);
      v4("uShape", R.shape);
      gl.uniform4f(u("uRadii"), R.radii.br, R.radii.tr, R.radii.bl, R.radii.tl);
@@ -527,7 +496,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
      gl.uniform1i(u("uMode"), f.mode);
      gl.uniform1f(u("uFade"), f.fade || 0);
      gl.uniform1f(u("uBoxless"), R.boxless ? 1 : 0);
-@@ -903,6 +1197,7 @@ var Renderer = class {
+@@ -903,6 +1166,7 @@ var Renderer = class {
      if (s) {
        gl.uniform1i(u("uLaunched"), s.launched ? 1 : 0);
        gl.uniform1i(u("uRing"), s.ring ? 1 : 0);
@@ -535,7 +504,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
        gl.uniform2f(u("uOrigin"), s.ox, s.oy);
        const fl = {
          uTilt: s.tilt,
-@@ -933,7 +1228,11 @@ var Renderer = class {
+@@ -933,7 +1197,11 @@ var Renderer = class {
          uRimW: c.rimWidth,
          uRimSoft: c.rimSoftness,
          uUneven: c.uneven,
@@ -548,7 +517,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
        };
        for (const k in fl) gl.uniform1f(u(k), fl[k]);
        const cols = Array.isArray(c.palette) ? c.palette : PALETTES[c.palette] || PALETTES.aurora;
-@@ -1095,23 +1394,45 @@ function clippedShape(el, rect, radii) {
+@@ -1095,23 +1363,45 @@ function clippedShape(el, rect, radii) {
    const f = Math.min(1, fit(w, r.tl, r.tr), fit(w, r.bl, r.br), fit(h, r.tl, r.bl), fit(h, r.tr, r.br));
    return { x: x0, y: y0, w, h, radii: { tl: r.tl * f, tr: r.tr * f, br: r.br * f, bl: r.bl * f }, clipped: changed };
  }
@@ -597,7 +566,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
      visible: x1 > x0 && y1 > y0,
      shape: { x: sh.x + sx, y: sh.y + sy, w: sh.w, h: sh.h },
      shapeRadii: sh.radii,
-@@ -1141,8 +1462,15 @@ function deferred() {
+@@ -1141,8 +1431,15 @@ function deferred() {
    return { p, res, rej };
  }
  function pickDpr(m, maxTex) {
@@ -615,7 +584,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
  }
  var prepared = /* @__PURE__ */ new WeakMap();
  function prepareWave(target) {
-@@ -1150,8 +1478,10 @@ function prepareWave(target) {
+@@ -1150,8 +1447,10 @@ function prepareWave(target) {
    const m = measure(target);
    if (!m.visible) return Promise.resolve(null);
    const entry = { dirty: false, m, dpr: pickDpr(m, 8192), at: performance.now() };
@@ -628,7 +597,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
    });
    entry.mo.observe(target, { subtree: true, childList: true, attributes: true, characterData: true });
    entry.pending = snapshotElement(target, { dpr: entry.dpr, clip: m.clip }).then((s) => entry.shot = s, () => null);
-@@ -1172,6 +1502,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
+@@ -1172,6 +1471,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
  var WaveTransition = class {
    constructor(target, update, opts) {
      this.target = target;
@@ -637,7 +606,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
      this.update = update || (() => {
      });
      this.o = { ...DEFAULTS, ...opts };
-@@ -1210,13 +1542,18 @@ var WaveTransition = class {
+@@ -1210,17 +1511,25 @@ var WaveTransition = class {
      }
      const o = this.o, target = this.target;
      const reduced = o.reducedMotion ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -658,7 +627,14 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
      this.metrics.captureBefore = Math.round(performance.now() - t0);
      if (this._skipped) return this._plain();
      const base = { ...PRESETS[this._variant(before)] || BASE };
-@@ -1231,7 +1568,7 @@ var WaveTransition = class {
+     for (const k of Object.keys(o)) if (k in BASE && k !== "type" && k !== "particles") base[k] = o[k];
++    // (The local patch.) tune: multipliers on the variant's own values, so one adjustment works
++    // for every variant (the center preset's values differ from the others').
++    if (o.tune) for (const [k, m] of Object.entries(o.tune)) if (typeof base[k] === "number" && typeof m === "number") base[k] *= m;
+     if (o.particles === false) base.particles = 0;
+     else if (typeof o.particles === "number") base.particles = o.particles;
+     const cfg = scaleConfig(base, before.clip.w, before.clip.h);
+@@ -1231,7 +1540,7 @@ var WaveTransition = class {
      this.dots = new Float32Array(Math.max(this.particles.length, 1) * 4);
      this.origin = this._originPage(before);
      this.canvasPage = before.page;
@@ -667,7 +643,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
      t0 = performance.now();
      r.setLayer("old", oldShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.metrics.upload = Math.round(performance.now() - t0);
-@@ -1241,14 +1578,32 @@ var WaveTransition = class {
+@@ -1241,14 +1550,32 @@ var WaveTransition = class {
      this.fadeOnly = reduced;
      this._d.ready.res();
      this._startLoop();
@@ -705,7 +681,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
      this.metrics.captureAfter = Math.round(performance.now() - t0);
      if (this._done) return;
      if (!newShot) {
-@@ -1258,7 +1613,8 @@ var WaveTransition = class {
+@@ -1258,7 +1585,8 @@ var WaveTransition = class {
      r.setLayer("new", newShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.after = after;
      this.canvasPage = union(before.page, after.page);
@@ -715,7 +691,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
      this.shapes = { from: rel(before.shape, this.canvasPage), to: rel(after.shape, this.canvasPage), r0: before.shapeRadii, r1: after.shapeRadii };
      this._resizeCanvas();
      this.gateOpen = true;
-@@ -1266,6 +1622,8 @@ var WaveTransition = class {
+@@ -1266,6 +1594,8 @@ var WaveTransition = class {
        this.mode = 3;
        this.fadeStart = this.now;
      }
@@ -724,7 +700,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
    }
    _variant(m) {
      if (this.o.variant !== "auto") return this.o.variant;
-@@ -1296,8 +1654,16 @@ var WaveTransition = class {
+@@ -1296,8 +1626,16 @@ var WaveTransition = class {
      };
    }
    _mount() {
@@ -742,7 +718,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
      this._resizeCanvas();
    }
    _resizeCanvas() {
-@@ -1308,19 +1674,67 @@ var WaveTransition = class {
+@@ -1308,19 +1646,67 @@ var WaveTransition = class {
      c.style.height = p.h + "px";
      this._place();
    }
@@ -815,7 +791,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
        if (v) this.target.style.setProperty(k, v, pr);
        else this.target.style.removeProperty(k);
      }
-@@ -1332,8 +1746,10 @@ var WaveTransition = class {
+@@ -1332,8 +1718,10 @@ var WaveTransition = class {
      this.start = performance.now();
      this.now = this.start;
      this.last = this.start;
@@ -827,7 +803,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..11ae7dab9606c2780603d46536c626b6
        const dt = Math.min(now - this.last, 100);
        this.last = now;
        this.now = now;
-@@ -1407,8 +1823,17 @@ var WaveTransition = class {
+@@ -1407,8 +1795,17 @@ var WaveTransition = class {
          this._finish();
          return;
        }
