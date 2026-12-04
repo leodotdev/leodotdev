@@ -28,7 +28,16 @@ export type FigureNote = {
 export type Noted = {
   /** The `<figure>` they are drawn in. */
   host: HTMLElement
-  items: Array<{ note: FigureNote; el: Element }>
+  items: Array<{
+    note: FigureNote
+    el: Element
+    /**
+     * What the note points at while its part is out of sight (scrolled out
+     * of a box that scrolls in the figure), with the guided tour off, so
+     * the note still shows: the figure itself.
+     */
+    or?: Element
+  }>
   /** Fading out, about to be taken away. */
   leaving?: boolean
   /** Shown all at once with the guided tour off: there at once, not typed. */
@@ -126,6 +135,13 @@ export function FigureNotes({ noted }: { noted: Noted }) {
     let frame = 0
     let last = ""
     const clips = items.map(({ el }) => clipsOf(el, host))
+    const others = items.map(({ or }) => (or ? clipsOf(or, host) : []))
+    // With the guided tour off every figure on screen shows its notes, so
+    // a figure's column of cards stops short of the next figure's top,
+    // where that figure's own start.
+    const figures = noted.still
+      ? Array.from(document.querySelectorAll("figure"))
+      : []
     const measure = () => {
       frame = requestAnimationFrame(measure)
       const h = host.getBoundingClientRect()
@@ -133,12 +149,22 @@ export function FigureNotes({ noted }: { noted: Noted }) {
       const gutters = Math.max(h.left, window_ - h.right) >= ROOM
       // The layer's own left edge and top, in the window.
       const x0 = gutters ? 0 : h.left
-      const rects = items.map(({ el }, i) => showing(el, clips[i], h, x0))
+      const rects = items.map(
+        ({ el, or }, i) =>
+          showing(el, clips[i], h, x0) ??
+          (noted.still && or ? showing(or, others[i], h, x0) : null)
+      )
+      let reach = h.height + SLACK
+      for (const other of figures) {
+        const top = other.getBoundingClientRect().top - h.top
+        if (other !== host && top >= h.height - 1)
+          reach = Math.min(reach, Math.max(h.height, top - 24))
+      }
       const next: Geometry = gutters
         ? {
             left: -Math.round(h.left),
             width: window_,
-            height: Math.round(h.height) + SLACK,
+            height: Math.round(reach),
             figure: { left: Math.round(h.left), width: Math.round(h.width) },
             rects,
           }
@@ -155,7 +181,7 @@ export function FigureNotes({ noted }: { noted: Noted }) {
     }
     frame = requestAnimationFrame(measure)
     return () => cancelAnimationFrame(frame)
-  }, [host, items])
+  }, [host, items, noted.still])
 
   if (!geometry) return null
   const notes = items.flatMap(({ note }, i) => {
@@ -213,7 +239,8 @@ export function NotePager({ nav }: { nav: NoteNav }) {
       onPointerEnter={(e) => e.pointerType === "mouse" && nav.enter?.()}
       onPointerLeave={(e) => e.pointerType === "mouse" && nav.leave?.()}
     >
-      {nav.at && nav.of ? (
+      {/* (00 before the cursor has told its first note.) */}
+      {nav.at !== undefined && nav.of ? (
         <span>
           {two(nav.at)} / {two(nav.of)}
         </span>

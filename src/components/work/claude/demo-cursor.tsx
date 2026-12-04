@@ -88,7 +88,11 @@ export type DemoStep = {
 // page under the docs' bar: two stories at once are hard to keep up with.
 // The others' cursors still play, without their notes.
 const tellers = new Set<Element>()
+// A figure whose chevrons the visitor has pressed or pointed at speaks,
+// wherever it is in the window, until it goes off screen.
+let chosen: Element | null = null
 const leads = (root: Element) => {
+  if (chosen && tellers.has(chosen)) return chosen === root
   const top =
     document.querySelector("[data-docs-bar]")?.getBoundingClientRect().bottom ??
     0
@@ -249,15 +253,6 @@ export function DemoCursor({
     const say = (items: Noted["items"], still = false, nav?: NoteNav) => {
       window.clearTimeout(fading)
       if (host && items.length) setNoted({ host, items, still, nav })
-      // The way between notes goes on the line under the figure that names
-      // its layout, where it has one, beside the name (Leo, 2026-12-04: "the
-      // demo nav should be inline text along side device size"), and under
-      // the figure on its own otherwise.
-      if (host && nav)
-        setPager({
-          host: host.querySelector<HTMLElement>(":scope > .fig-size") ?? host,
-          nav,
-        })
     }
     // A note leaves with a short fade, then is taken away.
     const hush = () => {
@@ -271,78 +266,80 @@ export function DemoCursor({
       !guided ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      // No cursor. With the annotations on, the figure's notes all show at
-      // once, as the cards they are when the cursor tells them: in the
-      // gutters with an arrow each where the window has gutters, beside
-      // their parts where it has not (Leo, 2026-11-29: "keep arrows and
-      // annotation cards in gutters or overlaid when guided tour is off").
-      // Only the figure being read shows its notes, the one nearest the
-      // middle of the window under the bar (`leads`), as only one speaks
-      // when guided: the cards of two figures at once lie over each other.
+      // No cursor. With the annotations on, every note of every figure on
+      // screen shows at once, as the cards they are when the cursor tells
+      // them, in the gutters with an arrow each, or as a numbered list
+      // under the figure where the window has no gutter (Leo, 2026-11-29:
+      // "keep arrows and annotation cards in gutters or overlaid when
+      // guided tour is off"; 2026-12-04: "if guided tours are off, i should
+      // still see all annotations, floating or off to the side or under").
+      // Until then only the figure nearest the middle of the window showed
+      // its notes, and a note of a part that only shows once something is
+      // pressed had no card. Each figure's cards keep to its own stretch of
+      // the gutter, down to the next figure (`FigureNotes`), so two
+      // figures' cards do not lie over each other.
       if (!notes || !host || !steps.some((step) => step.note)) return
-      // What is in the figure as it stands: a part that only shows once
-      // something is pressed has no card.
+      // Each note with its part as the figure stands. A part that only
+      // shows once something is pressed gives way to what the step
+      // presses, and that to the figure itself (`or`, where the part is
+      // there but out of sight).
       const found = () =>
         steps.flatMap((step) => {
           if (!step.note) return []
-          const el = step.note.on
-            ? root.querySelector(step.note.on)
-            : Array.from(root.querySelectorAll(step.on))
-                .filter(
-                  (match) =>
-                    !step.text || match.textContent.trim().startsWith(step.text)
-                )
-                .at(step.nth ?? 0)
-          return el ? [{ note: step.note, el }] : []
+          const pressed = Array.from(root.querySelectorAll(step.on))
+            .filter(
+              (match) =>
+                !step.text || match.textContent.trim().startsWith(step.text)
+            )
+            .at(step.nth ?? 0)
+          const part = step.note.on ? root.querySelector(step.note.on) : null
+          const el = part ?? pressed ?? root
+          return [{ note: step.note, el, or: root }]
         })
-      // On a phone there is no room for several cards over a figure: there
-      // the notes are a numbered list under it (`FigureNoteList`).
-      if (window.matchMedia("(max-width: 767px)").matches) {
-        const still = new IntersectionObserver(() => {
-          setListed({
-            host,
-            items: steps.flatMap((step) => {
-              if (!step.note) return []
-              const el = found().find((item) => item.note === step.note)?.el
-              return [{ note: step.note, el: el ?? null }]
-            }),
-          })
-        })
-        still.observe(root)
-        return () => {
-          still.disconnect()
+      // Where the window has no gutter beside the figure (a phone, a
+      // tablet, a narrow window), several cards over a figure lie over its
+      // parts and over each other: there the notes are a numbered list
+      // under it (`FigureNoteList`). Judged again as the window resizes.
+      const listing = () =>
+        found().map(({ note, el }) => ({
+          note,
+          el: el === root ? null : el,
+        }))
+      const roomy = () => {
+        const box = host.getBoundingClientRect()
+        const width = document.documentElement.clientWidth
+        return Math.max(box.left, width - box.right) >= 196
+      }
+      let mode: "cards" | "list" | null = null
+      let inView = false
+      const place = () => {
+        const next = roomy() ? "cards" : "list"
+        if (next === mode) return
+        mode = next
+        if (mode === "list") {
+          window.clearTimeout(fading)
+          setNoted(null)
+          setListed({ host, items: listing() })
+        } else {
           setListed(null)
+          if (inView) say(found(), true)
         }
       }
-      let showing = false
-      let queued = 0
-      const show = () => {
-        queued = 0
-        const want = tellers.has(root) && leads(root)
-        if (want === showing) return
-        showing = want
-        if (want) say(found(), true)
-        else hush()
-      }
-      const queue = () => {
-        queued ||= requestAnimationFrame(show)
-      }
       const still = new IntersectionObserver((entries) => {
-        if (entries[entries.length - 1].isIntersecting) tellers.add(root)
-        else tellers.delete(root)
-        queue()
+        inView = entries[entries.length - 1].isIntersecting
+        if (mode === "list") setListed({ host, items: listing() })
+        else if (inView) say(found(), true)
+        else hush()
       })
+      place()
       still.observe(root)
-      window.addEventListener("scroll", queue, { passive: true })
-      window.addEventListener("resize", queue)
+      window.addEventListener("resize", place)
       return () => {
         still.disconnect()
-        window.removeEventListener("scroll", queue)
-        window.removeEventListener("resize", queue)
-        cancelAnimationFrame(queued)
+        window.removeEventListener("resize", place)
         window.clearTimeout(fading)
-        tellers.delete(root)
         setNoted(null)
+        setListed(null)
         setPager(null)
       }
     }
@@ -380,6 +377,51 @@ export function DemoCursor({
     let holding = false
     // The steps that tell a note, in order.
     const told_ = steps.flatMap((step, i) => (step.note ? [i] : []))
+    // The way between the notes, at the `k`th (from 0; -1 before the
+    // first): its chevrons go to the note before and the one after (the
+    // last leads round to the first). The pointer on them is the visitor's
+    // turn, and makes this figure the one that speaks.
+    const navFor = (k: number): NoteNav => {
+      const before = told_[k - 1] as number | undefined
+      const after = told_[(k + 1) % told_.length]
+      return {
+        prev: before === undefined ? null : () => jump(before),
+        next: told_.length > 1 ? () => jump(after) : null,
+        hold: (on) => {
+          holding = on
+        },
+        at: k + 1,
+        of: told_.length,
+        enter: () => {
+          chosen = root
+          onPager = true
+          visitor = true
+          decide()
+        },
+        leave: () => {
+          onPager = false
+          visitor = inStage
+          away = true
+          decide()
+        },
+      }
+    }
+    // The chevrons sit on the line under the figure that names its layout,
+    // where it has one, beside the name (Leo, 2026-12-04: "the demo nav
+    // should be inline text along side device size"), and under the
+    // figure on its own otherwise. They are there for every figure whose
+    // cursor has notes to tell, from the moment it starts, and follow the
+    // cursor through its steps whether or not this figure is the one
+    // speaking (Leo, 2026-12-04: "i'm not seeing numbers and left right
+    // glyphs… in the captions of the figures"; they came only with the
+    // first note told, on the one figure speaking).
+    const page = (k: number) => {
+      if (host && notes && told_.length)
+        setPager({
+          host: host.querySelector<HTMLElement>(":scope > .fig-size") ?? host,
+          nav: navFor(k),
+        })
+    }
 
     const scale = () =>
       stage.getBoundingClientRect().width / (stage.offsetWidth || 1)
@@ -703,6 +745,7 @@ export function DemoCursor({
       // sent away by the pointer on them: it comes back for this note,
       // from the step it was sent away at, which it has still to do.)
       window.clearTimeout(comeback)
+      chosen = root
       visitor = inStage
       holding = false
       hush()
@@ -734,6 +777,7 @@ export function DemoCursor({
     const play = async (keep = false) => {
       playing = true
       if (notes && steps.some((step) => step.note)) tellers.add(root)
+      if (!keep) page(told_.filter((i) => i < resume).length - 1)
       const mine = ++run
       const live = () => mine === run
       // Comes in from somewhere in the left half of the figure, within the
@@ -927,6 +971,7 @@ export function DemoCursor({
             await pressed
             if (!live()) return
           }
+          if (notes && step.note) page(told_.indexOf(i))
           if (notes && step.note && leads(root)) {
             // What the step did is drawn; now what it shows is said, and
             // the cursor waits while it is read.
@@ -938,31 +983,11 @@ export function DemoCursor({
               await bring(part, live)
               if (!live()) return
             }
-            // Its chevrons: to the note before, and the one after (the
-            // last leads round to the first).
-            const k = told_.indexOf(i)
-            const before = told_[k - 1] as number | undefined
-            const after = told_[(k + 1) % told_.length]
-            say([{ note: step.note, el: part }], false, {
-              prev: before === undefined ? null : () => jump(before),
-              next: told_.length > 1 ? () => jump(after) : null,
-              hold: (on) => {
-                holding = on
-              },
-              at: k + 1,
-              of: told_.length,
-              enter: () => {
-                onPager = true
-                visitor = true
-                decide()
-              },
-              leave: () => {
-                onPager = false
-                visitor = inStage
-                away = true
-                decide()
-              },
-            })
+            say(
+              [{ note: step.note, el: part }],
+              false,
+              navFor(told_.indexOf(i))
+            )
             await sleep(readTime(step.note))
             // Under the pointer it stays for as long as the pointer does,
             // on its card or on the chevrons under the figure.
@@ -1067,6 +1092,7 @@ export function DemoCursor({
       setNoted(null)
       setPager(null)
       tellers.delete(root)
+      if (chosen === root) chosen = null
       stage.removeEventListener("pointerdown", onDown)
       stage.removeEventListener("click", onTap)
       watcher.disconnect()
