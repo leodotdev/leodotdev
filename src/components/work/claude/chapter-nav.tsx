@@ -1,28 +1,31 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { NavRow } from "@/components/work/claude/nav-list"
 import { glideTo } from "@/lib/glide"
 import { cn } from "@/lib/utils"
-
-/** Space between two segments, in px. */
-const GAP = 3
-/** The narrowest a segment gets, however short its chapter, in px. */
-const MIN = 6
 
 /**
  * The chapters of a group's page, as a bar under the tabs (Leo, 2026-11-20:
  * the "Chapter bar" of the layouts he was shown, after a minimap down the
- * window's right edge that sat too far from the page). Each chapter is a
- * segment as long as the chapter is on the page, as a video's chapters are
- * marked along its progress bar: the chapters already read are filled in
- * the muted color, the one being read in the text color as far as the page
- * has scrolled through it (so the bar shows the scroll position, as a
- * video's does the time), and what is to come is left in the line color. Under the segments the chapter being read is
- * named with its number; under the pointer or with a segment focused, that
- * segment's chapter is named instead. A segment glides the page to its
- * chapter. The styles are `.chapter-*` in src/styles.css.
+ * window's right edge that sat too far from the page). Since 2026-12-04 it
+ * is a mini button group (Leo: "a smaller paper mono button group… the bg
+ * color is what progresses with scroll, hoverin can have our wave effect
+ * like a button group… maybe clipping mask effect for progress
+ * scrolling"; then "i dont think we'll need these 01 / 04 numbers"): the
+ * tabs' pills, small and joined, each holding its chapter's title in mono,
+ * in a row that scrolls sideways as the tabs' does (`NavRow`). Until then
+ * each chapter was a segment as long as the chapter, as on a video's
+ * progress bar, with the chapter being read named under the bar, "01 /
+ * 04" and its title. The fill is the progress: a chapter read is filled,
+ * the one being read is filled as far as the page has scrolled through it,
+ * and what is to come is the plain pill. The fill is a layer over the pill
+ * with the title again in the fill's own colors, clipped to how far it has
+ * come (`--fill`), so the title turns over just where the fill reaches it.
+ * A pill glides the page to its chapter, and takes the hover wave as the
+ * tabs do. The styles are `.chapter-*` in src/styles.css.
  */
 export function ChapterNav(props: React.ComponentProps<typeof Chapters>) {
-  // A bar of its own for each group, so one tab's measured widths are never
-  // drawn on the next tab's segments before those have been measured.
+  // A bar of its own for each group, so one tab's chapter being read is
+  // never drawn on the next tab's pills.
   return <Chapters key={props.group.slug} {...props} />
 }
 
@@ -92,45 +95,6 @@ function Chapters({
     }
   }, [group.slug])
 
-  // Each segment's width: the bar's width shared out by how long each chapter
-  // is on the page, from its top to the next one's (the last to its foot),
-  // in whole pixels so the segments' ends are crisp. Measured again whenever
-  // the page or the bar changes size (the figures take their heights after
-  // the page is first drawn).
-  const [widths, setWidths] = useState<Array<number>>([])
-  useLayoutEffect(() => {
-    const el = track.current
-    if (!el) return
-    let frame = 0
-    const place = () => {
-      frame = 0
-      const chapters = Array.from(
-        document.querySelectorAll<HTMLElement>("article[data-chapter]")
-      )
-      if (!chapters.length) return
-      const tops = chapters.map((c) => c.getBoundingClientRect().top)
-      const final = chapters[chapters.length - 1]
-      const end = tops[tops.length - 1] + final.offsetHeight
-      const sizes = tops.map((top, i) =>
-        Math.max(0, (tops[i + 1] ?? end) - top)
-      )
-      const next = share(sizes, Math.floor(el.clientWidth))
-      setWidths((was) => (was.join() === next.join() ? was : next))
-    }
-    const queue = () => {
-      frame ||= requestAnimationFrame(place)
-    }
-    place()
-    const sizes = new ResizeObserver(queue)
-    sizes.observe(el)
-    const main = document.querySelector("article[data-chapter]")?.parentElement
-    if (main) sizes.observe(main)
-    return () => {
-      cancelAnimationFrame(frame)
-      sizes.disconnect()
-    }
-  }, [group.slug])
-
   // A segment glides the page to its chapter: quickly, but so the way there
   // shows. The address gets the chapter's hash once it has arrived (set
   // first, the router would jump there at once). A click with a modifier key
@@ -152,27 +116,15 @@ function Chapters({
     0,
     group.docs.findIndex((doc) => doc.slug === reading)
   )
-  // The segment under the pointer or focused, whose chapter is named.
-  const [pointed, setPointed] = useState<number | null>(null)
-  const named = pointed ?? index
-  const count = group.docs.length
-  const number = (i: number) => String(i + 1).padStart(2, "0")
 
   return (
-    <nav
-      aria-label={`${group.name} chapters`}
+    <div
+      ref={track}
       className={cn("chapter-bar", className)}
+      // (The hover wave comes back on each pill: `data-wave`.)
       data-no-wave
     >
-      <div
-        ref={track}
-        className="chapter-track"
-        // Until the chapters have been measured the bar is one unbroken
-        // line: segments drawn at a guess (equal shares) jumped to their
-        // true widths once the app was running.
-        data-pending={!widths.length || undefined}
-        onPointerLeave={() => setPointed(null)}
-      >
+      <NavRow label={`${group.name} chapters`} current={reading ?? ""}>
         {group.docs.map((doc, i) => (
           <a
             key={doc.slug}
@@ -180,46 +132,19 @@ function Chapters({
             className="chapter-seg"
             data-read={i < index || undefined}
             aria-current={i === index ? "location" : undefined}
-            style={widths.length ? { width: widths.at(i) } : { flexGrow: 1 }}
-            onPointerEnter={() => setPointed(i)}
-            onFocus={() => setPointed(i)}
-            onBlur={() => setPointed(null)}
+            // The hover wave, as the tabs have it (the bar is in the docs'
+            // no-wave area); its click is the glide, not a wave.
+            data-wave=""
+            data-wave-manual=""
             onClick={(e) => visit(e, doc.slug)}
           >
-            <span className="sr-only">{doc.title}</span>
+            {doc.title}
+            <span aria-hidden className="chapter-fill">
+              {doc.title}
+            </span>
           </a>
         ))}
-      </div>
-      <p aria-hidden className="chapter-name">
-        <span className="shrink-0 text-muted-foreground">
-          {number(named)} / {number(count - 1)}
-        </span>
-        <span className="truncate">{group.docs.at(named)?.title}</span>
-      </p>
-    </nav>
+      </NavRow>
+    </div>
   )
-}
-
-/**
- * `width` shared out among segments in proportion to `sizes`, each at least
- * `MIN` wide with `GAP` between them, in whole pixels: the running total is
- * rounded, not each share, so the segments still fill the width exactly.
- */
-function share(sizes: Array<number>, width: number) {
-  const n = sizes.length
-  const room = width - GAP * (n - 1) - MIN * n
-  const total = sizes.reduce((a, b) => a + b, 0)
-  if (room <= 0 || total <= 0) {
-    const each = Math.max(1, (width - GAP * (n - 1)) / n)
-    return sizes.map(() => Math.floor(each))
-  }
-  let sum = 0
-  let edge = 0
-  return sizes.map((size) => {
-    sum += size
-    const next = Math.round((sum / total) * room)
-    const w = MIN + next - edge
-    edge = next
-    return w
-  })
 }

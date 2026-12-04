@@ -598,110 +598,99 @@ html:has([data-accent="goldsky"]) {
 }
 
 /*
- * The docs' chapters under the tabs (ChapterNav): a bar of segments, one per
- * chapter and as long as it is (widths set by the component), the chapters
- * read in the muted color, the one being read in the text color, and those
- * to come in the line color. A segment is a 16px strip to press, its bar
- * 4px tall in the middle, growing to 8px under the pointer. Under the bar,
- * the chapter being read (or the one pointed at) is named in mono.
+ * The docs' chapters under the tabs (ChapterNav): a mini button group, the
+ * tabs' (`NavRow`) small, each pill its chapter's title in mono, joined as
+ * the tabs are (2px apart, the group's two ends round, the corners between
+ * slight squircles), 24px tall. The fill is the progress (`--fill`, 0 to
+ * 1): a layer over the pill in the fill's colors with the title again,
+ * clipped to as far as it has come, so the title turns over where the fill
+ * reaches it. Chapters read are filled in the muted color, the one being
+ * read in the text color as far as the page is through it
+ * (`--chapter-through`, set by the component on the bar), and those to
+ * come are the plain pill.
  */
 .chapter-bar {
   display: flex;
   min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-}
-.chapter-track {
-  display: flex;
-  gap: 3px;
-}
-/* Not yet measured (the server's HTML, and the first frame of a tab): one
-   unbroken line where the segments will be, which then appear at their
-   true widths. Nothing drawn moves. */
-.chapter-track[data-pending] {
-  position: relative;
-}
-.chapter-track[data-pending] > .chapter-seg {
-  visibility: hidden;
-}
-.chapter-track[data-pending]::before {
-  content: "";
-  position: absolute;
-  inset: 6px 0;
-  border-radius: 96px;
-  corner-shape: round;
-  background: var(--color-border);
 }
 .chapter-seg {
-  display: flex;
-  height: 16px;
-  min-width: 0;
+  --fill: 0;
+  --fill-bg: var(--color-muted-foreground);
+  position: relative;
+  display: inline-flex;
+  height: 24px;
+  flex: none;
   align-items: center;
-  flex-shrink: 0;
-  color: var(--color-border);
-}
-.chapter-seg[data-read] {
-  color: var(--color-muted-foreground);
-}
-.chapter-seg[aria-current] {
-  color: var(--color-foreground);
-}
-.chapter-seg::before {
-  content: "";
-  width: 100%;
-  height: 4px;
-  border-radius: 2px;
-  background: currentColor;
-  transition:
-    height 0.15s ease-out,
-    color 0.2s ease-out;
-}
-/* The bar's two ends are round (Leo, 2026-12-02: "the far left and far
-   right of this thing should be full rounded, the inner ones can stay the
-   same"): the first segment's left end and the last one's right. */
-.chapter-seg:first-child::before {
-  border-top-left-radius: 96px;
-  border-bottom-left-radius: 96px;
-  corner-shape: round squircle squircle round;
-}
-.chapter-seg:last-child::before {
-  border-top-right-radius: 96px;
-  border-bottom-right-radius: 96px;
-  corner-shape: squircle round round squircle;
-}
-.chapter-seg:only-child::before {
+  justify-content: center;
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: 4px;
   corner-shape: round;
-}
-/* The chapter being read is filled as far as the page is through it (at
-   least a few pixels, so it shows from its first line). */
-.chapter-seg[aria-current]::before {
-  background: linear-gradient(
-    to right,
-    var(--color-foreground) max(6px, calc(var(--chapter-through, 0) * 100%)),
-    var(--color-border) 0
-  );
-}
-.chapter-seg:focus-visible::before {
-  height: 8px;
-}
-/* (Only where there is a pointer that hovers: a tap leaves a phone's
-   segment "hovered" until the next tap elsewhere.) */
-@media (hover: hover) {
-  .chapter-seg:hover::before {
-    height: 8px;
-  }
-}
-.chapter-name {
-  display: flex;
-  min-width: 0;
-  gap: 12px;
+  background: var(--color-card);
+  color: var(--color-muted-foreground);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 17px;
   white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+@supports (corner-shape: squircle) {
+  .chapter-seg {
+    border-radius: 7px;
+    corner-shape: squircle;
+  }
+}
+.chapter-seg:first-child {
+  padding-left: 12px;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  corner-top-left-shape: round;
+  corner-bottom-left-shape: round;
+}
+.chapter-seg:last-child {
+  padding-right: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+  corner-top-right-shape: round;
+  corner-bottom-right-shape: round;
+}
+.chapter-seg[data-read] {
+  --fill: 1;
+}
+.chapter-seg[aria-current] {
+  /* (At least a few pixels, so it shows from the chapter's first line.) */
+  --fill: max(0.04, var(--chapter-through, 0));
+  --fill-bg: var(--color-foreground);
+  color: var(--color-foreground);
+}
+/* The fill: the pill again in the fill's colors, its title in the page's
+   ground, with the same padding so the two titles lie exactly one over the
+   other, clipped to how far it has come. */
+.chapter-fill {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: inherit;
+  background: var(--fill-bg);
+  color: var(--color-background);
+  clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0);
+  transition: background-color 0.2s ease;
+}
+/* (Only where there is a pointer that hovers: a tap leaves a phone's pill
+   "hovered" until the next tap elsewhere.) */
+@media (hover: hover) {
+  .chapter-seg:hover {
+    background: color-mix(in oklab, var(--color-card) 80%, transparent);
+    color: var(--color-foreground);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chapter-seg::before {
+  .chapter-seg,
+  .chapter-fill {
     transition: none;
   }
 }
