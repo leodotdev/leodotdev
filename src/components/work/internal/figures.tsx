@@ -1,3 +1,4 @@
+import { useNestedScroll } from "@/components/work/nested-scroll"
 import { useLayoutEffect, useRef, useState } from "react"
 import { TbChevronDown, TbPlus, TbSearch, TbUserPlus } from "react-icons/tb"
 import { BROWSER_BAR, BrowserBar } from "@/components/work/browser-bar"
@@ -49,6 +50,9 @@ function Stage({
   /** On the file's MacBook, always in its browser (the overview's demo). */
   device?: boolean
 }) {
+  // Its lists only scroll for a visitor who has clicked in.
+  const [nest, setNest] = useState<HTMLElement | null>(null)
+  useNestedScroll(nest)
   const prefs = useFigurePrefs()
   const chrome = device || prefs.chrome
   const full = !device && prefs.full
@@ -90,6 +94,7 @@ function Stage({
   )
   return (
     <figure
+      ref={setNest}
       className="intf"
       data-device={device || undefined}
       data-chrome={chrome || undefined}

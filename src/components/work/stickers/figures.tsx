@@ -1,3 +1,4 @@
+import { useNestedScroll } from "@/components/work/nested-scroll"
 import { Lightbox } from "@/components/work/stickers/lightbox"
 import type { Shot } from "@/components/work/stickers/lightbox"
 import { BROWSER_BAR, BrowserBar } from "@/components/work/browser-bar"
@@ -35,6 +36,9 @@ const H = 768
  * at their true size inside it (the demo cursor, a hairline).
  */
 function Stage({ steps, start }: { steps: Array<DemoStep>; start?: Start }) {
+  // Its lists only scroll for a visitor who has clicked in.
+  const [nest, setNest] = useState<HTMLElement | null>(null)
+  useNestedScroll(nest)
   // The browser's bar over the tool, and the tool at its full size: two
   // picks from the figures' menu (figure-prefs.ts). The stylesheet sizes
   // the figure for each by these two attributes.
@@ -60,6 +64,7 @@ function Stage({ steps, start }: { steps: Array<DemoStep>; start?: Start }) {
   }, [high])
   return (
     <figure
+      ref={setNest}
       className="stkf"
       data-chrome={chrome || undefined}
       data-full={full || undefined}

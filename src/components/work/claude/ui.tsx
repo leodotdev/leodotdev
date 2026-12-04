@@ -9,6 +9,7 @@ import {
 import { flushSync } from "react-dom"
 import { THEMES } from "@/components/work/claude/docs"
 import { FrameContext } from "@/components/work/claude/frame"
+import { useNestedScroll } from "@/components/work/nested-scroll"
 import { useTheme } from "@/lib/theme"
 import { useHydrating } from "@/lib/hydrating"
 import { cn } from "@/lib/utils"
@@ -225,10 +226,14 @@ export function Figure({
   note?: (el: HTMLDivElement | null) => void
   children: React.ReactNode
 }) {
+  // A list or a page that scrolls inside the figure only does for a
+  // visitor who has clicked in (nested-scroll.ts).
+  const [own, setOwn] = useState<HTMLElement | null>(null)
+  useNestedScroll(own)
   return (
     // (Relative: a demo cursor's notes are drawn in it, over and beside
     // the figure: figure-notes.tsx.)
-    <figure className="relative m-0 min-w-0">
+    <figure ref={setOwn} className="relative m-0 min-w-0">
       <Scaled>{children}</Scaled>
       {/* Under the figure, centered, at the page's own size: the name of
           the layout a resizable figure is showing. Nothing while empty,

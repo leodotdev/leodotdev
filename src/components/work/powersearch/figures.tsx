@@ -1,3 +1,4 @@
+import { useNestedScroll } from "@/components/work/nested-scroll"
 import { useLayoutEffect, useRef, useState } from "react"
 import { BrowserBar } from "@/components/work/browser-bar"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
@@ -33,6 +34,9 @@ function Stage({
   /** Always in its browser (the overview's demo). */
   chromed?: boolean
 }) {
+  // Its lists only scroll for a visitor who has clicked in.
+  const [nest, setNest] = useState<HTMLElement | null>(null)
+  useNestedScroll(nest)
   const prefs = useFigurePrefs()
   const chrome = chromed || prefs.chrome
   const full = !chromed && prefs.full
@@ -55,6 +59,7 @@ function Stage({
   }, [high])
   return (
     <figure
+      ref={setNest}
       className="psf"
       data-chrome={chrome || undefined}
       data-full={full || undefined}

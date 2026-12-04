@@ -1,6 +1,6 @@
 import { noteTime } from "@/components/work/plasmic/notes"
 import type { NoteNav } from "@/components/work/plasmic/notes"
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import {
   FigureNoteList,
@@ -15,6 +15,7 @@ import type {
   Noted,
 } from "@/components/work/claude/figure-notes"
 import { cn } from "@/lib/utils"
+import { Spotlight } from "@/components/work/claude/spotlight"
 
 /**
  * One thing for the demo cursor to try: go to an element of the figure, rest
@@ -214,14 +215,32 @@ const everyFrame = (
  */
 export function DemoCursor({
   steps,
+  spotlight,
+  spotUntil = 2,
   className,
   children,
 }: {
   steps: Array<DemoStep>
+  /**
+   * The parts the figure is about, where it shows them in a preview of
+   * their page, as a selector: the rest of the preview is dimmed round
+   * them as each round of steps starts (`Spotlight`).
+   */
+  spotlight?: string
+  /** The step (from 0) the cursor sets off for as the dimming lifts. */
+  spotUntil?: number
   className?: string
   children: React.ReactNode
 }) {
   const figure = useRef<HTMLDivElement>(null)
+  // Whether the parts the figure is about are picked out (`spotlight`),
+  // and the element the veil covers.
+  const [spotted, setSpotted] = useState(false)
+  const [veiled, setVeiled] = useState<HTMLDivElement | null>(null)
+  const own = useCallback((el: HTMLDivElement | null) => {
+    figure.current = el
+    setVeiled(el)
+  }, [])
   const cursor = useRef<HTMLSpanElement>(null)
   const frame = useFrame().el
   // The notes showing beside the figure, set from the cursor's own loop.
@@ -518,9 +537,13 @@ export function DemoCursor({
         box && root.contains(box);
         box = box.parentElement
       ) {
+        // (A box held still for click to scroll, `data-nest`, has its
+        // overflow hidden at rest, and still scrolls from here.)
         const way = getComputedStyle(box).overflowY
         if (
-          (way === "auto" || way === "scroll") &&
+          (way === "auto" ||
+            way === "scroll" ||
+            box.hasAttribute("data-nest")) &&
           box.scrollHeight - box.clientHeight > 1
         )
           list.push(box)
@@ -763,6 +786,7 @@ export function DemoCursor({
     const leave = () => {
       run++
       playing = false
+      setSpotted(false)
       until = -1
       holding = false
       tellers.delete(root)
@@ -799,6 +823,7 @@ export function DemoCursor({
         for (let i = resume; i < steps.length; i++) {
           // Sent away during this step, it comes back to it.
           resume = i
+          setSpotted(!!spotlight && i < spotUntil)
           const step = steps[i]
           const el = find(step)
           if (!el) continue
@@ -1106,7 +1131,7 @@ export function DemoCursor({
       tip.style.transform = ""
       tip.style.opacity = ""
     }
-  }, [steps, frame, guided, notes])
+  }, [steps, frame, guided, notes, spotlight, spotUntil])
 
   const tip = (
     <span ref={cursor} aria-hidden className="cds-demo-cursor">
@@ -1127,7 +1152,7 @@ export function DemoCursor({
   )
   return (
     <div
-      ref={figure}
+      ref={own}
       className={cn("relative", className)}
       // (While developing: the parts this figure's notes name, so a
       // selector that finds nothing can be caught by a script.)
@@ -1140,6 +1165,9 @@ export function DemoCursor({
       }
     >
       {children}
+      {spotlight && veiled && (
+        <Spotlight root={veiled} spot={spotlight} on={spotted} />
+      )}
       {frame ? createPortal(tip, frame) : tip}
       {noted && createPortal(<FigureNotes noted={noted} />, noted.host)}
       {/* (Not for a figure with one note: there is nowhere to go. Leo,

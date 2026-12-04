@@ -44,8 +44,8 @@
 @font-face {
   font-family: "Anthropic Sans Fallback";
   font-weight: 100 549;
-  src: local("Arial"), local("ArialMT"), local("Liberation Sans"),
-    local("Roboto");
+  src:
+    local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto");
   size-adjust: 103.85%;
   ascent-override: 95.3%;
   descent-override: 25%;
@@ -54,8 +54,8 @@
 @font-face {
   font-family: "Anthropic Sans Fallback";
   font-weight: 550 900;
-  src: local("Arial Bold"), local("Arial-BoldMT"),
-    local("Liberation Sans Bold");
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
   size-adjust: 99.32%;
   ascent-override: 99.7%;
   descent-override: 26.2%;
@@ -91,7 +91,8 @@
 }
 @font-face {
   font-family: "Anthropic Mono Fallback Else";
-  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"),
+  src:
+    local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"),
     local("Droid Sans Mono");
   size-adjust: 106.65%;
 }
@@ -4413,7 +4414,8 @@ figure:has(.cds-resize[data-sized]) > .fig-size:empty {
    sets. */
 .cds-demo-cursor {
   position: absolute;
-  z-index: 5;
+  /* (Over a figure's spotlight, `.cds-spot`.) */
+  z-index: 31;
   top: -2px;
   left: -2px;
   opacity: 0;
@@ -4505,4 +4507,26 @@ figure:has(.cds-resize[data-sized]) > .fig-size:empty {
 [data-scaled] .cds[data-figure] {
   container-type: inline-size;
   --cds-vw: 100cqw;
+}
+
+/* A figure's spotlight (`Spotlight` in spotlight.tsx): a veil in the
+   figure's own ground over the rest of the preview, with a hole round each
+   part the figure is about, fading in and out. */
+.cds-spot {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  fill: color-mix(in srgb, var(--cds-bg, #fff) 72%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.cds-spot[data-on] {
+  opacity: 1;
+}
+@starting-style {
+  .cds-spot[data-on] {
+    opacity: 0;
+  }
 }

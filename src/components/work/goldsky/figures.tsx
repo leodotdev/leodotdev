@@ -1,3 +1,4 @@
+import { useNestedScroll } from "@/components/work/nested-scroll"
 import { useLayoutEffect, useRef, useState } from "react"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
@@ -22,6 +23,9 @@ const W = 1440
 const APP = 807
 
 function Stage({ steps, start }: { steps: Array<DemoStep>; start: Start }) {
+  // Its lists only scroll for a visitor who has clicked in.
+  const [nest, setNest] = useState<HTMLElement | null>(null)
+  useNestedScroll(nest)
   const prefs = useFigurePrefs()
   const theme = useGsTheme()
   const chrome = prefs.chrome
@@ -45,6 +49,7 @@ function Stage({ steps, start }: { steps: Array<DemoStep>; start: Start }) {
   }, [high])
   return (
     <figure
+      ref={setNest}
       className="psf gsf"
       data-full={full || undefined}
       style={{ "--psf-app": high } as React.CSSProperties}
