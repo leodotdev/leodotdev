@@ -114,7 +114,11 @@ const UPDATES_DEMO: Array<DemoStep> = [
   { on: ".ads-update .ads-btn", nth: 0, rest: 800 },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
   { on: ".ads-updates > .ads-btn", click: true, rest: 600 },
+  // The posts it brought in run past the figure's foot: down to them, and
+  // back up before it starts over.
+  { on: ".ads-updates-window", scroll: 100 },
   { on: ".ads-update .ads-btn", nth: 3, rest: 1200 },
+  { on: ".ads-updates-window", scroll: 0 },
 ]
 
 export function LatestUpdatesDoc() {
@@ -122,12 +126,22 @@ export function LatestUpdatesDoc() {
     <Section caption="A date, the New tag on the newest, a headline, a few lines, and Read more. Load More brings in the next posts under them.">
       <Specimen figure>
         <DemoCursor steps={UPDATES_DEMO} className="p-6 md:p-8">
+          {/* As tall as its two posts are at their tallest, on a phone,
+              and centered in it at any width (it was 1340px, room for all
+              four at full width, which left a band as tall as two posts
+              empty under them as it narrowed; Leo, 2026-12-04: "latest
+              updates figure has this big gap"). Load More's posts run on
+              past its foot, in a window that scrolls (click to scroll). */}
           <Resizable
             label="Module width"
             sizes={[["Desktop"], ["Tablet", 639], ["Mobile", 399]]}
-            className="flex min-h-[1340px] justify-center overflow-hidden pt-16 sm:h-[1340px]"
+            className="flex min-h-[1000px] flex-col overflow-hidden sm:h-[1000px]"
           >
-            <LatestUpdates />
+            <div className="ads-updates-window flex min-h-0 flex-1 flex-col overflow-y-auto py-12">
+              <div className="mx-auto my-auto w-[600px] max-w-full">
+                <LatestUpdates />
+              </div>
+            </div>
           </Resizable>
         </DemoCursor>
       </Specimen>
