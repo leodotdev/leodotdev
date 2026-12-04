@@ -55,8 +55,9 @@ export function ReferencesScroll({ references }: ReferencesScrollProps) {
                   eleventh's (Leo, 2026-12-02, of the grid view: "ref quote
                   should span this many columns"; it was inset by the
                   avatar's width on the right too, and ended in a gutter).
-                  A phone keeps that inset. */}
-              <p className="mt-2 max-w-cols-10 pl-11 text-muted-foreground max-md:pr-11">
+                  A phone keeps that inset. Under the pointer the quote
+                  takes the text color (Leo, 2026-12-04). */}
+              <p className="mt-2 max-w-cols-10 pl-11 text-muted-foreground group-hover/item:text-foreground max-md:pr-11">
                 &#34;{reference.quote}&#34;
               </p>
             </div>
