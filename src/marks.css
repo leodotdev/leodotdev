@@ -61,9 +61,33 @@
   aspect-ratio: 1;
   place-items: center;
 }
+.mk-guides,
 .mk-mark,
 .mk-frame {
   grid-area: 1 / 1;
+}
+/* Leo's guides (`Guides` in grid.tsx): the circles a faint fill each, in
+   the tile's ink, which stack toward the middle as the file's 25% gray
+   ones do, and the cross and diagonals a hairline. Under the mark, and
+   only with Show guides on. */
+.mk-guides {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.mk-guides circle {
+  fill: currentColor;
+  fill-opacity: 0.08;
+}
+.mk-guides path {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.24;
+  stroke-width: 1px;
+}
+.mk-grid[data-guides] .mk-guides {
+  opacity: 1;
 }
 .mk-mark {
   width: 75%;

@@ -219,6 +219,7 @@ function Tile({ mark, n }: { mark: Mark; n: number }) {
       >
         <div className="mk-lock">
           <div className="mk-art">
+            <Guides />
             <svg
               className="mk-mark"
               viewBox="0 0 24 24"
@@ -324,12 +325,85 @@ function WhyFake() {
   )
 }
 
+/** One of the switches over the grid: its label, anything after the label
+    (the names' info mark), then the switch itself, which the label also
+    presses. */
+function Switch({
+  label,
+  on,
+  onPress,
+  children,
+}: {
+  label: string
+  on: boolean
+  onPress: () => void
+  children?: React.ReactNode
+}) {
+  const id = useId()
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-2 text-xs",
+        on ? "text-foreground" : "text-muted-foreground"
+      )}
+    >
+      <label htmlFor={id} className="cursor-pointer">
+        {label}
+      </label>
+      {children}
+      <button
+        id={id}
+        type="button"
+        role="switch"
+        aria-checked={on}
+        onClick={onPress}
+        className={cn(
+          "relative h-4 w-7 rounded-full transition-colors duration-150 [corner-shape:round] before:absolute before:-inset-2 before:content-['']",
+          on ? "bg-tint" : "bg-border"
+        )}
+      >
+        <span
+          aria-hidden
+          className={cn(
+            "absolute top-0.5 left-0.5 h-3 w-3 rounded-full bg-background transition-[translate] duration-150 ease-out [corner-shape:round]",
+            on && "translate-x-3"
+          )}
+        />
+      </button>
+    </div>
+  )
+}
+
+/** The guides Leo drew his marks on, from the file (Leo, 2026-12-04: "i'd
+    like a grid view that shows the icons grid lines or the guidelines i
+    personally used"): six circles on one center, 24, 20, 16, 12, 8, and 4
+    across, each a faint fill, so they deepen toward the middle, under the
+    mark in its 32-unit frame, as the file has them under 669 of its frames
+    (a group it calls its grid); and the cross and diagonals, 20 long, that
+    a few of its frames have over the circles. In the tile's ink, under the
+    mark, so the mark's paper covers them as the file's white did. Shown
+    with the Show guides switch over the grid (`data-guides`). */
+function Guides() {
+  return (
+    <svg aria-hidden className="mk-guides" viewBox="0 0 32 32">
+      {[12, 10, 8, 6, 4, 2].map((r) => (
+        <circle key={r} cx="16" cy="16" r={r} />
+      ))}
+      <path
+        d="M16 6V26M6 16H26M8.93 8.93L23.07 23.07M23.07 8.93L8.93 23.07"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  )
+}
+
 /** The family, with its theme dots. */
 export function MarkGrid() {
   const [theme, setTheme] = useState<MarkTheme>("white")
   // The lockups: each mark with a made-up name beside it.
   const [names, setNames] = useState(false)
-  const switchId = useId()
+  // Leo's own guides under every mark (see `Guides`).
+  const [guides, setGuides] = useState(false)
   const picked = THEMES.find((t) => t.id === theme) ?? THEMES[0]
   // Whether the bar is held at the top of the window: a marker just above
   // it has gone past the window's top (as the other projects' layouts tell).
@@ -356,6 +430,10 @@ export function MarkGrid() {
         behavior: "instant",
       })
     notify(names ? "Names hidden" : "Names shown")
+  }
+  const showGuides = () => {
+    setGuides(!guides)
+    notify(guides ? "Guides hidden" : "Guides shown")
   }
   useEffect(() => {
     const el = marker.current
@@ -401,37 +479,13 @@ export function MarkGrid() {
         className="sticky top-0 z-20 bleed border-b border-transparent bg-background py-12 data-[stuck]:border-border"
       >
         <div className="flex items-center justify-between gap-6">
-          {/* The switch: its label, the info mark, then the switch itself,
-              which the label also presses. */}
-          <div
-            className={cn(
-              "flex items-center gap-2 text-xs",
-              names ? "text-foreground" : "text-muted-foreground"
-            )}
-          >
-            <label htmlFor={switchId} className="cursor-pointer">
-              Show names
-            </label>
-            <WhyFake />
-            <button
-              id={switchId}
-              type="button"
-              role="switch"
-              aria-checked={names}
-              onClick={showNames}
-              className={cn(
-                "relative h-4 w-7 rounded-full transition-colors duration-150 [corner-shape:round] before:absolute before:-inset-2 before:content-['']",
-                names ? "bg-tint" : "bg-border"
-              )}
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute top-0.5 left-0.5 h-3 w-3 rounded-full bg-background transition-[translate] duration-150 ease-out [corner-shape:round]",
-                  names && "translate-x-3"
-                )}
-              />
-            </button>
+          {/* The switches: Show names, with its info mark, then Show
+              guides. */}
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Switch label="Show names" on={names} onPress={showNames}>
+              <WhyFake />
+            </Switch>
+            <Switch label="Show guides" on={guides} onPress={showGuides} />
           </div>
           <div
             className="flex shrink-0 items-center gap-2.5"
@@ -462,6 +516,7 @@ export function MarkGrid() {
         ref={grid}
         className="mk-grid"
         data-names={names ? "" : undefined}
+        data-guides={guides ? "" : undefined}
         style={
           {
             "--mk-ink": picked.ink,
