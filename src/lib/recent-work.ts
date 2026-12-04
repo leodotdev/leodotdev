@@ -56,7 +56,9 @@ export const recentWork: Array<RecentWork> = [
   {
     // (Built on the night of 2026-12-03; the title and line are mine, for
     // Leo to change. Its mark is the file's own, which he redrew as a vector
-    // for the exercise: public/logo-goldsky.svg.)
+    // for the exercise: public/logo-goldsky.svg. Its view has room round
+    // the mark, so it is drawn about 26px across in the row's 32px avatar:
+    // Leo, 2026-12-04, "a little smaller"; it filled the avatar.)
     title: "Goldsky Explorer Design Exercise",
     summary:
       "A public explorer for a blockchain data company, designed in about five hours.",

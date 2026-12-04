@@ -27,8 +27,8 @@ import { wave } from "@/lib/wave"
 // `XjczIDoqy5kjW8I6vooJA3`, "PowerSearch"). Built that night from the file
 // alone. His part, as he put it the next day: one of a team of internal
 // designers drawn from across the company and across functions (Leo,
-// 2026-12-04). He has named nothing of it as his own, so the pages say the
-// work was the team's and no note claims a part of it. Unlisted, like /work. On the docs'
+// 2026-12-04), "i worked equally amongst the team". So the pages say the
+// work was the team's, shared evenly, and no note claims a part of it. Unlisted, like /work. On the docs'
 // shell, as /work/internal is: the introduction, then a bar held at the top
 // of the window with the tabs (Overview, Typeahead), the figures' menu, and
 // the open tab's chapters in the chapter bar. The search is rebuilt from the
@@ -134,8 +134,9 @@ function PowerSearchWork() {
                 typeahead offers matches in four columns as you go. What you
                 choose becomes a token in the field, like “Owner is Catherine
                 the Great”, and the search runs as each one closes. I designed
-                it as part of a team of Facebook’s internal designers, drawn
-                from across the company and its disciplines.
+                it with a team of Facebook’s internal designers, drawn from
+                across the company and its disciplines, the work shared evenly
+                among us.
               </p>
             </div>
             <dl className={INTRO.facts}>

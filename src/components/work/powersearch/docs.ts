@@ -56,12 +56,6 @@ export const STATES: Array<PsDoc> = [
     summary:
       "Closed, the token is one piece, with a line between its parts under the pointer. The search runs, and Clear is offered.",
   },
-  {
-    slug: "geodesic",
-    title: "Geodesic",
-    summary:
-      "A later pass in the file, on its page “Geodesify”: a taller field asking to “Power search everything”, the words typed offered first as plain text, and matches highlighted in reverse.",
-  },
 ]
 
 export const TABS: Array<PsDoc & { chapters?: Array<PsDoc> }> = [

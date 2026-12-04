@@ -4,12 +4,12 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { PowerSearch } from "@/components/work/powersearch/search"
-import type { Look, Start } from "@/components/work/powersearch/search"
+import type { Start } from "@/components/work/powersearch/search"
 
 // /work/powersearch's figures: the working PowerSearch in a browser's
 // window, tried out by a demo cursor. They have no notes: Leo designed it as
-// one of a team of internal designers and has named no part of it as his
-// own, and a note says only what he contributed (see CLAUDE.md).
+// one of a team of internal designers, the work shared equally, so no part
+// of it is his alone, and a note says only what he contributed (see CLAUDE.md).
 
 const W = 1280
 
@@ -25,11 +25,9 @@ function Stage({
   start,
   app,
   chromed,
-  look,
 }: {
   steps: Array<DemoStep>
   start: Start
-  look?: Look
   /** The app's height, under the browser's bar. */
   app: number
   /** Always in its browser (the overview's demo). */
@@ -86,7 +84,7 @@ function Stage({
               style={{ "--ps-h": `${app}px` } as React.CSSProperties}
             >
               <DemoCursor steps={steps}>
-                <PowerSearch start={start} look={look} />
+                <PowerSearch start={start} />
               </DemoCursor>
             </div>
           </div>
@@ -153,10 +151,7 @@ const owner = (ids: Array<string>, open: boolean): Start["tokens"] => [
 
 // Each chapter of the Typeahead tab: PowerSearch started at one of the
 // file's spec frames, and a few steps that act it out.
-const STATES: Record<
-  string,
-  { start: Start; steps: Array<DemoStep>; look?: Look }
-> = {
+const STATES: Record<string, { start: Start; steps: Array<DemoStep> }> = {
   field: {
     start: {},
     steps: [
@@ -239,21 +234,6 @@ const STATES: Record<
       { on: item("who:adele-adkins"), rest: 900 },
     ],
   },
-  geodesic: {
-    look: "geodesic",
-    start: { open: true, draft: "C" },
-    steps: [
-      { on: "[data-ps-clear]", click: true, rest: 200 },
-      { on: FIELD, type: "C", rest: 1200 },
-      { on: "[data-plain]", rest: 700 },
-      { on: item("who:catherine-the-great"), rest: 700 },
-      { on: item("tag:contracts"), rest: 700 },
-      { on: FIELD, type: "Cat", rest: 1200 },
-      { on: item("who:catherine-the-great"), click: true, rest: 1400 },
-      { on: FIELD, type: "react", rest: 900 },
-      { on: "[data-plain]", click: true, rest: 1600 },
-    ],
-  },
   tokenized: {
     start: {
       open: true,
@@ -279,11 +259,6 @@ const STATES: Record<
 export function StateFigure({ slug }: { slug: string }) {
   const state = STATES[slug]
   return (
-    <Stage
-      app={480}
-      steps={state.steps}
-      start={state.start}
-      look={state.look}
-    />
+<Stage app={480} steps={state.steps} start={state.start} />
   )
 }

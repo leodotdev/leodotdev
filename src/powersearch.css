@@ -519,25 +519,6 @@
   text-align: center;
 }
 
-/* The Geodesic pass (the file's page "Geodesify"): a taller field, and
-   matches in reverse, white on the field's blue. */
-.ps[data-look="geodesic"] .ps-field {
-  min-height: 40px;
-}
-.ps[data-look="geodesic"] .ps-tokens {
-  padding: 6px 4px;
-}
-.ps[data-look="geodesic"] .ps-actions {
-  height: 40px;
-}
-.ps[data-look="geodesic"] mark {
-  background: var(--ps-blue);
-  color: #fff;
-}
-.ps[data-look="geodesic"] .ps-row[data-plain] {
-  background: var(--ps-wash);
-}
-
 /*
  * The app in its figure, as Internal.io's is in its own (`.intf-*` in
  * src/internal-app.css, which says why each thing is as it is): laid out
