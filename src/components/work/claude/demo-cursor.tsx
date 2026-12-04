@@ -249,7 +249,15 @@ export function DemoCursor({
     const say = (items: Noted["items"], still = false, nav?: NoteNav) => {
       window.clearTimeout(fading)
       if (host && items.length) setNoted({ host, items, still, nav })
-      if (host && nav) setPager({ host, nav })
+      // The way between notes goes on the line under the figure that names
+      // its layout, where it has one, beside the name (Leo, 2026-12-04: "the
+      // demo nav should be inline text along side device size"), and under
+      // the figure on its own otherwise.
+      if (host && nav)
+        setPager({
+          host: host.querySelector<HTMLElement>(":scope > .fig-size") ?? host,
+          nav,
+        })
     }
     // A note leaves with a short fade, then is taken away.
     const hush = () => {

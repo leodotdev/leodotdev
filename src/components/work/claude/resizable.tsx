@@ -297,8 +297,12 @@ export function Resizable({
       >
         {children}
       </div>
-      {/* The layout's name goes under the figure, outside it. */}
-      {size && note && createPortal(size, note)}
+      {/* The layout's name goes under the figure, outside it, in a span of
+          its own: the demo cursor's way between notes can join it on that
+          line (`.fig-size` in src/plasmic.css). */}
+      {size &&
+        note &&
+        createPortal(<span className="fig-size-name">{size}</span>, note)}
       {/* The grips go on the figure's own border: in its frame, which does
           not clip, and not in the box, which does. */}
       {frame &&

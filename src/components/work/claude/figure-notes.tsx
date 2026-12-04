@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import { NoteLayer } from "@/components/work/plasmic/notes"
 import type { NoteNav } from "@/components/work/plasmic/notes"
 import type { Note, Rect } from "@/components/work/plasmic/types"
@@ -225,7 +224,7 @@ export function NotePager({ nav }: { nav: NoteNav }) {
         disabled={!nav.prev}
         onClick={() => nav.prev?.()}
       >
-        <TbChevronLeft />
+        ‹
       </button>
       <button
         type="button"
@@ -233,7 +232,7 @@ export function NotePager({ nav }: { nav: NoteNav }) {
         disabled={!nav.next}
         onClick={() => nav.next?.()}
       >
-        <TbChevronRight />
+        ›
       </button>
     </div>
   )
