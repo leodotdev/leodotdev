@@ -269,6 +269,16 @@ export function GoldskyApp({
     return () => el.removeEventListener("input", heard)
   }, [view])
 
+  // ⌘ + / (or Ctrl + /) goes to the field from anywhere in the page, as the
+  // file's address page offers; only while the keyboard is in the explorer.
+  const onKeys = (e: React.KeyboardEvent) => {
+    if (e.key === "/" && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault()
+      input.current?.focus()
+      setOpen(true)
+    }
+  }
+
   // A press outside the search closes its dropdown.
   useEffect(() => {
     if (!open) return
@@ -452,7 +462,14 @@ export function GoldskyApp({
   )
 
   return (
-    <div ref={root} className="gs" data-theme={theme} data-gs-view={view}>
+    // (The keys are the page's own, not a control's.)
+    <div
+      ref={root}
+      className="gs"
+      data-theme={theme}
+      data-gs-view={view}
+      onKeyDown={onKeys}
+    >
       {chrome && <BrowserBar url={url} />}
       <div ref={scroller} className="gs-scroll" data-gs-scroll>
         <header className="gs-nav">
