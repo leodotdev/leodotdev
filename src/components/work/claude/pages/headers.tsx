@@ -466,10 +466,17 @@ const HEADER_LEFT_DEMO = headerDemo(
 
 const link = ".cds-footer-block a"
 
-// On the prompt input it opens each kind of example, looks down the list
-// (the others dim), picks one, which is written in the field, and sends it.
-// The notes: the file's examples, and the component's two variants.
-const PROMPT_DEMO: Array<DemoStep> = [
+// On the footer it starts on its prompt input, picked out of the footer
+// (Leo, 2026-12-04: "instead of 2 figs, 1 showing component, 1 showing use
+// case preview, just show the preview"; the input stood alone in a figure
+// of its own above it): it opens a kind of example, looks down the list,
+// picks one, which is written in the field, and sends it. Then it looks
+// over a link in each column (the others dim) and the social icons. Then it narrows the
+// footer until its links fold into two columns under the logo, looks at one
+// there, scrolls down the footer and back (narrow, it is longer than its
+// figure), and lets it out again. The notes: the description beside the
+// Footer on the file's Organisms page, and the component's four variants.
+const FOOTER_DEMO: Array<DemoStep> = [
   { on: ".cds-menu-header .cds-btn", click: true, rest: 200 },
   {
     on: ".cds-chip",
@@ -484,26 +491,6 @@ const PROMPT_DEMO: Array<DemoStep> = [
   },
   { on: ".cds-menu-item", nth: 0 },
   { on: ".cds-menu-item", nth: 1, click: true, rest: 600 },
-  {
-    on: ".cds-input .cds-btn",
-    click: true,
-  },
-  { on: ".cds-chip", text: "Learn", click: true },
-  { on: ".cds-menu-item", nth: 2, rest: 700 },
-  { on: ".cds-menu-header .cds-btn", click: true },
-  { on: ".cds-chip", text: "Code", click: true },
-  { on: ".cds-menu-item", nth: 0, click: true, rest: 600 },
-  { on: ".cds-input .cds-btn", click: true, rest: 700 },
-]
-
-// On the footer it writes in the field and sends it, then looks over a link
-// in each column (the others dim) and the social icons. Then it narrows the
-// footer until its links fold into two columns under the logo, looks at one
-// there, scrolls down the footer and back (narrow, it is longer than its
-// figure), and lets it out again. The notes: the description beside the
-// Footer on the file's Organisms page, and the component's four variants.
-const FOOTER_DEMO: Array<DemoStep> = [
-  { on: ".cds-input", type: "What can Claude do?" },
   { on: ".cds-input .cds-btn", click: true },
   {
     on: link,
@@ -585,30 +572,19 @@ export function HeadersDoc() {
       </Section>
 
       <Section
-        title="Footer Prompt Input"
-        caption="A glimpse of Claude from any page: example prompts guide people into other ways to start."
-      >
-        <Specimen theme="dark-3" figure>
-          {/* Room under the field for the open list, so the figure keeps
-              its height. */}
-          <DemoCursor
-            steps={PROMPT_DEMO}
-            className="flex min-h-[460px] items-center justify-center p-6 md:p-8"
-          >
-            <FooterPrompt overlay />
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
         title="Footer"
-        caption="Prompt input sends text to Claude, starting a session in the web app."
+        caption="A glimpse of Claude from any page: example prompts guide people into other ways to start, and the prompt input sends text to Claude, starting a session in the web app."
       >
         <Specimen theme="dark-3" figure>
           {/* Room all round, as on the other resizable figures: at the
               sides for the grips, and above and below so the footer's own
               background does not cover the figure's border. */}
-          <DemoCursor steps={FOOTER_DEMO} className="p-6 md:p-8">
+          <DemoCursor
+            steps={FOOTER_DEMO}
+            spotlight=".cds-footer-prompt"
+            spotUntil={4}
+            className="p-6 md:p-8"
+          >
             {/* As tall as the wide footer. Narrow, the footer is about
                 twice that, and scrolls as it would on a phone, so the
                 figure keeps one height while it is resized. The scrolling

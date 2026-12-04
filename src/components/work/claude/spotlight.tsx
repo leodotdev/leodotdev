@@ -27,6 +27,8 @@ export function Spotlight({
     w: number
     h: number
     holes: Array<[number, number, number, number, number]>
+    /** Where the veil starts: under a browser's bar, which is not the page. */
+    top: number
   } | null>(null)
   // (Kept drawn while it fades out.)
   const [shown, setShown] = useState(on)
@@ -60,10 +62,12 @@ export function Spotlight({
           ] as [number, number, number, number, number],
         ]
       })
+      const bar = root.querySelector(".pl-safari-box")?.getBoundingClientRect()
       const next = {
         w: root.offsetWidth,
         h: root.offsetHeight,
         holes,
+        top: bar ? Math.max(0, Math.round((bar.bottom - box.top) / k)) : 0,
       }
       const key = JSON.stringify(next)
       if (key === last) return
@@ -75,7 +79,7 @@ export function Spotlight({
   }, [root, spot, shown])
 
   if (!shown || !shape) return null
-  const { w, h, holes } = shape
+  const { w, h, holes, top } = shape
   const round = ([x, y, rw, rh, r]: (typeof holes)[number]) => {
     const c = Math.min(r, rw / 2, rh / 2)
     return `M${x + c},${y}H${x + rw - c}A${c},${c} 0 0 1 ${x + rw},${y + c}V${y + rh - c}A${c},${c} 0 0 1 ${x + rw - c},${y + rh}H${x + c}A${c},${c} 0 0 1 ${x},${y + rh - c}V${y + c}A${c},${c} 0 0 1 ${x + c},${y}Z`
@@ -91,7 +95,7 @@ export function Spotlight({
     >
       <path
         fillRule="evenodd"
-        d={`M0,0H${w}V${h}H0Z ${holes.map(round).join(" ")}`}
+        d={`M0,${top}H${w}V${h}H0Z ${holes.map(round).join(" ")}`}
       />
     </svg>
   )

@@ -156,23 +156,16 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
 export function QuotesDoc() {
   return (
     <>
+      {/* One figure: the cards in their carousel, picked out as it starts
+          (Leo, 2026-12-04: "instead of 2 figs, 1 showing component, 1
+          showing use case preview, just show the preview"; a card stood
+          alone in a block of its own above it). */}
       <Section
-        title="Quote Card"
-        caption="A logo over a rule, the quote in serif, and who said it. The file sets the card on four of the five themes."
-      >
-        <Specimen figure className="flex justify-center p-8 md:p-12">
-          <div className="w-full max-w-[286px]">
-            <QuoteCard />
-          </div>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Quote Carousel"
-        caption="Quote cards in a row over arrows and a count, in two variants: Desktop shows two cards, Mobile one with the next peeking in."
+        title="Quote Card & Carousel"
+        caption="A card is a logo over a rule, the quote in serif, and who said it; the file sets it on four of the five themes. The carousel sets cards in a row over arrows and a count, in two variants: Desktop shows two cards, Mobile one with the next peeking in."
       >
         <Specimen figure>
-          <DemoCursor steps={CAROUSEL_DEMO}>
+          <DemoCursor steps={CAROUSEL_DEMO} spotlight=".ads-quote-card">
             <Resizable
               label="Carousel width"
               min={390}

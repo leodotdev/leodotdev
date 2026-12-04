@@ -214,15 +214,6 @@
   border-radius: var(--ads-radius-tinier);
 }
 
-/* The metadata beside the contents, as a figure of their own. */
-.ads-art-pair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
-  justify-content: center;
-  align-items: start;
-  gap: 48px 64px;
-}
-
 /* ---- Table of contents ------------------------------------------------- */
 
 .ads-toc ol {

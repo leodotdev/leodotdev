@@ -1,9 +1,5 @@
 import { useState } from "react"
-import {
-  AnalysisMetadata,
-  ArticlePage,
-  TableOfContents,
-} from "@/components/work/anthropic/pages/organisms-article/hero"
+import { ArticlePage } from "@/components/work/anthropic/pages/organisms-article/hero"
 import {
   FlyoutForm,
   FormDropdown,
@@ -131,6 +127,9 @@ const TEAM_DEMO: Array<DemoStep> = [
 // are the boards of the file's "Analysis Table of contents" section and
 // the bar its narrower heroes have.
 const TOC_DEMO: Array<DemoStep> = [
+  { on: ".ads-toc-row", text: "02", click: true },
+  { on: ".ads-meta-info", rest: 2200 },
+  { on: ".ads-meta-more", click: true, rest: 1200 },
   {
     on: ".ads-toc-row",
     text: "03",
@@ -176,14 +175,17 @@ function ArticleFigure({
   steps,
   type,
   whole = false,
+  spotlight,
 }: {
   steps: Array<DemoStep>
   type?: "news" | "team"
   whole?: boolean
+  /** The parts the figure is about, picked out as it starts. */
+  spotlight?: string
 }) {
   return (
     <Specimen figure>
-      <DemoCursor steps={steps}>
+      <DemoCursor steps={steps} spotlight={spotlight}>
         <Resizable
           label="Page width"
           min={360}
@@ -197,34 +199,6 @@ function ArticleFigure({
         </Resizable>
       </DemoCursor>
     </Specimen>
-  )
-}
-
-// Its notes are the two components as the file has them: "Analysis table
-// of contents" and "Analysis metadata list".
-const META_DEMO: Array<DemoStep> = [
-  {
-    on: ".ads-toc-row",
-    text: "02",
-    click: true,
-  },
-  { on: ".ads-toc-row", text: "05", click: true },
-  {
-    on: ".ads-meta-info",
-    rest: 2200,
-  },
-  { on: ".ads-meta-more", click: true, rest: 1200 },
-  { on: ".ads-toc-row", text: "01", click: true, rest: 800 },
-]
-
-/** The contents beside the metadata list, a part marked as in view. */
-function MetaAndContents() {
-  const [current, setCurrent] = useState(0)
-  return (
-    <div className="ads-art-pair">
-      <AnalysisMetadata />
-      <TableOfContents current={current} onPick={setCurrent} />
-    </div>
   )
 }
 
@@ -242,12 +216,14 @@ function ArticleDoc() {
         title="Analysis Metadata & Table of Contents"
         caption="Each line of metadata pairs a label with a value, a list, or share links, and a label can carry a note. The contents number each part and mark the one being read, beside the text at the widest size and in the bar under the header narrower."
       >
-        <Specimen figure>
-          <DemoCursor steps={META_DEMO} className="p-6 md:p-10">
-            <MetaAndContents />
-          </DemoCursor>
-        </Specimen>
-        <ArticleFigure steps={TOC_DEMO} />
+        {/* One figure, the two in their page, picked out as it starts
+            (Leo, 2026-12-04: "instead of 2 figs, 1 showing component, 1
+            showing use case preview, just show the preview"; the two
+            stood alone in a figure of their own above it). */}
+        <ArticleFigure
+          steps={TOC_DEMO}
+          spotlight=".ads-art-toc, .ads-art-meta"
+        />
       </Section>
     </>
   )

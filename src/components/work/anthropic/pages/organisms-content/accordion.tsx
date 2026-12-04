@@ -109,39 +109,6 @@ export function AccordionCard({ hover }: { hover?: "row" | "dim" }) {
   )
 }
 
-const ITEMS: Array<AccordionEntry> = [
-  { title: "Item Title", count: "01" },
-  { title: "Item Title", count: "01" },
-  {
-    title:
-      "Item title with a lengthy character count that will stack on mobile",
-    count: "01",
-  },
-  { title: "Item Title", count: "01" },
-  { title: "Item Title", count: "01" },
-]
-
-// It opens the third row (which closes the second), reads it, and opens
-// the second again. Its note is the file's own sample title.
-const ITEMS_DEMO: Array<DemoStep> = [
-  {
-    on: ".ads-accordion-row",
-    nth: 2,
-    click: "open",
-    rest: 500,
-    note: {
-      kind: "concept",
-      title: "Long titles",
-      on: ".ads-accordion-item[data-open] .ads-accordion-title",
-      text: "I planned for the awkward case, a long title on a phone, not the tidy one.",
-    },
-  },
-  { on: ".ads-accordion-item[data-open] p", rest: 1400 },
-  { on: ".ads-accordion-row", nth: 4, rest: 600 },
-  { on: ".ads-accordion-row", nth: 1, click: "open", rest: 500 },
-  { on: ".ads-accordion-item[data-open] p", rest: 1400 },
-]
-
 // It looks down the card's rows (each hover as the figure has it), opens
 // the first, and opens the third again. Its note is the label of the
 // file's board for this hover.
@@ -164,8 +131,15 @@ const CARD_DEMO: Array<DemoStep> = [
   { on: ".ads-accordion-row", nth: 2, click: "open", rest: 1200 },
 ]
 
-// Its notes are the labels of the boards in the file's "Accordion" section.
+// It starts on the items, picked out of the page (Leo, 2026-12-04:
+// "instead of 2 figs, 1 showing component, 1 showing use case preview,
+// just show the preview"; the items stood alone in a block of their own
+// above it): it opens the first row (which closes the third), reads it,
+// and goes on to the second. Then it narrows the card to a phone's width,
+// where it opens the third, the long title, for its note, and lets it out.
 const RESIZE_DEMO: Array<DemoStep> = [
+  { on: ".ads-accordion-row", nth: 0, click: "open", rest: 500 },
+  { on: ".ads-accordion-item[data-open] p", rest: 1400 },
   {
     on: ".ads-accordion-row",
     nth: 1,
@@ -177,6 +151,18 @@ const RESIZE_DEMO: Array<DemoStep> = [
     nth: 1,
     drag: 360,
   },
+  {
+    on: ".ads-accordion-row",
+    nth: 2,
+    click: "open",
+    rest: 500,
+    note: {
+      kind: "concept",
+      title: "Long titles",
+      on: ".ads-accordion-item[data-open] .ads-accordion-title",
+      text: "I planned for the awkward case, a long title on a phone, not the tidy one.",
+    },
+  },
   { on: ".ads-accordion-item[data-open] .ads-btn", rest: 900 },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
 ]
@@ -185,27 +171,15 @@ export function AccordionDoc() {
   return (
     <>
       <Section
-        title="Accordion Item"
-        caption="Two states, Default and Open: a count, a title, and a caret, and, open, the text and a button under them."
+        title="Accordion Item & Card"
+        caption="The topics an article covers, linked in a line and listed as an accordion, each item Default or Open: a count, a title, and a caret, and, open, the text and a button under them. The file explores two hovers: a row filled like a table’s, and its siblings dimmed."
       >
         <Specimen figure>
           <DemoCursor
-            steps={ITEMS_DEMO}
-            className="flex justify-center px-6 py-16 md:px-8"
+            steps={RESIZE_DEMO}
+            spotlight=".ads-accordion"
+            className="p-6 md:p-8"
           >
-            <div className="w-full max-w-[440px]">
-              <Accordion items={ITEMS} initial={1} hover="row" />
-            </div>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Accordion Card"
-        caption="The topics an article covers, linked in a line and listed as an accordion. The file explores two hovers: a row filled like a table’s, and its siblings dimmed."
-      >
-        <Specimen figure>
-          <DemoCursor steps={RESIZE_DEMO} className="p-6 md:p-8">
             <Resizable
               label="Card width"
               sizes={[["Desktop"], ["Mobile", 479]]}
