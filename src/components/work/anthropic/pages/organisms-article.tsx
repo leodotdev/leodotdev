@@ -17,7 +17,8 @@ import {
   DropCapParagraph,
   Footnote,
   FootnoteNote,
-  LongRead,
+  FINDINGS,
+  LeadList,
   PARAGRAPHS,
   SpotlightQuote,
   TextLink,
@@ -27,6 +28,7 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
 import { Bar, Lines } from "@/components/work/claude/skeleton"
 import { Cell, Section, Specimen } from "@/components/work/claude/ui"
+import { SkelNav } from "@/components/work/anthropic/pages/organisms-content/shared"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import type {
   StatSize,
@@ -229,38 +231,44 @@ function ArticleDoc() {
   )
 }
 
-// The first step only goes to the drop cap, for its note. The notes are
-// the file's editorial styles and its "Blockquote" component.
-const TYPE_DEMO: Array<DemoStep> = [
-  { on: ".ads-lr-citation", rest: 2400 },
-  { on: ".ads-lr-link:not(.ads-lr-citation)", rest: 600 },
-  { on: "button.ads-lr-mark", click: "open", rest: 600 },
-  { on: ".ads-lr-card-close", click: true, rest: 400 },
+// Article Typography is one figure (Leo, 2026-12-04: "lets consolidate
+// Article Typography into 1 figure with realistic skeletons, but
+// showcasing each current subsection"; it was four, the Long Read, the
+// drop caps, the quotes, and the citation, footnote, and link, each on its
+// own): a piece's page in a window, its header, headline, and running text
+// as a skeleton, and in the text, for real, a paragraph opening with a
+// drop cap in small caps, the citation, footnotes, and links, a part's
+// heading over a list, the spotlight quote, and the blockquote. The demo cursor goes down the page
+// to each in turn, and each is picked out as it gets there (`spot`). The
+// notes are the two the figures had: the contextual footnote's and the
+// blockquote's.
+const TYPOGRAPHY_DEMO: Array<DemoStep> = [
   {
-    on: ".ads-lr-page",
-    scroll: 100,
-    note: {
-      kind: "concept",
-      title: "Blockquote",
-      on: ".ads-lr-blockquote",
-      text: "I set its type from the ramp we built, not by eye.",
-    },
+    on: ".ads-lr-drop",
+    idle: true,
+    at: [0.5, 0.5],
+    rest: 2200,
+    spot: ".ads-lr-drop",
   },
-  { on: ".ads-lr-page", scroll: 0, rest: 800 },
-]
-
-// Its notes are what the file's "Citation, Footnote, Link" boards hold:
-// the Tooltip in its Min type, and "Inline & Contextual Footnotes".
-const CITE_DEMO: Array<DemoStep> = [
+  // (The paragraphs whole first, so the cards open in view.)
   {
-    on: ".ads-lr-citation",
-    rest: 2400,
+    on: ".ads-lr-refs",
+    idle: true,
+    at: [0.5, 0.5],
+    rest: 600,
+    spot: ".ads-lr-refs",
   },
-  { on: ".ads-lr-link:not(.ads-lr-citation)", rest: 600 },
+  { on: ".ads-lr-citation", rest: 2400, spot: ".ads-lr-refs, .ads-lr-card" },
+  {
+    on: ".ads-lr-refs .ads-lr-link:not(.ads-lr-citation)",
+    rest: 700,
+    spot: ".ads-lr-refs",
+  },
   {
     on: "button.ads-lr-mark",
     click: "open",
     rest: 2000,
+    spot: ".ads-lr-refs, .ads-lr-card",
     note: {
       kind: "concept",
       title: "Contextual footnote",
@@ -268,105 +276,134 @@ const CITE_DEMO: Array<DemoStep> = [
       text: "I built both kinds of footnote from the same tooltip, to keep the system small.",
     },
   },
-  { on: ".ads-lr-card-close", click: true, rest: 600 },
+  {
+    on: ".ads-lr-card-close",
+    click: true,
+    rest: 400,
+    spot: ".ads-lr-refs, .ads-lr-card",
+  },
+  {
+    on: ".ads-lr-findings",
+    idle: true,
+    at: [0.5, 0.5],
+    rest: 1800,
+    spot: ".ads-lr-findings",
+  },
+  {
+    on: ".ads-lr-spotlight",
+    idle: true,
+    at: [0.5, 0.5],
+    rest: 2200,
+    spot: ".ads-lr-spotlight",
+  },
+  {
+    on: ".ads-lr-blockquote",
+    idle: true,
+    at: [0.5, 0.5],
+    rest: 1200,
+    spot: ".ads-lr-blockquote",
+    note: {
+      kind: "concept",
+      title: "Blockquote",
+      on: ".ads-lr-blockquote",
+      text: "I set its type from the ramp we built, not by eye.",
+    },
+  },
+  { on: ".cds-resize-grip", nth: 1, drag: 420 },
+  {
+    on: ".ads-lr-drop",
+    idle: true,
+    at: [0.5, 0.5],
+    rest: 1600,
+    spot: ".ads-lr-drop",
+  },
+  { on: ".ads-lr-page", scroll: 0, rest: 400 },
+  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
 ]
+
+/** A paragraph of the piece's running text, as a skeleton. */
+function SkelPara({
+  count = 4,
+  last = "64%",
+}: {
+  count?: number
+  last?: string
+}) {
+  return <Lines count={count} last={last} className="ads-lr-skel-para" />
+}
+
+/**
+ * A piece's page with each of its text's parts in it, real, and the rest a
+ * skeleton: the site's header, the piece's topic, headline, and byline,
+ * then its column of text.
+ */
+function TypographyPage() {
+  return (
+    <div className="ads-lr-page" data-scrolls>
+      <div className="ads-lr-skel-top">
+        <SkelNav />
+      </div>
+      <div className="ads-lr-column">
+        <div className="ads-lr-skel-head" aria-hidden>
+          <Bar w={96} />
+          <Bar w="92%" h={40} r={8} />
+          <Bar w="64%" h={40} r={8} />
+          <Bar w={180} />
+        </div>
+        <ArticleText>
+          <DropCapParagraph size={1} lead="Millions of people">
+            {PARAGRAPHS.millions.slice("Millions of people".length)}
+          </DropCapParagraph>
+          <SkelPara />
+          <div className="ads-lr-refs">
+            <p>
+              To test <Citation>Anthropic Interviewer</Citation>, we had it run
+              1,250 interviews with professionals—the general workforce
+              (N=1,000), scientists (N=125), and creatives (N=125)—about their
+              views on AI.
+              <Footnote n={1} />
+            </p>
+            <FootnoteNote n={1} />
+            <p>
+              If we want a comprehensive picture of AI’s changing role in
+              people’s lives, we need to ask people{" "}
+              <TextLink>directly</TextLink>.<Footnote n={2} contextual />
+            </p>
+          </div>
+          <SkelPara count={3} last="48%" />
+          <div className="ads-lr-findings">
+            <h3 className="ads-heading-5">What we found</h3>
+            <LeadList items={FINDINGS} />
+          </div>
+          <SkelPara count={3} last="64%" />
+          <SpotlightQuote size="large" />
+          <SkelPara />
+          <SkelPara count={3} last="72%" />
+          <Blockquote size="large" />
+          <SkelPara count={5} last="56%" />
+        </ArticleText>
+      </div>
+    </div>
+  )
+}
 
 function ArticleTypographyDoc() {
   return (
-    <>
-      <Section
-        title="In a Long Read"
-        caption="A stretch of a piece in the serif: a drop cap, links, a citation, a footnote, a list, and both quotes."
-      >
-        <Specimen figure>
-          <DemoCursor steps={TYPE_DEMO}>
-            <Resizable
-              label="Page width"
-              min={360}
-              bleed
-              sizes={[["Desktop"], ["Mobile", 559]]}
-              className="h-[640px] sm:h-[720px]"
-            >
-              <div className="ads-lr-page" data-scrolls>
-                <div className="ads-lr-column">
-                  <LongRead />
-                </div>
-              </div>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-      <Section
-        title="Drop Caps & Small Caps"
-        caption="The file’s editorial styles: three drop caps and three small caps, a pair for each body size."
-      >
-        <Specimen
-          figure
-          className="grid gap-8 p-6 md:grid-cols-3 md:gap-10 md:p-10"
-        >
-          {([1, 2, 3] as const).map((size) => (
-            <Cell key={size} label={`Body ${size}`} className="!block">
-              <DropCapParagraph size={size} lead="Millions of people">
-                {PARAGRAPHS.millions.slice("Millions of people".length)}
-              </DropCapParagraph>
-            </Cell>
-          ))}
-        </Specimen>
-      </Section>
-      <Section
-        title="Spotlight Quote & Blockquote"
-        caption="The spotlight quote, Large or Medium, centered over a name and a role. The blockquote, Large or Small, ruled at the left over its citation."
-      >
-        <Specimen figure className="grid gap-10 p-6 md:grid-cols-2 md:p-10">
-          <Cell label="Spotlight quote, Large" className="!block">
-            <SpotlightQuote size="large" />
-          </Cell>
-          <Cell label="Spotlight quote, Medium" className="!block">
-            <SpotlightQuote size="medium" />
-          </Cell>
-          <Cell label="Blockquote, Large" className="!block">
-            <Blockquote size="large" />
-          </Cell>
-          <Cell label="Blockquote, Small" className="!block">
-            <Blockquote size="small" />
-          </Cell>
-        </Specimen>
-      </Section>
-      <Section
-        title="Citation, Footnote & Link"
-        caption="A link can open a card about its term. A footnote prints under its paragraph, or opens beside its marker."
-      >
-        <Specimen figure>
-          <DemoCursor steps={CITE_DEMO} className="px-6 py-10 md:py-14">
-            <ArticleText className="ads-lr-narrow">
-              <p>
-                To test <Citation>Anthropic Interviewer</Citation>, we had it
-                run 1,250 interviews with professionals—the general workforce
-                (N=1,000), scientists (N=125), and creatives (N=125)—about their
-                views on AI. We’re publicly releasing all interview data from
-                this initial test (with participant consent) for researchers to
-                explore.
-              </p>
-              <div>
-                <p>
-                  To test Anthropic Interviewer,
-                  <Footnote n={1} /> we had it run 1,250 interviews with
-                  professionals. Briefly, here are some examples of what we
-                  found:
-                </p>
-                <FootnoteNote n={1} />
-              </div>
-              <p>
-                If we want a comprehensive picture of AI’s changing role in
-                people’s lives, and to center humans in the development of
-                models, we need to ask people <TextLink>directly</TextLink>.
-                <Footnote n={2} contextual />
-              </p>
-            </ArticleText>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-    </>
+    <Section caption="A piece’s text in the serif: a drop cap with its first words in small caps, a citation that opens a card about its term, a footnote under its paragraph or beside its marker, links, the spotlight quote over a name and a role, and the blockquote ruled at the left over its citation.">
+      <Specimen figure>
+        <DemoCursor steps={TYPOGRAPHY_DEMO}>
+          <Resizable
+            label="Page width"
+            min={360}
+            bleed
+            sizes={[["Desktop"], ["Mobile", 559]]}
+            className="h-[640px] sm:h-[760px]"
+          >
+            <TypographyPage />
+          </Resizable>
+        </DemoCursor>
+      </Specimen>
+    </Section>
   )
 }
 

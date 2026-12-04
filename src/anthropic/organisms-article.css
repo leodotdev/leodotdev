@@ -470,6 +470,35 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
+/* Article Typography's page (`TypographyPage`): the site's header and the
+   piece's head as a skeleton over its column, and its running text as
+   skeleton paragraphs between the real parts. */
+.ads-lr-skel-top {
+  padding: 24px 48px 0;
+}
+.ads-lr-skel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+.ads-lr-skel-head > :last-child {
+  margin-top: 8px;
+}
+.ads-lr-skel-para {
+  gap: 16px;
+}
+.ads-lr-refs,
+.ads-lr-findings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+}
+@container lr (max-width: 559px) {
+  .ads-lr-skel-top {
+    padding: 16px 24px 0;
+  }
+}
 .ads-lr-column {
   display: flex;
   flex-direction: column;
@@ -608,6 +637,14 @@
 }
 sup.ads-lr-mark {
   cursor: default;
+}
+/* A contextual footnote's marker is a button: a line of its own, so it has
+   a box to press (at no height, the demo cursor passed it by as hidden),
+   taken back out of the line by its margins, so the text's lines keep
+   their places. */
+button.ads-lr-mark {
+  line-height: 1;
+  margin-block: -0.5em;
 }
 button.ads-lr-mark:is(:hover, [data-state="hover"], [aria-expanded="true"]) {
   color: var(--ads-fg);

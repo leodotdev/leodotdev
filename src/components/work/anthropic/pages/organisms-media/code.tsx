@@ -9,7 +9,7 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import { Button } from "@/components/work/anthropic/specimens"
 import { cn } from "@/lib/utils"
-import { ArticleContext, FigCaption, ROBODOG } from "./article"
+import { ArticleText, FigCaption, ROBODOG } from "./article"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 
 // Code Block and Claude Terminal (the Figma file's Organisms page, "Article-
@@ -329,40 +329,53 @@ export function ClaudeTerminal({
   )
 }
 
-// What the demo cursor does on the block: it scrolls down the code and
-// back, and presses Copy.
-// Its notes, and the next two figures', are the "Code Block" component's
-// types, switches, and sample words.
-const BLOCK_DEMO: Array<DemoStep> = [
+// The chapter is one long figure (Leo, 2026-12-04: "same for Code Block &
+// Claude Terminal, 1 long figure, skeletons spacers (already there) with
+// Code Block & Code Snippet & Claude Terminal"; it was two figures for the
+// block and the snippet and one for the terminal): an article's column
+// with the three types in it between paragraphs of skeleton text, each
+// picked out in turn as the demo cursor gets to it (`spot`). On the block
+// it scrolls down the code and back and presses Copy; on the snippet it
+// rests, then presses Copy; on the terminal it waits while the session
+// plays, then presses Copy. Its note is the terminal's.
+const CODE_DEMO: Array<DemoStep> = [
   {
-    on: ".ads-code-body",
+    on: "[data-part=block] .ads-code-body",
     scroll: 70,
     rest: 900,
+    spot: "[data-part=block]",
   },
-  { on: ".ads-code-body", scroll: 0, rest: 600 },
   {
-    on: '[data-action="copy"]',
+    on: "[data-part=block] .ads-code-body",
+    scroll: 0,
+    rest: 600,
+    spot: "[data-part=block]",
+  },
+  {
+    on: '[data-part=block] [data-action="copy"]',
     click: true,
-    rest: 1800,
+    rest: 1600,
+    spot: "[data-part=block]",
   },
-]
-const SNIPPET_DEMO: Array<DemoStep> = [
   {
-    on: ".ads-code-body",
+    on: "[data-part=snippet] .ads-code-body",
     idle: true,
     at: [0.5, 0.5],
     rest: 1400,
+    spot: "[data-part=snippet]",
   },
-  { on: '[data-action="copy"]', click: true, rest: 1800 },
-]
-// The first step only goes to the prompt, for its note, before the long
-// wait while the session plays.
-const TERMINAL_DEMO: Array<DemoStep> = [
+  {
+    on: '[data-part=snippet] [data-action="copy"]',
+    click: true,
+    rest: 1600,
+    spot: "[data-part=snippet]",
+  },
   {
     on: ".ads-terminal-prompt",
     idle: true,
     at: [0.3, 0.5],
     rest: 600,
+    spot: "[data-part=terminal]",
     note: {
       kind: "concept",
       title: "Claude Terminal",
@@ -370,47 +383,47 @@ const TERMINAL_DEMO: Array<DemoStep> = [
       text: "I set the terminal’s colors for each theme and contrast tested the mono text.",
     },
   },
-  { on: ".ads-code-body", idle: true, at: [0.6, 0.7], rest: 9000 },
-  { on: '[data-action="copy"]', click: true, rest: 1800 },
+  {
+    on: "[data-part=terminal] .ads-code-body",
+    idle: true,
+    at: [0.6, 0.7],
+    rest: 6000,
+    spot: "[data-part=terminal]",
+  },
+  {
+    on: '[data-part=terminal] [data-action="copy"]',
+    click: true,
+    rest: 1600,
+    spot: "[data-part=terminal]",
+  },
 ]
 
 export function CodeDoc() {
   return (
-    <>
-      <Section
-        title="Code Block & Code Snippet"
-        caption="Two of the component’s three types. A Code Block has its file name, Copy, and Expand, and a caption under it; a Code Snippet has only Copy."
-      >
-        <Specimen figure>
-          <DemoCursor steps={BLOCK_DEMO}>
-            <ArticleContext>
-              <CodeBlock name="package.json" note="(optional)" />
-              <FigCaption label="Step 1a">(optional) {ROBODOG}</FigCaption>
-            </ArticleContext>
-          </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <DemoCursor steps={SNIPPET_DEMO}>
-            <ArticleContext>
-              <CodeBlock code={SAMPLE_SNIPPET} expand={false} />
-            </ArticleContext>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Claude Terminal"
-        caption="The third type: Claude at work in a terminal window, dark whatever the page around it."
-      >
-        <Specimen figure>
-          <DemoCursor steps={TERMINAL_DEMO}>
-            <ArticleContext>
-              <ClaudeTerminal name="package.json" note="(optional)" />
-              <FigCaption label="Step 1a">(optional) {ROBODOG}</FigCaption>
-            </ArticleContext>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-    </>
+    <Section caption="The component’s three types, in an article. A Code Block has its file name, Copy, and Expand, and a caption under it; a Code Snippet has only Copy; and the Claude Terminal is Claude at work in a terminal window, dark whatever the page around it.">
+      <Specimen figure>
+        <DemoCursor steps={CODE_DEMO}>
+          <div className="ads-om-page">
+            <div className="ads-om-article">
+              <ArticleText count={4} />
+              <div className="ads-om-column" data-part="block">
+                <CodeBlock name="package.json" note="(optional)" />
+                <FigCaption label="Step 1a">(optional) {ROBODOG}</FigCaption>
+              </div>
+              <ArticleText />
+              <div className="ads-om-column" data-part="snippet">
+                <CodeBlock code={SAMPLE_SNIPPET} expand={false} />
+              </div>
+              <ArticleText count={4} />
+              <div className="ads-om-column" data-part="terminal">
+                <ClaudeTerminal name="package.json" note="(optional)" />
+                <FigCaption label="Step 1a">(optional) {ROBODOG}</FigCaption>
+              </div>
+              <ArticleText count={4} />
+            </div>
+          </div>
+        </DemoCursor>
+      </Specimen>
+    </Section>
   )
 }

@@ -77,6 +77,14 @@ export type DemoStep = {
   /** How long to rest on it, in ms. */
   rest?: number
   /**
+   * The parts this step is about, as a selector: the rest of the figure is
+   * dimmed round them for as long as the step plays (`Spotlight`), so a
+   * figure that shows several things in one page can pick each out in
+   * turn. Like a step with a note, it may take an element out of sight, if
+   * scrolling can bring it back.
+   */
+  spot?: string
+  /**
    * The figure's story at this step: a note beside the figure, on this
    * step's element (or `note.on`), which comes up once the step is done
    * and stays long enough to read, the cursor resting there meanwhile.
@@ -236,6 +244,9 @@ export function DemoCursor({
   // Whether the parts the figure is about are picked out (`spotlight`),
   // and the element the veil covers.
   const [spotted, setSpotted] = useState(false)
+  // What is picked out: the figure's `spotlight`, or a step's `spot` (kept
+  // while the veil fades out).
+  const [lit, setLit] = useState(spotlight ?? "")
   const [veiled, setVeiled] = useState<HTMLDivElement | null>(null)
   const own = useCallback((el: HTMLDivElement | null) => {
     figure.current = el
@@ -628,7 +639,8 @@ export function DemoCursor({
           y < sight.top - slack ||
           y > sight.bottom + slack
         ) {
-          if (step.note && !hidden && scrollers(el).length) hidden = el
+          if ((step.note || step.spot) && !hidden && scrollers(el).length)
+            hidden = el
           continue
         }
         if (skip-- === 0) return el
@@ -823,8 +835,11 @@ export function DemoCursor({
         for (let i = resume; i < steps.length; i++) {
           // Sent away during this step, it comes back to it.
           resume = i
-          setSpotted(!!spotlight && i < spotUntil)
           const step = steps[i]
+          const spot =
+            step.spot ?? (spotlight && i < spotUntil ? spotlight : undefined)
+          if (spot) setLit(spot)
+          setSpotted(!!spot)
           const el = find(step)
           if (!el) continue
           const open = el.getAttribute("aria-expanded") === "true"
@@ -1165,9 +1180,7 @@ export function DemoCursor({
       }
     >
       {children}
-      {spotlight && veiled && (
-        <Spotlight root={veiled} spot={spotlight} on={spotted} />
-      )}
+      {lit && veiled && <Spotlight root={veiled} spot={lit} on={spotted} />}
       {frame ? createPortal(tip, frame) : tip}
       {noted && createPortal(<FigureNotes noted={noted} />, noted.host)}
       {/* (Not for a figure with one note: there is nowhere to go. Leo,
