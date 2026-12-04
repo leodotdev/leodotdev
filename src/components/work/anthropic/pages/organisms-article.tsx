@@ -240,7 +240,9 @@ function ArticleDoc() {
 // drop cap in small caps, the citation, footnotes, and links, a part's
 // heading over a list, the spotlight quote, and the blockquote. The demo cursor goes down the page
 // to each in turn, and each is picked out as it gets there (`spot`). The
-// notes are the two the figures had: the contextual footnote's and the
+// page is shown whole, with nothing scrolling in it, and its skeleton text
+// is short, only spacing the real parts. The notes are the two the
+// figures had: the contextual footnote's and the
 // blockquote's.
 const TYPOGRAPHY_DEMO: Array<DemoStep> = [
   {
@@ -309,21 +311,12 @@ const TYPOGRAPHY_DEMO: Array<DemoStep> = [
       text: "I set its type from the ramp we built, not by eye.",
     },
   },
-  { on: ".cds-resize-grip", nth: 1, drag: 420 },
-  {
-    on: ".ads-lr-drop",
-    idle: true,
-    at: [0.5, 0.5],
-    rest: 1600,
-    spot: ".ads-lr-drop",
-  },
-  { on: ".ads-lr-page", scroll: 0, rest: 400 },
-  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
 ]
 
-/** A paragraph of the piece's running text, as a skeleton. */
+/** A paragraph of the piece's running text, as a skeleton: short, since
+    it only spaces the real parts. */
 function SkelPara({
-  count = 4,
+  count = 2,
   last = "64%",
 }: {
   count?: number
@@ -339,15 +332,13 @@ function SkelPara({
  */
 function TypographyPage() {
   return (
-    <div className="ads-lr-page" data-scrolls>
+    <div className="ads-lr-page">
       <div className="ads-lr-skel-top">
         <SkelNav />
       </div>
       <div className="ads-lr-column">
         <div className="ads-lr-skel-head" aria-hidden>
-          <Bar w={96} />
-          <Bar w="92%" h={40} r={8} />
-          <Bar w="64%" h={40} r={8} />
+          <Bar w="72%" h={40} r={8} />
           <Bar w={180} />
         </div>
         <ArticleText>
@@ -370,17 +361,16 @@ function TypographyPage() {
               <TextLink>directly</TextLink>.<Footnote n={2} contextual />
             </p>
           </div>
-          <SkelPara count={3} last="48%" />
+          <SkelPara last="48%" />
           <div className="ads-lr-findings">
             <h3 className="ads-heading-5">What we found</h3>
             <LeadList items={FINDINGS} />
           </div>
-          <SkelPara count={3} last="64%" />
-          <SpotlightQuote size="large" />
           <SkelPara />
-          <SkelPara count={3} last="72%" />
+          <SpotlightQuote size="large" />
+          <SkelPara last="72%" />
           <Blockquote size="large" />
-          <SkelPara count={5} last="56%" />
+          <SkelPara last="56%" />
         </ArticleText>
       </div>
     </div>
@@ -397,8 +387,11 @@ function ArticleTypographyDoc() {
             min={360}
             bleed
             sizes={[["Desktop"], ["Mobile", 559]]}
-            className="h-[640px] sm:h-[760px]"
           >
+            {/* The whole page, with nothing to scroll (Leo, 2026-12-04:
+                "make the article typography fig long, no scroll"), so the
+                figure is as tall as the page is at its width, and the demo
+                cursor leaves the grips alone. */}
             <TypographyPage />
           </Resizable>
         </DemoCursor>

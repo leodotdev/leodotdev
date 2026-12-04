@@ -580,30 +580,6 @@ const METHODS: Array<Array<Cell>> = [
     CONS,
   ],
 ]
-const CONTROL: Cell = {
-  lead: "Control boundaries.",
-  rest: "Gamebook writer: “During these storytelling sessions, I would say that there’s only the illusion of collaboration for the most part… there’s rarely a point where I’ve really felt like the AI is driving the creative decision-making.”",
-}
-const DISPLACEMENT: Cell = {
-  lead: "Writer displacement.",
-  rest: "Creative fiction writer: “A novel written by AI might have a great plot and be technically brilliant. But it won’t have the deeper nuances that only a human can weave throughout the story.”",
-}
-const QUOTES: Array<Array<Cell>> = [
-  [
-    CONTROL,
-    {
-      lead: "Workflow automation.",
-      rest: "Social media manager: “I’m less stressed, honestly. It has created a ton of efficiency for me so I can focus on my favorite aspects of the job (filming and editing).”",
-    },
-  ],
-  [
-    DISPLACEMENT,
-    {
-      lead: "Music production.",
-      rest: "Music producer: “Sometimes, when it comes time to add lyrics, I’ll ask ChatGPT or Claude for lists of interesting word pairings. Just getting a long list to try out over the instrumental often leads to finding a hook or at least a seed for a song idea.”",
-    },
-  ],
-]
 
 // It filters by a topic and takes it off again, sorts the rows A to Z and
 // back, switches to the grid and back, looks at the open row's related
@@ -728,7 +704,7 @@ export function TableDoc() {
 
       <Section
         title="Table Card"
-        caption="A title, a subtitle, and a button over a small table, in three layouts: 3x3, 2x2, and 1 Column. On a phone the table scrolls sideways."
+        caption="A title, a subtitle, and a button over a small table, laid out 3x3, 2x2, or in one column. On a phone the table scrolls sideways."
       >
         <Specimen figure>
           <DemoCursor
@@ -748,15 +724,6 @@ export function TableDoc() {
               </div>
             </Resizable>
           </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <div className="ads-oc-c grid items-start gap-8 px-6 py-16 md:grid-cols-2 md:px-8">
-            <TableCard head={["Pessimistic", "Optimistic"]} rows={QUOTES} />
-            <TableCard
-              head={["Pessimistic"]}
-              rows={[[CONTROL], [DISPLACEMENT]]}
-            />
-          </div>
         </Specimen>
       </Section>
     </>
