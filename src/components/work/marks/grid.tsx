@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react"
 import {
   TbInfoCircle,
+  TbPlayerPauseFilled,
   TbPlayerPlayFilled,
-  TbPlayerStopFilled,
 } from "react-icons/tb"
 import { MARKS } from "@/components/work/marks/data"
 import type { Mark } from "@/components/work/marks/data"
@@ -22,8 +22,13 @@ import { cn } from "@/lib/utils"
 // project, and subtheme able, and alongside their product names"). A mark
 // is its SVG, drawn in the tile's ink on the tile's paper, which the theme
 // dots at the top right of the grid set. A mark with iterations in the
-// file has a play button: its frames are stepped through in the tile,
-// oldest to newest, and the finished mark comes back at the end. The
+// file plays them under the pointer (Leo, 2026-12-03: "autoplay iterations
+// on hover, clicking pauses it"): its frames are stepped through in the
+// tile, oldest to newest, the finished mark comes back, and they go round
+// again for as long as the pointer stays. A press on the tile holds the
+// frame showing, and another carries on. Its button, in the tile's corner,
+// says which it would do, and is how a touch or the keyboard plays them
+// (once through, on a touch: there is no pointer leaving to stop them). The
 // frames are vectors too (Leo, 2026-12-03: "playing through the
 // iteractions, they should be vector too"), in the tile's ink and paper
 // like the mark: a mark's are one JSON file of SVG markup
@@ -117,15 +122,34 @@ function framesOf(id: string) {
 
 const two = (n: number) => String(n).padStart(2, "0")
 
+// How long the pointer rests on a tile before its iterations start, so a
+// pointer crossing the grid does not set every tile it passes flickering;
+// and how long the finished mark is shown before they go round again.
+const INTENT = 140
+const REST = 900
+
 function Tile({ mark }: { mark: Mark }) {
   const count = mark.frames ?? 0
+  const playable = count > 2
   const [frames, setFrames] = useState<Array<string> | null>(null)
   // The frame showing while its iterations play; none at rest.
   const [at, setAt] = useState<number | null>(null)
+  // Held on the frame showing (only ever with a frame showing).
+  const [paused, setPaused] = useState(false)
+  // A mouse is on the tile: its iterations play, and go round.
+  const [over, setOver] = useState(false)
   const run = useRef(0)
+  const intent = useRef(0)
   const total = frames?.length ?? count
   useEffect(() => {
-    if (at === null) return
+    if (paused) return
+    if (at === null) {
+      // Between two rounds, under the pointer: the finished mark rests,
+      // then the iterations start over.
+      if (!over || !frames) return
+      const again = window.setTimeout(() => setAt(0), REST)
+      return () => window.clearTimeout(again)
+    }
     // The whole run takes about four seconds, however many frames it has:
     // a few are lingered on, many go by quickly. The last one is held.
     const step = Math.min(280, Math.max(60, 4200 / total))
@@ -135,22 +159,61 @@ function Tile({ mark }: { mark: Mark }) {
       last ? 520 : step
     )
     return () => window.clearTimeout(timer)
-  }, [at, total])
+  }, [at, paused, over, frames, total])
+  useEffect(() => () => window.clearTimeout(intent.current), [])
 
-  const play = async () => {
+  const start = async () => {
     const mine = ++run.current
-    if (at !== null) return setAt(null)
     const got = await framesOf(mark.id)
     if (mine !== run.current || got.length === 0) return
     setFrames(got)
-    setAt(0)
+    // (A tile left paused stays on its frame when the pointer comes back.)
+    setAt((now) => now ?? 0)
   }
+
+  // The pointer on the tile plays its iterations (Leo, 2026-12-03:
+  // "autoplay iterations on hover, clicking pauses it"): a mouse only,
+  // since a touch has no hover, and not under reduced motion, where they
+  // play when pressed.
+  const enter = (event: React.PointerEvent) => {
+    if (!playable || event.pointerType === "touch") return
+    void framesOf(mark.id)
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    setOver(true)
+    window.clearTimeout(intent.current)
+    intent.current = window.setTimeout(() => void start(), INTENT)
+  }
+  const leave = () => {
+    window.clearTimeout(intent.current)
+    if (!over) return
+    run.current++
+    setOver(false)
+    // (A paused tile keeps its frame: the pause was asked for.)
+    if (!paused) setAt(null)
+  }
+  // A press anywhere on the tile: pause on the frame showing, or carry on
+  // from it; at rest (a touch, the keyboard, reduced motion), play.
+  const press = () => {
+    if (!playable) return
+    if (at === null) return void start()
+    setPaused(!paused)
+  }
+  // (Back at rest, nothing is paused.)
+  if (at === null && paused) setPaused(false)
+  const playing = at !== null && !paused
 
   const frame = at === null ? undefined : frames?.[at]
   const n = Number(mark.id.slice(1))
   return (
     <li className="mk-item">
-      <div className="mk-tile" data-playing={frame ? "" : undefined}>
+      <div
+        className="mk-tile"
+        data-playing={frame ? "" : undefined}
+        data-playable={playable ? "" : undefined}
+        onPointerEnter={enter}
+        onPointerLeave={leave}
+        onClick={press}
+      >
         <div className="mk-lock">
           <div className="mk-art">
             <svg
@@ -191,19 +254,19 @@ function Tile({ mark }: { mark: Mark }) {
             {two(at + 1)} / {two(total)}
           </span>
         )}
-        {count > 2 && (
+        {/* (The button is the keyboard's and a screen reader's way to the
+            same press: its click is the tile's.) */}
+        {playable && (
           <button
             type="button"
             className="mk-play"
             aria-label={
-              at === null
-                ? `Play logo ${n}’s ${count} iterations`
-                : `Stop logo ${n}’s iterations`
+              playing
+                ? `Pause logo ${n}’s iterations`
+                : `Play logo ${n}’s ${count} iterations`
             }
-            onPointerEnter={() => void framesOf(mark.id)}
-            onClick={() => void play()}
           >
-            {at === null ? <TbPlayerPlayFilled /> : <TbPlayerStopFilled />}
+            {playing ? <TbPlayerPauseFilled /> : <TbPlayerPlayFilled />}
           </button>
         )}
       </div>

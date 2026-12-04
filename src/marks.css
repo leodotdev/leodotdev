@@ -118,6 +118,10 @@
   height: 10px;
 }
 @media (hover: hover) and (pointer: fine) {
+  /* (A press anywhere on a tile with iterations pauses them.) */
+  .mk-tile[data-playable] {
+    cursor: pointer;
+  }
   .mk-play {
     opacity: 0.55;
   }
