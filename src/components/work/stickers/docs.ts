@@ -14,7 +14,7 @@ export const DESIGN: Array<StickerDoc> = [
   {
     slug: "explorations",
     title: "Explorations",
-    summary: "The two rounds of exploration before the last.",
+    summary: "Early explorations I gathered feedback on before the rest.",
   },
   {
     slug: "catalog",

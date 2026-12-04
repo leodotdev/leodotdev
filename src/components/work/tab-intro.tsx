@@ -137,7 +137,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "stickers/explorations": {
     title: "Explorations",
-    text: "The two rounds before the last, as frames from my design file. It was a rapid sprint: three rounds in all.",
+    text: "My early explorations, as frames from my design file. I gathered feedback on these before designing the rest.",
   },
   "plasmic/overview": {
     title: "Overview",
