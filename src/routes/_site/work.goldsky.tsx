@@ -32,11 +32,11 @@ import { wave } from "@/lib/wave"
 // opens, and an address's page. What the pages say of his part is what his
 // own README in the file says (its page "ReadMe"), written afresh: built
 // that night and not yet read by him. Unlisted, like /work. On the docs'
-// shell, as /work/internal is: the introduction, then a bar held at the top
+// shell, as /work/stickers is: the introduction, then a bar held at the top
 // of the window with the tabs (Overview, Views; his research is on the
-// overview, in a strip that scrolls sideways), the app's two
-// theme dots, the figures' menu, and the Views tab's chapters in the
-// chapter bar. The explorer is rebuilt from the file as one working copy
+// overview, in a strip that scrolls sideways, and no demo), the app's two
+// theme dots, the figures' menu, and its chapters in the chapter bar on
+// the Views tab. The explorer is rebuilt from the file as one working copy
 // (src/components/work/goldsky/).
 
 export const Route = createFileRoute("/_site/work/goldsky")({
@@ -106,9 +106,9 @@ function GoldskyWork() {
   const pathname = useSettledPath()
   const slug = pathname.replace(/\/$/, "").split("/")[3] as string | undefined
   const tab = TABS.find((d) => d.slug === slug)
-  // The app's theme dots show where there are figures: the overview's demo
-  // and the Views tab.
-  const themed = !slug || Boolean(tab?.chapters)
+  // The app's theme dots show where there are figures: the Views tab (the
+  // overview has none since 2026-12-04).
+  const themed = Boolean(tab?.chapters)
   const [theme, setTheme] = useState<GsTheme>("light")
   const pick = (t: GsTheme) => {
     if (t === theme) return
@@ -253,11 +253,7 @@ function GoldskyWork() {
             {themed && (
               <div className="flex shrink-0 items-center gap-6 max-md:order-last">
                 <ThemeDots theme={theme} onPick={pick} />
-                {tab ? (
-                  <FigureSettings spacing={false} browser scale />
-                ) : (
-                  <FigureSettings spacing={false} />
-                )}
+                <FigureSettings spacing={false} browser scale />
               </div>
             )}
             {tab?.chapters && (

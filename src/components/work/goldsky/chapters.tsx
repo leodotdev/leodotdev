@@ -4,24 +4,21 @@ import { NextTab } from "@/components/work/claude/next-tab"
 import { useLandOnChapter } from "@/components/work/land"
 import { OtherProjects } from "@/components/work/next-project"
 import { TABS } from "@/components/work/goldsky/docs"
-import { OverviewDemo, ViewFigure } from "@/components/work/goldsky/figures"
+import { ViewFigure } from "@/components/work/goldsky/figures"
 import { ResearchStrip } from "@/components/work/goldsky/research"
 import { TabIntro } from "@/components/work/tab-intro"
 
 /**
- * /work/goldsky's overview: one demo of the whole explorer, as
- * /work/internal's is, then Leo's research in a strip that scrolls
- * sideways, then the tabs, a row to each of their chapters, linked.
+ * /work/goldsky's overview: Leo's research in a strip that scrolls
+ * sideways, as the other projects' overviews open with theirs (Leo,
+ * 2026-12-04: "goldsky overview doesnt need the big preview"; it opened
+ * with a demo of the whole explorer, as /work/internal's does), then the
+ * tabs, a row to each of their chapters, linked.
  */
 export function Overview() {
   return (
     <>
       <TabIntro tab="goldsky/overview" />
-      {/* (96px between the demo and the research, and between the research
-          and the list of contents, as on every project's overview.) */}
-      <div className="pb-24">
-        <OverviewDemo />
-      </div>
       <ResearchStrip />
       {TABS.map((tab, t) => (
         <section

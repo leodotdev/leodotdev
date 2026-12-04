@@ -21,20 +21,11 @@ import { useGsTheme } from "@/components/work/goldsky/theme"
 const W = 1440
 const APP = 807
 
-function Stage({
-  steps,
-  start,
-  chromed,
-}: {
-  steps: Array<DemoStep>
-  start: Start
-  /** Always in its browser (the overview's demo). */
-  chromed?: boolean
-}) {
+function Stage({ steps, start }: { steps: Array<DemoStep>; start: Start }) {
   const prefs = useFigurePrefs()
   const theme = useGsTheme()
-  const chrome = chromed || prefs.chrome
-  const full = !chromed && prefs.full
+  const chrome = prefs.chrome
+  const full = prefs.full
   const high = APP + (chrome ? 52 : 0)
   const box = useRef<HTMLDivElement>(null)
   const [k, setK] = useState<[number, number] | null>(null)
@@ -150,50 +141,12 @@ const NOTES = {
   },
 } as const satisfies Record<string, DemoStep["note"]>
 
-// The overview's demo: a round of the whole explorer.
-const TOUR: Array<DemoStep> = [
-  HOME,
-  { on: "[data-gs-explore]", rest: 700, note: NOTES.first },
-  { on: FIELD, idle: true, rest: 600, note: NOTES.focused },
-  { on: "[data-gs-item='vitalik.eth']", rest: 600, note: NOTES.before },
-  { on: "[data-gs-metric='ETH Price']", rest: 600, note: NOTES.metric },
-  { on: "[data-gs-list='Best']", click: true, rest: 800 },
-  { on: "[data-gs-list='Top']", click: true, rest: 700 },
-  { on: "[data-gs-list='Rising']", click: true, rest: 700 },
-  { on: "[data-gs-list='Recent']", click: true, rest: 500 },
-  { on: FIELD, type: "vit", rest: 900, note: NOTES.partial },
-  {
-    on: "[data-gs-item='vitalik.eth']",
-    click: true,
-    rest: 900,
-    note: NOTES.page,
-  },
-  { on: "[data-gs-scroll]", scroll: 45, rest: 600, note: NOTES.rhythm },
-  { on: "[data-gs-scroll]", scroll: 100, rest: 600, note: NOTES.real },
-  { on: "[data-gs-scroll]", scroll: 0, rest: 400 },
-  {
-    on: "[data-gs-tab='Portfolio']",
-    click: true,
-    rest: 800,
-    note: NOTES.newcomer,
-  },
-  { on: "[data-gs-tab='Activity']", click: true, rest: 800 },
-  { on: "[data-gs-tab='Overview']", click: true, rest: 600 },
-  { on: "[data-gs-copy]", click: true, rest: 900 },
-  { on: FIELD, type: "0x0000", rest: 1100 },
-  { on: "[data-gs-explore]", click: true, rest: 900 },
-]
-
-/** The overview's demo: the whole explorer, toured. */
-export function OverviewDemo() {
-  return <Stage chromed steps={TOUR} start={{ open: true }} />
-}
-
 const STATES: Record<string, { start: Start; steps: Array<DemoStep> }> = {
   explore: {
     start: { open: true },
     steps: [
       HOME,
+      { on: "[data-gs-explore]", rest: 700, note: NOTES.first },
       { on: FIELD, idle: true, rest: 700, note: NOTES.focused },
       { on: "[data-gs-item='vitalik.eth']", rest: 700, note: NOTES.before },
       { on: "[data-gs-metric='Market Cap']", rest: 700, note: NOTES.metric },
