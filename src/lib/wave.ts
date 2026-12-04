@@ -27,12 +27,29 @@ const DEFAULTS: DistortionWaveOptions = {
  * me to cycle through our option and i'll pick the best and we can discard
  * the rest before shipping"): a look for the wave's band, from the local
  * patch's `fx` (0 none, 1 pixels, 2 ordered dither, 3 ASCII, 4 all three:
- * ASCII at the front, pixels in the band, dither in its tail). The pick is
+ * ASCII at the front, pixels in the band, dither in its tail; then, on "try
+ * more full ascii ones", 5 to 8, ASCII over everything the wave has crossed,
+ * plain, inked in the palette, scrambled first, and in finer cells; and on
+ * "try 3 more of your own completely new and different wave distortion
+ * effects", 9 glitch, 10 glass shards, and 11 thermal). The pick is
  * kept in the browser and set by `WaveFxPicker`, which only shows in dev.
  * Once he has picked, keep that look as a plain default here and take the
  * picker, this, and the looks not chosen (in the patch's shader) out.
  */
-export const WAVE_LOOKS = ["None", "Pixels", "Dither", "ASCII", "All three"]
+export const WAVE_LOOKS = [
+  "None",
+  "Pixels",
+  "Dither",
+  "ASCII",
+  "All three",
+  "ASCII field",
+  "ASCII ink",
+  "ASCII decode",
+  "ASCII fine",
+  "Glitch",
+  "Glass",
+  "Thermal",
+]
 const FX_KEY = "wave-fx"
 export function waveFx(): number {
   try {
