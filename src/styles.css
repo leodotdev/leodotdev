@@ -613,12 +613,37 @@ html:has([data-accent="goldsky"]) {
   display: flex;
   min-width: 0;
 }
+/* One row, centered, reaching out of the column to the window's edges (Leo,
+   2026-12-04: "dont wrap the subsubnav, it can just overflow visible").
+   Where the pills are wider than the window too (Organisms' eighteen), the
+   row scrolls sideways, with no arrows and no fade, starting at its first
+   pill. The first and last pills' auto margins center it while it fits
+   (`justify-content: center` would put its start out of reach once it
+   does not). */
 .chapter-row {
   display: flex;
   flex: 1;
-  flex-wrap: wrap;
-  justify-content: center;
+  min-width: 0;
   gap: 2px;
+  margin-inline: calc(50% - 50vw);
+  margin-block: -4px;
+  padding: 4px 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chapter-row::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .chapter-row {
+    padding-inline: 48px;
+  }
+}
+.chapter-row > .chapter-seg:first-child {
+  margin-left: auto;
+}
+.chapter-row > .chapter-seg:last-child {
+  margin-right: auto;
 }
 .chapter-seg {
   --fill: 0;

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
  * like a button group… maybe clipping mask effect for progress
  * scrolling"; then "i dont think we'll need these 01 / 04 numbers"): the
  * tabs' pills, small and joined, each holding its chapter's title in mono,
- * centered, and wrapping onto more lines where they run out of room. Until then
+ * centered on one row that runs past the bar's ends where it must. Until then
  * each chapter was a segment as long as the chapter, as on a video's
  * progress bar, with the chapter being read named under the bar, "01 /
  * 04" and its title. The fill is the progress: a chapter read is filled,
@@ -46,6 +46,7 @@ function Chapters({
   // one never gets that high). Measured once a frame while scrolling.
   const [reading, setReading] = useState<string | null>(null)
   const track = useRef<HTMLDivElement>(null)
+  const row = useRef<HTMLElement>(null)
   useEffect(() => {
     let frame = 0
     const measure = () => {
@@ -129,6 +130,22 @@ function Chapters({
     )
   }
 
+  // The chapter being read is kept in sight, in a row too long for the
+  // window.
+  useEffect(() => {
+    const el = row.current
+    const pill = el?.querySelector<HTMLElement>("[aria-current]")
+    if (!el || !pill || el.scrollWidth <= el.clientWidth) return
+    const left =
+      pill.getBoundingClientRect().left -
+      el.getBoundingClientRect().left +
+      el.scrollLeft
+    const start = left - 48
+    const end = left + pill.offsetWidth + 48 - el.clientWidth
+    if (el.scrollLeft > start) el.scrollLeft = start
+    else if (el.scrollLeft < end) el.scrollLeft = end
+  }, [reading])
+
   const index = Math.max(
     0,
     group.docs.findIndex((doc) => doc.slug === reading)
@@ -141,11 +158,16 @@ function Chapters({
       // (The hover wave comes back on each pill: `data-wave`.)
       data-no-wave
     >
-      {/* Centered, and wrapping onto another line where the pills run out
-          of room (Leo, 2026-12-04: "the subsubnav can be centered and not
-          clip with fade and chevron"; it was one row that scrolled
+      {/* Centered on one row, running past the bar's ends where the pills
+          are wider than it (Leo, 2026-12-04: "the subsubnav can be
+          centered and not clip with fade and chevron", then "dont wrap…
+          it can just overflow visible"; it was one row that scrolled
           sideways, with an arrow over a faded end). */}
-      <nav aria-label={`${group.name} chapters`} className="chapter-row">
+      <nav
+        ref={row}
+        aria-label={`${group.name} chapters`}
+        className="chapter-row"
+      >
         {group.docs.map((doc, i) => (
           <a
             key={doc.slug}

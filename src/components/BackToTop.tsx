@@ -131,7 +131,6 @@ export function BackToTop() {
             />
           }
         >
-          <span className="font-normal text-muted-foreground">Next</span>
           {next.name}
           <TbArrowRight aria-hidden className="h-4 w-4" />
         </Button>
