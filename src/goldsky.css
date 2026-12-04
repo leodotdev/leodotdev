@@ -746,6 +746,16 @@
   background: #fff;
   line-height: 26px;
 }
+/* The tabs share the line between them, not one each. */
+.gsw-tabs .gsw-box + .gsw-box {
+  margin-left: -3px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.gsw-tabs .gsw-box:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
 .gsw-box[data-on] {
   font-weight: 600;
 }
