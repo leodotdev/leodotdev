@@ -73,7 +73,9 @@ function MarksWork() {
           </header>
         </div>
 
-        <main className="bleed bg-background pt-12 pb-12 [--bleed-pad:24px] md:[--bleed-pad:48px]">
+        {/* (No padding on top: the grid's bar has its own, as the other
+            projects' bars do.) */}
+        <main className="bleed bg-background pb-12 [--bleed-pad:24px] md:[--bleed-pad:48px]">
           <MarkGrid />
           <OtherProjects after="/work/marks" />
         </main>

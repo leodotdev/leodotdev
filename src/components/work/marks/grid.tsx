@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react"
+import { flushSync } from "react-dom"
 import {
   TbInfoCircle,
   TbPlayerPauseFilled,
@@ -330,6 +331,52 @@ export function MarkGrid() {
   const [names, setNames] = useState(false)
   const switchId = useId()
   const picked = THEMES.find((t) => t.id === theme) ?? THEMES[0]
+  // Whether the bar is held at the top of the window: a marker just above
+  // it has gone past the window's top (as the other projects' layouts tell).
+  const marker = useRef<HTMLDivElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  const grid = useRef<HTMLUListElement>(null)
+  const [stuck, setStuck] = useState(false)
+  // The switch lays the grid out again, five tiles to a row or two: pressed
+  // from the bar part way down the grid, the first logo in sight under the
+  // bar is put back where it was in the window, so the visitor is still
+  // looking at the logos they were.
+  const showNames = () => {
+    const under = bar.current?.getBoundingClientRect().bottom ?? 0
+    const first = stuck
+      ? Array.from(grid.current?.children ?? []).find(
+          (tile) => tile.getBoundingClientRect().bottom > under + 1
+        )
+      : undefined
+    const before = first?.getBoundingClientRect().top
+    flushSync(() => setNames(!names))
+    if (first && before !== undefined)
+      window.scrollBy({
+        top: first.getBoundingClientRect().top - before,
+        behavior: "instant",
+      })
+    notify(names ? "Names hidden" : "Names shown")
+  }
+  useEffect(() => {
+    const el = marker.current
+    if (!el) return
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      setStuck(el.getBoundingClientRect().top < 0.5)
+    }
+    const queue = () => {
+      frame ||= requestAnimationFrame(measure)
+    }
+    measure()
+    window.addEventListener("scroll", queue, { passive: true })
+    window.addEventListener("resize", queue)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", queue)
+      window.removeEventListener("resize", queue)
+    }
+  }, [])
   return (
     <section className="pb-12" aria-label="The family of logos">
       {/* Over the grid: the Show names switch at the left and the theme
@@ -341,7 +388,18 @@ export function MarkGrid() {
           until he had both taken out ("remove this headline and p block"),
           so the info mark's tooltip is where the page says the names are
           hidden. */}
-      <div className="pb-8">
+      {/* The row is a bar held at the top of the window while the grid
+          scrolls under it, as the other projects' bars are (Leo,
+          2026-12-03: "keep show names and subtheme picker sticky like
+          other projects"): as wide as the window, the sections' 48px above
+          and below, and a line under it while it is stuck. It is held only
+          as far as the grid goes, since it is the grid's. */}
+      <div ref={marker} />
+      <div
+        ref={bar}
+        data-stuck={stuck || undefined}
+        className="sticky top-0 z-20 bleed border-b border-transparent bg-background py-12 data-[stuck]:border-border"
+      >
         <div className="flex items-center justify-between gap-6">
           {/* The switch: its label, the info mark, then the switch itself,
               which the label also presses. */}
@@ -360,10 +418,7 @@ export function MarkGrid() {
               type="button"
               role="switch"
               aria-checked={names}
-              onClick={() => {
-                setNames(!names)
-                notify(names ? "Names hidden" : "Names shown")
-              }}
+              onClick={showNames}
               className={cn(
                 "relative h-4 w-7 rounded-full transition-colors duration-150 [corner-shape:round] before:absolute before:-inset-2 before:content-['']",
                 names ? "bg-tint" : "bg-border"
@@ -404,6 +459,7 @@ export function MarkGrid() {
         </div>
       </div>
       <ul
+        ref={grid}
         className="mk-grid"
         data-names={names ? "" : undefined}
         style={
