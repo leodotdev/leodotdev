@@ -1,0 +1,678 @@
+/*
+ * /work/goldsky: the Goldsky Explorer rebuilt from its Figma file
+ * (`GoldskyApp` in src/components/work/goldsky/app.tsx). Sizes, colors, and
+ * type are the file's, which built it from a community library of Radix
+ * Themes: Radix's slate grays and its step-9 colors, SF Pro (the system's
+ * type, with Inter where there is none), 15/20 in the navigation and 14/20
+ * elsewhere, and corners that are round, not the site's squircles. Laid out
+ * 1440 wide, the file's browser window, in light and in dark.
+ */
+.gs {
+  --gs-page: #fff;
+  --gs-panel: #fff;
+  --gs-text: #1c2024;
+  --gs-text-2: #60646c;
+  --gs-text-3: rgb(0 4 29 / 0.46);
+  --gs-gray: #f2f2f5;
+  --gs-fill: rgb(2 2 52 / 0.08);
+  --gs-tint: rgb(0 0 59 / 0.05);
+  --gs-line: rgb(1 1 46 / 0.13);
+  --gs-line-2: rgb(0 0 48 / 0.11);
+  --gs-bar: #dddde3;
+  --gs-link: #0b68cb;
+  --gs-ring: rgb(0 130 230 / 0.63);
+  --gs-tab: #0880ea;
+  --gs-mark: rgb(0 144 255 / 0.16);
+  --gs-dash: #1c2024;
+  --gs-dash-fg: #fcfcfd;
+  --gs-blue: #0091ff;
+  --gs-green: #30a46c;
+  --gs-indigo: #3e63dd;
+  --gs-violet: #6e56cf;
+  --gs-cyan: #05a2c2;
+  --gs-teal: #12a594;
+  --gs-grass: #46a758;
+  --gs-warn-bg: rgb(255 186 24 / 0.2);
+  --gs-warn-fg: rgb(120 50 0 / 0.81);
+  --gs-ok-bg: rgb(0 164 51 / 0.1);
+  --gs-ok-fg: rgb(0 107 59 / 0.91);
+  --pl-bar: #f6f6f6;
+  --pl-bar-fg: #5f5f62;
+  --pl-bar-field: #e9e9eb;
+  --pl-bar-line: #d9d9db;
+  position: relative;
+  display: flex;
+  width: 1440px;
+  height: var(--gs-h, 807px);
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--gs-page);
+  color: var(--gs-text);
+  font:
+    400 14px/20px -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "Inter Variable",
+    var(--font-sans);
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+.gs[data-theme="dark"] {
+  --gs-page: #111113;
+  --gs-panel: #18191b;
+  --gs-text: #edeef0;
+  --gs-text-2: #b0b4ba;
+  --gs-text-3: rgb(241 247 254 / 0.38);
+  --gs-gray: #212225;
+  --gs-fill: rgb(221 234 248 / 0.08);
+  --gs-tint: rgb(221 234 248 / 0.06);
+  --gs-line: rgb(217 237 254 / 0.15);
+  --gs-line-2: rgb(217 237 254 / 0.12);
+  --gs-bar: #363a3f;
+  --gs-link: #70b8ff;
+  --gs-ring: rgb(0 144 255 / 0.6);
+  --gs-tab: #3b9eff;
+  --gs-mark: rgb(0 144 255 / 0.28);
+  --gs-dash: #edeef0;
+  --gs-dash-fg: #111113;
+  --gs-blue: #70b8ff;
+  --gs-green: #3dd68c;
+  --gs-indigo: #9eb1ff;
+  --gs-violet: #baa7ff;
+  --gs-cyan: #4ccce6;
+  --gs-teal: #0bd8b6;
+  --gs-grass: #71d083;
+  --gs-warn-bg: rgb(250 130 0 / 0.16);
+  --gs-warn-fg: #ffca16;
+  --gs-ok-bg: rgb(17 255 153 / 0.1);
+  --gs-ok-fg: #3dd68c;
+  --pl-bar: #28292c;
+  --pl-bar-fg: #a3a5ab;
+  --pl-bar-field: #1a1b1d;
+  --pl-bar-line: #0c0c0d;
+}
+.gs,
+.gs * {
+  corner-shape: round;
+}
+.gs button {
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.gs-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.gs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* The site's navigation, with Explore first (Leo's README: before the
+   marketing pages, in the top-level navigation). */
+.gs-nav {
+  display: flex;
+  height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  box-shadow: inset 0 -1px 0 var(--gs-line);
+  font-size: 15px;
+}
+.gs-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 18px/1 var(--font-mono) !important;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.gs-logo img {
+  width: 24px;
+  height: 24.75px;
+}
+.gs-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gs-btn {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 16px;
+  border-radius: 9999px;
+}
+.gs-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.gs-btn[data-on] {
+  background: var(--gs-fill);
+}
+@media (hover: hover) {
+  .gs-menu .gs-btn:hover {
+    background: var(--gs-fill);
+  }
+}
+.gs-dash {
+  gap: 8px;
+  background: var(--gs-dash);
+  color: var(--gs-dash-fg) !important;
+  font-weight: 510 !important;
+}
+
+.gs-main {
+  padding: 48px 16px 64px;
+}
+.gs-search {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 586px;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 auto;
+}
+.gs-field {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background: var(--gs-panel);
+  box-shadow:
+    inset 0 0 0 1px var(--gs-line-2),
+    inset 0 1.5px 2px rgb(0 0 0 / 0.02);
+  cursor: text;
+}
+.gs-search[data-open] .gs-field,
+.gs-field[data-state="focus"] {
+  box-shadow: inset 0 0 0 2px var(--gs-ring);
+}
+.gs-field input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+}
+.gs-field input::placeholder {
+  color: var(--gs-text-3);
+}
+.gs-field-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--gs-text-2);
+}
+.gs-kbd {
+  color: var(--gs-text-2);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04px;
+}
+
+/* The dropdown: the focus state, recent and suggested addresses over the
+   network's metrics. */
+.gs-drop {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 24px;
+  background: var(--gs-panel);
+  box-shadow:
+    0 0 0 1px var(--gs-tint),
+    0 12px 32px -16px var(--gs-line-2),
+    0 12px 60px rgb(0 0 0 / 0.05);
+}
+.gs[data-gs-view="address"] .gs-drop {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  left: 0;
+}
+.gs-drop-head {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 12px;
+}
+.gs-pills {
+  display: flex;
+}
+.gs-pill {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  color: var(--gs-text-2) !important;
+}
+.gs-pill[data-on] {
+  background: var(--gs-gray);
+  color: var(--gs-text) !important;
+}
+.gs-link {
+  color: var(--gs-link) !important;
+}
+@media (hover: hover) {
+  .gs-link:hover {
+    text-decoration: underline;
+  }
+}
+.gs-list {
+  display: flex;
+  flex-direction: column;
+}
+.gs-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+.gs-item-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.gs-item-text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gs-item small {
+  color: var(--gs-text-2);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04px;
+}
+.gs-item[data-state="hover"],
+.gs-item:has([data-state="hover"]) {
+  background: var(--gs-gray);
+}
+@media (hover: hover) {
+  .gs-item:hover {
+    background: var(--gs-gray);
+  }
+}
+.gs-x {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 9999px;
+  color: var(--gs-text-2) !important;
+}
+.gs-x svg {
+  width: 16px;
+  height: 16px;
+}
+.gs mark {
+  border-radius: 3px;
+  background: var(--gs-mark);
+  color: inherit;
+}
+.gs-none {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--gs-text-2);
+}
+.gs-none-page {
+  padding: 48px 0;
+  text-align: center;
+}
+
+/* The metric card, the one component Leo built for the exercise. */
+.gs-metrics {
+  display: flex;
+  gap: 4px;
+}
+.gs-metric {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 0;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--gs-gray);
+}
+.gs-metric-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 510;
+  white-space: nowrap;
+}
+.gs-metric-label svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.gs-metric-value {
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.04px;
+  white-space: nowrap;
+}
+.gs-bars {
+  display: flex;
+  height: 36px;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.gs-bars i {
+  width: 8px;
+  border-radius: 2px 2px 0 0;
+  background: var(--gs-bar);
+}
+.gs-bars i[data-last] {
+  background: var(--gs-blue);
+}
+.gs-chart {
+  display: block;
+  width: 100%;
+  height: 36px;
+  overflow: visible;
+}
+
+/* An address's page, 896 wide in the middle. */
+.gs-page {
+  width: 896px;
+  margin: 52px auto 0;
+}
+.gs-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.gs-avatar {
+  width: 80px;
+  height: 80px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.gs-avatar[data-blank] {
+  background: linear-gradient(135deg, var(--gs-gray), var(--gs-bar));
+}
+.gs-who {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.gs-address {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--gs-text-2);
+}
+.gs-copy {
+  display: grid;
+  place-items: center;
+}
+.gs-copy svg {
+  width: 16px;
+  height: 16px;
+}
+.gs-copied {
+  color: var(--gs-green);
+  font-size: 12px;
+}
+.gs-who h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: -0.12px;
+}
+.gs-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.gs-badge {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--gs-tint);
+}
+.gs-badge small {
+  color: var(--gs-text-2);
+  font-size: 12px;
+  font-weight: 510;
+  line-height: 16px;
+}
+.gs-total {
+  display: flex;
+  width: 206px;
+  flex: none;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--gs-gray);
+}
+.gs-total .gs-metric-label {
+  color: var(--gs-text-2);
+}
+.gs-split {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.gs-split span {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--gs-tint);
+  color: var(--gs-text-2);
+  font-size: 12px;
+  font-weight: 510;
+  line-height: 16px;
+}
+.gs-tabs {
+  display: flex;
+  margin-top: 32px;
+  box-shadow: inset 0 -1px 0 var(--gs-line);
+}
+.gs-tab {
+  position: relative;
+  height: 40px;
+  padding: 0 12px;
+  color: var(--gs-text-2) !important;
+}
+.gs-tab[data-on] {
+  color: var(--gs-text) !important;
+  font-weight: 510 !important;
+}
+.gs-tab[data-on]::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--gs-tab);
+  content: "";
+}
+.gs-metrics-6 {
+  margin-top: 24px;
+}
+.gs-metrics-6 .gs-metric {
+  height: 70px;
+}
+.gs-section {
+  margin-top: 32px;
+}
+.gs-section > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.gs-section h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.08px;
+}
+.gs-section header p {
+  margin: 0;
+  color: var(--gs-text-2);
+}
+.gs-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gs-tools .gs-link {
+  padding: 0 12px;
+}
+.gs-filter {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px var(--gs-line);
+}
+.gs-filter svg {
+  width: 14px;
+  height: 14px;
+}
+.gs-mini {
+  display: flex;
+  width: 200px;
+  height: 32px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px var(--gs-line);
+  cursor: text;
+}
+.gs-mini svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gs-text-2);
+}
+.gs-mini input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.gs-mini input::placeholder {
+  color: var(--gs-text-3);
+}
+.gs-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.gs-table th {
+  height: 44px;
+  padding: 0 12px;
+  box-shadow: inset 0 -1px 0 var(--gs-line);
+  font-weight: 510;
+  text-align: left;
+}
+.gs-table td {
+  height: 56px;
+  padding: 0 12px;
+  box-shadow: inset 0 -1px 0 var(--gs-tint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gs-table[data-cols="6"] td {
+  height: 68px;
+}
+.gs-token {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gs-token img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.gs-two {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gs-two small {
+  color: var(--gs-text-2);
+  font-size: 14px;
+}
+.gs-hash {
+  color: var(--gs-link);
+}
+.gs-from {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gs-tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 510;
+  line-height: 16px;
+  letter-spacing: 0.04px;
+}
+.gs-tag[data-tone="warning"] {
+  background: var(--gs-warn-bg);
+  color: var(--gs-warn-fg);
+}
+.gs-tag[data-tone="success"] {
+  background: var(--gs-ok-bg);
+  color: var(--gs-ok-fg);
+}
+
+/* The app in its figure, as PowerSearch's (`.psf-*` in powersearch.css). */
+.gsf {
+  --psf-base: 1440;
+  --psf-max: 1152px;
+}
+.gsf .psf-box::after {
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+}
+.gsf .psf-box[data-theme="dark"]::after {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+/* The Research tab's wireframes: Leo's board, as one picture. */
+.gsr {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  cursor: zoom-in;
+}
+.gsr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}

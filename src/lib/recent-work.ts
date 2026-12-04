@@ -29,6 +29,7 @@ export type RecentWork = {
     | "/work/marks"
     | "/work/stickers"
     | "/work/powersearch"
+    | "/work/goldsky"
   /** An outside link, for a work without its own page. */
   href?: string
 }
@@ -51,6 +52,18 @@ export const recentWork: Array<RecentWork> = [
     client: "Design Business Company",
     year: "2025–'26",
     to: "/work/claude",
+  },
+  {
+    // (Built on the night of 2026-12-03; the title and line are mine, for
+    // Leo to change. Its mark is the file's own, which he redrew as a vector
+    // for the exercise: public/logo-goldsky.svg.)
+    title: "Goldsky Explorer Design Exercise",
+    summary:
+      "A public explorer for a blockchain data company, designed in about five hours.",
+    logo: "/logo-goldsky.svg",
+    client: "Goldsky",
+    year: "2024",
+    to: "/work/goldsky",
   },
   // Plasmic is hidden for now (Leo, 2026-11-23); its page, /work/plasmic,
   // is still there. To list it again, take these lines out of the comment.

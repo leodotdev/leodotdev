@@ -23,6 +23,7 @@ import { Route as SiteWorkIndexRouteImport } from './routes/_site/work.index'
 import { Route as SiteWorkAmoRouteImport } from './routes/_site/work.amo'
 import { Route as SiteWorkAnthropicRouteImport } from './routes/_site/work.anthropic'
 import { Route as SiteWorkClaudeRouteImport } from './routes/_site/work.claude'
+import { Route as SiteWorkGoldskyRouteImport } from './routes/_site/work.goldsky'
 import { Route as SiteWorkInternalRouteImport } from './routes/_site/work.internal'
 import { Route as SiteWorkMarksRouteImport } from './routes/_site/work.marks'
 import { Route as SiteWorkPlasmicRouteImport } from './routes/_site/work.plasmic'
@@ -36,6 +37,8 @@ import { Route as SiteWorkAnthropicIndexRouteImport } from './routes/_site/work.
 import { Route as SiteWorkAnthropicDocRouteImport } from './routes/_site/work.anthropic.$doc'
 import { Route as SiteWorkClaudeIndexRouteImport } from './routes/_site/work.claude.index'
 import { Route as SiteWorkClaudeDocRouteImport } from './routes/_site/work.claude.$doc'
+import { Route as SiteWorkGoldskyIndexRouteImport } from './routes/_site/work.goldsky.index'
+import { Route as SiteWorkGoldskyDocRouteImport } from './routes/_site/work.goldsky.$doc'
 import { Route as SiteWorkInternalIndexRouteImport } from './routes/_site/work.internal.index'
 import { Route as SiteWorkInternalDocRouteImport } from './routes/_site/work.internal.$doc'
 import { Route as SiteWorkPlasmicIndexRouteImport } from './routes/_site/work.plasmic.index'
@@ -114,6 +117,11 @@ const SiteWorkClaudeRoute = SiteWorkClaudeRouteImport.update({
   path: '/work/claude',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteWorkGoldskyRoute = SiteWorkGoldskyRouteImport.update({
+  id: '/work/goldsky',
+  path: '/work/goldsky',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteWorkInternalRoute = SiteWorkInternalRouteImport.update({
   id: '/work/internal',
   path: '/work/internal',
@@ -179,6 +187,16 @@ const SiteWorkClaudeDocRoute = SiteWorkClaudeDocRouteImport.update({
   path: '/$doc',
   getParentRoute: () => SiteWorkClaudeRoute,
 } as any)
+const SiteWorkGoldskyIndexRoute = SiteWorkGoldskyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteWorkGoldskyRoute,
+} as any)
+const SiteWorkGoldskyDocRoute = SiteWorkGoldskyDocRouteImport.update({
+  id: '/$doc',
+  path: '/$doc',
+  getParentRoute: () => SiteWorkGoldskyRoute,
+} as any)
 const SiteWorkInternalIndexRoute = SiteWorkInternalIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -233,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/work/amo': typeof SiteWorkAmoRouteWithChildren
   '/work/anthropic': typeof SiteWorkAnthropicRouteWithChildren
   '/work/claude': typeof SiteWorkClaudeRouteWithChildren
+  '/work/goldsky': typeof SiteWorkGoldskyRouteWithChildren
   '/work/internal': typeof SiteWorkInternalRouteWithChildren
   '/work/marks': typeof SiteWorkMarksRoute
   '/work/plasmic': typeof SiteWorkPlasmicRouteWithChildren
@@ -245,6 +264,7 @@ export interface FileRoutesByFullPath {
   '/work/amo/design': typeof SiteWorkAmoDesignRoute
   '/work/anthropic/$doc': typeof SiteWorkAnthropicDocRoute
   '/work/claude/$doc': typeof SiteWorkClaudeDocRoute
+  '/work/goldsky/$doc': typeof SiteWorkGoldskyDocRoute
   '/work/internal/$doc': typeof SiteWorkInternalDocRoute
   '/work/plasmic/$year': typeof SiteWorkPlasmicYearRoute
   '/work/powersearch/$doc': typeof SiteWorkPowersearchDocRoute
@@ -252,6 +272,7 @@ export interface FileRoutesByFullPath {
   '/work/amo/': typeof SiteWorkAmoIndexRoute
   '/work/anthropic/': typeof SiteWorkAnthropicIndexRoute
   '/work/claude/': typeof SiteWorkClaudeIndexRoute
+  '/work/goldsky/': typeof SiteWorkGoldskyIndexRoute
   '/work/internal/': typeof SiteWorkInternalIndexRoute
   '/work/plasmic/': typeof SiteWorkPlasmicIndexRoute
   '/work/powersearch/': typeof SiteWorkPowersearchIndexRoute
@@ -273,6 +294,7 @@ export interface FileRoutesByTo {
   '/work/amo/design': typeof SiteWorkAmoDesignRoute
   '/work/anthropic/$doc': typeof SiteWorkAnthropicDocRoute
   '/work/claude/$doc': typeof SiteWorkClaudeDocRoute
+  '/work/goldsky/$doc': typeof SiteWorkGoldskyDocRoute
   '/work/internal/$doc': typeof SiteWorkInternalDocRoute
   '/work/plasmic/$year': typeof SiteWorkPlasmicYearRoute
   '/work/powersearch/$doc': typeof SiteWorkPowersearchDocRoute
@@ -280,6 +302,7 @@ export interface FileRoutesByTo {
   '/work/amo': typeof SiteWorkAmoIndexRoute
   '/work/anthropic': typeof SiteWorkAnthropicIndexRoute
   '/work/claude': typeof SiteWorkClaudeIndexRoute
+  '/work/goldsky': typeof SiteWorkGoldskyIndexRoute
   '/work/internal': typeof SiteWorkInternalIndexRoute
   '/work/plasmic': typeof SiteWorkPlasmicIndexRoute
   '/work/powersearch': typeof SiteWorkPowersearchIndexRoute
@@ -299,6 +322,7 @@ export interface FileRoutesById {
   '/_site/work/amo': typeof SiteWorkAmoRouteWithChildren
   '/_site/work/anthropic': typeof SiteWorkAnthropicRouteWithChildren
   '/_site/work/claude': typeof SiteWorkClaudeRouteWithChildren
+  '/_site/work/goldsky': typeof SiteWorkGoldskyRouteWithChildren
   '/_site/work/internal': typeof SiteWorkInternalRouteWithChildren
   '/_site/work/marks': typeof SiteWorkMarksRoute
   '/_site/work/plasmic': typeof SiteWorkPlasmicRouteWithChildren
@@ -311,6 +335,7 @@ export interface FileRoutesById {
   '/_site/work/amo/design': typeof SiteWorkAmoDesignRoute
   '/_site/work/anthropic/$doc': typeof SiteWorkAnthropicDocRoute
   '/_site/work/claude/$doc': typeof SiteWorkClaudeDocRoute
+  '/_site/work/goldsky/$doc': typeof SiteWorkGoldskyDocRoute
   '/_site/work/internal/$doc': typeof SiteWorkInternalDocRoute
   '/_site/work/plasmic/$year': typeof SiteWorkPlasmicYearRoute
   '/_site/work/powersearch/$doc': typeof SiteWorkPowersearchDocRoute
@@ -318,6 +343,7 @@ export interface FileRoutesById {
   '/_site/work/amo/': typeof SiteWorkAmoIndexRoute
   '/_site/work/anthropic/': typeof SiteWorkAnthropicIndexRoute
   '/_site/work/claude/': typeof SiteWorkClaudeIndexRoute
+  '/_site/work/goldsky/': typeof SiteWorkGoldskyIndexRoute
   '/_site/work/internal/': typeof SiteWorkInternalIndexRoute
   '/_site/work/plasmic/': typeof SiteWorkPlasmicIndexRoute
   '/_site/work/powersearch/': typeof SiteWorkPowersearchIndexRoute
@@ -337,6 +363,7 @@ export interface FileRouteTypes {
     | '/work/amo'
     | '/work/anthropic'
     | '/work/claude'
+    | '/work/goldsky'
     | '/work/internal'
     | '/work/marks'
     | '/work/plasmic'
@@ -349,6 +376,7 @@ export interface FileRouteTypes {
     | '/work/amo/design'
     | '/work/anthropic/$doc'
     | '/work/claude/$doc'
+    | '/work/goldsky/$doc'
     | '/work/internal/$doc'
     | '/work/plasmic/$year'
     | '/work/powersearch/$doc'
@@ -356,6 +384,7 @@ export interface FileRouteTypes {
     | '/work/amo/'
     | '/work/anthropic/'
     | '/work/claude/'
+    | '/work/goldsky/'
     | '/work/internal/'
     | '/work/plasmic/'
     | '/work/powersearch/'
@@ -377,6 +406,7 @@ export interface FileRouteTypes {
     | '/work/amo/design'
     | '/work/anthropic/$doc'
     | '/work/claude/$doc'
+    | '/work/goldsky/$doc'
     | '/work/internal/$doc'
     | '/work/plasmic/$year'
     | '/work/powersearch/$doc'
@@ -384,6 +414,7 @@ export interface FileRouteTypes {
     | '/work/amo'
     | '/work/anthropic'
     | '/work/claude'
+    | '/work/goldsky'
     | '/work/internal'
     | '/work/plasmic'
     | '/work/powersearch'
@@ -402,6 +433,7 @@ export interface FileRouteTypes {
     | '/_site/work/amo'
     | '/_site/work/anthropic'
     | '/_site/work/claude'
+    | '/_site/work/goldsky'
     | '/_site/work/internal'
     | '/_site/work/marks'
     | '/_site/work/plasmic'
@@ -414,6 +446,7 @@ export interface FileRouteTypes {
     | '/_site/work/amo/design'
     | '/_site/work/anthropic/$doc'
     | '/_site/work/claude/$doc'
+    | '/_site/work/goldsky/$doc'
     | '/_site/work/internal/$doc'
     | '/_site/work/plasmic/$year'
     | '/_site/work/powersearch/$doc'
@@ -421,6 +454,7 @@ export interface FileRouteTypes {
     | '/_site/work/amo/'
     | '/_site/work/anthropic/'
     | '/_site/work/claude/'
+    | '/_site/work/goldsky/'
     | '/_site/work/internal/'
     | '/_site/work/plasmic/'
     | '/_site/work/powersearch/'
@@ -532,6 +566,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteWorkClaudeRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/work/goldsky': {
+      id: '/_site/work/goldsky'
+      path: '/work/goldsky'
+      fullPath: '/work/goldsky'
+      preLoaderRoute: typeof SiteWorkGoldskyRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/work/internal': {
       id: '/_site/work/internal'
       path: '/work/internal'
@@ -622,6 +663,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/work/claude/$doc'
       preLoaderRoute: typeof SiteWorkClaudeDocRouteImport
       parentRoute: typeof SiteWorkClaudeRoute
+    }
+    '/_site/work/goldsky/': {
+      id: '/_site/work/goldsky/'
+      path: '/'
+      fullPath: '/work/goldsky/'
+      preLoaderRoute: typeof SiteWorkGoldskyIndexRouteImport
+      parentRoute: typeof SiteWorkGoldskyRoute
+    }
+    '/_site/work/goldsky/$doc': {
+      id: '/_site/work/goldsky/$doc'
+      path: '/$doc'
+      fullPath: '/work/goldsky/$doc'
+      preLoaderRoute: typeof SiteWorkGoldskyDocRouteImport
+      parentRoute: typeof SiteWorkGoldskyRoute
     }
     '/_site/work/internal/': {
       id: '/_site/work/internal/'
@@ -723,6 +778,20 @@ const SiteWorkClaudeRouteWithChildren = SiteWorkClaudeRoute._addFileChildren(
   SiteWorkClaudeRouteChildren,
 )
 
+interface SiteWorkGoldskyRouteChildren {
+  SiteWorkGoldskyDocRoute: typeof SiteWorkGoldskyDocRoute
+  SiteWorkGoldskyIndexRoute: typeof SiteWorkGoldskyIndexRoute
+}
+
+const SiteWorkGoldskyRouteChildren: SiteWorkGoldskyRouteChildren = {
+  SiteWorkGoldskyDocRoute: SiteWorkGoldskyDocRoute,
+  SiteWorkGoldskyIndexRoute: SiteWorkGoldskyIndexRoute,
+}
+
+const SiteWorkGoldskyRouteWithChildren = SiteWorkGoldskyRoute._addFileChildren(
+  SiteWorkGoldskyRouteChildren,
+)
+
 interface SiteWorkInternalRouteChildren {
   SiteWorkInternalDocRoute: typeof SiteWorkInternalDocRoute
   SiteWorkInternalIndexRoute: typeof SiteWorkInternalIndexRoute
@@ -784,6 +853,7 @@ interface SiteRouteChildren {
   SiteWorkAmoRoute: typeof SiteWorkAmoRouteWithChildren
   SiteWorkAnthropicRoute: typeof SiteWorkAnthropicRouteWithChildren
   SiteWorkClaudeRoute: typeof SiteWorkClaudeRouteWithChildren
+  SiteWorkGoldskyRoute: typeof SiteWorkGoldskyRouteWithChildren
   SiteWorkInternalRoute: typeof SiteWorkInternalRouteWithChildren
   SiteWorkMarksRoute: typeof SiteWorkMarksRoute
   SiteWorkPlasmicRoute: typeof SiteWorkPlasmicRouteWithChildren
@@ -801,6 +871,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteWorkAmoRoute: SiteWorkAmoRouteWithChildren,
   SiteWorkAnthropicRoute: SiteWorkAnthropicRouteWithChildren,
   SiteWorkClaudeRoute: SiteWorkClaudeRouteWithChildren,
+  SiteWorkGoldskyRoute: SiteWorkGoldskyRouteWithChildren,
   SiteWorkInternalRoute: SiteWorkInternalRouteWithChildren,
   SiteWorkMarksRoute: SiteWorkMarksRoute,
   SiteWorkPlasmicRoute: SiteWorkPlasmicRouteWithChildren,

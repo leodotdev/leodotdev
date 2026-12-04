@@ -83,6 +83,20 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
     title: "Explorations",
     text: "Three alternatives I kept in the file beside the views: another set of colors, a table with lines between its rows, and tabs on a track.",
   },
+  // (Goldsky: drafts in Leo's voice, of his part only what his README for
+  // the exercise says, written afresh.)
+  "goldsky/overview": {
+    title: "Overview",
+    text: "The explorer at work, in a browser on Goldsky’s site. A tour runs through it with a note at each thing I decided: a page that opens ready to search, a dropdown that helps before anything is typed, results as you type, and an address’s own page.",
+  },
+  "goldsky/research": {
+    title: "Research",
+    text: "I started with where a tool like this belongs. The explorers I looked at keep their search public, not behind a login, so I moved this one out of the app and onto the website. These are my notes and first wireframes of each state, from my FigJam board.",
+  },
+  "goldsky/views": {
+    title: "Views",
+    text: "Each state as a working copy. I built them on a community library of Radix Themes and on Tabler’s icons, and made only one component of my own, the metric card, so the hours went into the views. The two dots switch them between light and dark.",
+  },
   // (PowerSearch: drafts that describe the tabs and say nothing of Leo's
   // part, which he has not told yet.)
   "powersearch/overview": {

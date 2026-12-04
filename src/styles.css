@@ -22,6 +22,7 @@
 @import "./internal-app.css";
 @import "./marks.css";
 @import "./powersearch.css";
+@import "./goldsky.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -318,7 +319,8 @@
  * is its app's violet, the ninth step of its ramp, and the eleventh on the
  * dark page; the internal tools' logos' is Core/Blue/60, the blue they are
  * drawn in, and Facebook's dark mode blue on the dark page; PowerSearch's
- * is the same, the blue of its focus ring and links.
+ * is the same, the blue of its focus ring and links; Goldsky's is the orange
+ * of its mark, Radix's orange (step 11 on the light page, 10 on the dark).
  */
 :root {
   --accent-anthropic: var(--ads-focus);
@@ -329,6 +331,7 @@
   --accent-internal: #6e56cf;
   --accent-marks: #1877f2;
   --accent-powersearch: #1877f2;
+  --accent-goldsky: #ef5f00;
 }
 .dark {
   --accent-plasmic: #4c8dff;
@@ -337,6 +340,7 @@
   --accent-internal: #baa7ff;
   --accent-marks: #2d88ff;
   --accent-powersearch: #2d88ff;
+  --accent-goldsky: #ff801f;
 }
 html:has([data-accent="anthropic"]) {
   --tint: var(--accent-anthropic);
@@ -401,6 +405,16 @@ html:has([data-accent="internal"]) {
 [data-accent-of="marks"] {
   --color-tint: var(--accent-marks);
   --color-ring: var(--accent-marks);
+}
+html:has([data-accent="goldsky"]) {
+  --tint: var(--accent-goldsky);
+  /* (A press's ring is drawn over the explorer, light or dark whatever the
+     page wears: Radix's orange 9 shows on both.) */
+  --demo-ring: #f76b15;
+}
+[data-accent-of="goldsky"] {
+  --color-tint: var(--accent-goldsky);
+  --color-ring: var(--accent-goldsky);
 }
 [data-accent-of="powersearch"] {
   --color-tint: var(--accent-powersearch);
