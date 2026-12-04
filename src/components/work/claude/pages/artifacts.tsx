@@ -815,6 +815,9 @@ export function ArtifactsDoc() {
         <Specimen figure>
           <DemoCursor
             steps={GUTTERS_DEMO}
+            // The gutters' cards: the deck at the left (with its cards leaning
+            // out of its box), the card at the right.
+            spotlight=".cds-gutters-deck, .cds-gutters-deck .cds-deck-slide, .cds-gutters [data-gutter]"
             className="p-6 [--cds-figure-pad:24px] md:p-8 md:[--cds-figure-pad:32px]"
           >
             {/* As tall as the page is at its narrowest, so the figure keeps

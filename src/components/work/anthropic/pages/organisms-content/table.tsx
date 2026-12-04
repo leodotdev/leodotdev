@@ -731,7 +731,11 @@ export function TableDoc() {
         caption="A title, a subtitle, and a button over a small table, in three layouts: 3x3, 2x2, and 1 Column. On a phone the table scrolls sideways."
       >
         <Specimen figure>
-          <DemoCursor steps={CARD_DEMO} className="p-6 md:p-8">
+          <DemoCursor
+            steps={CARD_DEMO}
+            spotlight=".ads-table-card"
+            className="p-6 md:p-8"
+          >
             <Resizable
               label="Card width"
               sizes={[["Desktop"], ["Mobile", 639]]}

@@ -398,7 +398,11 @@ export function ListsDoc() {
         caption="“More on” the article’s topic sits beside its text: the posts it connects to, as a constellation, and the first of them as a list item."
       >
         <Specimen figure>
-          <DemoCursor steps={RELATED_DEMO} className="p-6 md:p-8">
+          <DemoCursor
+            steps={RELATED_DEMO}
+            spotlight=".ads-related"
+            className="p-6 md:p-8"
+          >
             <Resizable
               label="Article width"
               sizes={[["Desktop"], ["Mobile", 639]]}

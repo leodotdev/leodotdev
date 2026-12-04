@@ -477,7 +477,7 @@ function AudioDoc() {
         caption="Set in an article’s text, Wide on a desktop and Narrow on a phone."
       >
         <Specimen figure>
-          <DemoCursor steps={ARTICLE_AUDIO_DEMO}>
+          <DemoCursor steps={ARTICLE_AUDIO_DEMO} spotlight=".ads-audio">
             <Resizable
               label="Article width"
               min={360}
@@ -621,7 +621,11 @@ function AnalysisMetadataDoc() {
   return (
     <Section>
       <Specimen figure>
-        <DemoCursor steps={META_DEMO}>
+        <DemoCursor
+          steps={META_DEMO}
+          // Both columns: the contents at the left, the metadata at the right.
+          spotlight=".ads-meta-page-toc, .ads-meta-page-info"
+        >
           <Resizable
             label="Page width"
             min={360}
@@ -657,6 +661,7 @@ function VideoDoc() {
       <Specimen figure>
         <DemoCursor
           steps={VIDEO_DEMO}
+          spotlight=".ads-video"
           className="mx-auto flex max-w-[742px] flex-col gap-8 px-6 py-12"
         >
           <Lines count={3} last="60%" />
@@ -693,7 +698,7 @@ function ArticleSubnavDoc() {
   return (
     <Section caption="An analysis’s table of contents, held at the top under the header. It names the section being read, and opens to all of them.">
       <Specimen figure>
-        <DemoCursor steps={SUBNAV_DEMO}>
+        <DemoCursor steps={SUBNAV_DEMO} spotlight=".ads-subnav">
           <Resizable
             label="Page width"
             min={390}

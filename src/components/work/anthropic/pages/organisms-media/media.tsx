@@ -332,7 +332,7 @@ export function MediaDoc() {
         caption="Five tabs over a picture or video, with a numbered caption under it."
       >
         <Specimen figure>
-          <DemoCursor steps={CAROUSEL_DEMO}>
+          <DemoCursor steps={CAROUSEL_DEMO} spotlight=".ads-media-carousel">
             <ArticleContext>
               <MediaCarousel />
             </ArticleContext>
@@ -345,7 +345,7 @@ export function MediaDoc() {
         caption="A video beside a list of demos, each item Active, Inactive, or Hover, under an optional label that “can span a line or two if it requires it.”"
       >
         <Specimen figure>
-          <DemoCursor steps={PLAYLIST_DEMO}>
+          <DemoCursor steps={PLAYLIST_DEMO} spotlight=".ads-playlist">
             <Resizable
               label="Playlist width"
               min={390}

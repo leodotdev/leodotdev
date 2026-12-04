@@ -105,7 +105,13 @@ function NavigationDoc() {
   return (
     <Section caption="The default header, its open menus, and search open, as they shipped. The main menu opens wide over the page.">
       <Specimen figure>
-        <DemoCursor steps={NAV_DEMO}>
+        <DemoCursor
+          steps={NAV_DEMO}
+          // The header and its menus, through Try Claude's (the pills before
+          // it are hidden at the figure's own width, and skipped).
+          spotlight=".ads-nav-bar, .ads-nav-menu"
+          spotUntil={10}
+        >
           <Resizable
             label="Header width"
             min={360}
@@ -267,7 +273,7 @@ function HeroCarouselDoc() {
   return (
     <Section caption="One post at a time, with arrows and a count. Five breakpoints: beside its picture from Desktop XL, under it from Laptop LG down.">
       <Specimen figure>
-        <DemoCursor steps={CAROUSEL_DEMO}>
+        <DemoCursor steps={CAROUSEL_DEMO} spotlight=".ads-hero-carousel">
           <Resizable
             label="Carousel width"
             min={360}
@@ -344,7 +350,11 @@ function TooltipDoc() {
   return (
     <Section>
       <Specimen figure>
-        <DemoCursor steps={TOOLTIP_DEMO}>
+        <DemoCursor
+          steps={TOOLTIP_DEMO}
+          // Every anchor in the text, and a tooltip as it opens.
+          spotlight=".ads-tip-trigger, .ads-tip"
+        >
           <div className="ads-demo-tip-figure">
             {/* An article: its tools at the top (the label tooltip's
                 button), then its text, where the other kinds open. */}

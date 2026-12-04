@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useId, useState } from "react"
 
 /**
  * The parts a figure is about, picked out of the page they are shown in
@@ -30,6 +30,8 @@ export function Spotlight({
     /** Where the veil starts: under a browser's bar, which is not the page. */
     top: number
   } | null>(null)
+  // The veil's mask (an id fit for `url(#…)`).
+  const mask = `cds-spot-${useId().replace(/[^\w-]/g, "")}`
   // (Kept drawn while it fades out.)
   const [shown, setShown] = useState(on)
   if (on && !shown) setShown(true)
@@ -93,9 +95,20 @@ export function Spotlight({
       height={h}
       viewBox={`0 0 ${w} ${h}`}
     >
-      <path
-        fillRule="evenodd"
-        d={`M0,${top}H${w}V${h}H0Z ${holes.map(round).join(" ")}`}
+      {/* The holes are cut by a mask, so where two of them meet or one
+          lies over another (a menu opening under its header) they join:
+          cut as one path's even-odd holes, their overlap was veiled again. */}
+      <mask id={mask}>
+        <rect y={top} width={w} height={Math.max(0, h - top)} fill="#fff" />
+        {holes.map((hole, i) => (
+          <path key={i} d={round(hole)} fill="#000" />
+        ))}
+      </mask>
+      <rect
+        y={top}
+        width={w}
+        height={Math.max(0, h - top)}
+        mask={`url(#${mask})`}
       />
     </svg>
   )

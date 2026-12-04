@@ -381,7 +381,11 @@ export function AccordionDoc() {
           <Specimen>
             {/* On its page: the section's header above it and the next
                 section under it, as a skeleton. */}
-            <DemoCursor steps={ACCORDION_DEMO} className="p-6 md:p-8">
+            <DemoCursor
+              steps={ACCORDION_DEMO}
+              spotlight=".cds-accordion"
+              className="p-6 md:p-8"
+            >
               <SkeletonContext
                 // As on the Claude Code page: under a one-line heading,
                 // with the link cards' section after it.

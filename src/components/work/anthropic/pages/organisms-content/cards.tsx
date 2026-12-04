@@ -224,7 +224,11 @@ export function CardsDoc() {
         caption="Two layouts, Row and Column: the picture beside the headline, or above it where the card is narrow."
       >
         <Specimen figure>
-          <DemoCursor steps={TOUT_DEMO} className="p-6 md:p-8">
+          <DemoCursor
+            steps={TOUT_DEMO}
+            spotlight=".ads-tout"
+            className="p-6 md:p-8"
+          >
             <Resizable
               label="Card width"
               sizes={[["Row"], ["Column", 399]]}
@@ -245,7 +249,11 @@ export function CardsDoc() {
         caption="A customer’s logo, the case study’s title and a few lines on it, and a button to read more."
       >
         <Specimen figure>
-          <DemoCursor steps={CASE_DEMO} className="px-6 py-16 md:px-8">
+          <DemoCursor
+            steps={CASE_DEMO}
+            spotlight=".ads-cases"
+            className="px-6 py-16 md:px-8"
+          >
             <div className="flex flex-col gap-10">
               <SkelHeading center />
               <div className="ads-cases">

@@ -380,7 +380,11 @@ export function NavigationDoc() {
         <Specimen figure>
           {/* The header sits at the top of its page, and the page fills the
               figure, so there is no padding round it. */}
-          <DemoCursor steps={DEMO}>
+          <DemoCursor
+            steps={DEMO}
+            // The header's two bars, and a menu as it opens under the first.
+            spotlight=".cds-nav-bar, .cds-nav-sub, .cds-nav-links .cds-menu"
+          >
             {/* As tall as the phone the folded menu was drawn for. */}
             <Resizable
               label="Header width"

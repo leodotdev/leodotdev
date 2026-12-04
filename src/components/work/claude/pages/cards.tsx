@@ -226,7 +226,11 @@ export function CardsDoc() {
         caption="Hovering one card lifts it and dims its siblings. With an image or a video, the card is a row where it has room and a column where it does not."
       >
         <Specimen figure>
-          <DemoCursor steps={LINKS_DEMO} className="p-6 md:p-8">
+          <DemoCursor
+            steps={LINKS_DEMO}
+            spotlight=".cds-card-links"
+            className="p-6 md:p-8"
+          >
             <SkeletonContext>
               <div className="cds-card-links">
                 {LINKS.map(([title, kind]) => (
@@ -237,7 +241,11 @@ export function CardsDoc() {
           </DemoCursor>
         </Specimen>
         <Specimen figure>
-          <DemoCursor steps={ADAPT_DEMO} className="p-6 md:p-8">
+          <DemoCursor
+            steps={ADAPT_DEMO}
+            spotlight=".cds-card-link"
+            className="p-6 md:p-8"
+          >
             {/* Each card in a figure of its own, on its own skeleton, as
                 tall as the card at its narrowest, so the figure keeps one
                 height while it is resized. */}
@@ -255,7 +263,11 @@ export function CardsDoc() {
           </DemoCursor>
         </Specimen>
         <Specimen figure>
-          <DemoCursor steps={VIDEO_DEMO} className="p-6 md:p-8">
+          <DemoCursor
+            steps={VIDEO_DEMO}
+            spotlight=".cds-card-video"
+            className="p-6 md:p-8"
+          >
             <Resizable
               label="Card width"
               sizes={[["Desktop"], ["Mobile", 560]]}
@@ -314,7 +326,11 @@ export function CardsDoc() {
         caption="Prompts are editable, and a copy holds “Copied!” for three seconds."
       >
         <Specimen figure>
-          <DemoCursor steps={PROMPTS_DEMO} className="p-6 md:p-8">
+          <DemoCursor
+            steps={PROMPTS_DEMO}
+            spotlight=".cds-prompts, .cds-copy"
+            className="p-6 md:p-8"
+          >
             {/* As on the Education page: under the section's header and
                 its tabs, and last on the page, over the footer. */}
             <SkeletonContext

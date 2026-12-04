@@ -431,7 +431,10 @@ function StatsDoc() {
         caption="In a piece’s text, stats turn in pages, two at a time and one on a phone, with pagination under them. A single stat stands alone."
       >
         <Specimen figure>
-          <DemoCursor steps={STATS_DEMO}>
+          <DemoCursor
+            steps={STATS_DEMO}
+            spotlight=".ads-stats, .ads-stats-single"
+          >
             <Resizable
               label="Page width"
               min={360}
@@ -551,7 +554,11 @@ function FormDoc() {
         caption="The file places the form in a piece’s text, behind a button that leads away or one that opens it underneath, and in a panel from the side."
       >
         <Specimen figure>
-          <DemoCursor steps={PLACES_DEMO}>
+          <DemoCursor
+            steps={PLACES_DEMO}
+            // Both places: the form opening under its button, and the link away.
+            spotlight=".ads-form-dropdown, .ads-lr-column > div:not(.ads-form-dropdown) > .ads-btn"
+          >
             <div className="h-[560px] sm:h-[640px]">
               <div className="ads-lr-page" data-scrolls>
                 <div className="ads-lr-column">
@@ -570,7 +577,7 @@ function FormDoc() {
           </DemoCursor>
         </Specimen>
         <Specimen figure>
-          <DemoCursor steps={FLYOUT_DEMO}>
+          <DemoCursor steps={FLYOUT_DEMO} spotlight=".ads-form-flyout">
             <div className="h-[640px] sm:h-[720px]">
               <FlyoutFigure />
             </div>

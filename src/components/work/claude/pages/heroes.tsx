@@ -97,7 +97,7 @@ function HeroFigure({
   return (
     <Specimen figure>
       {/* No padding: the page fills the figure. */}
-      <DemoCursor steps={steps}>
+      <DemoCursor steps={steps} spotlight=".cds-hero">
         <Resizable
           label="Page width"
           min={390}

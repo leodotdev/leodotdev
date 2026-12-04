@@ -269,6 +269,7 @@ export function ProofDoc() {
         <Specimen figure>
           <DemoCursor
             steps={PROOF_DEMO}
+            spotlight=".cds-proof-carousel"
             className="p-6 [--cds-figure-pad:24px] md:p-8 md:[--cds-figure-pad:32px]"
           >
             {/* As tall as the cards at their tallest, a phone's, so the
@@ -290,7 +291,11 @@ export function ProofDoc() {
           </DemoCursor>
         </Specimen>
         <Specimen figure>
-          <DemoCursor steps={TESTIMONIAL_DEMO} className="p-6 md:p-8">
+          <DemoCursor
+            steps={TESTIMONIAL_DEMO}
+            spotlight=".cds-testimonial"
+            className="p-6 md:p-8"
+          >
             <Resizable
               label="Testimonial width"
               min={390}
