@@ -1108,7 +1108,11 @@ export function DemoCursor({
       {children}
       {frame ? createPortal(tip, frame) : tip}
       {noted && createPortal(<FigureNotes noted={noted} />, noted.host)}
-      {pager && createPortal(<NotePager nav={pager.nav} />, pager.host)}
+      {/* (Not for a figure with one note: there is nowhere to go. Leo,
+          2026-12-04.) */}
+      {pager &&
+        pager.nav.of !== 1 &&
+        createPortal(<NotePager nav={pager.nav} />, pager.host)}
       {listed && createPortal(<FigureNoteList listed={listed} />, listed.host)}
     </div>
   )
