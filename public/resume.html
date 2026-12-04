@@ -166,19 +166,27 @@
     width: 100%;
   }
 
-  /* ---- INLINE WRAP LIST ---- */
+  /* ---- TWO-COLUMN LISTS ---- */
+  /* Education and Skills and Tools: two columns that both sections share,
+     so the second starts at the same place in each (they used to wrap like
+     a paragraph, every row breaking somewhere else). A long item takes the
+     whole row (.wide). */
   .inline-list {
     flex: 1;
     min-width: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 12px;
+    display: grid;
+    grid-template-columns: 172px auto;
+    justify-content: start;
+    gap: 8px 24px;
     white-space: nowrap;
   }
 
   .inline-list ul {
-    flex: none;
     min-width: auto;
+  }
+
+  .inline-list ul.wide {
+    grid-column: 1 / -1;
   }
 
   /* ---- PRINT ---- */
@@ -364,13 +372,14 @@
     <div class="company">Skills and Tools</div>
   </div>
   <div class="inline-list">
+    <!-- The disciplines down the first column, the tools down the second. -->
     <ul><li>Software, Visual, UI Design</li></ul>
-    <ul><li>Claude Code-based Design Engineering, Prototyping, and Development</li></ul>
-    <ul><li>Web Design and Development</li></ul>
-    <ul><li>Communication, Graphic Design</li></ul>
     <ul><li>Figma, FigJam, Framer, Illustrator, Photoshop</li></ul>
+    <ul><li>Web Design and Development</li></ul>
     <ul><li>HTML, CSS</li></ul>
+    <ul><li>Communication, Graphic Design</li></ul>
     <ul><li>Tailwind CSS, ShadCN UI</li></ul>
+    <ul class="wide"><li>Claude Code-based Design Engineering, Prototyping, and Development</li></ul>
   </div>
 </div>
 
