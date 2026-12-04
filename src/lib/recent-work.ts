@@ -65,8 +65,7 @@ export const recentWork: Array<RecentWork> = [
     // the mark, so it is drawn about 26px across in the row's 32px avatar:
     // Leo, 2026-12-04, "a little smaller"; it filled the avatar.)
     title: "Goldsky Explorer Design Exercise",
-    summary:
-      "A public explorer for a blockchain data company, designed in about five hours.",
+    summary: "A public explorer for a blockchain data company.",
     logo: "/logo-goldsky.svg",
     client: "Goldsky",
     year: "2024",
