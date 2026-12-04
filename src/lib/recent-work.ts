@@ -120,7 +120,8 @@ export const recentWork: Array<RecentWork> = [
   },
   {
     // (Built on the night of 2026-12-03 from the Figma file alone; the
-    // title and line are mine, for Leo to change.)
+    // title and line are mine, for Leo to change. His part: one of a team
+    // of internal designers from across the company, 2026-12-04.)
     title: "PowerSearch Product Design",
     summary:
       "A search field for Facebook’s internal tools that turns a query into tokens.",

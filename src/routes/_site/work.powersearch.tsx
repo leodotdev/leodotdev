@@ -25,8 +25,10 @@ import { wave } from "@/lib/wave"
 // a field with its values, with a typeahead in four columns (Leo,
 // 2026-12-03: "lets add another work project", with its Figma file,
 // `XjczIDoqy5kjW8I6vooJA3`, "PowerSearch"). Built that night from the file
-// alone and not yet read by him: he has not said what his part was, so
-// nothing on these pages claims it. Unlisted, like /work. On the docs'
+// alone. His part, as he put it the next day: one of a team of internal
+// designers drawn from across the company and across functions (Leo,
+// 2026-12-04). He has named nothing of it as his own, so the pages say the
+// work was the team's and no note claims a part of it. Unlisted, like /work. On the docs'
 // shell, as /work/internal is: the introduction, then a bar held at the top
 // of the window with the tabs (Overview, Typeahead), the figures' menu, and
 // the open tab's chapters in the chapter bar. The search is rebuilt from the
@@ -45,6 +47,7 @@ export const Route = createFileRoute("/_site/work/powersearch")({
 const FACTS: Array<[label: string, value: React.ReactNode]> = [
   ["My Role", "Product Designer"],
   ["Company", "Facebook"],
+  ["Team", "Internal Designers"],
   // (His years there, from the résumé: the file does not date the work.)
   ["Years", "2018–'20"],
 ]
@@ -130,7 +133,9 @@ function PowerSearchWork() {
                 what it is asked. Type a name, a tag, or a field, and a
                 typeahead offers matches in four columns as you go. What you
                 choose becomes a token in the field, like “Owner is Catherine
-                the Great”, and the search runs as each one closes.
+                the Great”, and the search runs as each one closes. I designed
+                it as part of a team of Facebook’s internal designers, drawn
+                from across the company and its disciplines.
               </p>
             </div>
             <dl className={INTRO.facts}>

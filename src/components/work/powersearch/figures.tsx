@@ -7,8 +7,9 @@ import { PowerSearch } from "@/components/work/powersearch/search"
 import type { Look, Start } from "@/components/work/powersearch/search"
 
 // /work/powersearch's figures: the working PowerSearch in a browser's
-// window, tried out by a demo cursor. They have no notes yet: Leo has not
-// said what his part was, and a note says only that (see CLAUDE.md).
+// window, tried out by a demo cursor. They have no notes: Leo designed it as
+// one of a team of internal designers and has named no part of it as his
+// own, and a note says only what he contributed (see CLAUDE.md).
 
 const W = 1280
 

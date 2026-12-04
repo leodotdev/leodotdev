@@ -105,7 +105,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "powersearch/typeahead": {
     title: "Typeahead",
-    text: "The design file sets out the search one state at a time, each frame titled with what it shows and annotated with how it should behave. Here every state is working, started where its frame is and acted out.",
+    text: "Our design file set out the search one state at a time, each frame titled with what it shows and annotated with how it should behave. Here every state is working, started where its frame is and acted out.",
   },
   "stickers/overview": {
     title: "Overview",
