@@ -4,6 +4,7 @@ import {
   TbLayoutSidebar,
   TbLock,
   TbPlus,
+  TbReload,
   TbShare2,
   TbSquares,
 } from "react-icons/tb"
@@ -22,6 +23,12 @@ import {
  * and every figure of the two design systems that shows a whole page (a
  * `Resizable` that is `bleed`: templates, the navigation, heroes, and the
  * rest), all by the figures' menu's Browser chrome row.
+ *
+ * Narrowed to a phone it is Safari on a phone (Leo, 2026-12-04: "our
+ * mobile browser chrome should like safari on mobile"): no lights, arrows,
+ * or buttons, only the address field across the bar, with the page menu's
+ * two letters at its start and reload at its end, the address in the
+ * middle. Both are drawn, and the bar's own width picks one.
  */
 export function BrowserBar({ url }: { url: string }) {
   return (
@@ -38,8 +45,14 @@ export function BrowserBar({ url }: { url: string }) {
         <TbChevronLeft className="pl-safari-icon" />
         <TbChevronRight className="pl-safari-icon pl-faded" />
         <span className="pl-safari-url">
-          <TbLock />
-          <span>{url}</span>
+          <span className="pl-safari-aa" data-phone>
+            <small>A</small>A
+          </span>
+          <span className="pl-safari-where">
+            <TbLock />
+            <span>{url}</span>
+          </span>
+          <TbReload className="pl-safari-reload" data-phone />
         </span>
         <TbShare2 className="pl-safari-icon" data-extra />
         <TbPlus className="pl-safari-icon" data-extra />

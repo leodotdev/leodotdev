@@ -1222,7 +1222,7 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
   overflow: hidden;
   white-space: nowrap;
 }
-.pl-safari-box .pl-safari-url span {
+.pl-safari-box .pl-safari-where > span {
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -1239,6 +1239,56 @@ html:not(.dark) .fig-list [data-kind="discovery"] {
 .pl-safari-url svg {
   width: 12px;
   height: 12px;
+}
+.pl-safari-where {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+.pl-safari [data-phone] {
+  display: none;
+}
+/* Narrowed to a phone, Safari on a phone (`BrowserBar`): the address field
+   alone across the bar, the page menu's two letters at its start and
+   reload at its end. */
+@container (max-width: 520px) {
+  .pl-safari-box .pl-safari > :not(.pl-safari-url) {
+    display: none;
+  }
+  .pl-safari-box .pl-safari-url {
+    flex: 1 1 auto;
+    justify-content: space-between;
+    height: 36px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .pl-safari-box .pl-safari [data-phone] {
+    display: flex;
+  }
+  .pl-safari-box .pl-safari-where {
+    justify-content: center;
+  }
+  /* (A phone's Safari shows no lock for a secure page.) */
+  .pl-safari-box .pl-safari-where > svg {
+    display: none;
+  }
+}
+.pl-safari-aa {
+  flex: none;
+  align-items: baseline;
+  color: var(--pl-bar-fg);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+}
+.pl-safari-aa small {
+  font-size: 11px;
+}
+.pl-safari-url .pl-safari-reload {
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 .pl-browser .pl-app {
   flex: none;
