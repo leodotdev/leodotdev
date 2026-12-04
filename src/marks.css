@@ -153,7 +153,7 @@
     background: color-mix(in srgb, var(--mk-ink) 22%, transparent);
   }
 }
-/* The lockups (the Fake names switch): each mark as the file sets it with its
+/* The lockups (the Show names switch): each mark as the file sets it with its
    name. A tile is as wide as the lockup's own frame, 200 in the file, and
    what is in it is at the file's sizes, written in the tile's own width
    (`cqw`, so 1cqw is the file's 2px): the mark 24 (the art's box, 32, is

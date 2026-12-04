@@ -56,11 +56,12 @@ import { cn } from "@/lib/utils"
 // product's own, of the same kind and about as long (Leo, later: "can we
 // show fake names that are similar"; before that the name was bars, one
 // to a word, and for a few minutes he asked for the real names, then took
-// it back). The switch says they are stand-ins: it is labelled "Fake names", with an info mark after it whose
-// tooltip says why (Leo, 2026-12-03: "call it fake names with a little info
-// with tooltip"). The lockups are three across from a tablet up (Leo, the
-// same message: "the grid can go 3 col when names are active"; four on a
-// desktop until then).
+// it back). The switch is labelled "Show names" (Leo, 2026-12-03: "call it
+// show names, not fake names on the toggle label"; "Fake names" for a few
+// hours before), with an info mark after it whose tooltip says the names are
+// stand-ins, and why (Leo, 2026-12-03: "call it fake names with a little info
+// with tooltip"). The lockups are two across at every width (Leo, later:
+// "try 2 col when fake names enabled").
 
 /** The tiles' themes: an ink on a paper, and the tone a lockup's name is
     set in. The first is the family's own: Core/Blue/60, the blue Leo named
@@ -311,8 +312,8 @@ function WhyFake() {
         }
       />
       <TooltipContent side="bottom" className="max-w-60 text-pretty">
-        Made-up names that stand in for the real ones. These are
-        Facebook’s internal tools, and their names aren’t mine to share.
+        Made-up names that stand in for the real ones. These are Facebook’s
+        internal tools, and their names aren’t mine to share.
       </TooltipContent>
     </Tooltip>
   )
@@ -327,7 +328,7 @@ export function MarkGrid() {
   const picked = THEMES.find((t) => t.id === theme) ?? THEMES[0]
   return (
     <section className="pb-12" aria-label="The family of logos">
-      {/* Over the grid: the Fake names switch at the left and the theme
+      {/* Over the grid: the Show names switch at the left and the theme
           dots at the right (Leo, 2026-12-03: "put fake names toggle on the
           left"; the dots are where the other projects have theirs in their
           bars: "sub theme switcher here shoul dbe like our others (to the
@@ -347,7 +348,7 @@ export function MarkGrid() {
             )}
           >
             <label htmlFor={switchId} className="cursor-pointer">
-              Fake names
+              Show names
             </label>
             <WhyFake />
             <button
@@ -357,7 +358,7 @@ export function MarkGrid() {
               aria-checked={names}
               onClick={() => {
                 setNames(!names)
-                notify(`Fake names turned ${names ? "off" : "on"}`)
+                notify(names ? "Names hidden" : "Names shown")
               }}
               className={cn(
                 "relative h-4 w-7 rounded-full transition-colors duration-150 [corner-shape:round] before:absolute before:-inset-2 before:content-['']",
