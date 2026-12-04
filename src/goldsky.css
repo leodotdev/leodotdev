@@ -675,15 +675,23 @@
    drawn at 68%, the notes and the tallest wireframes need a little less
    to fit under the tile's name. */
 @media (max-width: 640px) {
-  .gsr-tile > :not(.amor-tile-name) {
+  .gsr-tile {
+    gap: 28px;
+  }
+  .gsr-tile > .gsw {
     zoom: 0.62;
   }
+  /* (The notes, at 12px already, a little less.) */
+  .gsr-tile > .gsr-notes {
+    zoom: 0.84;
+  }
 }
-/* A note of the board's, in its mono type. */
+/* A note of the board's, in its mono type, at the site's own size for
+   mono (Leo, 2026-12-04: "notes monospace can be smaller"; it was 16px). */
 .gsr-notes {
   align-self: stretch;
   color: #1e1e1e;
-  font: 400 16px/23px var(--font-mono);
+  font: 400 12px/17px var(--font-mono);
   text-wrap: pretty;
 }
 .gsr-notes[data-long] {
@@ -699,7 +707,7 @@
   list-style: "• ";
 }
 .gsr-notes li[data-gap] {
-  margin-top: 23px;
+  margin-top: 17px;
 }
 
 /* A wireframe: grey boxes on a near-white page, at about 57% of the
