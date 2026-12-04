@@ -165,7 +165,7 @@ const FLYOUT_DEMO: Array<DemoStep> = [
 
 export function FlyOutDoc() {
   return (
-    <Section caption="A case study opens in a panel from the side of the page, over what is there; its arrow sends it back.">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={FLYOUT_DEMO} className="relative">
           <FlyOutPage />

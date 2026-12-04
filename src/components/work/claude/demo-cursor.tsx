@@ -225,6 +225,7 @@ export function DemoCursor({
   steps,
   spotlight,
   spotUntil = 2,
+  onRound,
   className,
   children,
 }: {
@@ -237,10 +238,17 @@ export function DemoCursor({
   spotlight?: string
   /** The step (from 0) the cursor sets off for as the dimming lifts. */
   spotUntil?: number
+  /** Told as each round of steps starts from the first (0, 1, 2…), before
+   *  its first step: a figure that shows something new each round. */
+  onRound?: (round: number) => void
   className?: string
   children: React.ReactNode
 }) {
   const figure = useRef<HTMLDivElement>(null)
+  const rounds = useRef({ n: 0, tell: onRound })
+  useEffect(() => {
+    rounds.current.tell = onRound
+  })
   // Whether the parts the figure is about are picked out (`spotlight`),
   // and the element the veil covers.
   const [spotted, setSpotted] = useState(false)
@@ -832,6 +840,13 @@ export function DemoCursor({
         shown = false
       }
       while (live()) {
+        const tell = rounds.current.tell
+        if (resume === 0 && tell) {
+          tell(rounds.current.n++)
+          // (What it changed is drawn before the first step looks for it.)
+          await sleep(60)
+          if (!live()) return
+        }
         for (let i = resume; i < steps.length; i++) {
           // Sent away during this step, it comes back to it.
           resume = i

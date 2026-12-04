@@ -59,7 +59,7 @@ function Caption({
 
 export function CaptionsDoc() {
   return (
-    <Section caption="Four types: Default, Double, Title, and the footer’s footnote, set vertically. Default and the footnote can lead with a mono prefix.">
+    <Section>
       <Specimen figure>
         <div className="grid gap-10 p-6 md:grid-cols-2 md:p-8">
           <Cell label="Default" className="flex-col !items-stretch">
@@ -101,7 +101,7 @@ export function PoweredByClaude() {
 
 export function PoweredDoc() {
   return (
-    <Section caption="One size: “Powered by” in small sans and Claude in serif, both in the quaternary foreground.">
+    <Section>
       <ThemeStrip figure>
         <div className="py-2">
           <PoweredByClaude />
@@ -153,7 +153,7 @@ export function Media({
 
 export function MediaDoc() {
   return (
-    <Section caption="Seven aspect ratios, from square to 2:1, each able to show a play button over its middle.">
+    <Section>
       <Specimen figure className="max-lg:overflow-x-auto">
         <div className="grid w-max min-w-full grid-cols-[repeat(7,7.5rem)] items-start justify-center gap-x-4 gap-y-3 p-6 md:p-8">
           {RATIOS.map(([name]) => (
@@ -189,7 +189,7 @@ const HEADLINES = [
 
 export function RichTextDoc() {
   return (
-    <Section caption="Six sizes: H1 to H4, H4 Alt, and a caption heading. In an article’s text H1 takes the Heading 3 style, and each level steps down one; each has room above it and less below.">
+    <Section>
       <Specimen figure>
         <div className="grid grid-cols-[auto_1fr] items-baseline gap-x-10 px-6 pb-8 md:px-8">
           {HEADLINES.map(([name, size, type]) => (

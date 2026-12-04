@@ -82,7 +82,7 @@ const MENU_DEMO: Array<DemoStep> = [
 
 function MenuDoc() {
   return (
-    <Section caption="Items come in groups, a label over each. A menu holds one group, two, or four, at a desktop size or a mobile one.">
+    <Section>
       <Specimen figure>
         <DemoCursor
           steps={MENU_DEMO}
@@ -311,7 +311,7 @@ const TABS_DEMO: Array<DemoStep> = [
 
 function TabsDoc() {
   return (
-    <Section caption="One size, Small: round buttons on a track, the current one Primary and the rest Secondary.">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={TABS_DEMO} className="flex px-6 py-12 md:px-12">
           <TabsFigure />
@@ -376,7 +376,7 @@ const PAGINATION_DEMO: Array<DemoStep> = [
 
 function PaginationDoc() {
   return (
-    <Section caption="Two tertiary arrow buttons either side of the count, in mono.">
+    <Section>
       <Specimen figure>
         <DemoCursor
           steps={PAGINATION_DEMO}
@@ -696,7 +696,7 @@ const SUBNAV_DEMO: Array<DemoStep> = [
 
 function ArticleSubnavDoc() {
   return (
-    <Section caption="An analysis’s table of contents, held at the top under the header. It names the section being read, and opens to all of them.">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={SUBNAV_DEMO} spotlight=".ads-subnav">
           <Resizable

@@ -376,7 +376,7 @@ const SLIDER_TYPES = [
 
 export function SliderDoc() {
   return (
-    <Section caption="A tertiary pill in three sizes, holding one value or a range: Single, Range Middle, and Range Start.">
+    <Section>
       <Specimen figure className="max-lg:overflow-x-auto">
         <DemoCursor
           steps={SLIDER_DEMO}

@@ -318,7 +318,7 @@ const MEDIA_DEMO: Array<DemoStep> = [
 
 export function MediaDoc() {
   return (
-    <Section caption="Five tabs over a picture or video, with a numbered caption under it, and a video beside a list of demos, each item Active, Inactive, or Hover, under an optional label that “can span a line or two if it requires it.”">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={MEDIA_DEMO}>
           <Resizable

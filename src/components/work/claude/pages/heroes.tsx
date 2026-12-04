@@ -159,7 +159,7 @@ export function HeroesDoc() {
 export function FeaturesDoc() {
   return (
     <>
-      <Section caption="One feature had to read long or short, with its icon above or inline.">
+      <Section>
         <Specimen figure>
           {/* A section of a page, from further down it: a skeleton of the
               section's opening, the features for real in the page's

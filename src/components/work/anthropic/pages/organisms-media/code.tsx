@@ -400,7 +400,7 @@ const CODE_DEMO: Array<DemoStep> = [
 
 export function CodeDoc() {
   return (
-    <Section caption="The component’s three types, in an article. A Code Block has its file name, Copy, and Expand, and a caption under it; a Code Snippet has only Copy; and the Claude Terminal is Claude at work in a terminal window, dark whatever the page around it.">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={CODE_DEMO}>
           <div className="ads-om-page">

@@ -63,15 +63,15 @@ export const DOCS: Array<Doc> = [
     "Atoms",
     "captions",
     "Caption & Footnote",
-    "Small print under media and at the foot of a page."
+    "Small print under media and at a page's foot, in four types."
   ),
   doc(
     "Atoms",
     "rich-text",
     "Rich Text: Headline",
-    "Headlines from H1 to a caption heading."
+    "Headlines in six sizes, from H1 to a caption heading."
   ),
-  doc("Atoms", "media", "Media", "Images and video in the system's frames."),
+  doc("Atoms", "media", "Media", "Images and video in seven aspect ratios."),
   doc(
     "Atoms",
     "powered-by-claude",
@@ -104,7 +104,12 @@ export const DOCS: Array<Doc> = [
     "Fields in four sizes and six states, and a select."
   ),
   doc("Molecules", "slider", "Slider", "One value or a range, in three sizes."),
-  doc("Molecules", "menu", "Menu", "Groups of items, with their states."),
+  doc(
+    "Molecules",
+    "menu",
+    "Menu",
+    "Items in labeled groups, at a desktop or a mobile size."
+  ),
   doc(
     "Molecules",
     "menu-button",
@@ -113,7 +118,12 @@ export const DOCS: Array<Doc> = [
   ),
   doc("Molecules", "tabs", "Tabs", "A row of views, one showing."),
   // No line of its own (Leo, 2026-12-02: "remove: Pages of a long list.").
-  doc("Molecules", "pagination", "Pagination", ""),
+  doc(
+    "Molecules",
+    "pagination",
+    "Pagination",
+    "Two arrows either side of a count."
+  ),
   doc(
     "Molecules",
     "audio-player",
@@ -133,7 +143,12 @@ export const DOCS: Array<Doc> = [
     "Who wrote a piece, when, and about what."
   ),
   // No line of its own (Leo, 2026-12-02).
-  doc("Molecules", "article-subnav", "Article Subnav", ""),
+  doc(
+    "Molecules",
+    "article-subnav",
+    "Article Subnav",
+    "A piece's table of contents, held under the header."
+  ),
 
   doc(
     "Organisms",
@@ -141,7 +156,12 @@ export const DOCS: Array<Doc> = [
     "Header Navigation & Main Menu",
     "The site's header, its menus, and the menu opened wide."
   ),
-  doc("Organisms", "footer", "Footer & Prefooter", ""),
+  doc(
+    "Organisms",
+    "footer",
+    "Footer & Prefooter",
+    "Two calls over the site's directory."
+  ),
   doc(
     "Organisms",
     "hero-carousel",
@@ -171,7 +191,7 @@ export const DOCS: Array<Doc> = [
     "Organisms",
     "latest-updates",
     "Latest Updates",
-    "The newest posts, wherever a page wants them."
+    "The newest posts, and Load More for the next."
   ),
   doc(
     "Organisms",
@@ -185,7 +205,12 @@ export const DOCS: Array<Doc> = [
     "Code Block & Claude Terminal",
     "Code to read, and Claude at work in a terminal."
   ),
-  doc("Organisms", "claude-narrator", "Claude Narrator", ""),
+  doc(
+    "Organisms",
+    "claude-narrator",
+    "Claude Narrator",
+    "A voice picker over an audio player."
+  ),
   doc(
     "Organisms",
     "tooltip",

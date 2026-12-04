@@ -203,21 +203,20 @@ const NARRATOR_DEMO: Array<DemoStep> = [
 
 export function NarratorDoc() {
   return (
-    <Section caption="A voice picker over an audio player, which sits at the corner of the article, and across its foot on a phone.">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={NARRATOR_DEMO}>
           <Resizable
             label="Article width"
             min={390}
             sizes={[["Desktop"], ["Mobile", 600]]}
-            className="min-h-[560px] sm:h-[560px]"
+            className="min-h-[400px] sm:h-[400px]"
           >
             <div className="ads-om-page ads-narrator-page">
               <div className="ads-om-article">
-                <ArticleText count={5} />
-                <ArticleText count={6} />
                 <ArticleText count={4} />
-                <ArticleText count={6} />
+                <ArticleText count={5} />
+                <ArticleText count={4} />
               </div>
               <ClaudeNarrator />
             </div>

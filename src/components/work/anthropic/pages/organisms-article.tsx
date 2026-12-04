@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { createPortal, flushSync } from "react-dom"
 import { ArticlePage } from "@/components/work/anthropic/pages/organisms-article/hero"
 import {
   FlyoutForm,
@@ -25,6 +26,7 @@ import {
 } from "@/components/work/anthropic/pages/organisms-article/typography"
 import { Button } from "@/components/work/anthropic/specimens"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
+import { wave } from "@/lib/wave"
 import { Resizable } from "@/components/work/claude/resizable"
 import { Bar, Lines } from "@/components/work/claude/skeleton"
 import { Cell, Section, Specimen } from "@/components/work/claude/ui"
@@ -111,18 +113,6 @@ const HERO_DEMO: Array<DemoStep> = [
 
 // The Team hero's cursor only narrows it, through the same widths. Its
 // note is what the Team variants' metadata has where News has Category.
-const TEAM_DEMO: Array<DemoStep> = [
-  {
-    on: ".ads-art-ctas .ads-btn",
-    nth: 1,
-    rest: 900,
-  },
-  { on: ".cds-resize-grip", nth: 1, drag: 800, rest: 1400 },
-  { on: ".cds-resize-grip", nth: 1, drag: 640, rest: 1400 },
-  { on: ".cds-resize-grip", nth: 1, drag: 420, rest: 1600 },
-  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
-]
-
 // What the demo cursor does with the contents of a piece: goes to three
 // parts beside the text, then at a desktop's width and a phone's picks
 // parts from the bar they fold into, and goes back to the top. Its notes
@@ -175,13 +165,9 @@ const ARTICLE_SIZES: Array<[string, number?]> = [
  */
 function ArticleFigure({
   steps,
-  type,
-  whole = false,
   spotlight,
 }: {
   steps: Array<DemoStep>
-  type?: "news" | "team"
-  whole?: boolean
   /** The parts the figure is about, picked out as it starts. */
   spotlight?: string
 }) {
@@ -193,13 +179,82 @@ function ArticleFigure({
           min={360}
           bleed
           sizes={ARTICLE_SIZES}
-          className={
-            whole ? "h-[640px] sm:h-[900px]" : "h-[640px] sm:h-[780px]"
-          }
+          className="h-[640px] sm:h-[780px]"
+        >
+          <ArticlePage />
+        </Resizable>
+      </DemoCursor>
+    </Specimen>
+  )
+}
+
+type HeroType = "news" | "team"
+
+/**
+ * The Article Hero's one figure, which shows its two types in turn, a round
+ * of the demo cursor each, carried by the wave (Leo, 2026-12-04: "article
+ * hero 1st fig doesnt show the 2 types"; there was a figure for each, and
+ * at the width they open at the two looked alike). Under the figure, on the
+ * line with its layout's name, the types are named, the one showing marked:
+ * a press on the other shows it, and the figure stays on the visitor's pick.
+ */
+function HeroFigure() {
+  const [type, setType] = useState<HeroType>("news")
+  const [line, setLine] = useState<HTMLElement | null>(null)
+  const marker = useRef<HTMLSpanElement>(null)
+  const picked = useRef(false)
+  useEffect(() => {
+    setLine(
+      marker.current
+        ?.closest("figure")
+        ?.querySelector<HTMLElement>(":scope > .fig-size") ?? null
+    )
+  }, [])
+  const show = (next: HeroType) => {
+    const figure = marker.current
+      ?.closest("figure")
+      ?.querySelector(".cds-resize")
+    if (next === type) return
+    void wave(figure ?? null, () => flushSync(() => setType(next)))
+  }
+  return (
+    <Specimen figure>
+      <DemoCursor
+        steps={HERO_DEMO}
+        onRound={(round) => {
+          if (!picked.current) show(round % 2 ? "team" : "news")
+        }}
+      >
+        <Resizable
+          label="Page width"
+          min={360}
+          bleed
+          sizes={ARTICLE_SIZES}
+          className="h-[640px] sm:h-[900px]"
         >
           <ArticlePage type={type} />
         </Resizable>
+        <span ref={marker} hidden />
       </DemoCursor>
+      {line &&
+        createPortal(
+          <span className="fig-type">
+            {(["news", "team"] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={t === type}
+                onClick={() => {
+                  picked.current = true
+                  show(t)
+                }}
+              >
+                {t === "news" ? "News" : "Team"}
+              </button>
+            ))}
+          </span>,
+          line
+        )}
     </Specimen>
   )
 }
@@ -211,8 +266,7 @@ function ArticleDoc() {
         title="Article Hero"
         caption="Two types: News, half its headline in the serif and its picture narrower, and Team, all sans, its picture the page’s width. At the widest the contents run down the left and the metadata down the right; narrower, the contents fold into a bar under the header and the metadata lines up under the picture."
       >
-        <ArticleFigure steps={HERO_DEMO} type="news" whole />
-        <ArticleFigure steps={TEAM_DEMO} type="team" whole />
+        <HeroFigure />
       </Section>
       <Section
         title="Analysis Metadata & Table of Contents"
@@ -379,7 +433,7 @@ function TypographyPage() {
 
 function ArticleTypographyDoc() {
   return (
-    <Section caption="A piece’s text in the serif: a drop cap with its first words in small caps, a citation that opens a card about its term, a footnote under its paragraph or beside its marker, links, the spotlight quote over a name and a role, and the blockquote ruled at the left over its citation.">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={TYPOGRAPHY_DEMO}>
           <Resizable

@@ -264,7 +264,7 @@ const TABS_DEMO: Array<DemoStep> = [
 export function TabsDoc() {
   return (
     <>
-      <Section caption="When tabs run out of room they overflow into a menu.">
+      <Section>
         <Specimen figure>
           <DemoCursor
             steps={TABS_DEMO}
@@ -359,7 +359,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
 export function SelectDoc() {
   return (
     <>
-      <Section caption="One heuristic repeated here, a hovered list-item's siblings dim on hover.">
+      <Section>
         <Specimen figure>
           <DemoCursor
             steps={SELECT_DEMO}

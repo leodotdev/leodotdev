@@ -123,7 +123,7 @@ const UPDATES_DEMO: Array<DemoStep> = [
 
 export function LatestUpdatesDoc() {
   return (
-    <Section caption="A date, the New tag on the newest, a headline, a few lines, and Read more. Load More brings in the next posts under them.">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={UPDATES_DEMO} className="p-6 md:p-8">
           {/* As tall as its two posts are at their tallest, on a phone,
@@ -135,7 +135,7 @@ export function LatestUpdatesDoc() {
           <Resizable
             label="Module width"
             sizes={[["Desktop"], ["Tablet", 639], ["Mobile", 399]]}
-            className="flex min-h-[1000px] flex-col overflow-hidden sm:h-[1000px]"
+            className="flex min-h-[700px] flex-col overflow-hidden sm:h-[700px]"
           >
             <div className="ads-updates-window flex min-h-0 flex-1 flex-col overflow-y-auto py-12">
               <div className="mx-auto my-auto w-[600px] max-w-full">

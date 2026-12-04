@@ -38,6 +38,8 @@ export function ListItem({
   summary = SUMMARY,
   action = "View research",
   more = true,
+  open: shut,
+  onOpen,
   className,
 }: {
   tag?: string
@@ -47,9 +49,14 @@ export function ListItem({
   action?: string
   /** The file's "Show More Button". */
   more?: boolean
+  /** Whether it is open, where its list says (one open at a time). */
+  open?: boolean
+  onOpen?: () => void
   className?: string
 }) {
-  const [open, setOpen] = useState(false)
+  const [own, setOwn] = useState(false)
+  const open = shut ?? own
+  const toggle = onOpen ?? (() => setOwn(!own))
   return (
     <div
       className={cn("ads-list-item", className)}
@@ -58,7 +65,7 @@ export function ListItem({
       <div className="ads-list-item-head">
         <span>{tag}</span>
         {date && <span>{date}</span>}
-        {more && <TinyMore open={open} onClick={() => setOpen(!open)} />}
+        {more && <TinyMore open={open} onClick={toggle} />}
       </div>
       <a className="ads-list-item-title" {...stay}>
         {title}
@@ -223,6 +230,35 @@ export function RelatedList({ topic = "Topic name" }: { topic?: string }) {
 // under it darkens and its title takes the arrow. It opens the second's
 // summary, reads it, and closes it with the cross. Its notes are the
 // "List Item Card" component's four states and the boards it is drawn on.
+const ITEMS = [
+  TITLE,
+  "How Claude learned to forget: Memory degradation at scale",
+  "Can language models detect their own hallucinations?",
+]
+
+/**
+ * The List Item figure's three items, one of them open at a time and the
+ * first open to start with (Leo, 2026-12-04: "big gap on the bottom of this
+ * fig"): the figure keeps room for an open item, since the list must not
+ * grow as the demo cursor opens one, and with all three shut that room
+ * stood empty under them.
+ */
+function ListItems() {
+  const [open, setOpen] = useState(0)
+  return (
+    <div className="ads-list-items">
+      {ITEMS.map((title, i) => (
+        <ListItem
+          key={title}
+          title={title}
+          open={open === i}
+          onOpen={() => setOpen(open === i ? -1 : i)}
+        />
+      ))}
+    </div>
+  )
+}
+
 const LIST_DEMO: Array<DemoStep> = [
   {
     on: ".ads-list-items",
@@ -232,7 +268,7 @@ const LIST_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Idle",
-      on: ".ads-list-item",
+      on: ".ads-list-item:not([data-open])",
       text: "With the team, I chose the card’s colors for four themes and contrast tested the text on each.",
     },
   },
@@ -256,8 +292,9 @@ const LIST_DEMO: Array<DemoStep> = [
     },
   },
   { on: ".ads-list-item-summary", rest: 1600 },
-  { on: ".ads-list-item .ads-tiny-more", nth: 1, click: "close", rest: 600 },
   { on: ".ads-list-item", nth: 2, at: [0.6, 0.62], rest: 900 },
+  // (The first opens again, as the figure starts.)
+  { on: ".ads-list-item .ads-tiny-more", nth: 0, click: "open", rest: 900 },
 ]
 
 // It narrows the news items to a tablet's width, where picture and text take
@@ -345,14 +382,7 @@ export function ListsDoc() {
             steps={LIST_DEMO}
             className="flex justify-center px-6 py-20 md:px-8"
           >
-            {/* Room for one item open, kept from the start: the list grew by
-                the open item's summary (some 200px) each time the demo
-                cursor pressed More, and the page under the figure with it. */}
-            <div className="ads-list-items min-h-[572px]">
-              <ListItem />
-              <ListItem title="How Claude learned to forget: Memory degradation at scale" />
-              <ListItem title="Can language models detect their own hallucinations?" />
-            </div>
+            <ListItems />
           </DemoCursor>
         </Specimen>
       </Section>
@@ -366,7 +396,10 @@ export function ListsDoc() {
             <Resizable
               label="News width"
               sizes={[["Desktop"], ["Tablet", 959], ["Mobile", 639]]}
-              className="min-h-[1300px] sm:h-[1300px]"
+              // As tall as the two items need side by side; narrowed, they stack
+              // and scroll inside the figure (Leo, 2026-12-04: a big gap
+              // under them at the desktop width, kept for the phone's).
+              className="min-h-[900px] overflow-y-auto sm:h-[900px]"
             >
               <div className="ads-oc-c flex flex-col gap-16">
                 <NewsItem />
@@ -406,7 +439,7 @@ export function ListsDoc() {
             <Resizable
               label="Article width"
               sizes={[["Desktop"], ["Mobile", 639]]}
-              className="min-h-[1000px] sm:h-[1000px]"
+              className="min-h-[600px] overflow-y-auto sm:h-[600px]"
             >
               <div className="ads-oc-c">
                 <div className="ads-rel-article">

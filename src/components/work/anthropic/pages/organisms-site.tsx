@@ -103,7 +103,7 @@ const NAV_DEMO: Array<DemoStep> = [
 
 function NavigationDoc() {
   return (
-    <Section caption="The default header, its open menus, and search open, as they shipped. The main menu opens wide over the page.">
+    <Section>
       <Specimen figure>
         <DemoCursor
           steps={NAV_DEMO}
@@ -201,7 +201,7 @@ const FOOTER_DEMO: Array<DemoStep> = [
 
 function FooterDoc() {
   return (
-    <Section caption="Two calls above the site's directory, whose groups open to their links.">
+    <Section>
       {/* The prefooter and the footer are always on Slate, whatever theme
           is picked for the figures, so their figure is too: its edge and any
           room under the footer are Slate's, not the picked theme's (as the
@@ -271,7 +271,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
 
 function HeroCarouselDoc() {
   return (
-    <Section caption="One post at a time, with arrows and a count. Five breakpoints: beside its picture from Desktop XL, under it from Laptop LG down.">
+    <Section>
       <Specimen figure>
         <DemoCursor steps={CAROUSEL_DEMO} spotlight=".ads-hero-carousel">
           <Resizable
