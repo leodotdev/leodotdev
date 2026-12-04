@@ -258,7 +258,5 @@ const STATES: Record<string, { start: Start; steps: Array<DemoStep> }> = {
 /** A chapter's figure, by its slug. */
 export function StateFigure({ slug }: { slug: string }) {
   const state = STATES[slug]
-  return (
-<Stage app={480} steps={state.steps} start={state.start} />
-  )
+  return <Stage app={480} steps={state.steps} start={state.start} />
 }

@@ -19,7 +19,7 @@ export function RecentWorkSection() {
   const { open, warm, ready } = useOpenWork()
 
   // Like the page's other sections: its first rows, then Show more.
-  const { sectionRef, visible, toggle } = useShowMore(recentWork)
+  const { sectionRef, visible, toggle } = useShowMore(recentWork, "recent-work")
 
   return (
     <div id="recent-work" ref={sectionRef} className={SHEET}>

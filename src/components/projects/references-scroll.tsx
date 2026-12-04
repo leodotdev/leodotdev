@@ -12,7 +12,7 @@ interface ReferencesScrollProps {
 }
 
 export function ReferencesScroll({ references }: ReferencesScrollProps) {
-  const { sectionRef, visible, toggle } = useShowMore(references)
+  const { sectionRef, visible, toggle } = useShowMore(references, "references")
 
   return (
     <div id="references" ref={sectionRef} className={cn(SHEET, "pb-24")}>

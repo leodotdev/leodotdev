@@ -1,3 +1,4 @@
+import { useLocation } from "@tanstack/react-router"
 import { useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { Button } from "@/components/ui/button"
@@ -33,6 +34,9 @@ const put = (els: Array<HTMLElement>, y: number) => {
  * then plays on each thing inside it (Leo, 2026-12-01: "should be on the
  * section, like tabs, not on each element in the section").
  */
+/** How far each list was opened, by history entry and list (`useShowMore`). */
+const kept = new Map<string, number>()
+
 export const SHEET = "bleed -my-12 bg-background py-12"
 
 /**
@@ -83,8 +87,28 @@ export const SHEET = "bleed -my-12 bg-background py-12"
  * into focus as the list's edge passed them (an hour on 2026-12-01; he did
  * not like the fade and blur).
  */
-export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
-  const [count, setCount] = useState(pageSize)
+export function useShowMore<T>(
+  items: Array<T>,
+  id: string,
+  pageSize = PAGE_SIZE
+) {
+  // A list left open stays open on the way back to it (Leo, 2026-12-04:
+  // "if i click show more on work home, click on a project, then go back,
+  // the section is closed, it should stay open"). How far each list was
+  // opened is kept for the entry in the tab's history it was opened on, so
+  // Back finds it as it was, and the page is laid out at its full length
+  // from its first render, where the router puts the scroll back; a new
+  // visit to the page, by a link, starts it closed. Kept for the life of
+  // the page only: a page loaded afresh is the server's, closed.
+  const entry = useLocation({
+    select: (l) => l.state.__TSR_key ?? l.state.key ?? l.href,
+  })
+  const [key] = useState(() => `${entry} ${id}`)
+  const [count, setShown] = useState(() => kept.get(key) ?? pageSize)
+  const setCount = (next: number) => {
+    kept.set(key, next)
+    setShown(next)
+  }
   const sectionRef = useRef<HTMLDivElement>(null)
   /** Finishes the change under way, if there is one (see `end`). */
   const flight = useRef<(() => boolean) | null>(null)
@@ -203,8 +227,7 @@ export function useShowMore<T>(items: Array<T>, pageSize = PAGE_SIZE) {
      * into place"). That is now a few frames, not the length of the wave.
      */
     const settle = () => {
-      if (settled || more || !swapped || !gone || flight.current !== end)
-        return
+      if (settled || more || !swapped || !gone || flight.current !== end) return
       settled = true
       const y = window.scrollY - back
       for (const g of glides) {

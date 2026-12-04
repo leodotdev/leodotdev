@@ -26,7 +26,10 @@ export function OtherProjects({
   after: NonNullable<RecentWork["to"]>
 }) {
   const { open, warm, ready } = useOpenWork()
-  const { sectionRef, visible, toggle } = useShowMore(worksAfter(after))
+  const { sectionRef, visible, toggle } = useShowMore(
+    worksAfter(after),
+    "other-projects"
+  )
   if (visible.length === 0) return null
   return (
     // 48px under the list, on top of the page's own 48px: at the end of

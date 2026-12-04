@@ -118,7 +118,7 @@ export function ResumeButtons() {
 }
 
 export function ExperienceClient({ experiences }: ExperienceClientProps) {
-  const { sectionRef, visible, toggle } = useShowMore(experiences)
+  const { sectionRef, visible, toggle } = useShowMore(experiences, "experience")
 
   return (
     <div id="experience" ref={sectionRef} className={SHEET}>

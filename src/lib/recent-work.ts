@@ -113,25 +113,28 @@ export const recentWork: Array<RecentWork> = [
     title: "Internal Tools Logo Design",
     summary:
       "A family of app logos for the services Facebook’s internal teams work with.",
-    // (The family's first mark, in its blue on white:
-    // public/logo-marks.svg.)
+    // (The family's first mark, in its blue, on no tile of its own, about
+    // 22px across in the row's 32px avatar: public/logo-marks.svg; Leo,
+    // 2026-12-04: "just use the logo, dont put it in a box here".)
     logo: "/logo-marks.svg",
     client: "Facebook",
     year: "2018–'20",
     to: "/work/marks",
   },
-  {
-    // (Built on the night of 2026-12-03 from the Figma file alone; the
-    // title and line are mine, for Leo to change. His part: one of a team
-    // of internal designers from across the company, 2026-12-04.)
-    title: "PowerSearch Product Design",
-    summary:
-      "A search field for Facebook’s internal tools that turns a query into tokens.",
-    logo: "/logo-fb.svg",
-    client: "Facebook",
-    year: "2018–'20",
-    to: "/work/powersearch",
-  },
+  // PowerSearch is hidden for now (Leo, 2026-12-04: "lets hide power
+  // search project for now"); its page, /work/powersearch, is still there.
+  // {
+  //   // (Built on the night of 2026-12-03 from the Figma file alone; the
+  //   // title and line are mine, for Leo to change. His part: one of a team
+  //   // of internal designers from across the company, 2026-12-04.)
+  //   title: "PowerSearch Product Design",
+  //   summary:
+  //     "A search field for Facebook’s internal tools that turns a query into tokens.",
+  //   logo: "/logo-fb.svg",
+  //   client: "Facebook",
+  //   year: "2018–'20",
+  //   to: "/work/powersearch",
+  // },
   {
     // (The row's title, as Leo set it on 2026-12-03; the page's own
     // headline is unchanged.)
