@@ -104,8 +104,10 @@ export const recentWork: Array<RecentWork> = [
     // more like this for the internal.io avatar", with the picture): a
     // purple square and a white dot on a dark tile, drawn from his picture
     // (public/logo-internal.svg). For an hour it was the file's wordmark.
-    // The tile is about 26px across in the row's 32px avatar, with corners
-    // of its own (Leo, 2026-12-04: "and this one smaller"; it filled it).
+    // The tile fills the row's avatar, as Anthropic's and Amo's do (Leo,
+    // 2026-12-04: "can the internal avatar logo squircle be the same size as
+    // the anthropic and amo ones"); the square and the dot are drawn at 81%
+    // in it ("and this one smaller", which for a few minutes made the tile so).
     logo: "/logo-internal.svg",
     client: "Internal.io",
     year: "2021",
