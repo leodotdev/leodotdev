@@ -85,6 +85,24 @@
 .mk-words {
   display: none;
 }
+/* On an alternative's tile (another direction for the product of the mark
+   before it): a small pill in the top corner, in the tile's ink. */
+.mk-alt {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 0 6px;
+  border-radius: 96px;
+  background: color-mix(in srgb, var(--mk-ink) 12%, transparent);
+  font: 400 12px/17px var(--font-mono);
+  corner-shape: round;
+}
+@media (min-width: 640px) {
+  .mk-alt {
+    top: 8px;
+    left: 8px;
+  }
+}
 /* Which frame is showing, while the iterations play. */
 .mk-count {
   position: absolute;

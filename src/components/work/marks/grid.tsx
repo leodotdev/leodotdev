@@ -131,7 +131,7 @@ const two = (n: number) => String(n).padStart(2, "0")
 const INTENT = 140
 const REST = 900
 
-function Tile({ mark }: { mark: Mark }) {
+function Tile({ mark, n }: { mark: Mark; n: number }) {
   const count = mark.frames ?? 0
   const playable = count > 2
   const [frames, setFrames] = useState<Array<string> | null>(null)
@@ -206,7 +206,6 @@ function Tile({ mark }: { mark: Mark }) {
   const playing = at !== null && !paused
 
   const frame = at === null ? undefined : frames?.[at]
-  const n = Number(mark.id.slice(1))
   return (
     <li className="mk-item">
       <div
@@ -226,7 +225,7 @@ function Tile({ mark }: { mark: Mark }) {
               // is not filled.)
               fill="none"
               role="img"
-              aria-label={`Logo ${n} of ${MARKS.length}`}
+              aria-label={`Logo ${n} of ${MARKS.length}${mark.alt ? ", an alternative" : ""}`}
               // (Its own SVG, from the file: glyphs.ts.)
               dangerouslySetInnerHTML={{ __html: GLYPHS[mark.id] }}
             />
@@ -252,6 +251,11 @@ function Tile({ mark }: { mark: Mark }) {
             </span>
           </span>
         </div>
+        {mark.alt && (
+          <span aria-hidden className="mk-alt">
+            Alt
+          </span>
+        )}
         {at !== null && (
           <span aria-hidden className="mk-count">
             {two(at + 1)} / {two(total)}
@@ -410,8 +414,8 @@ export function MarkGrid() {
           } as React.CSSProperties
         }
       >
-        {MARKS.map((mark) => (
-          <Tile key={mark.id} mark={mark} />
+        {MARKS.map((mark, at) => (
+          <Tile key={mark.id} mark={mark} n={at + 1} />
         ))}
       </ul>
     </section>

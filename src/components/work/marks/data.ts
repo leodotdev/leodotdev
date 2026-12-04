@@ -32,6 +32,9 @@ export type Mark = {
   wrap?: number
   /** How many iterations it can be played back through. */
   frames?: number
+  /** Another direction tried for the product of the mark before it: its
+      tile says so, in a small pill. */
+  alt?: true
 }
 
 export const MARKS: Array<Mark> = [
@@ -54,7 +57,16 @@ export const MARKS: Array<Mark> = [
   { id: "m17", name: "Service Workshop (SW)", frames: 11 },
   { id: "m18", name: "Gossamer", frames: 4 },
   { id: "m19", name: "Conifer", frames: 9 },
-  { id: "m20", name: "Thunderhead", frames: 25 },
+  { id: "m20", name: "Thunderhead", frames: 9 },
+  // Three other directions for the same product, each a mark of its own
+  // with the iterations that led to it (Leo, 2026-12-03: "each group should
+  // get it's own item, not all in 1"). The file has them in rows under
+  // m20's, and no lockup: the name beside each is m20's stand-in. Each
+  // tile is marked "Alt" (Leo, right after: "i guess it could have a little
+  // alternative or alt pill somewhere").
+  { id: "m20a", name: "Thunderhead", frames: 6, alt: true },
+  { id: "m20b", name: "Thunderhead", frames: 5, alt: true },
+  { id: "m20c", name: "Thunderhead", frames: 5, alt: true },
   { id: "m21", name: "Rackburst" },
   { id: "m22", name: "M8", frames: 6 },
   {
