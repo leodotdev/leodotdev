@@ -661,16 +661,411 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
 }
 
-/* The overview's research strip (research.tsx): the stickers' strip, its
-   tiles taller and each at its own piece's shape, edged in the page's line
-   color, since the board is white on a white page. */
-.amor-tile.stka-slide.gsr-tile {
-  height: 320px;
-  box-shadow: inset 0 0 0 1px var(--color-border);
+/* The overview's research strip (research.tsx): his FigJam board's pieces,
+   redrawn, on /work/amo's tiles (`.amor-tile`). A tile with notes holds them
+   over its wireframe, as the board does. */
+.gsr-tile {
+  flex-direction: column;
+  gap: 40px;
 }
-/* A tile's name on one line over it, so the tiles' tops line up. */
-.gsr-item .stka-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.amor-strip .gsr-notes {
+  cursor: text;
+}
+/* On a phone, where /work/amo's tiles are 460px tall and their pieces
+   drawn at 68%, the notes and the tallest wireframes need a little less
+   to fit under the tile's name. */
+@media (max-width: 640px) {
+  .gsr-tile > :not(.amor-tile-name) {
+    zoom: 0.62;
+  }
+}
+/* A note of the board's, in its mono type. */
+.gsr-notes {
+  align-self: stretch;
+  color: #1e1e1e;
+  font: 400 16px/23px var(--font-mono);
+  text-wrap: pretty;
+}
+.gsr-notes[data-long] {
+  align-self: center;
+  width: 38ch;
+}
+.gsr-notes p {
+  margin: 0;
+}
+.gsr-notes ul {
+  margin: 0;
+  padding-left: 2ch;
+  list-style: "• ";
+}
+.gsr-notes li[data-gap] {
+  margin-top: 23px;
+}
+
+/* A wireframe: grey boxes on a near-white page, at about 57% of the
+   board's size. */
+.gsw {
+  --gsw-line: #e4e4e4;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 520px;
+  border: 3px solid var(--gsw-line);
+  border-radius: 6px;
+  background: #fcfcfc;
+  color: #2b2b2b;
+  font: 400 15px/20px var(--font-sans);
+}
+.gsw-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin: -3px -3px 0;
+}
+.gsw-nav > :first-child {
+  justify-self: start;
+}
+.gsw-nav > :last-child {
+  justify-self: end;
+}
+.gsw-tabs {
+  display: flex;
+}
+.gsw-box {
+  height: 32px;
+  padding: 0 10px;
+  border: 3px solid var(--gsw-line);
+  border-radius: 4px;
+  background: #fff;
+  line-height: 26px;
+}
+.gsw-box[data-on] {
+  font-weight: 600;
+}
+.gsw-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 0 30px;
+}
+.gsw-body > * {
+  width: 302px;
+}
+.gsw-body > .gsw-drop {
+  width: 298px;
+}
+.gsw-field {
+  height: 32px;
+  border: 3px solid var(--gsw-line);
+  border-radius: 14px;
+  background: #fff;
+  line-height: 26px;
+  text-align: center;
   white-space: nowrap;
+}
+.gsw-field[data-focus] {
+  border-color: #1a8ffa;
+}
+.gsw-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 79px);
+  justify-content: center;
+  gap: 15px;
+}
+.gsw-metric {
+  height: 62px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: #ededed;
+}
+.gsw-metric b {
+  display: block;
+  margin-top: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.gsw-metric small {
+  display: block;
+  font-size: 10px;
+  line-height: 13px;
+}
+/* The idle state's bento: three by two, ruled between. */
+.gsw-bento {
+  display: grid;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 0;
+}
+.gsw-bento-row {
+  display: grid;
+  grid-template-columns: 79px 3px 79px 3px 79px;
+  justify-content: space-between;
+}
+.gsw-bento-row i {
+  border-radius: 2px;
+  background: #c4c4c4;
+}
+.gsw-bento-row + .gsw-bento-row {
+  padding-top: 15px;
+  border-top: 3px solid #c4c4c4;
+}
+.gsw-label {
+  padding: 0 9px;
+}
+.gsw-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 8px;
+  border: 3px solid var(--gsw-line);
+  background: #fff;
+}
+.gsw-row > :first-child {
+  flex: 1;
+}
+.gsw-row svg,
+.gsw-match svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.gsw-stat b {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 12px;
+}
+.gsw-stat small {
+  display: block;
+  font-size: 7px;
+  line-height: 9px;
+}
+.gsw-list {
+  margin-top: 38px;
+}
+.gsw-list .gsw-label {
+  margin-bottom: 6px;
+}
+.gsw-list .gsw-row + .gsw-row {
+  border-top: 0;
+}
+.gsw-list .gsw-row + .gsw-label {
+  margin-top: 40px;
+}
+/* The dropdown under a focused field. */
+.gsw-drop {
+  border: 3px solid var(--gsw-line);
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  background: #fff;
+}
+.gsw-drop .gsw-label {
+  padding: 20px 6px 4px;
+}
+.gsw-drop .gsw-row {
+  height: 31px;
+  padding: 0 6px;
+  border: 0;
+  border-top: 3px solid var(--gsw-line);
+  background: #fafafa;
+}
+.gsw-drop .gsw-row + .gsw-label,
+.gsw-drop .gsw-row + .gsw-drop-metrics {
+  border-top: 3px solid var(--gsw-line);
+}
+.gsw-drop-metrics {
+  padding: 28px 0 30px;
+}
+.gsw-match + .gsw-drop-metrics {
+  padding: 16px 0;
+  border: 0;
+}
+.gsw-match {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 7px 6px;
+  background: #efefef;
+  line-height: 16px;
+}
+.gsw-match > span {
+  flex: 1;
+  min-width: 0;
+}
+.gsw-hash {
+  display: block;
+}
+.gsw-hash u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+/* The idle state's charts and heatmap, and its grid of activity. */
+.gsw-charts {
+  position: relative;
+  height: 110px;
+  margin-top: 30px;
+}
+.gsw-chart {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 141px;
+  height: 110px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #ededed;
+}
+.gsw-chart svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-width: 1.5;
+}
+.gsw-heat {
+  position: absolute;
+  padding: 6px 8px;
+}
+.gsw-heat[data-at="markets"] {
+  inset: 0 auto auto 157px;
+  width: 78px;
+  height: 47px;
+  background: #98d9ac;
+}
+.gsw-heat[data-at="pink"] {
+  inset: 0 auto auto 251px;
+  width: 47px;
+  height: 47px;
+  background: #fbd5d0;
+}
+.gsw-heat[data-at="mint"] {
+  inset: 63px auto auto 157px;
+  width: 78px;
+  height: 47px;
+  background: #c5f2d2;
+}
+.gsw-heat[data-at="salmon"] {
+  inset: 63px auto auto 251px;
+  width: 15px;
+  height: 47px;
+  background: #f1a08b;
+}
+.gsw-heat[data-at="up"],
+.gsw-heat[data-at="down"] {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  background: #98d9ac;
+}
+.gsw-heat[data-at="up"] {
+  inset: 63px auto auto 283px;
+}
+.gsw-heat[data-at="down"] {
+  inset: 95px auto auto 283px;
+}
+.gsw-activity {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+.gsw-activity .gsw-label {
+  margin-bottom: -8px;
+}
+.gsw-squares {
+  display: flex;
+  gap: 16px;
+}
+.gsw-squares i {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background: #ececec;
+}
+.gsw-squares i[data-level="1"] {
+  background: #cfe6fb;
+}
+.gsw-squares i[data-level="2"] {
+  background: #66b7f7;
+}
+.gsw-logo {
+  margin: -16px 0 14px;
+  font-size: 40px;
+  line-height: 48px;
+  text-align: center;
+}
+/* An address's page. */
+.gsw-body:has(.gsw-page) {
+  padding-top: 16px;
+}
+.gsw-page {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.gsw-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.gsw-who i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--gsw-line);
+  border-radius: 50%;
+  corner-shape: round;
+}
+.gsw-who span {
+  display: grid;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.gsw-who small {
+  font-size: 9px;
+  line-height: 11px;
+}
+.gsw-page-tabs {
+  display: flex;
+  gap: 20px;
+  padding: 0 11px;
+}
+.gsw-page-tabs u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.gsw-card {
+  margin-top: 2px;
+  padding: 6px 0 4px;
+  border-radius: 6px;
+  background: #efefef;
+}
+.gsw-card + .gsw-card {
+  margin-top: 5px;
+}
+.gsw-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 9px 0 8px;
+}
+.gsw-card-head small {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+}
+.gsw-card-head svg {
+  width: 9px;
+  height: 9px;
+}
+.gsw-table {
+  display: grid;
+  grid-template-columns: 63px 78px 1fr auto;
+  height: 31px;
+  align-items: center;
+  padding: 0 9px 0 8px;
+}
+.gsw-table[data-head] {
+  margin-top: 2px;
+  border-bottom: 2px solid #a3a3a3;
 }

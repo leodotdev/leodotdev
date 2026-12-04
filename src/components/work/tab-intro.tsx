@@ -87,11 +87,19 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   // the exercise says, written afresh.)
   "goldsky/overview": {
     title: "Overview",
-    text: "Where it started: the explorers I looked at keep their search public, not behind a login, so I moved this one out of the app and onto the website, and wireframed each state on my FigJam board. The Views tab has the result, each state a working copy: a page that opens ready to search, a dropdown that helps before anything is typed, results as you type, and an address’s own page.",
+    text: "Where it started: the explorers I looked at keep their search public, not behind a login, so I moved this one out of the app and onto the website, and wireframed each state on my FigJam board. The tabs after it have the result, each state a working copy: a page that opens ready to search, results as you type, and an address’s own page.",
   },
-  "goldsky/views": {
-    title: "Views",
-    text: "Each state as a working copy. I built them on a community library of Radix Themes and on Tabler’s icons, and made only one component of my own, the metric card, so the hours went into the views. The two dots switch them between light and dark.",
+  "goldsky/explore": {
+    title: "Explore",
+    text: "I put Explore first in the site’s navigation, ahead of the marketing pages, and the page opens with its field focused, so a search starts at the first keystroke. Before anything is typed, the dropdown already helps: recent and suggested addresses over a few of the network’s numbers. I built the views on a community library of Radix Themes and Tabler’s icons, with one component of my own, the metric card. The two dots switch them between light and dark.",
+  },
+  "goldsky/partial": {
+    title: "Partial Results",
+    text: "The file draws the page before a search and the page after it; this state, between them, follows my wireframes. As an address or a name is typed, what matches comes up with the match highlighted, and a clear match shows its numbers already.",
+  },
+  "goldsky/address": {
+    title: "Address",
+    text: "An address’s own page, gathered and ordered to be scanned: who it is, what it is worth, and its tokens and transactions, on a steady vertical rhythm that reads in an F from the top. The data is real, not placeholder text. I’m new to crypto myself, so I kept the labels plain and the path from a search to an address short.",
   },
   // (PowerSearch: drafts that describe the tabs and say nothing of Leo's
   // part, which he has not told yet.)

@@ -7,7 +7,6 @@ import {
 import { useEffect, useRef, useState } from "react"
 import { BackButton } from "@/components/BackButton"
 import { Navigation } from "@/components/Navigation"
-import { ChapterNav } from "@/components/work/claude/chapter-nav"
 import { FigureSettings } from "@/components/work/claude/figure-settings"
 import {
   CURRENT_TAB,
@@ -33,10 +32,10 @@ import { wave } from "@/lib/wave"
 // own README in the file says (its page "ReadMe"), written afresh: built
 // that night and not yet read by him. Unlisted, like /work. On the docs'
 // shell, as /work/stickers is: the introduction, then a bar held at the top
-// of the window with the tabs (Overview, Views; his research is on the
-// overview, in a strip that scrolls sideways, and no demo), the app's two
-// theme dots, the figures' menu, and its chapters in the chapter bar on
-// the Views tab. The explorer is rebuilt from the file as one working copy
+// of the window with the tabs (Overview, then Explore, Partial Results, and
+// Address, a tab to each view; his research is on the overview, in a strip
+// that scrolls sideways, and no demo), and on a view's tab the app's two
+// theme dots and the figures' menu. No chapter bar. The explorer is rebuilt from the file as one working copy
 // (src/components/work/goldsky/).
 
 export const Route = createFileRoute("/_site/work/goldsky")({
@@ -106,9 +105,9 @@ function GoldskyWork() {
   const pathname = useSettledPath()
   const slug = pathname.replace(/\/$/, "").split("/")[3] as string | undefined
   const tab = TABS.find((d) => d.slug === slug)
-  // The app's theme dots show where there are figures: the Views tab (the
-  // overview has none since 2026-12-04).
-  const themed = Boolean(tab?.chapters)
+  // The app's theme dots show where there are figures: every tab but the
+  // overview, which has none since 2026-12-04.
+  const themed = Boolean(tab)
   const [theme, setTheme] = useState<GsTheme>("light")
   const pick = (t: GsTheme) => {
     if (t === theme) return
@@ -255,13 +254,6 @@ function GoldskyWork() {
                 <ThemeDots theme={theme} onPick={pick} />
                 <FigureSettings spacing={false} browser scale />
               </div>
-            )}
-            {tab?.chapters && (
-              <ChapterNav
-                key={tab.slug}
-                group={{ slug: tab.slug, name: tab.title, docs: tab.chapters }}
-                className="max-md:order-last md:col-span-2"
-              />
             )}
           </div>
           <GsThemeContext value={theme}>
