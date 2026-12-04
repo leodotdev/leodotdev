@@ -33,7 +33,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "claude/organisms": {
     title: "Organisms",
-    text: "Whole sections of a page, built from the molecules: the navigation, heroes, cards, tabs, carousels, and more. I improved and standardized their layouts so that a section holds up from a desktop to a phone, and I prototyped reveals, transitions, and motion as options for the team to choose from.",
+    text: "Whole sections of a page, built from the molecules. I improved and standardized their layouts so that a section holds up from a desktop to a phone, and I prototyped reveals, transitions, and motion as options for the team to choose from.",
   },
   "claude/templates": {
     title: "Templates",
