@@ -604,10 +604,10 @@ html:has([data-accent="goldsky"]) {
  * slight squircles), 24px tall. The fill is the progress (`--fill`, 0 to
  * 1): a layer over the pill in the fill's colors with the title again,
  * clipped to as far as it has come, so the title turns over where the fill
- * reaches it. Chapters read are filled in the muted color, the one being
- * read in the text color as far as the page is through it
- * (`--chapter-through`, set by the component on the bar), and those to
- * come are the plain pill.
+ * reaches it. Chapters read are filled in the text color, the one being
+ * read as far as the page is through it (each pill's `--fill` is written
+ * by the component as the page scrolls), and those to come are the plain
+ * pill.
  */
 .chapter-bar {
   display: flex;
@@ -615,7 +615,6 @@ html:has([data-accent="goldsky"]) {
 }
 .chapter-seg {
   --fill: 0;
-  --fill-bg: var(--color-muted-foreground);
   position: relative;
   display: inline-flex;
   height: 24px;
@@ -656,13 +655,7 @@ html:has([data-accent="goldsky"]) {
   corner-top-right-shape: round;
   corner-bottom-right-shape: round;
 }
-.chapter-seg[data-read] {
-  --fill: 1;
-}
 .chapter-seg[aria-current] {
-  /* (At least a few pixels, so it shows from the chapter's first line.) */
-  --fill: max(0.04, var(--chapter-through, 0));
-  --fill-bg: var(--color-foreground);
   color: var(--color-foreground);
 }
 /* The fill: the pill again in the fill's colors, its title in the page's
@@ -675,10 +668,13 @@ html:has([data-accent="goldsky"]) {
   align-items: center;
   justify-content: center;
   padding: inherit;
-  background: var(--fill-bg);
+  /* (One fill for the chapters read and the one being read, so a chapter
+     passed keeps its fill as it is: Leo, 2026-12-04, "the ones we've
+     passed dont need to dim". It was the muted color, and the fill's
+     change of color as a chapter was passed read as a flash.) */
+  background: var(--color-foreground);
   color: var(--color-background);
   clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0);
-  transition: background-color 0.2s ease;
 }
 /* (Only where there is a pointer that hovers: a tap leaves a phone's pill
    "hovered" until the next tap elsewhere.) */
@@ -689,8 +685,7 @@ html:has([data-accent="goldsky"]) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chapter-seg,
-  .chapter-fill {
+  .chapter-seg {
     transition: none;
   }
 }

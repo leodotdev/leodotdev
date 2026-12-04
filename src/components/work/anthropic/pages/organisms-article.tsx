@@ -575,7 +575,7 @@ function FormDoc() {
     <>
       <Section
         title="Fields"
-        caption="A work in progress in the file: required fields, some with a hint under the label, two dropdowns, radios and checkboxes, a note, and a button to send."
+        caption="Text fields, some with a hint under their label, two dropdowns, radios and checkboxes, a note, and a send button."
       >
         <Specimen figure>
           <DemoCursor

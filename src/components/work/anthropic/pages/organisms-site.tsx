@@ -383,6 +383,14 @@ function TooltipDoc() {
                 <TooltipAnchor type="footnote">01</TooltipAnchor>
               </Line>
               <Lines count={3} last="64%" />
+              {/* (The text runs on under the last anchor, so the tooltips
+                  that open downward open over the piece, as on the site:
+                  the figure kept their room empty under it. Leo,
+                  2026-12-04: "tooltip fig has a strange bottom gap".) */}
+              <span className="ads-demo-tip-para" aria-hidden>
+                <Lines count={4} last="100%" />
+                <Lines count={3} last="48%" />
+              </span>
             </div>
           </div>
         </DemoCursor>

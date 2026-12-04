@@ -77,10 +77,22 @@ function Chapters({
         const length = (end ?? box.bottom) - box.top
         through = length > 0 ? (line - box.top) / length : 0
       }
-      track.current?.style.setProperty(
-        "--chapter-through",
-        String(Math.min(1, Math.max(0, through)))
-      )
+      // Each pill's fill, written in the same frame: the chapters before
+      // it full, the one being read as far as the page is through it, at
+      // least a little, and those after empty. (Through a variable on the
+      // bar, with which pill was current left to React's next render, the
+      // pill just passed showed the next one's fill for a frame, nearly
+      // none, and flashed empty: Leo, 2026-12-04, "the subsub nav items
+      // flash when they fill up".)
+      const part = Math.min(1, Math.max(0.04, through))
+      track.current
+        ?.querySelectorAll<HTMLElement>(".chapter-seg")
+        .forEach((pill, i) =>
+          pill.style.setProperty(
+            "--fill",
+            String(i < at ? 1 : i === at ? part : 0)
+          )
+        )
     }
     const queue = () => {
       frame ||= requestAnimationFrame(measure)
@@ -130,7 +142,6 @@ function Chapters({
             key={doc.slug}
             href={`#${doc.slug}`}
             className="chapter-seg"
-            data-read={i < index || undefined}
             aria-current={i === index ? "location" : undefined}
             // The hover wave, as the tabs have it (the bar is in the docs'
             // no-wave area); its click is the glide, not a wave.

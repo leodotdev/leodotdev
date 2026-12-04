@@ -1562,9 +1562,17 @@
    tooltips among its lines. */
 .ads-demo-tip-figure {
   display: flex;
+  align-items: flex-start;
   justify-content: center;
-  min-height: 720px;
+  /* (The citation's card, the lowest to open, reaches 612px down.) */
+  min-height: 664px;
   padding: 48px 24px;
+}
+.ads-demo-tip-para {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
 }
 .ads-demo-tip-article {
   display: flex;
