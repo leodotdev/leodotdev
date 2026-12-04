@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 // One row of the home page's lists, shared by Experience and Recent work so
@@ -14,6 +15,7 @@ export const ROW_LINK = "group-hover/item:text-tint group-hover/item:underline"
 export function RowContent({
   logo,
   roundLogo,
+  smallLogo,
   fallback,
   title,
   detail,
@@ -25,6 +27,8 @@ export function RowContent({
   logo?: string | null
   /** Clip the mark to a circle; otherwise it gets slightly rounded corners. */
   roundLogo?: boolean | null
+  /** Draw the mark at 26px in its 32px place, its corners in proportion. */
+  smallLogo?: boolean | null
   /** The letter shown when there is no mark. */
   fallback: string
   title?: React.ReactNode
@@ -39,7 +43,12 @@ export function RowContent({
   return (
     <div className="flex w-full items-center justify-between gap-4 p-6">
       <div className="flex min-w-0 flex-row items-center gap-3">
-        <Avatar className={roundLogo ? "" : "rounded-md"}>
+        <Avatar
+          className={cn(
+            !roundLogo && "rounded-md",
+            smallLogo && "m-[3px] size-[26px] rounded-[5px]"
+          )}
+        >
           <AvatarImage src={logo ?? undefined} alt="" />
           <AvatarFallback className="text-muted-foreground">
             {fallback}

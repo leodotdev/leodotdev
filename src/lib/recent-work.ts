@@ -15,6 +15,11 @@ export type RecentWork = {
   logo?: string
   /** Clip the mark to a circle, for a logo drawn as one. */
   roundLogo?: boolean
+  /**
+   * Draw the mark's tile a little smaller than the avatar's 32px, centered
+   * in its place, for a dark tile that reads larger than the light ones.
+   */
+  smallLogo?: boolean
   /** Who it was for, shown on the right: a client, or the company he was at (Plasmic, Facebook). */
   client?: string
   /** When, written like the experience list's dates ("2025–'26"). */
@@ -104,11 +109,14 @@ export const recentWork: Array<RecentWork> = [
     // more like this for the internal.io avatar", with the picture): a
     // purple square and a white dot on a dark tile, drawn from his picture
     // (public/logo-internal.svg). For an hour it was the file's wordmark.
-    // The tile fills the row's avatar, as Anthropic's and Amo's do (Leo,
-    // 2026-12-04: "can the internal avatar logo squircle be the same size as
-    // the anthropic and amo ones"); the square and the dot are drawn at 81%
-    // in it ("and this one smaller", which for a few minutes made the tile so).
+    // Its tile is drawn at 26px in the row's 32px place (`smallLogo`), the
+    // avatar itself made smaller so its corners are the others' (Leo,
+    // 2026-12-04: "and this one smaller", then "can the internal avatar logo
+    // squircle be the same size as the anthropic and amo ones", then, at
+    // their size, "internal one is too big again": a dark tile reads larger
+    // than Amo's white one and Anthropic's ivory one on a light page).
     logo: "/logo-internal.svg",
+    smallLogo: true,
     client: "Internal.io",
     year: "2021",
     to: "/work/internal",

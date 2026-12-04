@@ -60,6 +60,7 @@ export function OtherProjects({
               <RowContent
                 logo={work.logo}
                 roundLogo={work.roundLogo}
+                smallLogo={work.smallLogo}
                 fallback={(work.client ?? work.title).charAt(0)}
                 title={work.title}
                 detail={work.summary}
