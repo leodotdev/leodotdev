@@ -1,9 +1,18 @@
-import { useEffect, useRef, useState } from "react"
-import { TbPlayerPlayFilled, TbPlayerStopFilled } from "react-icons/tb"
+import { useEffect, useId, useRef, useState } from "react"
+import {
+  TbInfoCircle,
+  TbPlayerPlayFilled,
+  TbPlayerStopFilled,
+} from "react-icons/tb"
 import { MARKS } from "@/components/work/marks/data"
 import type { Mark } from "@/components/work/marks/data"
 import { GLYPHS } from "@/components/work/marks/glyphs"
 import { notify } from "@/components/ui/toast"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
 // /work/marks' grid (styles in src/marks.css): every mark of the family as
@@ -40,7 +49,12 @@ import { cn } from "@/lib/utils"
 // product's own, of the same kind and about as long (Leo, later: "can we
 // show fake names that are similar"; before that the name was bars, one
 // to a word, and for a few minutes he asked for the real names, then took
-// it back). The line over the grid says they are stand-ins.
+// it back). The line over the grid says they are stand-ins, and so does
+// the switch: it is labelled "Fake names", with an info mark after it whose
+// tooltip says why (Leo, 2026-12-03: "call it fake names with a little info
+// with tooltip"). The lockups are three across from a tablet up (Leo, the
+// same message: "the grid can go 3 col when names are active"; four on a
+// desktop until then).
 
 /** The tiles' themes: an ink on a paper, and the tone a lockup's name is
     set in. The first is the family's own: Core/Blue/60, the blue Leo named
@@ -196,11 +210,54 @@ function Tile({ mark }: { mark: Mark }) {
   )
 }
 
+/** The info mark after the switch's label: why the names are fake. A
+    tooltip under the pointer or keyboard focus, and one a tap opens too,
+    since a touch has no hover: it then stays until something else is
+    pressed. */
+function WhyFake() {
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  // (A tooltip opened from outside, by the tap, has to be told its trigger.)
+  const id = useId()
+  useEffect(() => {
+    if (!open) return
+    const away = (event: PointerEvent) => {
+      if (!trigger.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener("pointerdown", away)
+    return () => document.removeEventListener("pointerdown", away)
+  }, [open])
+  return (
+    <Tooltip open={open} onOpenChange={setOpen} triggerId={id}>
+      <TooltipTrigger
+        id={id}
+        closeOnClick={false}
+        render={
+          <button
+            ref={trigger}
+            type="button"
+            aria-label="Why the names are fake"
+            onClick={() => setOpen(true)}
+            className="relative grid h-4 w-4 place-items-center text-muted-foreground before:absolute before:-inset-2 before:content-[''] hover:text-foreground"
+          >
+            <TbInfoCircle aria-hidden className="h-4 w-4" />
+          </button>
+        }
+      />
+      <TooltipContent side="bottom" className="max-w-60 text-pretty">
+        Made-up names that stand in for the real ones. These are
+        Facebook’s internal tools, and their names aren’t mine to share.
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
 /** The family, with its theme dots. */
 export function MarkGrid() {
   const [theme, setTheme] = useState<MarkTheme>("white")
-  // The lockups: each mark with its name's bars beside it.
+  // The lockups: each mark with a made-up name beside it.
   const [names, setNames] = useState(false)
+  const switchId = useId()
   const picked = THEMES.find((t) => t.id === theme) ?? THEMES[0]
   const played = MARKS.filter((m) => (m.frames ?? 0) > 2).length
   return (
@@ -208,39 +265,48 @@ export function MarkGrid() {
       {/* The theme dots at the top right, beside the section's name, as the
           other projects have theirs in their bars (Leo, 2026-12-03: "sub
           theme switcher here shoul dbe like our others (to the top right,
-          to the right of the family)"). */}
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 gap-y-1 pb-8">
+          to the right of the family)"). On a phone, where the switch and
+          the dots leave the name no room beside them, they are a row of
+          their own under it, the switch at one end and the dots at the
+          other. */}
+      <div className="grid grid-cols-1 items-start gap-x-6 gap-y-1 pb-8 sm:grid-cols-[minmax(0,1fr)_auto]">
         <h2 className="font-semibold">The Family</h2>
-        <div className="flex shrink-0 items-center gap-6">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={names}
-            onClick={() => {
-              setNames(!names)
-              notify(`Stand-in names turned ${names ? "off" : "on"}`)
-            }}
+        <div className="flex shrink-0 items-center justify-between gap-6 max-sm:py-2">
+          {/* The switch: its label, the info mark, then the switch itself,
+              which the label also presses. */}
+          <div
             className={cn(
               "flex items-center gap-2 text-xs",
               names ? "text-foreground" : "text-muted-foreground"
             )}
           >
-            Names
-            <span
-              aria-hidden
+            <label htmlFor={switchId} className="cursor-pointer">
+              Fake names
+            </label>
+            <WhyFake />
+            <button
+              id={switchId}
+              type="button"
+              role="switch"
+              aria-checked={names}
+              onClick={() => {
+                setNames(!names)
+                notify(`Fake names turned ${names ? "off" : "on"}`)
+              }}
               className={cn(
-                "relative h-4 w-7 rounded-full transition-colors duration-150 [corner-shape:round]",
+                "relative h-4 w-7 rounded-full transition-colors duration-150 [corner-shape:round] before:absolute before:-inset-2 before:content-['']",
                 names ? "bg-tint" : "bg-border"
               )}
             >
               <span
+                aria-hidden
                 className={cn(
                   "absolute top-0.5 left-0.5 h-3 w-3 rounded-full bg-background transition-[translate] duration-150 ease-out [corner-shape:round]",
                   names && "translate-x-3"
                 )}
               />
-            </span>
-          </button>
+            </button>
+          </div>
           <div
             className="flex shrink-0 items-center gap-2.5"
             role="group"
@@ -265,12 +331,12 @@ export function MarkGrid() {
             ))}
           </div>
         </div>
-        <p className="col-span-2 max-w-cols-9 text-xs text-pretty text-muted-foreground">
+        <p className="max-w-cols-9 sm:col-span-2 text-xs text-pretty text-muted-foreground">
           {MARKS.length} logos, one for each product. {played} of them can be
           played back through the iterations that led to them. The products’
           names are hidden: these are internal tools, and their names are
-          Facebook’s to share, not mine. Names sets each logo beside a made-up
-          name of the same kind, as its lockup would read.
+          Facebook’s to share, not mine. Fake names sets each logo beside a
+          made-up name of the same kind, as its lockup would read.
         </p>
       </div>
       <ul

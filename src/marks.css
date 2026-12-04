@@ -3,8 +3,7 @@
  * in src/components/work/marks/grid.tsx). A tile is its theme's paper, like
  * an app's icon, with the mark drawn on it in the theme's ink: the grid sets
  * `--mk-ink` and `--mk-paper`, and a mark's SVG takes them as `currentColor`
- * and `var(--mk-paper)`. Under the tile is a bar where the product's name
- * would be (the names are hidden).
+ * and `var(--mk-paper)`. The products' names are hidden.
  */
 .mk-grid {
   display: grid;
@@ -131,7 +130,7 @@
     background: color-mix(in srgb, var(--mk-ink) 22%, transparent);
   }
 }
-/* The lockups (the Names switch): each mark as the file sets it with its
+/* The lockups (the Fake names switch): each mark as the file sets it with its
    name. A tile is as wide as the lockup's own frame, 200 in the file, and
    what is in it is at the file's sizes, written in the tile's own width
    (`cqw`, so 1cqw is the file's 2px): the mark 24 (the art's box, 32, is
@@ -146,14 +145,10 @@
 .mk-grid[data-names] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* (Three across from a tablet up, two on a phone.) */
 @media (min-width: 640px) {
   .mk-grid[data-names] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1024px) {
-  .mk-grid[data-names] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 .mk-grid[data-names] .mk-tile {
