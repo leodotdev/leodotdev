@@ -136,6 +136,8 @@ type Item =
   | { kind: "option"; text: string }
   | { kind: "describe"; text: string }
   | { kind: "more"; column: string }
+  /** The words typed, searched as plain text (the Geodesic pass's first row). */
+  | { kind: "plain"; text: string }
 
 type Column = {
   id: string
@@ -167,12 +169,14 @@ const openField = (tokens: Array<Token>) => {
 function columnsOf(
   tokens: Array<Token>,
   draft: string,
-  more: Set<string>
+  more: Set<string>,
+  look: Look
 ): Array<Column> {
   const q = draft.trim()
   const fieldsColumn: Column = {
     id: "fields",
-    title: "Fields",
+    // (The Geodesic pass titles it "Search by…".)
+    title: look === "geodesic" ? "Search by…" : "Fields",
     fixed: true,
     items: [
       ...(more.has("fields") ? FIELDS.map((f) => f.id) : FIELD_LIST).map(
@@ -290,6 +294,8 @@ function columnsOf(
   const people = PEOPLE.filter((who) => hits(who.name, q))
   const tags = TAGS.filter((tag) => hits(tag, q))
   const blended: Array<Item> = [
+    // (The Geodesic pass puts the words themselves first, as plain text.)
+    ...(look === "geodesic" ? [{ kind: "plain", text: q } as Item] : []),
     ...FIELDS.filter((f) => hits(f.name, q))
       .slice(0, 1)
       .map((f): Item => ({ kind: "field", field: f.id })),
@@ -441,6 +447,13 @@ function Row({
     onClick: () => onPick(item),
     tabIndex: -1,
   }
+  if (item.kind === "plain")
+    return (
+      <button {...common} className="ps-row ps-tag" data-plain>
+        <TbSearch aria-hidden className="ps-glyph" />
+        <span className="ps-label">“{item.text}”</span>
+      </button>
+    )
   if (item.kind === "more")
     return (
       <button {...common} className="ps-row ps-more">
@@ -536,7 +549,8 @@ function Row({
 
 /** A result still loading: a shimmering block in its row's shape. */
 function Skeleton({ item }: { item: Item }) {
-  const short = item.kind === "tag" || item.kind === "more"
+  const short =
+    item.kind === "tag" || item.kind === "more" || item.kind === "plain"
   return (
     <span
       className="ps-row ps-skel"
@@ -664,7 +678,23 @@ function Results({ found }: { found: Array<Task> | null }) {
 const FIRST = 220
 const EACH = 45
 
-export function PowerSearch({ start = {} }: { start?: Start }) {
+/**
+ * Its look: the file's spec frames ("classic"), or the later pass on its
+ * page "Geodesify", in Facebook's newer look: a taller field, "Power search
+ * everything…", the words typed offered first as plain text, matches
+ * highlighted in reverse (the frames' own question: "Do we reverse
+ * highlight for tags, groups, everything else?"), and the Fields column
+ * titled "Search by…".
+ */
+export type Look = "classic" | "geodesic"
+
+export function PowerSearch({
+  start = {},
+  look = "classic",
+}: {
+  start?: Start
+  look?: Look
+}) {
   const [tokens, setTokens] = useState<Array<Token>>(start.tokens ?? [])
   const [draft, setDraft] = useState(start.draft ?? "")
   const [open, setOpen] = useState(start.open ?? false)
@@ -694,8 +724,8 @@ export function PowerSearch({ start = {} }: { start?: Start }) {
   const thumb = useScrollThumb(root)
 
   const columns = useMemo(
-    () => columnsOf(tokens, draft, more),
-    [tokens, draft, more]
+    () => columnsOf(tokens, draft, more, look),
+    [tokens, draft, more, look]
   )
   const found = useMemo(() => search(ran.tokens, ran.text), [ran])
   const q = draft.trim()
@@ -769,6 +799,12 @@ export function PowerSearch({ start = {} }: { start?: Start }) {
     setAdding(false)
     if (item.kind === "more") {
       setMore((m) => new Set(m).add(item.column))
+      return
+    }
+    if (item.kind === "plain") {
+      // The words searched as they are, as Enter in the field does.
+      run(seal(), item.text)
+      setOpen(false)
       return
     }
     const field = openField(tokens)
@@ -951,10 +987,14 @@ export function PowerSearch({ start = {} }: { start?: Start }) {
 
   const hasClosed = tokens.length > 0 && !openField(tokens)
   const empty = !tokens.length && !draft
-  const placeholder = empty ? "Search…" : undefined
+  const placeholder = empty
+    ? look === "geodesic"
+      ? "Power search everything…"
+      : "Search…"
+    : undefined
 
   return (
-    <div ref={root} className="ps" data-ps-root>
+    <div ref={root} className="ps" data-ps-root data-look={look}>
       <div className="ps-page">
         <div className="ps-search" data-open={open || undefined}>
           {/* (The whole field takes a press, as an input does: the tokens are
