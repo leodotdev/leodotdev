@@ -14,7 +14,7 @@
 // a product that belongs to a larger one, made up too. `wrap` is for a
 // name too long for one line of its lockup: how wide its block is, in ems
 // of its type, for its lines to come out about even (measured in the page, in
-// Inter Medium).
+// Inter Semibold).
 // A mark with `frames` has that many iterations in the file, the rows of
 // 32px frames beside the sheet (and, for one, the older lockups of the
 // second page), oldest first: each is a vector of its own in
@@ -39,11 +39,11 @@ export const MARKS: Array<Mark> = [
   { id: "m02", name: "Prime Systems UI (PSUI)" },
   { id: "m03", name: "Lunchbox", frames: 4 },
   { id: "m04", name: "fbcrate" },
-  { id: "m05", name: "Service Discovery Configuration (SDC)", wrap: 9.7 },
+  { id: "m05", name: "Service Discovery Configuration (SDC)", wrap: 9.8 },
   { id: "m06", name: "Segment Manager", frames: 5 },
   { id: "m07", name: "Allowances" },
   { id: "m08", name: "Beltway" },
-  { id: "m09", name: "Service Capacity Measurement (SCM)", wrap: 10 },
+  { id: "m09", name: "Service Capacity Measurement (SCM)", wrap: 10.1 },
   { id: "m10", name: "Headroom Calculator (HC)", wrap: 7.5, frames: 4 },
   { id: "m11", name: "Sprocket", frames: 9 },
   { id: "m12", name: "ProbeLab", frames: 21 },
@@ -60,7 +60,7 @@ export const MARKS: Array<Mark> = [
   {
     id: "m23",
     name: "Prime Systems Traffic Balancer (PSTB)",
-    wrap: 10.5,
+    wrap: 10.7,
     frames: 4,
   },
   { id: "m24", name: "PocketConfig", frames: 3 },
@@ -69,13 +69,13 @@ export const MARKS: Array<Mark> = [
   {
     id: "m27",
     name: "Fleet Orchestration & Insight (FOI)",
-    wrap: 9.2,
+    wrap: 9.3,
     frames: 7,
   },
   {
     id: "m28",
     name: "Numerical Optimization (NumOpt)",
-    wrap: 11.1,
+    wrap: 11.2,
     frames: 12,
   },
   { id: "m29", name: "LiveFlags", frames: 7 },
@@ -88,7 +88,7 @@ export const MARKS: Array<Mark> = [
   { id: "m36", name: "Engineer Workspace", frames: 35 },
   { id: "m37", name: "Treeline", frames: 8 },
   { id: "m38", name: "FAQ", frames: 5 },
-  { id: "m39", name: "Lunchbox User Experience (LUX)", wrap: 8.5, frames: 20 },
+  { id: "m39", name: "Lunchbox User Experience (LUX)", wrap: 8.6, frames: 20 },
   { id: "m40", name: "C.O.C.O.A.", frames: 30 },
   { id: "m41", name: "Mailroom Infra", frames: 13 },
   { id: "m42", name: "Spinner", over: "FB Scholar" },

@@ -71,7 +71,9 @@ export const THEMES = [
     name: "Blue on White",
     ink: "#1877f2",
     paper: "#ffffff",
-    text: "#444950",
+    // (A step darker than the file's gray, #444950: Leo, 2026-12-03, "and
+    // slightly darker", of the names.)
+    text: "#2d3035",
   },
   {
     id: "blue",

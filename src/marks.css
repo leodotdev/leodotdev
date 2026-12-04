@@ -138,7 +138,7 @@
    name. A tile is as wide as the lockup's own frame, 200 in the file, and
    what is in it is at the file's sizes, written in the tile's own width
    (`cqw`, so 1cqw is the file's 2px): the mark 24 (the art's box, 32, is
-   16cqw), 8 from the name, and the name in type of 12, Inter Medium. The
+   16cqw), beside it the name in type of 12, Inter. The
    tile is taller than that frame's 80, 100, so the play button in its
    corner is clear of a name on two lines. The name is a made-up one (see
    grid.tsx). A product that belongs to a larger one has a small line over
@@ -146,14 +146,9 @@
 .mk-tile {
   container-type: inline-size;
 }
+/* (Two across at every width.) */
 .mk-grid[data-names] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-/* (Three across from a tablet up, two on a phone.) */
-@media (min-width: 640px) {
-  .mk-grid[data-names] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 .mk-grid[data-names] .mk-tile {
   aspect-ratio: 2 / 1;
@@ -161,7 +156,9 @@
   border-radius: 8% / 16%;
 }
 .mk-grid[data-names] .mk-lock {
-  gap: 2cqw;
+  /* (A little closer than the file's 8: Leo, 2026-12-03, "put the names
+     slightly closer to the marks". With the air in the art's box, 6.) */
+  gap: 1cqw;
   /* (The art's box has 2cqw of air round the mark, so less on its side.) */
   padding: 0 6cqw 0 4cqw;
 }
@@ -175,7 +172,9 @@
   align-items: flex-start;
   gap: 0.5cqw;
   color: var(--mk-text);
-  font: 500 6cqw / 1.3 var(--font-sans);
+  /* (Semibold, a step up from the file's Medium: Leo, 2026-12-03, "make
+     the name slightly bolder".) */
+  font: 600 6cqw / 1.3 var(--font-sans);
   letter-spacing: -0.01em;
   text-align: left;
 }
