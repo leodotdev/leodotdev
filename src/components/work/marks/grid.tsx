@@ -33,9 +33,11 @@ import { cn } from "@/lib/utils"
 // script that cuts the frames leaves them out.
 //
 // The products' names are hidden (Leo, later that day: "hide the names and
-// say why they are hidden"): they are Facebook's internal tools, and the
-// line over the grid says so. The names are not in the page's source
-// either (data.ts): a mark is known by its number. The grid shows the
+// say why they are hidden"): they are Facebook's internal tools. The names
+// are not in the page's source
+// either (data.ts): a mark is known by its number. The line over the grid
+// that said so is gone with the grid's headline (see `MarkGrid`), and the
+// switch's info mark says it now. The grid shows the
 // marks alone, with nothing where a name would be (Leo, 2026-12-03: "no
 // need for skeleton names on grid view"; a bar under each tile until then).
 //
@@ -49,8 +51,7 @@ import { cn } from "@/lib/utils"
 // product's own, of the same kind and about as long (Leo, later: "can we
 // show fake names that are similar"; before that the name was bars, one
 // to a word, and for a few minutes he asked for the real names, then took
-// it back). The line over the grid says they are stand-ins, and so does
-// the switch: it is labelled "Fake names", with an info mark after it whose
+// it back). The switch says they are stand-ins: it is labelled "Fake names", with an info mark after it whose
 // tooltip says why (Leo, 2026-12-03: "call it fake names with a little info
 // with tooltip"). The lockups are three across from a tablet up (Leo, the
 // same message: "the grid can go 3 col when names are active"; four on a
@@ -259,19 +260,19 @@ export function MarkGrid() {
   const [names, setNames] = useState(false)
   const switchId = useId()
   const picked = THEMES.find((t) => t.id === theme) ?? THEMES[0]
-  const played = MARKS.filter((m) => (m.frames ?? 0) > 2).length
   return (
-    <section className="pb-12">
-      {/* The theme dots at the top right, beside the section's name, as the
-          other projects have theirs in their bars (Leo, 2026-12-03: "sub
-          theme switcher here shoul dbe like our others (to the top right,
-          to the right of the family)"). On a phone, where the switch and
-          the dots leave the name no room beside them, they are a row of
-          their own under it, the switch at one end and the dots at the
-          other. */}
-      <div className="grid grid-cols-1 items-start gap-x-6 gap-y-1 pb-8 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <h2 className="font-semibold">The Family</h2>
-        <div className="flex shrink-0 items-center justify-between gap-6 max-sm:py-2">
+    <section className="pb-12" aria-label="The family of logos">
+      {/* Over the grid: the Fake names switch at the left and the theme
+          dots at the right (Leo, 2026-12-03: "put fake names toggle on the
+          left"; the dots are where the other projects have theirs in their
+          bars: "sub theme switcher here shoul dbe like our others (to the
+          top right, to the right of the family)"). Nothing else is over
+          the grid: it had a name, "The Family", and a paragraph under it
+          until he had both taken out ("remove this headline and p block"),
+          so the info mark's tooltip is where the page says the names are
+          hidden. */}
+      <div className="pb-8">
+        <div className="flex items-center justify-between gap-6">
           {/* The switch: its label, the info mark, then the switch itself,
               which the label also presses. */}
           <div
@@ -331,13 +332,6 @@ export function MarkGrid() {
             ))}
           </div>
         </div>
-        <p className="max-w-cols-9 sm:col-span-2 text-xs text-pretty text-muted-foreground">
-          {MARKS.length} logos, one for each product. {played} of them can be
-          played back through the iterations that led to them. The products’
-          names are hidden: these are internal tools, and their names are
-          Facebook’s to share, not mine. Fake names sets each logo beside a
-          made-up name of the same kind, as its lockup would read.
-        </p>
       </div>
       <ul
         className="mk-grid"
