@@ -3862,8 +3862,12 @@ figure:has(.cds-resize[data-sized]) > .fig-size:empty {
   border-radius: 999px;
   /* A tone between the figure's ground and its text, the same step on
      every theme of either system (a theme's own border color was too pale
-     on some: Anthropic's White). Under the pointer it is the text color.
-     Both are the figure's, by the layer the grips are in. */
+     on some: Anthropic's White). Under the pointer it is a step further
+     toward the text, still between the two: the grip straddles the
+     figure's edge, so half of it lies on the page, and the text color
+     itself (near-black on a light figure) vanished into a dark page, the
+     grip looking as if it went black (Leo, 2026-12-04). Both are the
+     figure's, by the layer the grips are in. */
   background: color-mix(in srgb, var(--cds-fg) 28%, var(--cds-bg));
   content: "";
   transition:
@@ -3874,7 +3878,7 @@ figure:has(.cds-resize[data-sized]) > .fig-size:empty {
 .cds-resize-grip[data-state="hover"]::after,
 .cds-resize-grip[data-dragging]::after {
   height: calc(64 * var(--hair));
-  background: var(--cds-fg);
+  background: color-mix(in srgb, var(--cds-fg) 56%, var(--cds-bg));
 }
 .cds-resize-grip:focus-visible {
   outline: none;
