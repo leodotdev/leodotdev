@@ -4,7 +4,7 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import { Button, quiet } from "@/components/work/anthropic/specimens"
-import { ArticleContext, FigCaption, ROBODOG } from "./article"
+import { ArticleText, FigCaption, ROBODOG } from "./article"
 import { two } from "./scroll"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { Pic } from "@/components/work/pic"
@@ -269,16 +269,26 @@ export function VideoPlaylist({
   )
 }
 
-// What the demo cursor does: it goes along the tabs and back to the first.
+// The chapter is one figure (Leo, 2026-12-04: "Media Carousel & Video
+// Playlist can be 1 fig also, consolidate"; it was one figure each): an
+// article with the carousel in its column and the playlist reaching wider,
+// between short paragraphs of skeleton text, each picked out in turn as
+// the demo cursor gets to it (`spot`). It goes along the carousel's tabs
+// and back to the first, then plays the video, picks another demo, pauses
+// it, and plays and pauses the first again. The figure is the whole page,
+// so the cursor leaves its grips alone (narrowed, the page grows taller);
+// they take the playlist to its phone layout, the list under the video.
 const tab = ".ads-media-tabs .ads-btn"
-// Its notes are the file's: the caption's sample label, and the
-// component's one property.
-const CAROUSEL_DEMO: Array<DemoStep> = [
+const item = ".ads-playlist-item"
+const CAROUSEL = ".ads-media-carousel"
+const PLAYLIST = ".ads-playlist"
+const MEDIA_DEMO: Array<DemoStep> = [
   {
     on: tab,
     text: "Three",
     click: true,
     rest: 1400,
+    spot: CAROUSEL,
     note: {
       kind: "concept",
       title: "Tabs",
@@ -286,79 +296,52 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
       text: "I reused the system’s tabs here, so the carousel adds nothing new to learn.",
     },
   },
-  { on: tab, text: "Four", click: true, rest: 1400 },
-  {
-    on: tab,
-    text: "Tab One",
-    click: true,
-    rest: 1800,
-  },
-]
-
-// And on the playlist: it plays the video, picks another demo, pauses it,
-// narrows the figure until the list goes under the video, plays the last
-// demo there, and lets the figure out again.
-const item = ".ads-playlist-item"
-const PLAYLIST_DEMO: Array<DemoStep> = [
+  { on: tab, text: "Four", click: true, rest: 1400, spot: CAROUSEL },
+  { on: tab, text: "Tab One", click: true, rest: 1400, spot: CAROUSEL },
   {
     on: ".ads-video-play",
     click: true,
     rest: 1400,
-  },
-  { on: item, nth: 1, click: true, rest: 1400 },
-  { on: item, nth: 1, click: true, rest: 1000 },
-  {
-    on: ".cds-resize-grip",
-    nth: 1,
-    drag: 420,
+    spot: PLAYLIST,
     note: {
       kind: "concept",
       title: "Two widths",
-      on: ".ads-playlist",
+      on: PLAYLIST,
       text: "I laid the playlist out for desktop and for a phone.",
     },
   },
-  { on: item, nth: 3, click: true, rest: 1400 },
-  { on: item, nth: 0, click: true, rest: 1000 },
-  { on: item, nth: 0, click: true, rest: 600 },
-  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
+  { on: item, nth: 1, click: true, rest: 1400, spot: PLAYLIST },
+  { on: item, nth: 1, click: true, rest: 1000, spot: PLAYLIST },
+  { on: item, nth: 0, click: true, rest: 1000, spot: PLAYLIST },
+  { on: item, nth: 0, click: true, rest: 600, spot: PLAYLIST },
 ]
 
 export function MediaDoc() {
   return (
-    <>
-      <Section
-        title="Media Carousel"
-        caption="Five tabs over a picture or video, with a numbered caption under it."
-      >
-        <Specimen figure>
-          <DemoCursor steps={CAROUSEL_DEMO} spotlight=".ads-media-carousel">
-            <ArticleContext>
-              <MediaCarousel />
-            </ArticleContext>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Video Playlist"
-        caption="A video beside a list of demos, each item Active, Inactive, or Hover, under an optional label that “can span a line or two if it requires it.”"
-      >
-        <Specimen figure>
-          <DemoCursor steps={PLAYLIST_DEMO} spotlight=".ads-playlist">
-            <Resizable
-              label="Playlist width"
-              min={390}
-              sizes={[["Desktop"], ["Mobile", 760]]}
-              className="flex min-h-[920px] flex-col justify-center sm:h-[920px]"
-            >
-              <ArticleContext wide>
-                <VideoPlaylist />
-              </ArticleContext>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-    </>
+    <Section caption="Five tabs over a picture or video, with a numbered caption under it, and a video beside a list of demos, each item Active, Inactive, or Hover, under an optional label that “can span a line or two if it requires it.”">
+      <Specimen figure>
+        <DemoCursor steps={MEDIA_DEMO}>
+          <Resizable
+            label="Page width"
+            min={390}
+            sizes={[["Desktop"], ["Mobile", 760]]}
+          >
+            <div className="ads-om-page">
+              <div className="ads-om-article">
+                <ArticleText count={2} />
+                <div className="ads-om-column">
+                  <MediaCarousel />
+                </div>
+                <ArticleText count={2} />
+                <div className="ads-om-wide">
+                  <VideoPlaylist />
+                </div>
+                <ArticleText count={2} />
+              </div>
+            </div>
+          </Resizable>
+        </DemoCursor>
+      </Specimen>
+    </Section>
   )
 }

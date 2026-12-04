@@ -19,8 +19,9 @@ export function Spotlight({
 }: {
   /** The figure's box the veil covers (the demo cursor's own element). */
   root: HTMLElement
-  /** The parts, as a selector in the figure. */
-  spot: string
+  /** The parts, as a selector in the figure, or the one part itself (the
+   *  part a note is about). */
+  spot: string | Element
   on: boolean
 }) {
   const [shape, setShape] = useState<{
@@ -50,7 +51,11 @@ export function Spotlight({
       // The root's own pixels, before the figure's scale.
       const k = box.width / (root.offsetWidth || 1) || 1
       const pad = 8
-      const holes = Array.from(root.querySelectorAll(spot)).flatMap((el) => {
+      const parts =
+        typeof spot === "string"
+          ? Array.from(root.querySelectorAll(spot))
+          : [spot]
+      const holes = parts.flatMap((el) => {
         const r = el.getBoundingClientRect()
         if (r.width < 1 || r.height < 1) return []
         const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0
@@ -91,6 +96,8 @@ export function Spotlight({
       aria-hidden
       className="cds-spot"
       data-on={on || undefined}
+      // A note's part: the rest is shaded, not only washed back.
+      data-shade={typeof spot === "string" ? undefined : ""}
       width={w}
       height={h}
       viewBox={`0 0 ${w} ${h}`}

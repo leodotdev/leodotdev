@@ -4525,6 +4525,11 @@ figure:has(.cds-resize[data-sized]) > .fig-size:empty {
 .cds-spot[data-on] {
   opacity: 1;
 }
+/* Round the part a note is about (Leo, 2026-12-04: "dim, dark, shade
+   everything else in the preview"): a shade, on a figure of any theme. */
+.cds-spot[data-shade] {
+  fill: rgb(0 0 0 / 0.42);
+}
 @starting-style {
   .cds-spot[data-on] {
     opacity: 0;

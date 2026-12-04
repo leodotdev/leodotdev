@@ -246,7 +246,7 @@ export function DemoCursor({
   const [spotted, setSpotted] = useState(false)
   // What is picked out: the figure's `spotlight`, or a step's `spot` (kept
   // while the veil fades out).
-  const [lit, setLit] = useState(spotlight ?? "")
+  const [lit, setLit] = useState<string | Element>(spotlight ?? "")
   const [veiled, setVeiled] = useState<HTMLDivElement | null>(null)
   const own = useCallback((el: HTMLDivElement | null) => {
     figure.current = el
@@ -1028,12 +1028,26 @@ export function DemoCursor({
               false,
               navFor(told_.indexOf(i))
             )
+            // The rest of the preview is dimmed while it is read, so the
+            // part the note is about stands out (Leo, 2026-12-04: "for
+            // annotations where applicable, can we dim, dark, shade
+            // everything else in the preview"). Not where the part is the
+            // whole preview: there is nothing else to dim.
+            const whole = part === root || part.contains(root.firstElementChild)
+            if (!whole) {
+              setLit(part)
+              setSpotted(true)
+            }
             await sleep(readTime(step.note))
             // Under the pointer it stays for as long as the pointer does,
             // on its card or on the chevrons under the figure.
             while ((holding || onPager) && live()) await sleep(120)
             if (!live()) return
             hush()
+            if (!whole) {
+              if (spot) setLit(spot)
+              setSpotted(!!spot)
+            }
           }
         }
         resume = 0

@@ -306,6 +306,30 @@
   inset: 0;
   pointer-events: none;
 }
+/* The shade over the app while notes show (`Shade` in stage.tsx). */
+.pl-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  fill: rgb(0 0 0 / 0.42);
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.pl-shade[data-on] {
+  opacity: 1;
+}
+.pl-shade rect[rx] {
+  transition:
+    x 0.4s cubic-bezier(0.77, 0, 0.175, 1),
+    y 0.4s cubic-bezier(0.77, 0, 0.175, 1),
+    width 0.4s cubic-bezier(0.77, 0, 0.175, 1),
+    height 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-shade rect[rx] {
+    transition: none;
+  }
+}
 /* The demo cursor's place: across on one curve and down on another, so it
    travels in a slight arc, for as long as it is far (--pl-move, set with
    each move). While the lens moves under a cursor that is staying on its

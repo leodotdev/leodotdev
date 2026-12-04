@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -908,6 +909,19 @@ function Player({
           </div>
         </div>
         <div className="pl-over" style={{ top: chrome }}>
+          {/* What the notes up are about stands out: the rest of the app is
+              shaded while they show (Leo, 2026-12-04: "for annotations
+              where applicable, can we dim, dark, shade everything else in
+              the preview"). Not on a phone, where the notes are a list. */}
+          <Shade
+            w={bw}
+            h={bh - chrome}
+            holes={
+              narrow
+                ? []
+                : showing.map(({ rect }) => rect.map((v) => v * s) as Rect)
+            }
+          />
           {peers.map((p) => (
             <PeerView
               key={p.name}
@@ -1757,5 +1771,54 @@ function VersionsCard({
         ))}
       </ol>
     </aside>
+  )
+}
+
+/**
+ * A shade over the app with a hole round each part a note showing is about
+ * (as the docs' figures have, `Spotlight`), fading in and out, its holes
+ * moving from one part to the next.
+ */
+function Shade({
+  w,
+  h,
+  holes,
+}: {
+  w: number
+  h: number
+  /** In the desk's pixels, over the app. */
+  holes: Array<Rect>
+}) {
+  const id = `pl-shade-${useId().replace(/[^\w-]/g, "")}`
+  // The last holes, kept while the shade fades out.
+  const [kept, setKept] = useState(holes)
+  if (holes.length && JSON.stringify(holes) !== JSON.stringify(kept))
+    setKept(holes)
+  const pad = 6
+  return (
+    <svg
+      aria-hidden
+      className="pl-shade"
+      data-on={holes.length ? "" : undefined}
+      width={w}
+      height={h}
+      viewBox={`0 0 ${w} ${h}`}
+    >
+      <mask id={id}>
+        <rect width={w} height={h} fill="#fff" />
+        {kept.map(([x, y, rw, rh], i) => (
+          <rect
+            key={i}
+            x={Math.round(x - pad)}
+            y={Math.round(y - pad)}
+            width={Math.round(rw + pad * 2)}
+            height={Math.round(rh + pad * 2)}
+            rx={8}
+            fill="#000"
+          />
+        ))}
+      </mask>
+      <rect width={w} height={h} mask={`url(#${id})`} />
+    </svg>
   )
 }
