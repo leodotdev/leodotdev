@@ -653,40 +653,34 @@ function arrowOf(p: Placed) {
   const dx = x3 - x0
   const dy = y3 - y0
   const length = Math.hypot(dx, dy) || 1
-  // The line is drawn with a swing to it (Leo, 2026-12-03: "make the
-  // arrows a little thicker/bigger and their lines more wavy/expressive
-  // (but smooth)"): it leaves the card to one side of the straight way,
-  // crosses it, and comes in to its part from the other, one smooth S,
-  // wider the longer the line is. Which side it leaves by, and how wide
-  // it swings, are the note's own, from its words, so two arrows beside
-  // each other are not copies and a note's arrow is the same every time.
-  // Until that day it was a slight bow to one side.
+  // One smooth arc, as tldraw draws an arrow (Leo, 2026-12-04: "dont let
+  // arrow get this busted, think tldraw", of a short one). It bows to one
+  // side by 12 to 18 percent of its length, never more than 36px, so a
+  // short arrow is nearly straight and a long one sweeps; which side, and
+  // how far, are the note's own, from its words, so two arrows beside each
+  // other are not copies and a note's arrow is the same every time. From
+  // 2026-12-03 it was an S, or for two in five an arch, swinging at least
+  // 14px however short the line was, which kinked a short one; before that,
+  // a slight bow.
   let seed = 0
   for (const ch of p.note.text) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0
   const turn = seed % 2 ? 1 : -1
-  const reach = 0.85 + ((seed >>> 3) % 31) / 100
-  // Some arch instead (Leo, later that day: "i like the wavy annotation
-  // arrows, but they should also arch sometimes too"): about two in five
-  // bow to one side the whole way, a little further out than an S swings.
-  const arch = (seed >>> 8) % 5 < 2
-  const swing =
-    Math.min(arch ? 66 : 58, (arch ? 16 : 14) + length * (arch ? 0.24 : 0.2)) *
-    reach *
-    turn
+  const bend = Math.min(length * (0.12 + ((seed >>> 3) % 7) / 100), 36) * turn
+  // (A quadratic curve through the arc's top: the control point lies twice
+  // as far out as the curve reaches.)
   const ux = -dy / length
   const uy = dx / length
-  const far = arch ? 0.9 : -0.85
-  const c1x = x0 + dx * 0.28 + ux * swing
-  const c1y = y0 + dy * 0.28 + uy * swing
-  const c2x = x0 + dx * 0.72 + ux * swing * far
-  const c2y = y0 + dy * 0.72 + uy * swing * far
-  const line = `M${n(x0)},${n(y0)} C${n(c1x)},${n(c1y)} ${n(c2x)},${n(c2y)} ${n(x3)},${n(y3)}`
+  const cx = x0 + dx / 2 + ux * bend * 2
+  const cy = y0 + dy / 2 + uy * bend * 2
+  const line = `M${n(x0)},${n(y0)} Q${n(cx)},${n(cy)} ${n(x3)},${n(y3)}`
 
-  // The head: two strokes back from the end, either side of the way in.
-  const way = Math.atan2(y3 - c2y, x3 - c2x)
+  // The head: two strokes back from the end along the curve's own way in,
+  // shorter on a short arrow.
+  const way = Math.atan2(y3 - cy, x3 - cx)
+  const size = Math.min(12, length / 3)
   const back = (side: number) =>
-    `${n(x3 - Math.cos(way + side) * 12)},${n(y3 - Math.sin(way + side) * 12)}`
-  const head = `M${back(0.52)} L${n(x3)},${n(y3)} L${back(-0.52)}`
+    `${n(x3 - Math.cos(way + side) * size)},${n(y3 - Math.sin(way + side) * size)}`
+  const head = `M${back(0.5)} L${n(x3)},${n(y3)} L${back(-0.5)}`
   return { line, head }
 }
 
