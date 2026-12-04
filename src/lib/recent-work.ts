@@ -28,6 +28,7 @@ export type RecentWork = {
     | "/work/internal"
     | "/work/marks"
     | "/work/stickers"
+    | "/work/powersearch"
   /** An outside link, for a work without its own page. */
   href?: string
 }
@@ -103,6 +104,17 @@ export const recentWork: Array<RecentWork> = [
     client: "Facebook",
     year: "2018–'20",
     to: "/work/marks",
+  },
+  {
+    // (Built on the night of 2026-12-03 from the Figma file alone; the
+    // title and line are mine, for Leo to change.)
+    title: "PowerSearch Product Design",
+    summary:
+      "A search field for Facebook’s internal tools that turns a query into tokens.",
+    logo: "/logo-fb.svg",
+    client: "Facebook",
+    year: "2018–'20",
+    to: "/work/powersearch",
   },
   {
     // (The row's title, as Leo set it on 2026-12-03; the page's own

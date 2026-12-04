@@ -21,6 +21,7 @@
 @import "./sticker-tool.css";
 @import "./internal-app.css";
 @import "./marks.css";
+@import "./powersearch.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -316,7 +317,8 @@
  * blue as it was in 2019, and the blue of Facebook's dark mode; Internal.io's
  * is its app's violet, the ninth step of its ramp, and the eleventh on the
  * dark page; the internal tools' logos' is Core/Blue/60, the blue they are
- * drawn in, and Facebook's dark mode blue on the dark page.
+ * drawn in, and Facebook's dark mode blue on the dark page; PowerSearch's
+ * is the same, the blue of its focus ring and links.
  */
 :root {
   --accent-anthropic: var(--ads-focus);
@@ -326,6 +328,7 @@
   --accent-stickers: #4267b2;
   --accent-internal: #6e56cf;
   --accent-marks: #1877f2;
+  --accent-powersearch: #1877f2;
 }
 .dark {
   --accent-plasmic: #4c8dff;
@@ -333,6 +336,7 @@
   --accent-stickers: #2d88ff;
   --accent-internal: #baa7ff;
   --accent-marks: #2d88ff;
+  --accent-powersearch: #2d88ff;
 }
 html:has([data-accent="anthropic"]) {
   --tint: var(--accent-anthropic);
@@ -357,6 +361,12 @@ html:has([data-accent="stickers"]) {
 }
 html:has([data-accent="marks"]) {
   --tint: var(--accent-marks);
+}
+html:has([data-accent="powersearch"]) {
+  --tint: var(--accent-powersearch);
+  /* (A press's ring is drawn over the search, which is light whatever the
+     page wears: Core/Blue/60 shows on it.) */
+  --demo-ring: #1877f2;
 }
 html:has([data-accent="internal"]) {
   --tint: var(--accent-internal);
@@ -391,6 +401,10 @@ html:has([data-accent="internal"]) {
 [data-accent-of="marks"] {
   --color-tint: var(--accent-marks);
   --color-ring: var(--accent-marks);
+}
+[data-accent-of="powersearch"] {
+  --color-tint: var(--accent-powersearch);
+  --color-ring: var(--accent-powersearch);
 }
 
 @layer base {

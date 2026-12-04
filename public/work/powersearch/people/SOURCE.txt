@@ -1,0 +1,5 @@
+These pictures are the avatars in the PowerSearch Figma file's typeahead
+frames, exported from it as they are (48 by 48). The file names its people
+after film and television characters and public figures, with pictures of
+them; two people in the file who may be real colleagues, and the groups'
+pictures, are left out.

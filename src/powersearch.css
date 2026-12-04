@@ -1,0 +1,631 @@
+/*
+ * /work/powersearch: PowerSearch rebuilt from its Figma file's spec frames
+ * (`PowerSearch` in src/components/work/powersearch/search.tsx). Sizes,
+ * colors, and type are the file's: Roboto 14/20 on Facebook's gray wash
+ * (white under 5% black), the field 826 wide and 36 tall in the middle of a
+ * 1280 page, 64 from its top, and the typeahead a card 8 under it, four
+ * columns of 200 with 6 between them. The file's corners are plain arcs,
+ * not the site's squircles.
+ */
+.ps {
+  --ps-ink: #1c1e21;
+  --ps-ink-2: #606770;
+  --ps-ink-3: #8d949e;
+  --ps-head: #444950;
+  --ps-blue: #1877f2;
+  --ps-wash: rgb(0 0 0 / 0.05);
+  --ps-hi: #e6f2ff;
+  --ps-line: #ebedf0;
+  position: relative;
+  width: 1280px;
+  height: var(--ps-h, 748px);
+  overflow: hidden;
+  background: #f2f2f2;
+  color: var(--ps-ink);
+  font:
+    400 14px/20px "Roboto Variable",
+    var(--font-sans);
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+.ps,
+.ps * {
+  corner-shape: round;
+}
+.ps button {
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+}
+/* The page scrolls inside the window, its scrollbar drawn by the preview's
+   own thumb (`useScrollThumb`). */
+.ps-page {
+  height: 100%;
+  padding: 64px 0 48px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ps-page::-webkit-scrollbar {
+  display: none;
+}
+.ps-search {
+  position: relative;
+  width: 826px;
+  margin: 0 auto;
+}
+
+/* The field. Outside a card it is an "interactive" card of its own: raised
+   a step at rest, flat once focused (the file: "going from an elevation of 1
+   (shown) to 0 (next, and most other, views) - 8px radius (inputs w/in
+   cards have 6px radius)"), with Facebook's focus ring. */
+.ps-field {
+  display: flex;
+  min-height: 36px;
+  align-items: flex-start;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.2),
+    0 1px 2px rgb(0 0 0 / 0.2);
+  cursor: text;
+  transition: box-shadow 0.15s ease;
+}
+.ps-search[data-open] .ps-field,
+.ps-field[data-state="focus"] {
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px var(--ps-blue),
+    inset 0 0 0 3px rgb(53 120 229 / 0.2);
+}
+.ps-tokens {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 4px;
+  padding: 4px;
+}
+.ps-input {
+  min-width: 80px;
+  height: 28px;
+  flex: 1;
+  padding: 0 8px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.ps-input::placeholder {
+  color: var(--ps-ink-3);
+}
+.ps-token + .ps-input,
+.ps-comma + .ps-input {
+  padding-left: 2px;
+}
+.ps-comma {
+  margin-left: -2px;
+  line-height: 28px;
+}
+.ps-actions {
+  display: flex;
+  height: 36px;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 0 8px;
+}
+.ps-link {
+  color: var(--ps-blue) !important;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ps-link:hover {
+    text-decoration: underline;
+  }
+}
+.ps-mag {
+  width: 16px;
+  height: 16px;
+  color: var(--ps-ink-3);
+}
+
+/* A token: its parts on the field's wash, 28 tall. While it is still taking
+   values its parts stand apart ("playdoh"); closed, they are one piece
+   ("concrete"), with a line between them under the pointer (the file:
+   "Unified token once complete, divider line on hover"). */
+.ps-token {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 1px;
+}
+.ps-seg {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--ps-wash);
+  white-space: nowrap;
+}
+.ps-seg[data-value],
+.ps-token[data-closed] .ps-seg:has(.ps-avatar) {
+  padding-left: 4px;
+}
+.ps-seg-glyph {
+  width: 16px;
+  height: 16px;
+  color: var(--ps-ink-2);
+}
+.ps-token[data-closed] {
+  gap: 0;
+}
+.ps-token[data-closed] .ps-seg {
+  border-radius: 0;
+}
+.ps-token[data-closed] .ps-seg:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.ps-token[data-closed] .ps-seg:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.ps-token[data-closed] .ps-seg:only-child {
+  border-radius: 4px;
+}
+.ps-token[data-closed] .ps-seg + .ps-seg {
+  box-shadow: inset 1px 0 0 transparent;
+  transition: box-shadow 0.12s ease;
+}
+@media (hover: hover) {
+  .ps-token[data-closed]:hover .ps-seg + .ps-seg {
+    box-shadow: inset 1px 0 0 rgb(0 0 0 / 0.12);
+  }
+}
+/* (The token still taking values, in the field's blue wash.) */
+.ps-token[data-open] .ps-seg {
+  background: var(--ps-hi);
+}
+
+/* The typeahead: a card at no elevation of its own, under the field. The
+   results are pushed down while it is open (the file's preferred way). */
+.ps-ahead {
+  position: relative;
+  display: grid;
+  min-height: 270px;
+  grid-template-columns: repeat(4, 200px);
+  align-items: start;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 4px 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 5px rgb(0 0 0 / 0.1),
+    0 0 1px rgb(0 0 0 / 0.1);
+}
+.ps-col {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.ps-col[data-titled] {
+  padding-top: 4px;
+}
+.ps-col h4 {
+  margin: 0 0 2px;
+  color: var(--ps-head);
+  font:
+    700 16px/20px "Roboto Variable",
+    var(--font-sans);
+}
+.ps-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ps-pair {
+  height: 42px;
+  padding: 0 12px;
+}
+.ps-tag,
+.ps-flat,
+.ps-more {
+  height: 28px;
+  padding: 0 12px;
+}
+.ps-flat,
+.ps-more {
+  padding-left: 16px;
+}
+.ps-more {
+  color: var(--ps-blue) !important;
+}
+.ps-row[data-active],
+.ps-row[data-state="hover"] {
+  background: var(--ps-wash);
+}
+@media (hover: hover) {
+  .ps-row:hover {
+    background: var(--ps-wash);
+  }
+}
+.ps-glyph {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0 4px;
+  color: var(--ps-ink-2);
+}
+.ps-tag .ps-glyph {
+  margin: 0;
+}
+.ps-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.ps-label,
+.ps-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-label b {
+  font-weight: 700;
+}
+.ps-line {
+  color: var(--ps-ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+.ps mark {
+  border-radius: 3px;
+  background: var(--ps-hi);
+  color: inherit;
+}
+.ps-none {
+  margin: 0;
+  padding: 4px 12px;
+  color: var(--ps-ink-3);
+}
+.ps-avatar {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  object-fit: cover;
+  color: #fff;
+  font:
+    700 11px/1 "Roboto Variable",
+    var(--font-sans);
+}
+.ps-seg .ps-avatar {
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+}
+
+/* A result still loading: a shimmering block of its row's shape (the file:
+   "loading shimmering skeleton/blockframes"). */
+.ps-skel {
+  height: 42px;
+  padding: 0 12px;
+  cursor: default;
+}
+.ps-skel[data-short] {
+  height: 28px;
+}
+.ps-skel i,
+.ps-skel b {
+  display: block;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+        90deg,
+        transparent 0%,
+        rgb(255 255 255 / 0.7) 50%,
+        transparent 100%
+      )
+      0 0 / 200% 100% no-repeat,
+    #f2f2f2;
+  animation: ps-shimmer 1s linear infinite;
+}
+.ps-skel i {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+}
+.ps-skel[data-short] i {
+  width: 16px;
+  height: 16px;
+}
+.ps-skel > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ps-skel b {
+  width: 98px;
+  height: 16px;
+}
+.ps-skel b + b {
+  width: 125px;
+  height: 12px;
+}
+@keyframes ps-shimmer {
+  from {
+    background-position:
+      200% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      -100% 0,
+      0 0;
+  }
+}
+.ps-esc {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 38px;
+  height: 24px;
+  border-radius: 4px;
+  background: #eff0f1;
+  box-shadow: 0 2px 0 #cfd1d5;
+  color: var(--ps-ink-3) !important;
+  font:
+    400 12px/16px "Roboto Mono",
+    ui-monospace,
+    Menlo,
+    monospace !important;
+  text-align: center !important;
+  cursor: pointer;
+}
+.ps-esc:active,
+.ps-esc[data-state="hover"] {
+  background: #e4e6e9;
+}
+
+/* The results: the file's "Search Results" over a white card ("results
+   should always be displayed on white bg"); its card is empty, so what is
+   in it is worked out. */
+.ps-results {
+  width: 1038px;
+  margin: 18px auto 0;
+}
+.ps-results header {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 16px;
+}
+.ps-results h3 {
+  margin: 0;
+  color: var(--ps-head);
+  font:
+    700 20px/24px "Roboto Variable",
+    var(--font-sans);
+}
+.ps-results header p {
+  margin: 0;
+  color: var(--ps-ink-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.ps-card {
+  min-height: 420px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 1px rgb(0 0 0 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.1);
+}
+.ps-card ul {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+.ps-card li {
+  display: grid;
+  height: 48px;
+  grid-template-columns: 92px minmax(0, 1fr) auto 64px 92px 76px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+.ps-card li + li {
+  box-shadow: inset 0 1px 0 var(--ps-line);
+}
+.ps-task-id {
+  color: var(--ps-ink-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ps-task-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-task-tags {
+  display: flex;
+  gap: 4px;
+}
+.ps-task-tags span {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f0f2f5;
+  color: var(--ps-head);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.ps-task-who {
+  display: flex;
+  justify-content: flex-end;
+}
+.ps-task-who .ps-avatar {
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.ps-task-who .ps-avatar + .ps-avatar {
+  margin-left: -6px;
+}
+.ps-task-pri {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ps-head);
+  font-size: 12px;
+}
+.ps-task-pri i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.ps-task-status {
+  justify-self: end;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #e7f3ff;
+  color: var(--ps-blue);
+  font-size: 12px;
+  line-height: 16px;
+}
+.ps-task-status[data-status="Blocked"] {
+  background: #ffebe9;
+  color: #e41e3f;
+}
+.ps-task-status[data-status="Closed"] {
+  background: #f0f2f5;
+  color: var(--ps-ink-2);
+}
+.ps-empty {
+  margin: 0;
+  padding: 48px 16px;
+  color: var(--ps-ink-3);
+  text-align: center;
+}
+
+/*
+ * The app in its figure, as Internal.io's is in its own (`.intf-*` in
+ * src/internal-app.css, which says why each thing is as it is): laid out
+ * at 1280 wide (the file's frames), drawn at 80% at most (or its full size,
+ * from the figures' menu), never taller than the window has under the
+ * docs' bar, never under half size, and sized by the stylesheet alone.
+ * `--psf-high` is the app's height, and the browser's bar adds 52.
+ */
+.psf {
+  --psf-base: 1280;
+  --psf-high: 748;
+  --psf-max: 1024px;
+  --psf-wide: min(var(--psf-max), 100vw - 48px);
+  position: relative;
+  width: var(--psf-wide);
+  margin: 0 0 0 calc(50% - var(--psf-wide) / 2);
+  container-type: inline-size;
+}
+.psf[data-chrome] {
+  --psf-high: calc(var(--psf-app) + 52);
+}
+.psf:not([data-chrome]) {
+  --psf-high: var(--psf-app);
+}
+.psf[data-full] {
+  --psf-max: 1280px;
+}
+.psf-fit {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.psf-box {
+  --psf-w: max(
+    var(--psf-base) * 0.5px,
+    min(
+      100cqw,
+      (100vh - var(--docs-bar, 196px) - 24px) * var(--psf-base) /
+        var(--psf-high)
+    )
+  );
+  position: relative;
+  width: var(--psf-w);
+  height: calc(var(--psf-w) * var(--psf-high) / var(--psf-base));
+  margin: 0 auto;
+  overflow: clip;
+  border-radius: 12px;
+  container-type: size;
+  /* The browser's bar (`BrowserBar`), in Safari's light tones. */
+  --pl-bar: #f6f6f6;
+  --pl-bar-fg: #5f5f62;
+  --pl-bar-field: #e9e9eb;
+  --pl-bar-line: #d9d9db;
+}
+@supports (width: round(down, 1px, 1px)) {
+  .psf {
+    --psf-wide: round(down, min(var(--psf-max), 100vw - 48px), 2px);
+  }
+  .psf-box {
+    --psf-w: round(
+      down,
+      max(
+        var(--psf-base) * 0.5px,
+        min(
+          100cqw,
+          (100vh - var(--docs-bar, 196px) - 24px) * var(--psf-base) /
+            var(--psf-high)
+        )
+      ),
+      2px
+    );
+    height: round(calc(var(--psf-w) * var(--psf-high) / var(--psf-base)), 1px);
+  }
+}
+/* The figure's edge: a ring just inside the box, over the app. */
+.psf-box::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+  content: "";
+  pointer-events: none;
+}
+.dark .psf-box::after {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+.psf-scale {
+  position: relative;
+  width: calc(var(--psf-base) * 1px);
+  height: calc(var(--psf-high) * 1px);
+  scale: tan(atan2(100cqw, calc(var(--psf-base) * 1px)))
+    tan(atan2(100cqh, calc(var(--psf-high) * 1px)));
+  transform-origin: 0 0;
+}
+.psf-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-skel i,
+  .ps-skel b {
+    animation: none;
+  }
+  .ps-field,
+  .ps-token[data-closed] .ps-seg + .ps-seg {
+    transition: none;
+  }
+}

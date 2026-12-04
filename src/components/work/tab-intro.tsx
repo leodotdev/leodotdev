@@ -83,6 +83,16 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
     title: "Explorations",
     text: "Three alternatives I kept in the file beside the views: another set of colors, a table with lines between its rows, and tabs on a track.",
   },
+  // (PowerSearch: drafts that describe the tabs and say nothing of Leo's
+  // part, which he has not told yet.)
+  "powersearch/overview": {
+    title: "Overview",
+    text: "The search at work. A tour runs through it: the typeahead at rest, a name found by four letters, a field and its value, an owner field that takes two people, and a recent search chosen whole. Try it yourself: everything here can be typed and clicked.",
+  },
+  "powersearch/typeahead": {
+    title: "Typeahead",
+    text: "The design file sets out the search one state at a time, each frame titled with what it shows and annotated with how it should behave. Here every state is working, started where its frame is and acted out.",
+  },
   "stickers/overview": {
     title: "Overview",
     text: "Where the project started: the Story Creation team’s UX research into the old tool, which I was handed when I was dispatched to them, a team with no designer of its own.",
