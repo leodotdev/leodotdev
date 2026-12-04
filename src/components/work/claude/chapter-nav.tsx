@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
-import { NavRow } from "@/components/work/claude/nav-list"
 import { glideTo } from "@/lib/glide"
+import { stopWaves } from "@/lib/wave"
 import { cn } from "@/lib/utils"
 
 /**
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
  * like a button group… maybe clipping mask effect for progress
  * scrolling"; then "i dont think we'll need these 01 / 04 numbers"): the
  * tabs' pills, small and joined, each holding its chapter's title in mono,
- * in a row that scrolls sideways as the tabs' does (`NavRow`). Until then
+ * centered, and wrapping onto more lines where they run out of room. Until then
  * each chapter was a segment as long as the chapter, as on a video's
  * progress bar, with the chapter being read named under the bar, "01 /
  * 04" and its title. The fill is the progress: a chapter read is filled,
@@ -117,6 +117,11 @@ function Chapters({
     const chapter = document.getElementById(slug)
     if (!chapter) return
     e.preventDefault()
+    // The pill's hover wave ends first: its picture lies in the page and
+    // would scroll away with it while the bar stays, leaving the pill
+    // hidden under nothing (Leo, 2026-12-04: "when i click a subsubnav
+    // item it looks to disappear").
+    stopWaves(e.currentTarget)
     const margin = parseFloat(getComputedStyle(chapter).scrollMarginTop) || 0
     const top = chapter.getBoundingClientRect().top + window.scrollY - margin
     void glideTo(top).then(() =>
@@ -136,7 +141,11 @@ function Chapters({
       // (The hover wave comes back on each pill: `data-wave`.)
       data-no-wave
     >
-      <NavRow label={`${group.name} chapters`} current={reading ?? ""}>
+      {/* Centered, and wrapping onto another line where the pills run out
+          of room (Leo, 2026-12-04: "the subsubnav can be centered and not
+          clip with fade and chevron"; it was one row that scrolled
+          sideways, with an arrow over a faded end). */}
+      <nav aria-label={`${group.name} chapters`} className="chapter-row">
         {group.docs.map((doc, i) => (
           <a
             key={doc.slug}
@@ -155,7 +164,7 @@ function Chapters({
             </span>
           </a>
         ))}
-      </NavRow>
+      </nav>
     </div>
   )
 }

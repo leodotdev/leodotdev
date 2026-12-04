@@ -29,13 +29,9 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { wave } from "@/lib/wave"
 import { Resizable } from "@/components/work/claude/resizable"
 import { Bar, Lines } from "@/components/work/claude/skeleton"
-import { Cell, Section, Specimen } from "@/components/work/claude/ui"
+import { Section, Specimen } from "@/components/work/claude/ui"
 import { SkelNav } from "@/components/work/anthropic/pages/organisms-content/shared"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
-import type {
-  StatSize,
-  StatType,
-} from "@/components/work/anthropic/pages/organisms-article/stats"
 
 // The organisms article chapters of the Anthropic.com docs: each chapter's slug
 // (as listed in ../docs.ts) and the component that draws it. The organisms
@@ -454,16 +450,6 @@ function ArticleTypographyDoc() {
   )
 }
 
-const STAT_TYPES: Array<[StatType, string]> = [
-  ["center", "Center"],
-  ["left", "Left"],
-  ["single", "Single"],
-]
-const STAT_SIZES: Array<[StatSize, string]> = [
-  ["medium", "Medium"],
-  ["large", "Large"],
-]
-
 // Its notes are the "Stats" component's properties and the two boards of
 // the file's "Stats" section.
 const STATS_DEMO: Array<DemoStep> = [
@@ -489,31 +475,10 @@ const STATS_DEMO: Array<DemoStep> = [
 function StatsDoc() {
   return (
     <>
-      <Section
-        title="Stat Item"
-        caption="Three types, Center, Left, and Single, each Medium or Large: a figure over its description and caption, or beside them."
-      >
-        <Specimen
-          figure
-          className="grid gap-x-8 gap-y-10 p-6 md:grid-cols-2 md:p-10"
-        >
-          {STAT_TYPES.map(([type, typeName]) =>
-            STAT_SIZES.map(([size, sizeName]) => (
-              <Cell
-                key={`${size}-${type}`}
-                label={`${typeName}, ${sizeName}`}
-                className="!block"
-              >
-                <StatItem type={type} size={size} />
-              </Cell>
-            ))
-          )}
-        </Specimen>
-      </Section>
-      <Section
-        title="Stats"
-        caption="In a piece’s text, stats turn in pages, two at a time and one on a phone, with pagination under them. A single stat stands alone."
-      >
+      {/* One figure (Leo, 2026-12-04: "remove stat item, no need to show
+          the master component and it's variants"; the Stat Item's six were
+          a figure of their own above it). */}
+      <Section>
         <Specimen figure>
           <DemoCursor
             steps={STATS_DEMO}
@@ -526,7 +491,7 @@ function StatsDoc() {
               sizes={[["Desktop"], ["Mobile", 479]]}
               className="min-h-[760px] sm:h-[760px]"
             >
-              <InText before={2} after={1}>
+              <InText before={1} after={1}>
                 <Stats />
                 <Lines count={4} last="58%" />
                 <div className="ads-stats-single">

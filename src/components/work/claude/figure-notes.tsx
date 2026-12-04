@@ -235,7 +235,7 @@ export function NotePager({ nav }: { nav: NoteNav }) {
     <div
       className="fig-pager"
       role="group"
-      aria-label="Notes"
+      aria-label="Demo steps"
       onPointerEnter={(e) => e.pointerType === "mouse" && nav.enter?.()}
       onPointerLeave={(e) => e.pointerType === "mouse" && nav.leave?.()}
     >
@@ -247,7 +247,7 @@ export function NotePager({ nav }: { nav: NoteNav }) {
       ) : null}
       <button
         type="button"
-        aria-label="Previous note"
+        aria-label="Previous step"
         disabled={!nav.prev}
         onClick={() => nav.prev?.()}
       >
@@ -255,7 +255,7 @@ export function NotePager({ nav }: { nav: NoteNav }) {
       </button>
       <button
         type="button"
-        aria-label="Next note"
+        aria-label="Next step"
         disabled={!nav.next}
         onClick={() => nav.next?.()}
       >

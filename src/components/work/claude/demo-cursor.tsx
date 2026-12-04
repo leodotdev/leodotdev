@@ -413,23 +413,25 @@ export function DemoCursor({
     let prompted = false
     // The pointer is on the note's card: it stays up.
     let holding = false
-    // The steps that tell a note, in order.
-    const told_ = steps.flatMap((step, i) => (step.note ? [i] : []))
-    // The way between the notes, at the `k`th (from 0; -1 before the
-    // first): its chevrons go to the note before and the one after (the
-    // last leads round to the first). The pointer on them is the visitor's
-    // turn, and makes this figure the one that speaks.
+    // The way through the cursor's steps, at the `k`th (from 0; -1 before
+    // the first): its chevrons go to the step before and the one after
+    // (the last leads round to the first), whether or not a step tells a
+    // note (Leo, 2026-12-04: "i still dont see the controls in the caption
+    // to chevron left and right through the democursor"; they went from
+    // note to note, and showed only on a figure with two notes or more).
+    // The pointer on them is the visitor's turn, and makes this figure the
+    // one that speaks.
     const navFor = (k: number): NoteNav => {
-      const before = told_[k - 1] as number | undefined
-      const after = told_[(k + 1) % told_.length]
+      const before = k > 0 ? k - 1 : undefined
+      const after = (k + 1) % steps.length
       return {
         prev: before === undefined ? null : () => jump(before),
-        next: told_.length > 1 ? () => jump(after) : null,
+        next: steps.length > 1 ? () => jump(after) : null,
         hold: (on) => {
           holding = on
         },
         at: k + 1,
-        of: told_.length,
+        of: steps.length,
         enter: () => {
           chosen = root
           onPager = true
@@ -454,7 +456,7 @@ export function DemoCursor({
     // glyphs… in the captions of the figures"; they came only with the
     // first note told, on the one figure speaking).
     const page = (k: number) => {
-      if (host && notes && told_.length)
+      if (host && steps.length > 1)
         setPager({
           host: host.querySelector<HTMLElement>(":scope > .fig-size") ?? host,
           nav: navFor(k),
@@ -821,7 +823,7 @@ export function DemoCursor({
     const play = async (keep = false) => {
       playing = true
       if (notes && steps.some((step) => step.note)) tellers.add(root)
-      if (!keep) page(told_.filter((i) => i < resume).length - 1)
+      if (!keep) page(resume - 1)
       const mine = ++run
       const live = () => mine === run
       // Comes in from somewhere in the left half of the figure, within the
@@ -850,6 +852,7 @@ export function DemoCursor({
         for (let i = resume; i < steps.length; i++) {
           // Sent away during this step, it comes back to it.
           resume = i
+          page(i)
           const step = steps[i]
           const spot =
             step.spot ?? (spotlight && i < spotUntil ? spotlight : undefined)
@@ -1026,7 +1029,6 @@ export function DemoCursor({
             await pressed
             if (!live()) return
           }
-          if (notes && step.note) page(told_.indexOf(i))
           if (notes && step.note && leads(root)) {
             // What the step did is drawn; now what it shows is said, and
             // the cursor waits while it is read.
@@ -1038,11 +1040,7 @@ export function DemoCursor({
               await bring(part, live)
               if (!live()) return
             }
-            say(
-              [{ note: step.note, el: part }],
-              false,
-              navFor(told_.indexOf(i))
-            )
+            say([{ note: step.note, el: part }], false, navFor(i))
             // The rest of the preview is dimmed while it is read, so the
             // part the note is about stands out (Leo, 2026-12-04: "for
             // annotations where applicable, can we dim, dark, shade

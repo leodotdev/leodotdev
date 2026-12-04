@@ -613,6 +613,13 @@ html:has([data-accent="goldsky"]) {
   display: flex;
   min-width: 0;
 }
+.chapter-row {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
 .chapter-seg {
   --fill: 0;
   position: relative;

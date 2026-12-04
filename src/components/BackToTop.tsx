@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react"
-import { useLocation } from "@tanstack/react-router"
-import { TbArrowUp } from "react-icons/tb"
+import { Link, useLocation } from "@tanstack/react-router"
+import { TbArrowRight, TbArrowUp } from "react-icons/tb"
 import { Button } from "@/components/ui/button"
 import { POP_PILL, POP_PLACE } from "@/components/ui/pop"
 import { useToastShowing } from "@/components/ui/toast"
+import { useNextTab } from "@/components/work/claude/next-tab"
 import { glideTo } from "@/lib/glide"
 import { cn } from "@/lib/utils"
 
@@ -19,7 +20,7 @@ const AFTER = 1200
  * the pill does) is where the pill goes: the strip along the window's
  * bottom, 12px either side of the pill, across its middle.
  */
-function crowded() {
+function crowded(wide: boolean) {
   const from = window.innerHeight - 74
   const to = window.innerHeight - 12
   const middle = window.innerWidth / 2
@@ -28,8 +29,8 @@ function crowded() {
     if (
       r.bottom > from &&
       r.top < to &&
-      r.right > middle - 96 &&
-      r.left < middle + 96
+      r.right > middle - (wide ? 200 : 96) &&
+      r.left < middle + (wide ? 200 : 96)
     )
       return true
   }
@@ -55,14 +56,24 @@ export function BackToTop() {
   const stage = /^\/work\/plasmic(\/|$)/.test(pathname)
   const [scrolled, setShown] = useState(false)
   const [blocked, setBlocked] = useState(false)
-  const shown = scrolled && !stage && !blocked
+  // A work project's tab leads to the next beside it (`NextTab`); on a page
+  // too short to scroll that far, the two come up near its end.
+  const next = useNextTab()
+  const [end, setEnd] = useState(false)
+  const shown = (scrolled || (next !== null && end)) && !stage && !blocked
   const toast = useToastShowing()
+  const wide = next !== null
   useEffect(() => {
     let frame = 0
     const measure = () => {
       frame = 0
       setShown(window.scrollY > AFTER)
-      setBlocked(crowded())
+      setEnd(
+        window.scrollY > 0 &&
+          window.scrollY + window.innerHeight >
+            document.documentElement.scrollHeight - 320
+      )
+      setBlocked(crowded(wide))
     }
     const queue = () => {
       frame ||= requestAnimationFrame(measure)
@@ -80,13 +91,13 @@ export function BackToTop() {
       window.removeEventListener("resize", queue)
       page.disconnect()
     }
-  }, [])
+  }, [wide])
 
   return (
     // The same pill as a toast, in the same place (`POP_PLACE`, `POP_PILL`;
     // `.pop` in src/styles.css springs it up from under the window, and up
     // again out of a toast's way).
-    <div className={cn(POP_PLACE, "z-30")} inert={!shown}>
+    <div className={cn(POP_PLACE, "z-30 gap-2")} inert={!shown}>
       <Button
         variant="pill"
         className={cn(POP_PILL, "gap-1.5 pl-3.5")}
@@ -106,6 +117,25 @@ export function BackToTop() {
         <TbArrowUp aria-hidden className="h-4 w-4" />
         Back to top
       </Button>
+      {next && (
+        <Button
+          variant="pill"
+          className={cn(POP_PILL, "gap-1.5 pr-3.5")}
+          data-away={!shown || undefined}
+          data-raised={toast || undefined}
+          render={
+            <Link
+              to={next.to}
+              params={next.params as never}
+              hash={next.hash}
+            />
+          }
+        >
+          <span className="font-normal text-muted-foreground">Next</span>
+          {next.name}
+          <TbArrowRight aria-hidden className="h-4 w-4" />
+        </Button>
+      )}
     </div>
   )
 }
