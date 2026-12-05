@@ -204,88 +204,78 @@ const GRID = [
   ],
 ] as const
 
+// One page, the four cards on it picked out in turn (Leo, 2026-12-04: one
+// figure in place of four): the case studies under their heading, the
+// index's grid, two downloads, and a tout in a stretch of running text.
+// Then the page is narrowed until the tout turns to a column, and let out.
+const CARDS_DEMO: Array<DemoStep> = [
+  ...CASE_DEMO.map((step) => ({ ...step, spot: ".ads-cases" })),
+  {
+    on: ".ads-grid-item",
+    nth: 1,
+    rest: 1400,
+    spot: ".ads-post-grid",
+  },
+  { on: ".ads-asset", nth: 0, rest: 1400, spot: ".ads-asset" },
+  { ...TOUT_DEMO[0], spot: ".ads-tout" },
+  { on: ".cds-resize-grip", nth: 1, drag: 560 },
+  { on: ".cds-resize-grip", nth: 1, drag: 360 },
+  { ...TOUT_DEMO[3], spot: ".ads-tout" },
+  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
+]
+
 export function CardsDoc() {
   return (
-    <>
-      <Section
-        title="Asset Item"
-        caption="A download’s topic and date, a square picture, its title, and a line about it. The picture can be left off."
-      >
-        <Specimen figure>
-          <div className="flex flex-wrap items-start justify-center gap-6 px-6 py-16 md:px-8">
-            <AssetItem />
-            <AssetItem image={false} />
-          </div>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Tout Card"
-        caption="Two layouts, Row and Column: the picture beside the headline, or above it where the card is narrow."
-      >
-        <Specimen figure>
-          <DemoCursor
-            steps={TOUT_DEMO}
-            spotlight=".ads-tout"
-            className="p-6 md:p-8"
+    <Section>
+      <Specimen figure>
+        <DemoCursor steps={CARDS_DEMO} className="p-6 md:p-8">
+          {/* As tall as the page is wide; narrower, it is longer and
+              scrolls inside the figure, as on a phone. */}
+          <Resizable
+            label="Page width"
+            min={360}
+            sizes={[["Desktop"], ["Mobile", 399]]}
+            className="h-[2272px] overflow-y-auto"
           >
-            <Resizable
-              label="Card width"
-              sizes={[["Row"], ["Column", 399]]}
-              className="flex min-h-[640px] flex-col justify-center sm:h-[640px]"
-            >
-              <div className="ads-oc-c flex flex-col items-center gap-10">
+            <div className="ads-oc-c flex flex-col gap-16 py-8">
+              <div className="flex flex-col gap-10">
+                <SkelHeading center />
+                <div className="ads-cases">
+                  <CaseStudyCard />
+                  <CaseStudyCard />
+                  <CaseStudyCard />
+                </div>
+              </div>
+              <div className="flex flex-col gap-10">
+                <SkelHeading />
+                <div className="ads-post-grid">
+                  {GRID.map(([tag, date, title, image], i) => (
+                    <TableGridItem
+                      key={i}
+                      tag={tag}
+                      date={date}
+                      title={title}
+                      image={image}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-col gap-10">
+                <SkelHeading />
+                <div className="flex flex-wrap items-start justify-center gap-6">
+                  <AssetItem />
+                  <AssetItem image={false} />
+                </div>
+              </div>
+              <div className="flex flex-col items-center gap-10">
                 <SkelText count={4} />
                 <ToutCard />
                 <SkelText count={3} />
               </div>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Case Study Card"
-        caption="A customer’s logo, the case study’s title and a few lines on it, and a button to read more."
-      >
-        <Specimen figure>
-          <DemoCursor
-            steps={CASE_DEMO}
-            spotlight=".ads-cases"
-            className="px-6 py-16 md:px-8"
-          >
-            <div className="flex flex-col gap-10">
-              <SkelHeading center />
-              <div className="ads-cases">
-                <CaseStudyCard />
-                <CaseStudyCard />
-                <CaseStudyCard />
-              </div>
             </div>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Table Grid Item"
-        caption="A post as the index shows it in its Grid view: topic and date, a square picture, and its title."
-      >
-        <Specimen figure>
-          <div className="px-6 py-16 md:px-8">
-            <div className="ads-post-grid">
-              {GRID.map(([tag, date, title, image], i) => (
-                <TableGridItem
-                  key={i}
-                  tag={tag}
-                  date={date}
-                  title={title}
-                  image={image}
-                />
-              ))}
-            </div>
-          </div>
-        </Specimen>
-      </Section>
-    </>
+          </Resizable>
+        </DemoCursor>
+      </Specimen>
+    </Section>
   )
 }

@@ -53,7 +53,9 @@ export function Spotlight({
       const pad = 8
       const parts =
         typeof spot === "string"
-          ? Array.from(root.querySelectorAll(spot))
+          ? Array.from(root.querySelectorAll(spot)).filter(
+              (el) => !el.closest("[data-sizer]")
+            )
           : [spot]
       const holes = parts.flatMap((el) => {
         const r = el.getBoundingClientRect()

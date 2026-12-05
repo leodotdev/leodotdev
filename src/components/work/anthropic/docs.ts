@@ -172,7 +172,7 @@ export const DOCS: Array<Doc> = [
     "Organisms",
     "article",
     "Article Hero & Table of Contents",
-    "The top of a long piece, and its contents beside it."
+    "The top of a long piece, News or Team, its contents and metadata beside it."
   ),
   doc("Organisms", "stats", "Stats", "Figures that make a point."),
   doc(
@@ -229,7 +229,12 @@ export const DOCS: Array<Doc> = [
     "Form",
     "Fields, choices, and a button to send, in a piece or beside it."
   ),
-  doc("Organisms", "accordion", "Accordion", "Rows that open and close."),
+  doc(
+    "Organisms",
+    "accordion",
+    "Accordion",
+    "Rows that open and close, under two hovers."
+  ),
   doc(
     "Organisms",
     "fly-out",

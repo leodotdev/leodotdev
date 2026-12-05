@@ -230,7 +230,7 @@ export const DOCS: Array<Doc> = [
     "Organisms",
     "proof",
     "Proof",
-    "Quotes, proof cards, testimonials and customer-story details."
+    "Quotes, proof cards, testimonials, and customer-story details."
   ),
   live(
     "Organisms",

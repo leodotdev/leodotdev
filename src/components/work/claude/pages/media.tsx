@@ -3,7 +3,6 @@ import { TbPlayerPlayFilled, TbX } from "react-icons/tb"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import {
   SkeletonCarouselUi,
-  SkeletonContext,
   SkeletonHeader,
 } from "@/components/work/claude/skeleton"
 import { Section, Specimen } from "@/components/work/claude/ui"
@@ -39,14 +38,14 @@ export function Playhead({ onClick }: { onClick?: () => void }) {
   )
 }
 
-/** A video on a page, and the lightbox it opens in. It starts open. */
-export function Lightbox({
-  skeleton = false,
-}: {
-  /** Draw the page the video is on, as a skeleton, behind the lightbox. */
-  skeleton?: boolean
-} = {}) {
-  const [open, setOpen] = useState(true)
+/**
+ * The logo wall and the two videos on one page (Leo, 2026-12-04: one figure
+ * in place of three): as on the home page, a video under its section's
+ * header and over a carousel's controls, the logo wall, then a reel. The
+ * video opens in a lightbox, which here covers the figure, not the window.
+ */
+function MediaPage() {
+  const [open, setOpen] = useState(false)
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -58,23 +57,37 @@ export function Lightbox({
 
   return (
     <div className="cds-lightbox-page">
-      {skeleton ? (
-        <SkeletonContext
-          // As on the home page: under the section's header, over a
-          // carousel's controls.
-          before={<SkeletonHeader line />}
-          after={<SkeletonCarouselUi />}
-          className="flex justify-center"
-        >
-          <div className="cds-video">
-            <Playhead onClick={() => setOpen(true)} />
+      <div className="cds-doc-page">
+        <div className="flex flex-col gap-12">
+          <SkeletonHeader line />
+          <div className="flex justify-center">
+            <div className="cds-video cds-video-wide">
+              <Playhead onClick={() => setOpen(true)} />
+            </div>
           </div>
-        </SkeletonContext>
-      ) : (
-        <div className="cds-video">
-          <Playhead onClick={() => setOpen(true)} />
+          <SkeletonCarouselUi />
         </div>
-      )}
+        <div className="cds-logo-wall">
+          <div>
+            {LOGOS.map(([file, name]) => (
+              <Pic
+                key={file}
+                src={`/work/claude/logos/${file}.svg`}
+                alt={name}
+                width={279}
+                height={64}
+                loading="lazy"
+              />
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col items-center gap-12">
+          <SkeletonHeader />
+          <div className="cds-video cds-reel">
+            <Playhead />
+          </div>
+        </div>
+      </div>
       {open && (
         <div className="cds-lightbox">
           <div>
@@ -95,16 +108,22 @@ export function Lightbox({
   )
 }
 
-// What the demo cursor tries: it closes the lightbox, which shows the video
-// on its page, and presses play to open it again. It starts on the open
-// lightbox, only resting there. Both notes are from the description beside
-// the Lightbox in the file.
-const LIGHTBOX_DEMO: Array<DemoStep> = [
-  { on: ".cds-lightbox-close", click: true, rest: 900 },
+// What the demo cursor tries: it rests on the logo wall, then plays the
+// video, which opens in the lightbox, closes it, and presses the reel's
+// playhead, which grows a little under it. The notes are from the
+// descriptions beside the Lightbox and the Reel in the file.
+const MEDIA_DEMO: Array<DemoStep> = [
   {
-    on: ".cds-playhead",
+    on: ".cds-logo-wall",
+    idle: true,
+    rest: 1800,
+    spot: ".cds-logo-wall",
+  },
+  {
+    on: ".cds-video-wide .cds-playhead",
     click: true,
     rest: 900,
+    spot: ".cds-video-wide",
     note: {
       kind: "concept",
       title: "Darkened background",
@@ -112,80 +131,30 @@ const LIGHTBOX_DEMO: Array<DemoStep> = [
       on: ".cds-lightbox",
     },
   },
-  { on: ".cds-lightbox .cds-video", rest: 1800 },
-]
-
-// The reel's playhead grows a little under the cursor. The notes are the
-// file's: the Playhead's own component set, and the Reel's description.
-const REEL_DEMO: Array<DemoStep> = [
+  { on: ".cds-lightbox .cds-video", rest: 1400 },
+  { on: ".cds-lightbox-close", click: true, rest: 700 },
   {
-    on: ".cds-playhead",
+    on: ".cds-reel .cds-playhead",
     click: true,
     rest: 900,
+    spot: ".cds-reel",
     note: {
       kind: "concept",
       title: "Video: Playhead",
       text: "I prototyped how the playhead answers the pointer.",
     },
   },
-  {
-    on: ".cds-reel",
-    at: [0.5, 0.88],
-    rest: 1800,
-  },
+  { on: ".cds-reel", at: [0.5, 0.88], rest: 1800, spot: ".cds-reel" },
 ]
 
 export function MediaDoc() {
   return (
-    <>
-      <Section
-        title="Logo Wall"
-        caption="More than 150 customer logos live in one component."
-      >
-        <Specimen figure className="p-6 md:p-8">
-          <div className="cds-logo-wall">
-            <div>
-              {LOGOS.map(([file, name]) => (
-                <Pic
-                  key={file}
-                  src={`/work/claude/logos/${file}.svg`}
-                  alt={name}
-                  width={279}
-                  height={64}
-                  loading="lazy"
-                />
-              ))}
-            </div>
-          </div>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Video: Lightbox"
-        caption="We decided: “Mobile OS? Use OS lightbox. Desktop OS? Use Claude lightbox.”"
-      >
-        <Specimen figure className="[container-type:inline-size]">
-          <DemoCursor steps={LIGHTBOX_DEMO}>
-            <Lightbox skeleton />
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Video: Reel"
-        caption="Built “to drive traffic to Instagram.”"
-      >
-        <Specimen figure>
-          <DemoCursor
-            steps={REEL_DEMO}
-            className="flex justify-center p-6 md:p-8"
-          >
-            <div className="cds-video cds-reel">
-              <Playhead />
-            </div>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-    </>
+    <Section>
+      <Specimen figure className="[container-type:inline-size]">
+        <DemoCursor steps={MEDIA_DEMO}>
+          <MediaPage />
+        </DemoCursor>
+      </Specimen>
+    </Section>
   )
 }

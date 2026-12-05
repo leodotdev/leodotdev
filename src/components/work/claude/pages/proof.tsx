@@ -2,15 +2,13 @@ import { useEffect, useRef, useState } from "react"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
 import {
-  SkeletonAside,
   SkeletonBody,
   SkeletonCarouselUi,
-  SkeletonContext,
   SkeletonHeader,
   SkeletonHeroEnd,
-  SkeletonImage,
 } from "@/components/work/claude/skeleton"
 import { CarouselUi } from "@/components/work/claude/specimens"
+import { TypeStack, useTypes } from "@/components/work/claude/types"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { Pic } from "@/components/work/pic"
@@ -219,169 +217,168 @@ const FACTS = [
   ["Location:", "United States"],
 ]
 
+// On the story: it rests on the details, then each quote in turn, each
+// picked out of the page.
+const STORY_DEMO: Array<DemoStep> = [
+  { on: ".cds-meta", idle: true, rest: 1800, spot: ".cds-meta" },
+  {
+    on: ".cds-quote-inline",
+    idle: true,
+    rest: 1800,
+    spot: ".cds-quote-inline",
+  },
+  { on: ".cds-pullquote", idle: true, rest: 1800, spot: ".cds-pullquote" },
+]
+
+// On the Solutions page: the proof cards, then the testimonial, each picked
+// out of the page, then the page narrowed to a phone's width, where one card
+// shows with the next peeking in and the testimonial's logo goes above its
+// quote, and let out again.
+const SOLUTIONS_DEMO: Array<DemoStep> = [
+  { ...PROOF_DEMO[0], spot: ".cds-proof-carousel" },
+  { ...TESTIMONIAL_DEMO[0], spot: ".cds-testimonial" },
+  { on: ".cds-resize-grip", nth: 1, drag: 390 },
+  { on: next, click: true, rest: 700, spot: ".cds-proof-carousel" },
+  { on: next, click: true, rest: 900, spot: ".cds-proof-carousel" },
+  {
+    on: ".cds-testimonial blockquote",
+    idle: true,
+    rest: 1200,
+    spot: ".cds-testimonial",
+  },
+  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
+]
+
+const PROOF_TYPES = [
+  ["story", "Customer Story"],
+  ["solutions", "Solutions"],
+] as const
+
+/**
+ * The proof, in the two pages of the file's that carry it, one at a time
+ * (`useTypes`; Leo, 2026-12-04: one figure in place of five): a customer's
+ * story, with its details and its two quotes, and a Solutions page, with
+ * the proof cards straight after its hero and a testimonial further down.
+ */
+function ProofFigure() {
+  const { type, onRound, mark, names } = useTypes(PROOF_TYPES)
+  return (
+    <Specimen figure>
+      <DemoCursor
+        key={type}
+        steps={type === "story" ? STORY_DEMO : SOLUTIONS_DEMO}
+        onRound={onRound}
+        className="p-6 [--cds-figure-pad:24px] md:p-8 md:[--cds-figure-pad:32px]"
+      >
+        {/* As tall as the taller page is wide; narrower, a page is longer
+            and scrolls inside the figure, as on a phone. */}
+        <Resizable
+          label="Page width"
+          min={390}
+          sizes={[["Desktop"], ["Tablet", 831], ["Mobile", 543]]}
+          className="h-[1320px] overflow-y-auto"
+        >
+          <TypeStack
+            type={type}
+            className="grid items-start"
+            of={{
+              story: (
+                <div className="cds-doc-page">
+                  <SkeletonHeader pictogram={false} line />
+                  <div className="cds-meta">
+                    <div>
+                      <dl>
+                        {FACTS.map(([term, value]) => [
+                          <dt key={term}>{term}</dt>,
+                          <dd key={`${term}-value`}>{value}</dd>,
+                        ])}
+                      </dl>
+                    </div>
+                    <div>
+                      <strong>2x faster</strong>
+                      <small>response times with Claude 3.5 Sonnet</small>
+                    </div>
+                    <div>
+                      <strong>2x more accurate</strong>
+                      <small>advanced problem solving with Claude 3 Opus</small>
+                    </div>
+                  </div>
+                  <SkeletonBody>
+                    <blockquote className="cds-quote-inline">
+                      <p>
+                        &ldquo;We&rsquo;re automating the mundane. 80% of Sales
+                        work today is manual, laborious, data work. In the era
+                        of AI, humans can focus on truly human, creative work,
+                        and we can leave the data work in the hands of
+                        AI.&rdquo;
+                      </p>
+                      <footer>
+                        Matthew Quan, Enterprise Growth Lead, Clay
+                      </footer>
+                    </blockquote>
+                  </SkeletonBody>
+                  <figure className="cds-pullquote m-0">
+                    <blockquote>
+                      &ldquo;Claude has consistently demonstrated a remarkable
+                      capacity for reasoning and provides well-balanced
+                      answers&rdquo;
+                    </blockquote>
+                    <figcaption className="cds-attribution items-center">
+                      Aarash Heydari
+                      <span>Infrastructure engineer, Perplexity</span>
+                    </figcaption>
+                  </figure>
+                </div>
+              ),
+              solutions: (
+                <div className="cds-doc-page">
+                  <SkeletonHeroEnd />
+                  <Proofs />
+                  <SkeletonHeader pictogram={false} />
+                  <div className="cds-testimonial">
+                    <div>
+                      <div className="cds-testimonial-logo">
+                        <Pic
+                          src="/work/claude/logos/intercom-left.svg"
+                          alt="Intercom"
+                          width={141}
+                          height={23}
+                          draggable={false}
+                        />
+                      </div>
+                      <figure>
+                        <blockquote>
+                          &ldquo;With Claude, we&rsquo;re not just automating
+                          customer service&mdash;we&rsquo;re elevating it to
+                          truly human quality. This lets support teams think
+                          more strategically about customer experience and what
+                          makes interactions genuinely valuable.&rdquo;
+                        </blockquote>
+                        <figcaption className="cds-attribution">
+                          Fergal Reid
+                          <span>VP of AI at Intercom</span>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+                  <SkeletonCarouselUi />
+                  <SkeletonHeader />
+                </div>
+              ),
+            }}
+          />
+        </Resizable>
+      </DemoCursor>
+      {mark}
+      {names}
+    </Specimen>
+  )
+}
+
 export function ProofDoc() {
   return (
-    <>
-      <Section
-        title="Quotes"
-        caption="Two quotes: a prominent blockquote and a subtle inline one."
-      >
-        {/* Each kind of quote in a figure of its own. */}
-        <Specimen figure className="p-6 md:p-8">
-          <SkeletonContext
-            // In a customer's story: between two parts of its body.
-            before={<SkeletonBody />}
-            after={<SkeletonAside />}
-          >
-            <figure className="cds-pullquote m-0">
-              <blockquote>
-                &ldquo;Claude has consistently demonstrated a remarkable
-                capacity for reasoning and provides well-balanced answers&rdquo;
-              </blockquote>
-              <figcaption className="cds-attribution items-center">
-                Aarash Heydari
-                <span>Infrastructure engineer, Perplexity</span>
-              </figcaption>
-            </figure>
-          </SkeletonContext>
-        </Specimen>
-        <Specimen figure className="p-6 md:p-8">
-          {/* In the running text of a customer's story, between two
-              paragraphs. */}
-          <SkeletonBody>
-            <blockquote className="cds-quote-inline">
-              <p>
-                &ldquo;We&rsquo;re automating the mundane. 80% of Sales work
-                today is manual, laborious, data work. In the era of AI, humans
-                can focus on truly human, creative work, and we can leave the
-                data work in the hands of AI.&rdquo;
-              </p>
-              <footer>Matthew Quan, Enterprise Growth Lead, Clay</footer>
-            </blockquote>
-          </SkeletonBody>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Proof Cards & Testimonial"
-        caption="A credibility-building component that showcases customer testimonials, usage statistics, and partner logos to demonstrate product value and trustworthiness. Client testimonials with company branding and attribution, in adaptable layout formats."
-      >
-        <Specimen figure>
-          <DemoCursor
-            steps={PROOF_DEMO}
-            spotlight=".cds-proof-carousel"
-            className="p-6 [--cds-figure-pad:24px] md:p-8 md:[--cds-figure-pad:32px]"
-          >
-            {/* As tall as the cards at their tallest, a phone's, so the
-                figure keeps one height while it is resized. */}
-            <Resizable
-              label="Carousel width"
-              min={390}
-              sizes={[["Desktop"], ["Tablet", 831], ["Mobile", 543]]}
-              className="flex min-h-[872px] flex-col justify-center sm:h-[872px]"
-            >
-              <SkeletonContext
-                // As on the Claude Code page: straight after the hero.
-                before={<SkeletonHeroEnd />}
-                after={<SkeletonHeader line />}
-              >
-                <Proofs />
-              </SkeletonContext>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <DemoCursor
-            steps={TESTIMONIAL_DEMO}
-            spotlight=".cds-testimonial"
-            className="p-6 md:p-8"
-          >
-            <Resizable
-              label="Testimonial width"
-              min={390}
-              sizes={[["Desktop"], ["Mobile", 700]]}
-              className="flex min-h-[768px] flex-col justify-center sm:h-[768px]"
-            >
-              <SkeletonContext
-                // As on a Solutions page: under a one-line heading, over
-                // the carousel's controls and the next section.
-                before={<SkeletonHeader pictogram={false} />}
-                after={
-                  <>
-                    <SkeletonCarouselUi />
-                    <SkeletonHeader />
-                  </>
-                }
-              >
-                <div className="cds-testimonial">
-                  <div>
-                    <div className="cds-testimonial-logo">
-                      <Pic
-                        src="/work/claude/logos/intercom-left.svg"
-                        alt="Intercom"
-                        width={141}
-                        height={23}
-                        draggable={false}
-                      />
-                    </div>
-                    <figure>
-                      <blockquote>
-                        &ldquo;With Claude, we&rsquo;re not just automating
-                        customer service&mdash;we&rsquo;re elevating it to truly
-                        human quality. This lets support teams think more
-                        strategically about customer experience and what makes
-                        interactions genuinely valuable.&rdquo;
-                      </blockquote>
-                      <figcaption className="cds-attribution">
-                        Fergal Reid
-                        <span>VP of AI at Intercom</span>
-                      </figcaption>
-                    </figure>
-                  </div>
-                </div>
-              </SkeletonContext>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Customer Story Details"
-        caption="A customer story carries one, two, or three statistics."
-      >
-        <Specimen figure className="p-6 md:p-8">
-          <SkeletonContext
-            // At the top of a customer's story: under its headline and
-            // picture, over the story itself.
-            before={
-              <>
-                <SkeletonHeader pictogram={false} line />
-                <SkeletonImage />
-              </>
-            }
-            after={<SkeletonBody />}
-          >
-            <div className="cds-meta">
-              <div>
-                <dl>
-                  {FACTS.map(([term, value]) => [
-                    <dt key={term}>{term}</dt>,
-                    <dd key={`${term}-value`}>{value}</dd>,
-                  ])}
-                </dl>
-              </div>
-              <div>
-                <strong>2x faster</strong>
-                <small>response times with Claude 3.5 Sonnet</small>
-              </div>
-              <div>
-                <strong>2x more accurate</strong>
-                <small>advanced problem solving with Claude 3 Opus</small>
-              </div>
-            </div>
-          </SkeletonContext>
-        </Specimen>
-      </Section>
-    </>
+    <Section>
+      <ProofFigure />
+    </Section>
   )
 }

@@ -1,17 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import {
-  TbArrowsExchange,
-  TbCompass,
-  TbCopy,
-  TbDots,
-  TbDownload,
-  TbFileDownload,
-  TbMarkdown,
-  TbPaperclip,
-  TbPlayerPlayFilled,
-  TbPrompt,
-  TbSparkles,
-} from "react-icons/tb"
+import { TbArrowsExchange, TbDots, TbPaperclip, TbPrompt } from "react-icons/tb"
 import { Deck } from "@/components/work/claude/deck"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
@@ -249,19 +237,8 @@ export function Artifact() {
   )
 }
 
-const ACTIONS = [
-  ["Copy as markdown", TbCopy],
-  ["Download PDF", TbDownload],
-  ["View as markdown", TbMarkdown],
-  ["Ask about this page", TbSparkles],
-] as const
-
-const STORY =
-  "How Intercom uses Claude to deliver higher-quality customer AI agent experiences"
-
 const LOGOS = "/work/claude/logos"
 const PICTOGRAM = "/work/claude/illustrations/hand-link.svg"
-const SESSIONS = "Increase in complex problem-solving sessions for Max users"
 
 /** A customer's logo, as the file's cards carry one (its Proof: Logo atom). */
 export function Logo({ name }: { name: "asana" | "google-cloud" | "humach" }) {
@@ -323,253 +300,6 @@ export function ReadCard({
             Read more
           </Button>
         </div>
-      </div>
-    </div>
-  )
-}
-
-// The file's thirteen types, each once, with the sample content its own
-// variants carry.
-export function Marginalia() {
-  return (
-    <div className="cds-marginalia">
-      {/* Menu list */}
-      <div className="cds-margin">
-        <div className="cds-margin-card">
-          <div className="cds-margin-head">
-            <TbCompass aria-hidden />
-            Explore here
-          </div>
-          <div className="cds-margin-menu">
-            {ACTIONS.map(([label, Icon]) => (
-              <button key={label} type="button" {...quiet}>
-                <Icon aria-hidden />
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Single stat */}
-      <div className="cds-margin">
-        <div className="cds-margin-card">
-          <div className="cds-margin-head">Deep work productivity</div>
-          <div className="cds-margin-stat">
-            <b>47%</b>
-            {SESSIONS}
-          </div>
-        </div>
-      </div>
-
-      {/* PDF download */}
-      <div className="cds-margin">
-        <div className="cds-margin-head">
-          <TbFileDownload aria-hidden />
-          Download a PDF
-        </div>
-        <div className="cds-margin-card">
-          <div className="cds-margin-media">
-            <div className="cds-margin-file">
-              <i>PDF</i>
-              <div>
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
-            <div className="cds-margin-page" />
-          </div>
-          <p>Ready to bring Claude to your company? Take this PDF.</p>
-        </div>
-      </div>
-
-      {/* Single stat with logo */}
-      <div className="cds-margin">
-        <div className="cds-margin-card">
-          <div className="cds-margin-stat">
-            <Logo name="google-cloud" />
-            <b>750+</b>
-            {SESSIONS}
-          </div>
-        </div>
-      </div>
-
-      {/* Caption and CTA */}
-      <div className="cds-margin">
-        <div className="cds-margin-card">
-          <div className="cds-margin-head">Webinar</div>
-          <p>How Anthropic and Asana Transform Work at Scale with AI Agents</p>
-          <div>
-            <Button size="small" variant="secondary">
-              Watch webinar
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {/* Double stats */}
-      <div className="cds-margin">
-        <div className="cds-margin-head">Clay + Claude</div>
-        <div className="cds-margin-card">
-          <div>
-            <div className="cds-margin-stat">
-              <b>89%</b>
-              AI adoption across all employees
-            </div>
-            <div className="cds-margin-stat">
-              <b>750+</b>
-              {SESSIONS}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Logo with caption */}
-      <div className="cds-margin">
-        <div className="cds-margin-card">
-          <div className="cds-margin-head">MCP</div>
-          <div className="cds-margin-caption">
-            <Logo name="asana" />
-            <p>
-              Interact with your Asana workspace to reference tasks, assign
-              work, update project status, track team progress, and ensure
-              projects remain on track
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Image */}
-      <div className="cds-margin">
-        <div className="cds-margin-card">
-          <div className="cds-margin-head">Customer story</div>
-          <div className="cds-margin-media" data-type="image" />
-          <p>{STORY}</p>
-          <div>
-            <Button size="small" variant="secondary" icon="none">
-              Read story
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {/* Double stats with logos */}
-      <div className="cds-margin">
-        <div className="cds-margin-head">Results with Claude</div>
-        <div className="cds-margin-card">
-          <div>
-            <div className="cds-margin-stat">
-              <Logo name="humach" />
-              <b>89%</b>
-              AI adoption across all employees
-            </div>
-            <div className="cds-margin-stat">
-              <Logo name="google-cloud" />
-              <b>750+</b>
-              {SESSIONS}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Video */}
-      <div className="cds-margin">
-        <div className="cds-margin-card">
-          <div className="cds-margin-head">Customer story</div>
-          <div className="cds-margin-media" data-type="video">
-            <button
-              type="button"
-              className="cds-play"
-              aria-label="Play"
-              {...quiet}
-            >
-              <TbPlayerPlayFilled aria-hidden />
-            </button>
-          </div>
-          <p>{STORY}</p>
-        </div>
-      </div>
-
-      {/* Pictogram */}
-      <div className="cds-margin">
-        <div className="cds-margin-card">
-          <div className="cds-margin-head">Featured article</div>
-          <div className="cds-margin-media" data-type="pictogram">
-            <Pic className="cds-art" src={PICTOGRAM} alt="" />
-          </div>
-          <p>
-            Building effective agents: Keep it simple, test thoroughly, evolve
-            thoughtfully
-          </p>
-          <div>
-            <Button size="small" variant="secondary" icon="none">
-              Read more
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {/* Prompt */}
-      <PromptCard>
-        Hey Claude, help me forecast the upcoming year so I can make some
-        informed plans.
-      </PromptCard>
-
-      {/* Below card CTA */}
-      <div className="cds-margin">
-        <div className="cds-margin-head">
-          <TbSparkles aria-hidden />
-          Clay + Claude
-        </div>
-        <div className="cds-margin-card">
-          <div className="cds-margin-head">
-            <TbPrompt aria-hidden />
-            <span className="flex-1">Prompt</span>
-            <TbCopy aria-hidden />
-          </div>
-          <p>
-            Write a short professional compliment to send to a person based on
-            this...
-          </p>
-          <span className="cds-micro" style={{ color: "var(--cds-fg)" }}>
-            See more...
-          </span>
-        </div>
-        <div className="cds-margin-below">
-          What&rsquo;s your sales challenge?
-          <Button size="small" variant="clay" icon="none">
-            Ask Claude
-          </Button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// Where a card's heading goes: the file's three settings, on one card.
-function Headings() {
-  const stat = (
-    <div className="cds-margin-stat">
-      <Logo name="google-cloud" />
-      <b>750+</b>
-      {SESSIONS}
-    </div>
-  )
-  return (
-    <div className="flex flex-wrap items-start justify-center gap-6">
-      <div className="cds-margin">
-        <div className="cds-margin-head">Results with Claude</div>
-        <div className="cds-margin-card">{stat}</div>
-      </div>
-      <div className="cds-margin">
-        <div className="cds-margin-card">
-          <div className="cds-margin-head">Deep work productivity</div>
-          <div className="cds-margin-caption">{stat}</div>
-        </div>
-      </div>
-      <div className="cds-margin">
-        <div className="cds-margin-card">{stat}</div>
       </div>
     </div>
   )
@@ -714,43 +444,6 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
   { on: ".cds-tab", text: "Founders", click: true, rest: 800 },
 ]
 
-// On the marginalia it looks down the first card's menu and presses the
-// cards' buttons. The notes are the component sets' own counts and names.
-const MARGINALIA_DEMO: Array<DemoStep> = [
-  {
-    on: ".cds-margin-menu button",
-    nth: 0,
-    note: {
-      kind: "concept",
-      title: "One component",
-      text: "I kept marginalia one component, so its spacing and type stay consistent.",
-      on: ".cds-marginalia > :nth-child(1)",
-    },
-  },
-  { on: ".cds-margin-menu button", nth: 1 },
-  { on: ".cds-margin-menu button", nth: 2, click: true },
-  { on: ".cds-margin .cds-btn", text: "Watch webinar", click: true },
-  { on: ".cds-margin .cds-btn", text: "Read story", click: true },
-  {
-    on: ".cds-margin .cds-play",
-    click: true,
-  },
-  { on: ".cds-margin .cds-btn", text: "Read more", click: true },
-  {
-    on: ".cds-margin .cds-btn",
-    text: "Ask Claude",
-    click: true,
-    rest: 700,
-  },
-]
-
-// On the page it goes through the deck of prompts in the left gutter and
-// looks at the card in the right one, then narrows the page until the cards
-// leave the gutters for a row, steps along the row's prompts and round to
-// the first again, and lets the page out. There it goes back through the
-// deck, so it ends on the first prompt, where it began. The notes: the
-// file's own carousel for a gutter, and the description beside the
-// Marginalia on its Organisms page.
 const DECK = ".cds-gutters-deck"
 const ROW = ".cds-gutters-cards > .cds-carousel-ui"
 const GUTTERS_DEMO: Array<DemoStep> = [
@@ -810,7 +503,7 @@ export function ArtifactsDoc() {
 
       <Section
         title="Marginalia"
-        caption="Marginalia sits two columns wide in each gutter, and in one row on mobile. Thirteen types of card, from a menu to a prompt. Support for headings outside cards, inside, or not at all."
+        caption="Marginalia sits two columns wide in each gutter, and in one row on mobile, in thirteen types of card, from a menu to a prompt, with headings outside cards, inside, or not at all."
       >
         <Specimen figure>
           <DemoCursor
@@ -832,14 +525,6 @@ export function ArtifactsDoc() {
               <Gutters />
             </Resizable>
           </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <DemoCursor steps={MARGINALIA_DEMO} className="p-6 md:p-8">
-            <Marginalia />
-          </DemoCursor>
-        </Specimen>
-        <Specimen figure className="p-6 md:p-8">
-          <Headings />
         </Specimen>
       </Section>
     </>

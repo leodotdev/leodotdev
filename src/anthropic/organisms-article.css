@@ -887,6 +887,10 @@ button.ads-lr-mark:is(:hover, [data-state="hover"], [aria-expanded="true"]) {
 .ads-form-stage > .ads-lr-page {
   overflow: hidden;
 }
+/* The Form figure's long read scrolls, with its panel over it. */
+.ads-form-stage > .ads-lr-page[data-scrolls] {
+  overflow-y: auto;
+}
 .ads-form-flyout-scrim {
   position: absolute;
   z-index: 6;

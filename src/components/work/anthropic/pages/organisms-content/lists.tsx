@@ -370,56 +370,53 @@ const RELATED_DEMO: Array<DemoStep> = [
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
 ]
 
+// The news index, its items picked out in turn (Leo, 2026-12-04: one figure
+// in place of three): the large news items, the thumbnails, and the list
+// items, where it opens one and another. Then the page is narrowed, where the
+// large items' picture and text take half each and then stack, as on a
+// phone, and the thumbnails go to one column, and let out again.
+const INDEX_DEMO: Array<DemoStep> = [
+  { ...NEWS_DEMO[0], spot: ".ads-news" },
+  { ...THUMB_DEMO[0], spot: ".ads-thumbs" },
+  ...LIST_DEMO.slice(1).map((step) => ({ ...step, spot: ".ads-list-items" })),
+  { on: ".cds-resize-grip", nth: 1, drag: 800, rest: 1200 },
+  { ...NEWS_DEMO[2], spot: ".ads-news" },
+  { on: ".ads-thumb-title", nth: 2, rest: 900, spot: ".ads-thumbs" },
+  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
+]
+
 export function ListsDoc() {
   return (
     <>
       <Section
-        title="List Item"
-        caption="Four states: Idle, Hover Card, Hover See More, and Expanded. The more button opens a summary of the post and a button to it."
+        title="News Index"
+        caption="Large news items with their picture on either side, thumbnails in six styles, from text only to a picture at the left or right, and list items in four states, Idle, Hover Card, Hover See More, and Expanded, whose more button opens a summary of the post and a button to it."
       >
         <Specimen figure>
-          <DemoCursor
-            steps={LIST_DEMO}
-            className="flex justify-center px-6 py-20 md:px-8"
-          >
-            <ListItems />
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="News Item"
-        caption="A large item with its picture on either side, and a thumbnail item in six styles, from text only to a picture at the left or right."
-      >
-        <Specimen figure>
-          <DemoCursor steps={NEWS_DEMO} className="p-6 md:p-8">
+          <DemoCursor steps={INDEX_DEMO} className="p-6 md:p-8">
+            {/* As tall as the page is wide; narrower, it is longer and
+                scrolls inside the figure, as on a phone. */}
             <Resizable
-              label="News width"
+              label="Page width"
               sizes={[["Desktop"], ["Tablet", 959], ["Mobile", 639]]}
-              // As tall as the two items need side by side; narrowed, they stack
-              // and scroll inside the figure (Leo, 2026-12-04: a big gap
-              // under them at the desktop width, kept for the phone's).
-              className="min-h-[900px] overflow-y-auto sm:h-[900px]"
+              className="h-[2576px] overflow-y-auto"
             >
-              <div className="ads-oc-c flex flex-col gap-16">
+              <div className="ads-oc-c flex flex-col gap-16 py-8">
                 <NewsItem />
                 <NewsItem flip />
-              </div>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <DemoCursor steps={THUMB_DEMO} className="p-6 md:p-8">
-            <Resizable
-              label="News width"
-              sizes={[["Desktop"], ["Mobile", 479]]}
-              className="flex min-h-[880px] flex-col items-center justify-center sm:h-[880px]"
-            >
-              <div className="ads-oc-c ads-thumbs">
-                <NewsThumb />
-                <NewsThumb style="smaller" />
-                <NewsThumb style="right" />
-                <NewsThumb style="text" />
+                <div className="flex flex-col gap-10">
+                  <SkelHeading />
+                  <div className="ads-oc-c ads-thumbs">
+                    <NewsThumb />
+                    <NewsThumb style="smaller" />
+                    <NewsThumb style="right" />
+                    <NewsThumb style="text" />
+                  </div>
+                </div>
+                <div className="flex flex-col items-center gap-10">
+                  <SkelHeading />
+                  <ListItems />
+                </div>
               </div>
             </Resizable>
           </DemoCursor>

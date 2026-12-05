@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from "react"
-import { createPortal, flushSync } from "react-dom"
+import { useState } from "react"
 import { ArticlePage } from "@/components/work/anthropic/pages/organisms-article/hero"
 import {
   FlyoutForm,
   FormDropdown,
   FormLink,
-  InterestForm,
 } from "@/components/work/anthropic/pages/organisms-article/form"
 import {
   StatItem,
@@ -26,7 +24,7 @@ import {
 } from "@/components/work/anthropic/pages/organisms-article/typography"
 import { Button } from "@/components/work/anthropic/specimens"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
-import { wave } from "@/lib/wave"
+import { useTypes } from "@/components/work/claude/types"
 import { Resizable } from "@/components/work/claude/resizable"
 import { Bar, Lines } from "@/components/work/claude/skeleton"
 import { Section, Specimen } from "@/components/work/claude/ui"
@@ -65,13 +63,9 @@ function InText({
   )
 }
 
-// What the demo cursor tries on the hero, which it keeps in view: a button,
-// a part in the contents, and the mission pillar's note; then the page at a
-// desktop's width, where the contents fold into the bar (opened and shut)
-// and the metadata lines up under the picture (its authors shown in full),
-// a tablet's, and a phone's. Its notes are the file's: the "Analysis hero"
-// component's variants and what each holds, and the Tooltip its "Analysis
-// Metadata" section sets on a label.
+// The hero's demo cursor: the hero, then its contents and metadata, then
+// the page narrowed, where the contents fold into a bar, to a phone's width.
+const TOC = ".ads-art-toc, .ads-art-meta"
 const HERO_DEMO: Array<DemoStep> = [
   {
     on: ".ads-art-ctas .ads-btn",
@@ -84,49 +78,15 @@ const HERO_DEMO: Array<DemoStep> = [
       text: "With the team, I laid the hero out for all six device sizes and worked out what gives way as it narrows.",
     },
   },
-  { on: ".ads-art-toc .ads-toc-row", text: "05", rest: 700 },
-  {
-    on: ".ads-meta-info",
-    rest: 2200,
-  },
+  // The contents and the metadata, picked out of the page: parts beside
+  // the text, a line of metadata, and more of it.
+  { on: ".ads-toc-row", text: "03", click: true, rest: 900, spot: TOC },
+  { on: ".ads-toc-row", text: "06", click: true, rest: 1200, spot: TOC },
+  { on: ".ads-meta-info", rest: 2200, spot: TOC },
+  { on: ".ads-meta-more", click: true, rest: 1200, spot: TOC },
+  { on: ".ads-toc-row", text: "02", click: true, rest: 900, spot: TOC },
+  // Narrower, the contents fold into a bar under the header.
   { on: ".cds-resize-grip", nth: 1, drag: 800, rest: 600 },
-  { on: ".ads-toc-bar-toggle", click: "open", rest: 1200 },
-  { on: ".ads-toc-bar-toggle", click: "close", rest: 300 },
-  {
-    on: ".ads-meta-more",
-    click: true,
-    rest: 1200,
-  },
-  { on: ".cds-resize-grip", nth: 1, drag: 640, rest: 1200 },
-  {
-    on: ".cds-resize-grip",
-    nth: 1,
-    drag: 420,
-    rest: 1600,
-  },
-  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
-]
-
-// The Team hero's cursor only narrows it, through the same widths. Its
-// note is what the Team variants' metadata has where News has Category.
-// What the demo cursor does with the contents of a piece: goes to three
-// parts beside the text, then at a desktop's width and a phone's picks
-// parts from the bar they fold into, and goes back to the top. Its notes
-// are the boards of the file's "Analysis Table of contents" section and
-// the bar its narrower heroes have.
-const TOC_DEMO: Array<DemoStep> = [
-  { on: ".ads-toc-row", text: "02", click: true },
-  { on: ".ads-meta-info", rest: 2200 },
-  { on: ".ads-meta-more", click: true, rest: 1200 },
-  {
-    on: ".ads-toc-row",
-    text: "03",
-    click: true,
-    rest: 900,
-  },
-  { on: ".ads-toc-row", text: "06", click: true, rest: 1400 },
-  { on: ".ads-toc-row", text: "02", click: true, rest: 1200 },
-  { on: ".cds-resize-grip", nth: 1, drag: 800 },
   {
     on: ".ads-toc-bar-toggle",
     click: "open",
@@ -139,7 +99,8 @@ const TOC_DEMO: Array<DemoStep> = [
     },
   },
   { on: ".ads-toc-bar .ads-toc-row", text: "04", click: true, rest: 1400 },
-  { on: ".cds-resize-grip", nth: 1, drag: 420 },
+  { on: ".cds-resize-grip", nth: 1, drag: 640, rest: 1200 },
+  { on: ".cds-resize-grip", nth: 1, drag: 420, rest: 600 },
   { on: ".ads-toc-bar-toggle", click: "open", rest: 600 },
   { on: ".ads-toc-bar .ads-toc-row", text: "07", click: true, rest: 1400 },
   { on: ".ads-art-scroll", scroll: 0, rest: 800 },
@@ -154,37 +115,10 @@ const ARTICLE_SIZES: Array<[string, number?]> = [
   ["Mobile XS", 559],
 ]
 
-/**
- * The top of a piece in a window, as a figure the grips narrow. A hero's
- * figure (`whole`) is tall enough to show all of the widest hero, metadata
- * and all, as the file's frames do.
- */
-function ArticleFigure({
-  steps,
-  spotlight,
-}: {
-  steps: Array<DemoStep>
-  /** The parts the figure is about, picked out as it starts. */
-  spotlight?: string
-}) {
-  return (
-    <Specimen figure>
-      <DemoCursor steps={steps} spotlight={spotlight}>
-        <Resizable
-          label="Page width"
-          min={360}
-          bleed
-          sizes={ARTICLE_SIZES}
-          className="h-[640px] sm:h-[780px]"
-        >
-          <ArticlePage />
-        </Resizable>
-      </DemoCursor>
-    </Specimen>
-  )
-}
-
-type HeroType = "news" | "team"
+const HERO_TYPES = [
+  ["news", "News"],
+  ["team", "Team"],
+] as const
 
 /**
  * The Article Hero's one figure, which shows its two types in turn, a round
@@ -195,32 +129,10 @@ type HeroType = "news" | "team"
  * a press on the other shows it, and the figure stays on the visitor's pick.
  */
 function HeroFigure() {
-  const [type, setType] = useState<HeroType>("news")
-  const [line, setLine] = useState<HTMLElement | null>(null)
-  const marker = useRef<HTMLSpanElement>(null)
-  const picked = useRef(false)
-  useEffect(() => {
-    setLine(
-      marker.current
-        ?.closest("figure")
-        ?.querySelector<HTMLElement>(":scope > .fig-size") ?? null
-    )
-  }, [])
-  const show = (next: HeroType) => {
-    const figure = marker.current
-      ?.closest("figure")
-      ?.querySelector(".cds-resize")
-    if (next === type) return
-    void wave(figure ?? null, () => flushSync(() => setType(next)))
-  }
+  const { type, onRound, mark, names } = useTypes(HERO_TYPES)
   return (
     <Specimen figure>
-      <DemoCursor
-        steps={HERO_DEMO}
-        onRound={(round) => {
-          if (!picked.current) show(round % 2 ? "team" : "news")
-        }}
-      >
+      <DemoCursor steps={HERO_DEMO} onRound={onRound}>
         <Resizable
           label="Page width"
           min={360}
@@ -230,54 +142,18 @@ function HeroFigure() {
         >
           <ArticlePage type={type} />
         </Resizable>
-        <span ref={marker} hidden />
       </DemoCursor>
-      {line &&
-        createPortal(
-          <span className="fig-type">
-            {(["news", "team"] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={t === type}
-                onClick={() => {
-                  picked.current = true
-                  show(t)
-                }}
-              >
-                {t === "news" ? "News" : "Team"}
-              </button>
-            ))}
-          </span>,
-          line
-        )}
+      {mark}
+      {names}
     </Specimen>
   )
 }
 
 function ArticleDoc() {
   return (
-    <>
-      <Section
-        title="Article Hero"
-        caption="Two types: News, half its headline in the serif and its picture narrower, and Team, all sans, its picture the page’s width. At the widest the contents run down the left and the metadata down the right; narrower, the contents fold into a bar under the header and the metadata lines up under the picture."
-      >
-        <HeroFigure />
-      </Section>
-      <Section
-        title="Analysis Metadata & Table of Contents"
-        caption="Each line of metadata pairs a label with a value, a list, or share links, and a label can carry a note. The contents number each part and mark the one being read, beside the text at the widest size and in the bar under the header narrower."
-      >
-        {/* One figure, the two in their page, picked out as it starts
-            (Leo, 2026-12-04: "instead of 2 figs, 1 showing component, 1
-            showing use case preview, just show the preview"; the two
-            stood alone in a figure of their own above it). */}
-        <ArticleFigure
-          steps={TOC_DEMO}
-          spotlight=".ads-art-toc, .ads-art-meta"
-        />
-      </Section>
-    </>
+    <Section>
+      <HeroFigure />
+    </Section>
   )
 }
 
@@ -506,77 +382,103 @@ function StatsDoc() {
   )
 }
 
-// Its note is the section's own title, and the file's separate Form page.
+// The form in a long read, in the three places the file puts it, each
+// picked out in turn (Leo, 2026-12-04: one figure in place of three): it
+// opens the form under its button and fills it in, chooses, and sends;
+// rests on the button that leads away to it; and opens the panel from the
+// side with the button further down, fills in two fields, and closes it.
+// Its note is the names of the section's four boards.
+const DROP = ".ads-form-dropdown"
+const FLY = ".ads-form-flyout"
 const FORM_DEMO: Array<DemoStep> = [
-  {
-    on: ".ads-input:not(.ads-select)",
-    nth: 0,
-    type: "Ada",
-  },
-  { on: ".ads-input:not(.ads-select)", nth: 1, type: "Lovelace" },
-  { on: ".ads-input:not(.ads-select)", nth: 2, type: "ada@example.com" },
-  { on: ".ads-select", nth: 0, click: "open", rest: 600 },
-  { on: '[role="option"]', text: "Option 2", click: true },
-  // The labels: the first four are the radios', the next four the boxes'.
-  { on: ".ads-form .ads-choice", nth: 1, click: true },
-  { on: ".ads-form .ads-choice", nth: 4, click: true },
-  { on: ".ads-form .ads-choice", nth: 6, click: true },
-  { on: ".ads-form .ads-btn[type='submit']", click: true, rest: 800 },
-  { on: ".ads-form .ads-choice", nth: 4, click: true },
-  { on: ".ads-form .ads-choice", nth: 6, click: true, rest: 600 },
-]
-
-// Its note, and the fly-out's, are the names of the section's four boards.
-const PLACES_DEMO: Array<DemoStep> = [
   {
     on: ".ads-form-dropdown-button",
     click: "open",
     rest: 600,
+    spot: DROP,
     note: {
       kind: "concept",
       title: "External - Dropdown",
-      on: ".ads-form-dropdown",
+      on: DROP,
       text: "I laid the form out for each of its four placements.",
     },
   },
-  { on: ".ads-input:not(.ads-select)", nth: 0, type: "Ada" },
-  { on: ".ads-lr-page", scroll: 60 },
-  { on: ".ads-lr-page", scroll: 0, rest: 600 },
-  { on: ".ads-form-dropdown-button", click: "close", rest: 1200 },
-]
-
-const FLYOUT_DEMO: Array<DemoStep> = [
   {
-    on: ".ads-form-flyout .ads-input:not(.ads-select)",
+    on: `${DROP} .ads-input:not(.ads-select)`,
     nth: 0,
     type: "Ada",
+    spot: DROP,
   },
   {
-    on: ".ads-form-flyout .ads-input:not(.ads-select)",
+    on: `${DROP} .ads-input:not(.ads-select)`,
+    nth: 1,
+    type: "Lovelace",
+    spot: DROP,
+  },
+  {
+    on: `${DROP} .ads-input:not(.ads-select)`,
+    nth: 2,
+    type: "ada@example.com",
+    spot: DROP,
+  },
+  { on: `${DROP} .ads-select`, nth: 0, click: "open", rest: 600, spot: DROP },
+  { on: '[role="option"]', text: "Option 2", click: true, spot: DROP },
+  // The labels: the first four are the radios', the next four the boxes'.
+  { on: `${DROP} .ads-choice`, nth: 1, click: true, spot: DROP },
+  { on: `${DROP} .ads-choice`, nth: 4, click: true, spot: DROP },
+  {
+    on: `${DROP} .ads-btn[type='submit']`,
+    click: true,
+    rest: 800,
+    spot: DROP,
+  },
+  { on: `${DROP} .ads-choice`, nth: 4, click: true },
+  { on: ".ads-form-dropdown-button", click: "close", rest: 600 },
+  { on: ".ads-form-link", rest: 1400, spot: ".ads-form-link" },
+  { on: ".ads-form-open", click: true, rest: 600, spot: ".ads-form-open" },
+  { on: `${FLY} .ads-input:not(.ads-select)`, nth: 0, type: "Ada" },
+  {
+    on: `${FLY} .ads-input:not(.ads-select)`,
     nth: 2,
     type: "ada@example.com",
   },
   { on: ".ads-form-flyout-head .ads-btn", click: true, rest: 600 },
-  { on: ".ads-form-open", click: true, rest: 1400 },
+  { on: ".ads-lr-page", scroll: 0, rest: 600 },
 ]
 
-/** The flyout over a piece, with the button in the text that opens it. */
-function FlyoutFigure() {
-  const [open, setOpen] = useState(true)
+/**
+ * A long read with the form in it three ways: under a button that opens it
+ * in the text, behind a button that leads away, and in a panel from the
+ * side, which a button further down opens over the page.
+ */
+function FormPage() {
+  const [open, setOpen] = useState(false)
   return (
     <div className="ads-form-stage">
-      <InText before={2} after={3}>
-        <div>
-          <Button
-            variant="secondary"
-            size="large"
-            className="ads-form-open"
-            onClick={() => setOpen(true)}
-          >
-            Subscribe
-          </Button>
+      <div className="ads-lr-page" data-scrolls>
+        <div className="ads-lr-column">
+          <Lines count={4} last="72%" />
+          <FormDropdown />
+          <Lines count={4} last="58%" />
+          <div className="ads-form-link">
+            <FormLink />
+          </div>
+          <Lines count={4} last="66%" />
+          <Bar w="40%" h={20} />
+          <Lines count={3} last="48%" />
+          <div>
+            <Button
+              variant="secondary"
+              size="large"
+              className="ads-form-open"
+              onClick={() => setOpen(true)}
+            >
+              Subscribe
+            </Button>
+          </div>
+          <Lines count={5} last="62%" />
         </div>
-      </InText>
+      </div>
       <FlyoutForm open={open} onClose={() => setOpen(false)} />
     </div>
   )
@@ -584,56 +486,15 @@ function FlyoutFigure() {
 
 function FormDoc() {
   return (
-    <>
-      <Section
-        title="Fields"
-        caption="Text fields, some with a hint under their label, two dropdowns, radios and checkboxes, a note, and a send button."
-      >
-        <Specimen figure>
-          <DemoCursor
-            steps={FORM_DEMO}
-            className="flex justify-center px-6 py-10 md:py-14"
-          >
-            <InterestForm className="ads-form-solo" />
-          </DemoCursor>
-        </Specimen>
-      </Section>
-      <Section
-        title="In a Long Read"
-        caption="The file places the form in a piece’s text, behind a button that leads away or one that opens it underneath, and in a panel from the side."
-      >
-        <Specimen figure>
-          <DemoCursor
-            steps={PLACES_DEMO}
-            // Both places: the form opening under its button, and the link away.
-            spotlight=".ads-form-dropdown, .ads-lr-column > div:not(.ads-form-dropdown) > .ads-btn"
-          >
-            <div className="h-[560px] sm:h-[640px]">
-              <div className="ads-lr-page" data-scrolls>
-                <div className="ads-lr-column">
-                  <Lines count={4} last="72%" />
-                  <FormDropdown />
-                  <Lines count={4} last="58%" />
-                  <div>
-                    <FormLink />
-                  </div>
-                  <Lines count={4} last="66%" />
-                  <Bar w="40%" h={20} />
-                  <Lines count={5} last="48%" />
-                </div>
-              </div>
-            </div>
-          </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <DemoCursor steps={FLYOUT_DEMO} spotlight=".ads-form-flyout">
-            <div className="h-[640px] sm:h-[720px]">
-              <FlyoutFigure />
-            </div>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-    </>
+    <Section>
+      <Specimen figure>
+        <DemoCursor steps={FORM_DEMO}>
+          <div className="h-[640px] sm:h-[720px]">
+            <FormPage />
+          </div>
+        </DemoCursor>
+      </Specimen>
+    </Section>
   )
 }
 

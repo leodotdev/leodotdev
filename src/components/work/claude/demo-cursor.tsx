@@ -637,6 +637,8 @@ export function DemoCursor({
       const slack = 16
       for (const el of found) {
         if (step.text && !el.textContent.trim().startsWith(step.text)) continue
+        // (A type of the figure kept only for its height: `data-sizer`.)
+        if (el.closest("[data-sizer]")) continue
         const box = el.getBoundingClientRect()
         if (box.width === 0 || box.height === 0) continue
         // A control with nowhere to go (a carousel's arrow at its end).

@@ -17,6 +17,11 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { ClaudeLogo } from "@/components/work/claude/logo"
 import { Resizable } from "@/components/work/claude/resizable"
 import { Button } from "@/components/work/claude/specimens"
+import {
+  SkeletonFeatures,
+  SkeletonPrefooter,
+} from "@/components/work/claude/skeleton"
+import { TypeStack, useTypes } from "@/components/work/claude/types"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import type { FigureNote } from "@/components/work/claude/figure-notes"
@@ -534,85 +539,112 @@ const MINIMAL_DEMO: Array<DemoStep> = [
   { on: link, text: "Usage policy", rest: 700 },
   { on: ".cds-footer-social a", nth: 0, rest: 700 },
   { on: ".cds-footer-social a", nth: 3, rest: 900 },
+  { on: ".cds-resize-grip", nth: 1, drag: 390 },
+  { on: link, text: "Privacy policy", rest: 700 },
+  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
 ]
+
+const HEADER_TYPES = [
+  ["p1", "P1 Centered"],
+  ["p3", "P3 Left"],
+] as const
+
+/** The header's two largest, one at a time (`useTypes`). */
+function HeaderFigure() {
+  const { type, onRound, mark, names } = useTypes(HEADER_TYPES)
+  return (
+    <Specimen figure>
+      <DemoCursor
+        key={type}
+        steps={type === "p1" ? HEADER_DEMO : HEADER_LEFT_DEMO}
+        onRound={onRound}
+      >
+        <TypeStack
+          type={type}
+          of={{
+            p1: <Header size="p1" />,
+            p3: <Header size="p3" align="left" />,
+          }}
+        />
+      </DemoCursor>
+      {mark}
+      {names}
+    </Specimen>
+  )
+}
+
+const FOOTER_TYPES = [
+  ["full", "Full"],
+  ["minimal", "Minimal"],
+] as const
+
+/**
+ * The two footers, one at a time, each at the foot of the same window: the
+ * Full footer fills it (narrow, it is longer and scrolls, as on a phone),
+ * and the Minimal one ends a skeleton of a page's last section.
+ */
+function FooterFigure() {
+  const { type, onRound, mark, names } = useTypes(FOOTER_TYPES)
+  const full = type === "full"
+  return (
+    <Specimen theme="dark-3" figure>
+      {/* Room all round, as on the other resizable figures: at the sides
+          for the grips, and above and below so the footer's own background
+          does not cover the figure's border. */}
+      <DemoCursor
+        key={type}
+        steps={full ? FOOTER_DEMO : MINIMAL_DEMO}
+        spotlight={full ? ".cds-footer-prompt" : undefined}
+        spotUntil={4}
+        onRound={onRound}
+        className="p-6 md:p-8"
+      >
+        {/* As tall as the wide Full footer, whichever shows, so the figure
+            keeps one height while it is resized or its type changes. The
+            scrolling box is inside the resized one: the grips hang outside
+            that one's edges and would be cut off by its own scrolling. */}
+        <Resizable
+          label="Footer width"
+          min={390}
+          sizes={[["Desktop"], ["Mobile", 759]]}
+          className="h-[744px]"
+        >
+          {full ? (
+            <div className="cds-footer-window h-full [scrollbar-width:none] overflow-y-auto">
+              <Footer />
+            </div>
+          ) : (
+            <div className="flex h-full flex-col justify-end overflow-hidden">
+              <div className="flex flex-col gap-14 px-8 pb-16 md:px-12">
+                <SkeletonFeatures />
+                <SkeletonPrefooter />
+              </div>
+              <Footer minimal />
+            </div>
+          )}
+        </Resizable>
+      </DemoCursor>
+      {mark}
+      {names}
+    </Specimen>
+  )
+}
 
 export function HeadersDoc() {
   return (
     <>
       <Section
         title="Headers"
-        caption="One header in five sizes; these are the largest, P1, centered, and P3, aligned left. The buttons and the pictogram can be turned off."
+        caption="One header in five sizes, two alignments, and two devices: 20 variants. These are the largest, P1, centered, and P3, aligned left. The buttons and the pictogram can be turned off."
       >
-        <Specimen figure>
-          <DemoCursor steps={HEADER_DEMO}>
-            <Header size="p1" />
-          </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <DemoCursor steps={HEADER_LEFT_DEMO}>
-            <Header size="p3" align="left" />
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Header Sizes"
-        caption="Five sizes, two alignments, and two devices: 20 variants."
-      >
-        {/* The rules take the figure's own border color, not the page's:
-            the two differ once a theme is picked for the figures. */}
-        <Specimen
-          figure
-          className="divide-y divide-[color:var(--cds-border-3)] [--cds-header-pad:32px]"
-        >
-          {SIZES.map(([size]) => (
-            <Header key={size} size={size} align="left" bare />
-          ))}
-        </Specimen>
+        <HeaderFigure />
       </Section>
 
       <Section
         title="Footer"
-        caption="A glimpse of Claude from any page: example prompts guide people into other ways to start, and the prompt input sends text to Claude, starting a session in the web app."
+        caption="A glimpse of Claude from any page: example prompts guide people into other ways to start, and the prompt input sends text to Claude, starting a session in the web app. A second footer, Minimal, keeps to the links, for desktop and mobile."
       >
-        <Specimen theme="dark-3" figure>
-          {/* Room all round, as on the other resizable figures: at the
-              sides for the grips, and above and below so the footer's own
-              background does not cover the figure's border. */}
-          <DemoCursor
-            steps={FOOTER_DEMO}
-            spotlight=".cds-footer-prompt"
-            spotUntil={4}
-            className="p-6 md:p-8"
-          >
-            {/* As tall as the wide footer. Narrow, the footer is about
-                twice that, and scrolls as it would on a phone, so the
-                figure keeps one height while it is resized. The scrolling
-                box is inside the resized one: the grips hang outside that
-                one's edges and would be cut off by its own scrolling. */}
-            <Resizable
-              label="Footer width"
-              min={390}
-              sizes={[["Desktop"], ["Mobile", 759]]}
-              className="h-[744px]"
-            >
-              <div className="cds-footer-window h-full [scrollbar-width:none] overflow-y-auto">
-                <Footer />
-              </div>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Minimal Footer"
-        caption="A second footer, Minimal, for desktop and mobile."
-      >
-        <Specimen figure theme="dark-3">
-          <DemoCursor steps={MINIMAL_DEMO} className="p-6 md:p-8">
-            <Footer minimal />
-          </DemoCursor>
-        </Specimen>
+        <FooterFigure />
       </Section>
     </>
   )

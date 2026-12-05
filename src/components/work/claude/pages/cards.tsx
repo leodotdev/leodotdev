@@ -9,7 +9,6 @@ import {
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
 import {
-  SkeletonContext,
   SkeletonFooter,
   SkeletonHeader,
   SkeletonTabs,
@@ -218,62 +217,62 @@ const PROMPTS_DEMO: Array<DemoStep> = [
   { on: ".cds-copy code", rest: 1800 },
 ]
 
+// One page, the cards and the prompts on it picked out in turn: the row of
+// link cards, the card with an image, the video card, the prompts and the
+// copy (Leo, 2026-12-04: one figure in place of a figure for each). Then it
+// narrows the page to a phone's width, where the card with an image and the
+// video card turn to columns, and lets it out again.
+const CARDS_DEMO: Array<DemoStep> = [
+  ...LINKS_DEMO.map((step) => ({ ...step, spot: ".cds-card-links" })),
+  ...ADAPT_DEMO.slice(0, 1).map((step) => ({
+    ...step,
+    on: ".cds-card-link[data-image]",
+    spot: ".cds-card-link[data-image]",
+  })),
+  ...VIDEO_DEMO.slice(0, 2).map((step) => ({
+    ...step,
+    spot: ".cds-card-video",
+  })),
+  ...PROMPTS_DEMO.map((step) => ({ ...step, spot: ".cds-prompts, .cds-copy" })),
+  { on: ".cds-resize-grip", nth: 1, drag: 460 },
+  {
+    ...ADAPT_DEMO[2],
+    drag: 400,
+    on: ".cds-resize-grip",
+    spot: ".cds-card-link[data-image]",
+    note: { ...ADAPT_DEMO[2].note!, on: ".cds-card-link[data-image]" },
+  },
+  { on: ".cds-resize-grip", nth: 1, drag: 326 },
+  { on: ".cds-play", click: true, rest: 700, spot: ".cds-card-video" },
+  { on: ".cds-resize-grip", nth: 1, drag: 4000 },
+]
+
 export function CardsDoc() {
   return (
-    <>
-      <Section
-        title="Link & Video Cards"
-        caption="Hovering one card lifts it and dims its siblings. With an image or a video, the card is a row where it has room and a column where it does not."
-      >
-        <Specimen figure>
-          <DemoCursor
-            steps={LINKS_DEMO}
-            spotlight=".cds-card-links"
-            className="p-6 md:p-8"
+    <Section>
+      <Specimen figure>
+        <DemoCursor steps={CARDS_DEMO} className="p-6 md:p-8">
+          {/* As tall as the page is wide; narrower, it is longer and
+              scrolls inside the figure, as on a phone. */}
+          <Resizable
+            label="Page width"
+            min={326}
+            sizes={[["Desktop"], ["Mobile", 560]]}
+            className="h-[1864px] overflow-y-auto"
           >
-            <SkeletonContext>
+            <div className="cds-doc-page">
+              <SkeletonHeader />
               <div className="cds-card-links">
                 {LINKS.map(([title, kind]) => (
                   <LinkCard key={title} title={title} kind={kind} />
                 ))}
               </div>
-            </SkeletonContext>
-          </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <DemoCursor
-            steps={ADAPT_DEMO}
-            spotlight=".cds-card-link"
-            className="p-6 md:p-8"
-          >
-            {/* Each card in a figure of its own, on its own skeleton, as
-                tall as the card at its narrowest, so the figure keeps one
-                height while it is resized. */}
-            <Resizable
-              label="Card width"
-              sizes={[["Desktop"], ["Mobile", 459]]}
-              className="flex min-h-[744px] flex-col justify-center sm:h-[744px]"
-            >
-              <SkeletonContext className="flex justify-center">
+              <div className="flex justify-center">
                 <div className="cds-card-link-fit">
                   <LinkCard image title={STORY[0]} kind={STORY[1]} />
                 </div>
-              </SkeletonContext>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <DemoCursor
-            steps={VIDEO_DEMO}
-            spotlight=".cds-card-video"
-            className="p-6 md:p-8"
-          >
-            <Resizable
-              label="Card width"
-              sizes={[["Desktop"], ["Mobile", 560]]}
-              className="flex min-h-[960px] flex-col justify-center sm:h-[960px]"
-            >
-              <SkeletonContext className="flex justify-center">
+              </div>
+              <div className="flex justify-center">
                 <div className="cds-card-video-wrap">
                   <div className="cds-card-video">
                     <div className="cds-card-video-media">
@@ -315,62 +314,44 @@ export function CardsDoc() {
                     </div>
                   </div>
                 </div>
-              </SkeletonContext>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
-      <Section
-        title="Prompt Box & Clipboard Copy"
-        caption="Prompts are editable, and a copy holds “Copied!” for three seconds."
-      >
-        <Specimen figure>
-          <DemoCursor
-            steps={PROMPTS_DEMO}
-            spotlight=".cds-prompts, .cds-copy"
-            className="p-6 md:p-8"
-          >
-            {/* As on the Education page: under the section's header and
-                its tabs, and last on the page, over the footer. */}
-            <SkeletonContext
-              before={
-                <>
-                  <SkeletonHeader line />
-                  <SkeletonTabs />
-                </>
-              }
-              after={<SkeletonFooter />}
-              className="flex flex-col items-center gap-8"
-            >
-              <div className="cds-prompts w-full">
-                {[0, 1, 2].map((i) => (
-                  <label key={i} className="cds-prompt">
-                    <textarea
-                      defaultValue={PROMPT}
-                      aria-label="Prompt"
-                      spellCheck={false}
-                    />
-                    <span className="cds-prompt-controls">
-                      <button
-                        type="button"
-                        className="cds-btn"
-                        data-variant="clay"
-                        data-icon="only"
-                        {...quiet}
-                      >
-                        <span>Ask Claude</span>
-                        <TbArrowUp aria-hidden />
-                      </button>
-                    </span>
-                  </label>
-                ))}
               </div>
-              <ClipboardCopy command="npm install -g @anthropic-ai/claude-code" />
-            </SkeletonContext>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-    </>
+              {/* As on the Education page: under the section's header and
+                  its tabs, and last on the page, over the footer. */}
+              <div className="flex flex-col gap-12">
+                <SkeletonHeader line />
+                <SkeletonTabs />
+              </div>
+              <div className="flex flex-col items-center gap-8">
+                <div className="cds-prompts w-full">
+                  {[0, 1, 2].map((i) => (
+                    <label key={i} className="cds-prompt">
+                      <textarea
+                        defaultValue={PROMPT}
+                        aria-label="Prompt"
+                        spellCheck={false}
+                      />
+                      <span className="cds-prompt-controls">
+                        <button
+                          type="button"
+                          className="cds-btn"
+                          data-variant="clay"
+                          data-icon="only"
+                          {...quiet}
+                        >
+                          <span>Ask Claude</span>
+                          <TbArrowUp aria-hidden />
+                        </button>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                <ClipboardCopy command="npm install -g @anthropic-ai/claude-code" />
+              </div>
+              <SkeletonFooter />
+            </div>
+          </Resizable>
+        </DemoCursor>
+      </Specimen>
+    </Section>
   )
 }

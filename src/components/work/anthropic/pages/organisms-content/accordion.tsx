@@ -3,6 +3,7 @@ import { TbChevronDown } from "react-icons/tb"
 import { Button, quiet } from "@/components/work/anthropic/specimens"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
+import { useTypes } from "@/components/work/claude/types"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import { SkelHeading, SkelText, stay } from "./shared"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
@@ -167,44 +168,53 @@ const RESIZE_DEMO: Array<DemoStep> = [
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
 ]
 
+const HOVERS = [
+  ["row", "Row Hover"],
+  ["dim", "Dimmed Siblings"],
+] as const
+
+/**
+ * The card on its article's page, with the two hovers the file explores, a
+ * round each (`useTypes`; Leo, 2026-12-04: one figure in place of two).
+ */
+function AccordionFigure() {
+  const { type, onRound, mark, names } = useTypes(HOVERS)
+  return (
+    <Specimen figure>
+      <DemoCursor
+        key={type}
+        steps={
+          type === "row"
+            ? RESIZE_DEMO
+            : CARD_DEMO.map((step) => ({ ...step, spot: ".ads-accordion" }))
+        }
+        spotlight={type === "row" ? ".ads-accordion" : undefined}
+        onRound={onRound}
+        className="p-6 md:p-8"
+      >
+        <Resizable
+          label="Card width"
+          sizes={[["Desktop"], ["Mobile", 479]]}
+          className="flex min-h-[1120px] justify-center sm:h-[1120px]"
+        >
+          <div className="ads-oc-c ads-accordion-page">
+            <SkelHeading line={false} />
+            <SkelText count={3} />
+            <AccordionCard hover={type} />
+            <SkelText count={4} />
+          </div>
+        </Resizable>
+      </DemoCursor>
+      {mark}
+      {names}
+    </Specimen>
+  )
+}
+
 export function AccordionDoc() {
   return (
-    <>
-      <Section
-        title="Accordion Item & Card"
-        caption="The topics an article covers, linked in a line and listed as an accordion, each item Default or Open: a count, a title, and a caret, and, open, the text and a button under them. The file explores two hovers: a row filled like a table’s, and its siblings dimmed."
-      >
-        <Specimen figure>
-          <DemoCursor
-            steps={RESIZE_DEMO}
-            spotlight=".ads-accordion"
-            className="p-6 md:p-8"
-          >
-            <Resizable
-              label="Card width"
-              sizes={[["Desktop"], ["Mobile", 479]]}
-              className="flex min-h-[1120px] justify-center sm:h-[1120px]"
-            >
-              <div className="ads-oc-c ads-accordion-page">
-                <SkelHeading line={false} />
-                <SkelText count={3} />
-                <AccordionCard hover="row" />
-                <SkelText count={4} />
-              </div>
-            </Resizable>
-          </DemoCursor>
-        </Specimen>
-        <Specimen figure>
-          <DemoCursor
-            steps={CARD_DEMO}
-            className="flex justify-center px-6 py-16 md:px-8"
-          >
-            <div className="w-full max-w-[540px]">
-              <AccordionCard hover="dim" />
-            </div>
-          </DemoCursor>
-        </Specimen>
-      </Section>
-    </>
+    <Section>
+      <AccordionFigure />
+    </Section>
   )
 }

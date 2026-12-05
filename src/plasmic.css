@@ -568,6 +568,11 @@ html:not(.dark) .fig-notes {
   display: flex;
   gap: 12px;
 }
+/* A figure with no layout to name has its types in the middle. */
+.fig-size:not(:has(> .fig-size-name)) > .fig-type {
+  grid-column: 2;
+  justify-self: center;
+}
 .fig-type button {
   position: relative;
   color: var(--color-muted-foreground);

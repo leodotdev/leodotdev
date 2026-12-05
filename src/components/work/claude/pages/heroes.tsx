@@ -8,6 +8,7 @@ import {
   SkeletonPage,
 } from "@/components/work/claude/skeleton"
 import { Button } from "@/components/work/claude/specimens"
+import { TypeStack, useTypes } from "@/components/work/claude/types"
 import { Section, Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import type { FigureNote } from "@/components/work/claude/figure-notes"
@@ -81,23 +82,36 @@ const CENTER_DEMO = heroDemo({
   on: ".cds-hero-center",
 })
 
+const HERO_TYPES = [
+  ["stagger", "Stagger"],
+  ["columns", "2 Columns"],
+  ["center", "1 Column"],
+] as const
+
+const HERO_STEPS = {
+  stagger: STAGGER_DEMO,
+  columns: COLUMNS_DEMO,
+  center: CENTER_DEMO,
+}
+
 /**
- * A hero where it is used: at the top of a page, under the site's header.
- * The page is the figure, edge to edge, and narrows with it; everything on
- * it but the hero is a skeleton. The figure is one height, a window's: the
- * page under the hero runs off its bottom.
+ * The three heroes, one at a time (`useTypes`), each where it is used: at
+ * the top of a page, under the site's header. The page is the figure, edge
+ * to edge, and narrows with it; everything on it but the hero is a
+ * skeleton. The figure is one height, a window's: the page under the hero
+ * runs off its bottom.
  */
-function HeroFigure({
-  steps,
-  children,
-}: {
-  steps: Array<DemoStep>
-  children: React.ReactNode
-}) {
+function HeroFigure() {
+  const { type, onRound, mark, names } = useTypes(HERO_TYPES)
   return (
     <Specimen figure>
       {/* No padding: the page fills the figure. */}
-      <DemoCursor steps={steps} spotlight=".cds-hero">
+      <DemoCursor
+        key={type}
+        steps={HERO_STEPS[type]}
+        spotlight=".cds-hero"
+        onRound={onRound}
+      >
         <Resizable
           label="Page width"
           min={390}
@@ -105,54 +119,68 @@ function HeroFigure({
           sizes={[["Desktop"], ["Tablet", 719], ["Mobile", 560]]}
           className="min-h-[840px] sm:h-[840px]"
         >
-          <SkeletonPage>{children}</SkeletonPage>
+          <TypeStack
+            type={type}
+            className="grid items-start"
+            of={{
+              stagger: (
+                <SkeletonPage>
+                  <div className="cds-hero cds-hero-stagger">
+                    <h3>
+                      <span>Navigating AI in</span>
+                      <span>education together</span>
+                    </h3>
+                    <div>
+                      <Illustration />
+                      <Copy />
+                    </div>
+                  </div>
+                </SkeletonPage>
+              ),
+              columns: (
+                <SkeletonPage>
+                  <div className="cds-hero">
+                    <div className="cds-hero-columns">
+                      <div className="cds-hero-copy">
+                        <h3>Navigating AI in education together</h3>
+                        <Copy />
+                      </div>
+                      <Illustration />
+                    </div>
+                  </div>
+                </SkeletonPage>
+              ),
+              center: (
+                <SkeletonPage>
+                  <div className="cds-hero">
+                    <div className="cds-hero-center">
+                      <h3>Navigating AI in education together</h3>
+                      <div className="cds-hero-copy !items-center">
+                        <p className="cds-hero-lead m-0">{LEAD}</p>
+                        <Button size="large">
+                          Speak with our Education team
+                        </Button>
+                      </div>
+                      <Illustration />
+                    </div>
+                  </div>
+                </SkeletonPage>
+              ),
+            }}
+          />
         </Resizable>
       </DemoCursor>
+      {mark}
+      {names}
     </Specimen>
   )
 }
 
 export function HeroesDoc() {
   return (
-    <>
-      <Section>
-        <HeroFigure steps={STAGGER_DEMO}>
-          <div className="cds-hero cds-hero-stagger">
-            <h3>
-              <span>Navigating AI in</span>
-              <span>education together</span>
-            </h3>
-            <div>
-              <Illustration />
-              <Copy />
-            </div>
-          </div>
-        </HeroFigure>
-        <HeroFigure steps={COLUMNS_DEMO}>
-          <div className="cds-hero">
-            <div className="cds-hero-columns">
-              <div className="cds-hero-copy">
-                <h3>Navigating AI in education together</h3>
-                <Copy />
-              </div>
-              <Illustration />
-            </div>
-          </div>
-        </HeroFigure>
-        <HeroFigure steps={CENTER_DEMO}>
-          <div className="cds-hero">
-            <div className="cds-hero-center">
-              <h3>Navigating AI in education together</h3>
-              <div className="cds-hero-copy !items-center">
-                <p className="cds-hero-lead m-0">{LEAD}</p>
-                <Button size="large">Speak with our Education team</Button>
-              </div>
-              <Illustration />
-            </div>
-          </div>
-        </HeroFigure>
-      </Section>
-    </>
+    <Section>
+      <HeroFigure />
+    </Section>
   )
 }
 

@@ -2623,6 +2623,15 @@
 .cds-skel-under > .cds-skel-rest {
   padding-top: 8px;
 }
+/* A figure's page of several components, one under another between
+   skeletons of their sections (Cards & Prompts, Proof, Logo Wall & Video). */
+.cds-doc-page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  width: 100%;
+}
 /* A component in its place on a page: what comes before it, and after. */
 .cds-skel-context {
   display: flex;
@@ -4356,9 +4365,15 @@ figure:has(.cds-resize[data-sized]) > .fig-size:empty {
   padding: 48px;
 }
 .cds-lightbox-page > .cds-video,
-.cds-lightbox-page .cds-skel-context .cds-video {
+.cds-lightbox-page .cds-video-wide {
   width: min(100%, 560px);
   aspect-ratio: 16 / 9;
+}
+/* Over a long page, the lightbox's video is at the top of it, where the
+   video it opens from is. */
+.cds-doc-page + .cds-lightbox {
+  place-items: start center;
+  padding-top: 96px;
 }
 .cds-lightbox {
   position: absolute;
