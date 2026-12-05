@@ -64,7 +64,7 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Variants",
-      text: "I helped the team standardize the buttons, so one component covers every variant.",
+      text: "One component covers every button on the site. I helped the team standardize it that way.",
     },
   },
   {
@@ -89,7 +89,7 @@ const STATES_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "At rest",
-      text: "Working from the client’s palette, we decided which colors each button takes on each theme. I contrast tested them.",
+      text: "Which colors a button takes on each theme was ours to decide. I contrast tested every one.",
     },
   },
   {
@@ -99,7 +99,7 @@ const STATES_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "I prototyped hover options for the team to compare. The final call was not mine.",
+      text: "I prototyped hover options so the team could compare them in motion.",
     },
   },
   { on: "[data-col='rest'] .ads-btn", nth: 2, rest: 900 },
@@ -110,12 +110,6 @@ const STATES_DEMO: Array<DemoStep> = [
     nth: 5,
     click: true,
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Focus",
-      on: "[data-col='focus']",
-      text: "I contrast tested the focus outline on every theme, part of the accessibility best practices I worked to.",
-    },
   },
 ]
 
@@ -336,14 +330,14 @@ export function ButtonsDoc() {
     <>
       <Section
         title="Button"
-        caption="“An interactive component combining text, icons, and styling to trigger actions.” Three variants, four formats, two corners, and four sizes: 96 variants."
+        caption="One button covers the whole site, in three variants and four sizes."
       >
         <ButtonGrid />
       </Section>
 
       <Section
         title="States & Themes"
-        caption="At rest, the button “holds a calm, consistent tone.” Hover animates in a ring with no blur; focus draws a ring set off from the button. On both, secondary and tertiary labels turn primary."
+        caption="At rest, the button “holds a calm, consistent tone.” A ring comes in on hover, and another, set off from the button, on focus."
       >
         <ButtonStates />
         <ThemeStrip figure>
@@ -357,14 +351,14 @@ export function ButtonsDoc() {
 
       <Section
         title="Play Button"
-        caption="Small and Large: a tertiary button with a play mark, lifted by a soft shadow. Its states are the button’s."
+        caption="A tertiary button with a play mark, lifted by a soft shadow, small or large."
       >
         <PlayStates />
       </Section>
 
       <Section
         title="Tiny More Button"
-        caption="Default and Active. Pressed, it turns primary and opens its tooltip."
+        caption="Pressed, it turns primary and opens its tooltip."
       >
         <MoreStates />
       </Section>

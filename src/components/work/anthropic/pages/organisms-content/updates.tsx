@@ -93,12 +93,6 @@ const UPDATES_DEMO: Array<DemoStep> = [
     on: ".ads-update .ads-btn",
     nth: 0,
     rest: 800,
-    note: {
-      kind: "concept",
-      title: "Latest Updates Module",
-      on: ".ads-updates",
-      text: "I assembled this module from the system’s own headline and button.",
-    },
   },
   {
     on: ".ads-update .ads-btn",

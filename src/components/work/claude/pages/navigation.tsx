@@ -87,7 +87,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Menus",
-      text: "I laid the menus out on the page’s grid and standardized how each is built.",
+      text: "The menus are all built one way. I standardized that, and laid each out on the page’s grid.",
       on: ".cds-nav-links .cds-menu",
     },
   },
@@ -104,7 +104,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Sub-navigation",
-      text: "I assembled templates with the sub-navigation and without it.",
+      text: "Some templates take this second bar and some don’t. I assembled both kinds.",
       on: ".cds-nav-sub",
     },
   },
@@ -120,7 +120,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Mobile menu",
-      text: "I drew every variant of the mobile menu.",
+      text: "The mobile menu has variants of its own, and I drew each one.",
       on: ".cds-nav-panel",
     },
   },
@@ -375,7 +375,7 @@ export function NavigationDoc() {
     <>
       <Section
         title="Header & Sub-navigation"
-        caption="19 variants, across its open menus, on desktop and mobile."
+        caption="The header with each of its menus open, on desktop and mobile."
       >
         <Specimen figure>
           {/* The header sits at the top of its page, and the page fills the

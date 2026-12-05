@@ -170,7 +170,7 @@ const CASE_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Case Study Card",
       on: ".ads-case",
-      text: "The logos came from the client. I built the card around them, with its spacing and type.",
+      text: "I built the card around the customer’s logo, and set its spacing and type.",
     },
   },
   { on: ".ads-case .ads-btn", nth: 1, rest: 900 },

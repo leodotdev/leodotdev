@@ -33,7 +33,7 @@ const GRID_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Specs",
       on: ".ads-grid-specs",
-      text: "I laid every component and template out on these grids, at each device size.",
+      text: "Every component and template I laid out sits on these grids, at each device size.",
     },
   },
   {
@@ -238,7 +238,7 @@ export function GridsDoc() {
 
       <Section
         title="Breakpoints & Section Spacing"
-        caption="Mobile SM, Tablet MD, Laptop LG, Desktop XL, and Desktop XXL. Hero and section spacers hold from Laptop LG up and close in below it."
+        caption="Five breakpoints, from a phone to a wide desktop. The space around heroes and sections holds from a laptop up, and closes in below."
       >
         <Breakpoints />
       </Section>

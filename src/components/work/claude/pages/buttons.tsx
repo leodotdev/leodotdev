@@ -29,7 +29,7 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Hover",
-      text: "I prototyped this hover for the team. I explored the options; they chose.",
+      text: "I prototyped a few hovers as options for the team. This is the one they chose.",
     },
   },
   {
@@ -44,18 +44,13 @@ const GRID_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Label sizes",
-      text: "The label sizes were revised onto the type ramp I helped the team build.",
+      text: "The label sizes come from the type ramp I helped the team build.",
     },
   },
   {
     on: variant("clay"),
     nth: 3,
     click: true,
-    note: {
-      kind: "direction",
-      title: "Clay",
-      text: "We decided each variant’s borders and fills, theme by theme.",
-    },
   },
   {
     on: variant("clay"),
@@ -74,7 +69,7 @@ const STATES_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "At rest",
-      text: "The palette was the client’s. Choosing from it for each theme was ours, and I contrast tested the results.",
+      text: "The same button on every theme. Which colors it takes on each was ours to decide.",
     },
   },
   {

@@ -108,7 +108,7 @@ const MENU_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Navigation Menu",
-      text: "I built the three menu types from one component.",
+      text: "All three kinds of menu are one component underneath. I built them that way.",
       on: '[aria-label="Navigation menu"]',
     },
   },
@@ -148,7 +148,7 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "On mobile",
-      text: "I accounted for touch, where there is no hover, in every component.",
+      text: "There is no hover on a phone. I accounted for touch in every component.",
       on: ".cds-tip",
     },
   },
@@ -159,7 +159,7 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Webflow token",
-      text: "I did quality assurance on the built site, so I saw the system from the Webflow side too.",
+      text: "Doing quality assurance on the built site, I got to know the system from the Webflow side too.",
       on: ".cds-tip",
     },
   },

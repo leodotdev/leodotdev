@@ -303,12 +303,6 @@ const MEDIA_DEMO: Array<DemoStep> = [
     click: true,
     rest: 1400,
     spot: PLAYLIST,
-    note: {
-      kind: "concept",
-      title: "Two widths",
-      on: PLAYLIST,
-      text: "I laid the playlist out for desktop and for a phone.",
-    },
   },
   { on: item, nth: 1, click: true, rest: 1400, spot: PLAYLIST },
   { on: item, nth: 1, click: true, rest: 1000, spot: PLAYLIST },

@@ -75,7 +75,7 @@ const HERO_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Analysis hero",
       on: ".ads-art-title",
-      text: "With the team, I laid the hero out for all six device sizes and worked out what gives way as it narrows.",
+      text: "Six device sizes, and something has to give at each. With the team, I worked out what.",
     },
   },
   // The contents and the metadata, picked out of the page: parts beside
@@ -95,7 +95,7 @@ const HERO_DEMO: Array<DemoStep> = [
       kind: "direction",
       title: "Contents bar",
       on: ".ads-toc-bar",
-      text: "Folding the contents into a bar on smaller screens was a device-size call I worked through with the team.",
+      text: "On smaller screens the contents fold into a bar. I worked that call through with the team.",
     },
   },
   { on: ".ads-toc-bar .ads-toc-row", text: "04", click: true, rest: 1400 },
@@ -201,7 +201,7 @@ const TYPOGRAPHY_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Contextual footnote",
       on: ".ads-lr-card[data-kind='note']",
-      text: "I built both kinds of footnote from the same tooltip, to keep the system small.",
+      text: "Both kinds of footnote are the same tooltip underneath. I built them that way to keep the system small.",
     },
   },
   {
@@ -230,12 +230,6 @@ const TYPOGRAPHY_DEMO: Array<DemoStep> = [
     at: [0.5, 0.5],
     rest: 1200,
     spot: ".ads-lr-blockquote",
-    note: {
-      kind: "concept",
-      title: "Blockquote",
-      on: ".ads-lr-blockquote",
-      text: "I set its type from the ramp we built, not by eye.",
-    },
   },
 ]
 
@@ -400,7 +394,7 @@ const FORM_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "External - Dropdown",
       on: DROP,
-      text: "I laid the form out for each of its four placements.",
+      text: "The form turns up in four places, and I laid it out for each.",
     },
   },
   {

@@ -122,7 +122,7 @@ const CARD_DEMO: Array<DemoStep> = [
       kind: "direction",
       title: "Dim siblings",
       on: ".ads-accordion",
-      text: "We explored two hovers here. I prototyped both so the team could choose.",
+      text: "We explored two hovers here, and both are on show. I prototyped each so the team could choose.",
     },
   },
   { on: ".ads-accordion-row", nth: 1, rest: 700 },

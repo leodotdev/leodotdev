@@ -490,7 +490,7 @@ const FOOTER_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Examples",
-      text: "This prompt input is my own design, made in two sizes and refined with the team’s feedback.",
+      text: "This prompt input is my own design. I made it in two sizes and refined it with the team’s feedback.",
       on: ".cds-footer-prompt .cds-menu",
     },
   },
@@ -501,12 +501,6 @@ const FOOTER_DEMO: Array<DemoStep> = [
     on: link,
     text: "Claude Code",
     rest: 600,
-    note: {
-      kind: "concept",
-      title: "Link groups",
-      text: "I gridded the footer so its link groups hold their columns, on desktop and on a phone.",
-      on: ".cds-footer-links",
-    },
   },
   { on: link, text: "Customer stories", rest: 600 },
   { on: link, text: "Support center", rest: 600 },
@@ -635,7 +629,7 @@ export function HeadersDoc() {
     <>
       <Section
         title="Headers"
-        caption="One header in five sizes, two alignments, and two devices: 20 variants. These are the largest, P1, centered, and P3, aligned left. The buttons and the pictogram can be turned off."
+        caption="The header that opens a section, in five sizes, centered or aligned left. These two are P1, centered, and P3, aligned left. The buttons and the pictogram can be turned off."
       >
         <HeaderFigure />
       </Section>

@@ -83,7 +83,7 @@ export const DOCS: Array<Doc> = [
     "Molecules",
     "buttons",
     "Buttons",
-    "Three variants in four sizes, a play button, and a tiny more button."
+    "The site’s one button, a play button, and a tiny more button."
   ),
   doc(
     "Molecules",
@@ -95,15 +95,15 @@ export const DOCS: Array<Doc> = [
     "Molecules",
     "selection",
     "Radio & Checkbox",
-    "Selection controls in three sizes, with their states."
+    "Selection controls, in every state."
   ),
   doc(
     "Molecules",
     "inputs",
     "Text Input & Select",
-    "Fields in four sizes and six states, and a select."
+    "A text field in every state, and a select."
   ),
-  doc("Molecules", "slider", "Slider", "One value or a range, in three sizes."),
+  doc("Molecules", "slider", "Slider", "One value, or a range between two."),
   doc(
     "Molecules",
     "menu",

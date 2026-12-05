@@ -594,12 +594,6 @@ const TABLE_DEMO: Array<DemoStep> = [
     on: ".ads-row-more .ads-tiny-more",
     nth: 1,
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Table Row",
-      on: ".ads-row-head",
-      text: "I gridded the table so every row shares its columns.",
-    },
   },
   { on: ".ads-filters-left .ads-filter-menu-button", click: "open", rest: 400 },
   {
@@ -643,7 +637,7 @@ const TABLE_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Cell overflow",
-      text: "We explored a marquee for text too long for its cell. I prototyped it to see how it felt.",
+      text: "For text too long for its cell, we explored a marquee. I prototyped it to see how it felt.",
     },
   },
   { on: ".ads-related-card", nth: 0, at: [0.6, 0.6], rest: 900 },
@@ -669,7 +663,7 @@ const CARD_DEMO: Array<DemoStep> = [
       kind: "direction",
       title: "Nested card scroll",
       on: ".ads-table-card-scroll",
-      text: "Letting the table scroll inside its card on a phone was a device-size call I worked through with the team.",
+      text: "On a phone the table scrolls inside its card. The team and I settled on that together.",
     },
   },
   { on: ".ads-table-card-scroll", scroll: 100, rest: 900 },

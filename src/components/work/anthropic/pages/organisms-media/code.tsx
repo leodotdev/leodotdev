@@ -380,7 +380,7 @@ const CODE_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Claude Terminal",
       on: ".ads-terminal",
-      text: "I set the terminal’s colors for each theme and contrast tested the mono text.",
+      text: "The terminal has colors of its own on each theme. I set them, and contrast tested the mono text.",
     },
   },
   {

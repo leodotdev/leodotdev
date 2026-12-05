@@ -162,7 +162,7 @@ export function QuotesDoc() {
           alone in a block of its own above it). */}
       <Section
         title="Quote Card & Carousel"
-        caption="A card is a logo over a rule, the quote in serif, and who said it; the file sets it on four of the five themes. The carousel sets cards in a row over arrows and a count, in two variants: Desktop shows two cards, Mobile one with the next peeking in."
+        caption="A logo over a rule, the quote in serif, and who said it. In the carousel a desktop shows two cards, and a phone one, with the next peeking in."
       >
         <Specimen figure>
           <DemoCursor steps={CAROUSEL_DEMO} spotlight=".ads-quote-card">

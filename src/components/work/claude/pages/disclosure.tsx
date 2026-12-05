@@ -233,12 +233,6 @@ const TABS_DEMO: Array<DemoStep> = [
     on: ".cds-tab",
     text: "Code",
     click: true,
-    note: {
-      kind: "concept",
-      title: "Tabs",
-      text: "I set the tabs’ colors for all five themes and contrast tested the active tab.",
-      on: ".cds-tabs",
-    },
   },
   { on: ".cds-tab", text: "Research", click: true },
   { on: ".cds-tab", text: "Create", click: true },
@@ -317,7 +311,7 @@ const ACCORDION_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Accordion",
-      text: "Its spacing comes from the scale I helped the team build.",
+      text: "The space between these rows comes off the spacing scale I helped the team build.",
       on: ".cds-accordion",
     },
   },
@@ -346,7 +340,7 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Marginalia",
-      text: "I reused the carousel here instead of adding a new pattern.",
+      text: "This is the carousel again. I reused it here instead of adding a new pattern.",
       on: ".cds-deck-cards",
     },
   },

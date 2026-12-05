@@ -114,7 +114,7 @@ const SCALE_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Serif",
-      text: "The typefaces were the client’s choice. I helped the team build the type ramp, then applied it.",
+      text: "I helped the team build this type ramp, and then set the system’s text on it.",
     },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 900 },
@@ -321,7 +321,7 @@ const PAIRS_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Body sizes",
       on: ".ads-type-page",
-      text: "I used pairings like these to keep type consistent across the templates I assembled.",
+      text: "Pairings like these kept the type consistent across the templates I assembled.",
     },
   },
   { on: ".ads-type-switch .ads-btn", text: "Heading 2", click: true },
@@ -426,7 +426,7 @@ export function TypographyDoc() {
 
       <Section
         title="Scale"
-        caption="Display 1 and 2, Heading 1 to 6, and Body 1 to 3, each in the sans and the serif and sized for each breakpoint; two captions, each with a mono twin."
+        caption="Display, heading, and body styles, each in the sans and the serif and sized for every breakpoint, and captions with a mono twin."
       >
         <TypeScale />
       </Section>
@@ -440,7 +440,7 @@ export function TypographyDoc() {
 
       <Section
         title="Drop Cap & Small Caps"
-        caption="Drop Cap 1 to 3, in Anthropic Serif Display Light, and Small Caps 1 to 3, bold and uppercase, open a passage in the serif, one size for each body size."
+        caption="A drop cap or a run of small caps opens a passage in the serif, in a size for each body size."
       >
         <DropCaps />
       </Section>

@@ -67,7 +67,7 @@ export function ColorDoc() {
     <>
       <Section
         title="Primitives"
-        caption="A grayscale of 21 steps, from Gray-000 (White) to Gray-1000 (Black), and 16 secondary colors."
+        caption="A grayscale from white to black, and sixteen secondary colors."
       >
         <Specimen
           figure

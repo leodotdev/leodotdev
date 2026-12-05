@@ -164,12 +164,6 @@ const PROOF_DEMO: Array<DemoStep> = [
     on: next,
     click: true,
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Desktop carousel",
-      text: "I gridded the row so the cards share its columns.",
-      on: ".cds-proofs",
-    },
   },
   {
     on: ".cds-resize-grip",
@@ -197,7 +191,7 @@ const TESTIMONIAL_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Logo",
-      text: "The logos were supplied. I built the card to hold with or without one.",
+      text: "I built the card to hold up with a logo or without one.",
       on: ".cds-testimonial-logo",
     },
   },

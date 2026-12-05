@@ -412,7 +412,7 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Tabs",
-      text: "I laid the artifact out at five device sizes, each on its own, not by shrinking the largest.",
+      text: "Five device sizes, each laid out on its own. I didn’t shrink the largest to get the rest.",
       on: ".cds-tabs",
     },
   },
@@ -459,7 +459,7 @@ const GUTTERS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Beside the text",
-      text: "I gridded the page so its gutters have room for cards like these.",
+      text: "These cards live in the page’s gutters. I gridded the page so there would be room for them.",
       on: '.cds-margin[data-gutter="right"]',
     },
   },
@@ -477,7 +477,7 @@ export function ArtifactsDoc() {
     <>
       <Section
         title="Artifacts"
-        caption="Drawn seven times, for device sizes from Desktop to Mobile."
+        caption="The artifact viewer, drawn for every device size from Desktop to Mobile."
       >
         <Specimen figure>
           <DemoCursor steps={ARTIFACT_DEMO} className="p-6 md:p-8">
@@ -503,7 +503,7 @@ export function ArtifactsDoc() {
 
       <Section
         title="Marginalia"
-        caption="Marginalia sits two columns wide in each gutter, and in one row on mobile, in thirteen types of card, from a menu to a prompt, with headings outside cards, inside, or not at all."
+        caption="Cards that sit in a page’s gutters, and in one row on mobile. They run from a menu to a prompt, with a heading outside the card, inside it, or not at all."
       >
         <Specimen figure>
           <DemoCursor

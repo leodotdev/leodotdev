@@ -60,7 +60,7 @@ const NAV_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Open menus",
       on: ".ads-nav-menu",
-      text: "I laid the menus out on the page’s grid and standardized them with the team.",
+      text: "The open menus sit on the page’s grid. I laid them out there, and standardized them with the team.",
     },
   },
   { on: ".ads-nav-menu-item", text: "Console" },
@@ -168,12 +168,6 @@ const FOOTER_DEMO: Array<DemoStep> = [
     on: ".ads-footer-group-head",
     text: "Company",
     rest: 500,
-    note: {
-      kind: "concept",
-      title: "Hover Sibling",
-      on: ".ads-footer-groups",
-      text: "I prototyped the footer’s hovers so the team could judge them in motion.",
-    },
   },
   { on: ".ads-footer-group-head", text: "Product", rest: 500 },
   {

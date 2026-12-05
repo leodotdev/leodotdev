@@ -97,11 +97,6 @@ const EFFECTS_DEMO: Array<DemoStep> = [
     on: '[data-effect="secondary-hover"]',
     nth: 0,
     rest: 1400,
-    note: {
-      kind: "concept",
-      title: "Secondary Hover",
-      text: "I explored hover effects in prototypes so the team could choose. I did not lead the motion work.",
-    },
   },
   { on: '[data-effect="tertiary-hover"]', nth: 0, rest: 1400 },
 ]
@@ -111,7 +106,7 @@ export function EffectsDoc() {
     <>
       <Section
         title="Shadows & Rings"
-        caption="Shadow: Lift Small; Secondary Hover and Tertiary Hover, a ring in the button’s border color; and two focus rings, Focus Outline Ring and a closer Alt."
+        caption="One shadow, a hover ring in the button’s border color, and two focus rings."
       >
         <Specimen figure>
           <DemoCursor
@@ -147,7 +142,10 @@ export function EffectsDoc() {
         </Specimen>
       </Section>
 
-      <Section title="Radii" caption="Twelve radii, from Tiniest to Hugest.">
+      <Section
+        title="Radii"
+        caption="Radii named by feel, from Tiniest to Hugest."
+      >
         <Specimen
           figure
           className="flex flex-wrap items-end justify-center gap-x-8 gap-y-10 px-6 py-10 md:px-8 md:py-12"

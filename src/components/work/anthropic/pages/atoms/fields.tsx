@@ -50,7 +50,7 @@ const RADIO_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Radio button",
       on: ":scope > :nth-child(7)",
-      text: "I built the form controls as one family with the team, so they share the same states and properties.",
+      text: "The form controls are one family. I built them with the team to share the same states and properties.",
     },
   },
   { on: '[data-live] input[name="radio-small"]', nth: 0, click: true },
@@ -147,13 +147,13 @@ export function SelectionDoc() {
     <>
       <Section
         title="Radio"
-        caption="Small, Medium, and Large, selected or not, at rest, hovered, focused, or disabled: 24 variants. The colors are the theme’s selection tokens."
+        caption="Three sizes, drawn in every state, in the theme’s selection colors."
       >
         <SelectionGrid kind="radio" />
       </Section>
       <Section
         title="Checkbox"
-        caption="The same sizes and states, with a third value, Indeterminate: 36 variants."
+        caption="The same again, with a third value: Indeterminate."
       >
         <SelectionGrid kind="checkbox" />
         <ThemeStrip figure>
@@ -188,7 +188,7 @@ const INPUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Focus",
-      text: "I held focus to one treatment across the system, following accessibility best practices.",
+      text: "Focus looks the same on every control. I held it to one treatment, following accessibility practice.",
     },
   },
   { on: "[data-live] .ads-input", nth: 1, type: "Input value" },
@@ -338,7 +338,7 @@ export function InputsDoc() {
     <>
       <Section
         title="Text Input"
-        caption="“A data entry component combining input fields with optional icons and action buttons to capture user information.” Four sizes in six states."
+        caption="A field with room for an icon and an action button, in four sizes and every state."
       >
         <InputGrid />
         <InputParts />

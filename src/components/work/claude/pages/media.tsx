@@ -127,7 +127,7 @@ const MEDIA_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Darkened background",
-      text: "I checked the controls’ contrast over the darkened page.",
+      text: "The page darkens behind the video, so I checked the controls’ contrast against that too.",
       on: ".cds-lightbox",
     },
   },
@@ -141,7 +141,7 @@ const MEDIA_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Video: Playhead",
-      text: "I prototyped how the playhead answers the pointer.",
+      text: "How the playhead follows the pointer is something I prototyped for the team.",
     },
   },
   { on: ".cds-reel", at: [0.5, 0.88], rest: 1800, spot: ".cds-reel" },

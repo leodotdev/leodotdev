@@ -265,12 +265,6 @@ const LIST_DEMO: Array<DemoStep> = [
     at: [0.5, 1.12],
     idle: true,
     rest: 900,
-    note: {
-      kind: "direction",
-      title: "Idle",
-      on: ".ads-list-item:not([data-open])",
-      text: "With the team, I chose the card’s colors for four themes and contrast tested the text on each.",
-    },
   },
   {
     on: ".ads-list-item",
@@ -284,12 +278,6 @@ const LIST_DEMO: Array<DemoStep> = [
     nth: 1,
     click: "open",
     rest: 600,
-    note: {
-      kind: "concept",
-      title: "Expanded",
-      on: ".ads-list-item[data-open]",
-      text: "I worked through every state, so none was left undrawn.",
-    },
   },
   { on: ".ads-list-item-summary", rest: 1600 },
   { on: ".ads-list-item", nth: 2, at: [0.6, 0.62], rest: 900 },
@@ -312,12 +300,6 @@ const NEWS_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 420,
-    note: {
-      kind: "concept",
-      title: "Mobile",
-      on: ".ads-news",
-      text: "I laid this item out again for small screens.",
-    },
   },
   { on: ".ads-news-title", nth: 0, rest: 900 },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
@@ -359,12 +341,6 @@ const RELATED_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 560,
-    note: {
-      kind: "concept",
-      title: "Alternates",
-      on: ".ads-related",
-      text: "Where one answer was not obvious, I drew alternates for the team to weigh.",
-    },
   },
   { on: ".ads-related .ads-list-item", at: [0.6, 0.6], rest: 900 },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
@@ -390,7 +366,7 @@ export function ListsDoc() {
     <>
       <Section
         title="News Index"
-        caption="Large news items with their picture on either side, thumbnails in six styles, from text only to a picture at the left or right, and list items in four states, Idle, Hover Card, Hover See More, and Expanded, whose more button opens a summary of the post and a button to it."
+        caption="A news index from the top: large items with their picture on either side, thumbnails from text only to a picture beside it, and list items whose more button opens a summary of the post."
       >
         <Specimen figure>
           <DemoCursor steps={INDEX_DEMO} className="p-6 md:p-8">

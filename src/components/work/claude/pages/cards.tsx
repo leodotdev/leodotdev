@@ -116,7 +116,7 @@ const LINKS_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Width limits",
-      text: "I standardized heuristics like this card’s width limits.",
+      text: "A card like this has a least and a most width. Limits like those are among the heuristics I standardized.",
     },
   },
   {
@@ -142,8 +142,8 @@ const ADAPT_DEMO: Array<DemoStep> = [
     drag: 400,
     note: {
       kind: "concept",
-      title: "Container queries",
-      text: "I checked behavior like this in quality assurance on the built site.",
+      title: "Row to column",
+      text: "Catching behavior like this, a card changing its layout as it narrows, was part of my quality assurance on the built site.",
       on: ".cds-card-link",
     },
   },
@@ -160,7 +160,7 @@ const VIDEO_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Video card",
-      text: "I assembled the video card from the system’s atoms.",
+      text: "Nothing here is new. I assembled the video card from atoms the system already had.",
       on: ".cds-card-video",
     },
   },
@@ -185,11 +185,6 @@ const PROMPTS_DEMO: Array<DemoStep> = [
     nth: 0,
     at: [0.5, 0.3],
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Hover",
-      text: "I prototyped this hover sequence for the team.",
-    },
   },
   {
     on: ".cds-prompt",
@@ -203,11 +198,6 @@ const PROMPTS_DEMO: Array<DemoStep> = [
     nth: 2,
     at: [0.5, 0.3],
     type: "Turn this week's reading into five quiz questions.",
-    note: {
-      kind: "concept",
-      title: "Editable",
-      text: "I drew the in-between states, so none was left to chance.",
-    },
   },
   {
     on: ".cds-copy button",

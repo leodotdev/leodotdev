@@ -20,11 +20,6 @@ const INPUT_DEMO: Array<DemoStep> = [
     on: ".cds-input",
     nth: 1,
     type: "Sourdough starter",
-    note: {
-      kind: "concept",
-      title: "Icon",
-      text: "The icons were supplied. The field’s layout around them was ours.",
-    },
   },
   { on: ".cds-input", nth: 4, type: "Thank-you note" },
   { on: ".cds-input .cds-btn", click: true },
@@ -36,7 +31,7 @@ const INPUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Focus",
-      text: "Focus states were part of the accessibility best practices I worked to.",
+      text: "Every control has a focus state, part of the accessibility practice I worked to.",
     },
   },
   { on: ".cds-input", nth: 6, type: "A haiku about fog", rest: 600 },
@@ -50,7 +45,7 @@ const INPUT_THEMES_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Themes",
-      text: "We decided the field’s colors on each theme. I contrast tested the text, placeholder, and stroke.",
+      text: "I contrast tested the field on every theme: its text, its placeholder, and its stroke.",
       on: "[data-figure]",
     },
   },
@@ -72,7 +67,7 @@ const CHECK_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Selected",
-      text: "I drew every state, so none had to be guessed in the build.",
+      text: "I drew every state of every control, so the build never had to guess.",
     },
   },
   { on: checkbox, nth: 0, click: true, rest: 300 },
@@ -88,11 +83,6 @@ const CHECK_DEMO: Array<DemoStep> = [
     on: ".cds-switch input",
     nth: 0,
     click: true,
-    note: {
-      kind: "concept",
-      title: "Switch",
-      text: "I set the label from the type ramp and the gap from the spacing scale.",
-    },
   },
   { on: ".cds-switch input", nth: 0, click: true, rest: 300 },
   { on: ".cds-switch input", nth: 2, click: true },
@@ -118,7 +108,7 @@ export function FormsDoc() {
     <>
       <Section
         title="Text Input"
-        caption="Five icon arrangements in two sizes: ten variants. The input on each theme."
+        caption="The text input, with and without its icons, on each theme."
       >
         <Specimen figure>
           <DemoCursor

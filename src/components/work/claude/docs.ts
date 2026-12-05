@@ -141,13 +141,13 @@ export const DOCS: Array<Doc> = [
     "Atoms",
     "typography",
     "Typography",
-    "Three families and fifteen text styles."
+    "Sans, serif, and mono, and the styles the site is set in."
   ),
   live(
     "Atoms",
     "layout",
     "Layout",
-    "The grid, spacing units, radii and shadow."
+    "The grid, spacing units, radii, and shadow."
   ),
   live(
     "Atoms",
@@ -160,13 +160,13 @@ export const DOCS: Array<Doc> = [
     "Molecules",
     "buttons",
     "Buttons & Links",
-    "Four button variants in three sizes, and three kinds of link."
+    "The buttons, and the links that go with them."
   ),
   live(
     "Molecules",
     "forms",
     "Forms",
-    "Text input, checkbox, radio and switch."
+    "Text input, checkbox, radio, and switch."
   ),
   live(
     "Molecules",
@@ -191,20 +191,20 @@ export const DOCS: Array<Doc> = [
     "Organisms",
     "headers",
     "Headers & Footer",
-    "Section headers in five sizes, and the site footer."
+    "The header that opens a section, and the footer that ends a page."
   ),
   live("Organisms", "heroes", "Page Heroes", "Three page-hero layouts."),
   live(
     "Organisms",
     "features",
     "Feature Highlight",
-    "An icon, a title and a paragraph, in columns or across the page."
+    "An icon, a title, and a paragraph, in columns or across the page."
   ),
   live(
     "Organisms",
     "cards",
     "Cards & Prompts",
-    "Link and video cards, the prompt box and clipboard copy."
+    "Link and video cards, the prompt box, and clipboard copy."
   ),
   live(
     "Organisms",
@@ -216,7 +216,7 @@ export const DOCS: Array<Doc> = [
     "Organisms",
     "tabs",
     "Tabs",
-    "A segmented control in three sizes, with an overflow menu."
+    "A segmented control whose extra tabs fold into a menu."
   ),
   live("Organisms", "select", "Select", "A field that opens a list."),
   live("Organisms", "accordion", "Accordion", "Rows that open and close."),
@@ -236,7 +236,7 @@ export const DOCS: Array<Doc> = [
     "Organisms",
     "media",
     "Logo Wall & Video",
-    "The logo wall, the video lightbox and the video reel."
+    "The logo wall, the video lightbox, and the video reel."
   ),
 
   // The templates, a chapter each. Home is built live, from the organisms;
