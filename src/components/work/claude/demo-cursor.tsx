@@ -627,9 +627,17 @@ export function DemoCursor({
       // can bring it back: used only when none of the matches is in sight.
       let hidden: HTMLElement | null = null
       let skip = step.nth ?? 0
-      let found = root.querySelectorAll<HTMLElement>(step.on)
+      let found: ArrayLike<HTMLElement> & Iterable<HTMLElement> =
+        root.querySelectorAll<HTMLElement>(step.on)
+      // What the frame holds outside the figure's box: the grips, in its
+      // chrome layer (frame.ts), where they wear the figure's theme.
       if (found.length === 0 && stage !== root)
-        found = stage.querySelectorAll<HTMLElement>(`:scope > ${step.on}`)
+        found = [
+          ...stage.querySelectorAll<HTMLElement>(`:scope > ${step.on}`),
+          ...stage.querySelectorAll<HTMLElement>(
+            `:scope > .cds-frame-chrome ${step.on}`
+          ),
+        ]
       // What the figure shows: an element whose middle is outside it has
       // been scrolled out of sight (a page scrolling inside the figure), and
       // the cursor does not follow it out. The grips sit on the edge itself.
