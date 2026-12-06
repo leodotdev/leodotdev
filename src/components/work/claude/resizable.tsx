@@ -299,9 +299,14 @@ export function Resizable({
       </div>
       {/* The layout's name goes under the figure, outside it, in a span of
           its own: the demo cursor's way between notes can join it on that
-          line (`.fig-size` in src/plasmic.css). */}
+          line (`.fig-size` in src/plasmic.css). Not before the room is
+          measured: until then the layout is taken for the widest, and a
+          figure that opens on another (the header, on its tablet layout)
+          was named "Desktop" for a frame, which moved the rest of the line
+          over as the name changed length. */}
       {size &&
         note &&
+        max > 0 &&
         createPortal(<span className="fig-size-name">{size}</span>, note)}
       {/* The grips go on the figure's own border: in its frame, which does
           not clip, and not in the box, which does. */}

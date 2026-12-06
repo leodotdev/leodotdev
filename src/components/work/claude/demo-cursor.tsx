@@ -264,9 +264,9 @@ export function DemoCursor({
   const frame = useFrame().el
   // The notes showing beside the figure, set from the cursor's own loop.
   const [noted, setNoted] = useState<Noted | null>(null)
-  // The way between this figure's notes (`NotePager`), under the figure:
-  // there from the first note told until the cursor is taken off screen,
-  // and between notes too, so it is always in one place.
+  // The way between this figure's steps (`NotePager`), under the figure:
+  // there for as long as the figure has a cursor, on screen or off, and
+  // between notes too, so it is always in one place.
   const [pager, setPager] = useState<{
     host: HTMLElement
     nav: NoteNav
@@ -450,7 +450,7 @@ export function DemoCursor({
     // where it has one, beside the name (Leo, 2026-12-04: "the demo nav
     // should be inline text along side device size"), and under the
     // figure on its own otherwise. They are there for every figure whose
-    // cursor has notes to tell, from the moment it starts, and follow the
+    // cursor has more than one step, from the moment it mounts, and follow the
     // cursor through its steps whether or not this figure is the one
     // speaking (Leo, 2026-12-04: "i'm not seeing numbers and left right
     // glyphs… in the captions of the figures"; they came only with the
@@ -1154,6 +1154,10 @@ export function DemoCursor({
       },
       { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }
     )
+    // The way through its steps is under the figure from the start, not
+    // from its first round: the line it is on is centered as a whole, so
+    // the layout's name would move over as this arrived.
+    page(-1)
     watcher.observe(root)
     stage.addEventListener("pointerenter", onEnter)
     stage.addEventListener("pointerleave", onLeave)
@@ -1206,6 +1210,9 @@ export function DemoCursor({
     <div
       ref={own}
       className={cn("relative", className)}
+      // (Its steps will be written on the line under the figure: the line
+      // is kept for them from the server's HTML, `.fig-size`.)
+      data-paged={steps.length > 1 ? "" : undefined}
       // (While developing: the parts this figure's notes name, so a
       // selector that finds nothing can be caught by a script.)
       data-demo-notes={

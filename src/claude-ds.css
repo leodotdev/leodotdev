@@ -3729,8 +3729,13 @@
    is kept from the first paint, one line of the small text tall. Without
    it every such figure grew by its label at that moment and pushed the
    rest of the page down, 25px a figure (some 300px by the foot of the
-   Organisms tab). */
-figure:has(.cds-resize[data-sized]) > .fig-size:empty {
+   Organisms tab). The same goes for a figure whose demo cursor writes its
+   steps there (`data-paged`) or whose types are named there
+   (`data-types`), with no layout to name: their line used to open as the
+   cursor first played, under a figure just scrolled to. With the guided
+   tours off such a line stays empty. */
+figure:has(.cds-resize[data-sized], [data-paged], [data-types])
+  > .fig-size:empty {
   display: block;
   height: 17px;
 }
