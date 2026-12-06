@@ -180,20 +180,6 @@ export function SkeletonCards() {
   )
 }
 
-/** The first rows of a list of questions: each a line and a plus. */
-export function SkeletonQuestions() {
-  return (
-    <div className="cds-skel-questions" aria-hidden>
-      {["58%", "44%", "66%"].map((w) => (
-        <span key={w}>
-          <Bar w={w} h={14} />
-          <Bar w={14} h={14} r={3} />
-        </span>
-      ))}
-    </div>
-  )
-}
-
 /** The page's closing call: a rule, a large two-line headline, two buttons. */
 export function SkeletonPrefooter() {
   return (
@@ -281,19 +267,6 @@ export function SkeletonBody({ children }: { children?: React.ReactNode }) {
 /** A story's picture, the width of its text. */
 export function SkeletonImage() {
   return <span className="cds-skel cds-skel-image" aria-hidden />
-}
-
-/** A story's closing part: an illustration beside a title and its text. */
-export function SkeletonAside() {
-  return (
-    <div className="cds-skel-aside" aria-hidden>
-      <span className="cds-skel" />
-      <span>
-        <Bar w="56%" h={20} />
-        <Lines count={5} />
-      </span>
-    </div>
-  )
 }
 
 /** A row of five customer logos between two rules. */

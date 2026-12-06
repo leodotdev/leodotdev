@@ -2474,18 +2474,6 @@
   border-radius: 24px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cds-fg) 12%, transparent);
 }
-/* A list of questions. */
-.cds-skel-questions {
-  width: min(704px, 100%);
-  margin-inline: auto;
-}
-.cds-skel-questions > span {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 22px 0;
-  border-top: 1px solid var(--cds-border-3);
-}
 /* The top of the footer. */
 .cds-skel-footer {
   display: grid;
@@ -2542,24 +2530,6 @@
   height: auto;
   aspect-ratio: 1194 / 520;
   border-radius: 16px;
-}
-.cds-skel-aside {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: center;
-}
-.cds-skel-aside > .cds-skel {
-  width: min(248px, 70%);
-  height: auto;
-  aspect-ratio: 248 / 300;
-  border-radius: 16px;
-  justify-self: center;
-}
-.cds-skel-aside > span:last-child {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
 }
 /* A row of customer logos between two rules. */
 .cds-skel-logos {
@@ -2670,7 +2640,6 @@
 @container (max-width: 560px) {
   .cds-skel-hero,
   .cds-skel-body,
-  .cds-skel-aside,
   .cds-skel-copy,
   .cds-skel-cards,
   .cds-skel-features,

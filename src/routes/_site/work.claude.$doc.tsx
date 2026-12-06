@@ -12,7 +12,6 @@ import {
   TabsDoc,
 } from "@/components/work/claude/pages/disclosure"
 import { FormsDoc } from "@/components/work/claude/pages/forms"
-import { FramesDoc } from "@/components/work/claude/pages/frames"
 import { FeaturesDoc, HeroesDoc } from "@/components/work/claude/pages/heroes"
 import { LayoutDoc } from "@/components/work/claude/pages/layout"
 import { ArtifactsDoc } from "@/components/work/claude/pages/artifacts"
@@ -148,7 +147,7 @@ function GroupPage() {
               key={doc.slug}
               id={doc.slug}
               data-chapter
-              data-scaled={doc.kind === "live" || undefined}
+              data-scaled
               className="group/chapter rule-t scroll-mt-[calc(var(--docs-bar)-1px)] pt-12 first:pt-0 first:before:hidden"
             >
               {/* The chapter's name and, under it, the line the overview
@@ -160,13 +159,7 @@ function GroupPage() {
                   {doc.summary}
                 </p>
               </div>
-              {doc.kind === "frames" ? (
-                <div className="pb-12">
-                  <FramesDoc doc={doc} />
-                </div>
-              ) : (
-                Live && <Live />
-              )}
+              {Live && <Live />}
             </article>
           )
         })}

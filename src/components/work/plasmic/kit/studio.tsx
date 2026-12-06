@@ -812,20 +812,3 @@ export function Sel({
     </div>
   )
 }
-
-/** A thing being dragged, following the cursor. */
-export function Ghost({
-  x,
-  y,
-  children,
-}: {
-  x: number
-  y: number
-  children: React.ReactNode
-}) {
-  return (
-    <div className="pk-ghost" style={{ left: x + 14, top: y + 10 }}>
-      {children}
-    </div>
-  )
-}

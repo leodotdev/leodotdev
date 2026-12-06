@@ -1114,21 +1114,6 @@
   translate: -50% 0;
   white-space: nowrap;
 }
-.pk-ghost {
-  position: absolute;
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 7px;
-  background: var(--pk-pop);
-  box-shadow: var(--pk-shadow);
-  opacity: 0.92;
-  pointer-events: none;
-  white-space: nowrap;
-}
 
 /* Popovers, menus, dialogs, toasts. */
 .pk-pop {

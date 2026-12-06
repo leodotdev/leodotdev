@@ -105,8 +105,6 @@ export function ClipboardCopy({ command }: { command: string }) {
 // What the demo cursor tries. It waits under the middle of the cards, off
 // all of them, so they show at rest, then looks over each: the one under it
 // lifts and the others step back. Each time round it starts from there.
-// The notes here and on the next two figures are the file's own, from the
-// text beside each card on its Organisms page.
 const LINKS_DEMO: Array<DemoStep> = [
   {
     on: ".cds-card-links",
@@ -176,9 +174,7 @@ const VIDEO_DEMO: Array<DemoStep> = [
 
 // It looks over the prompts (the others step back), sends the second as
 // written, rewrites the third, and copies the command. The copy is for show:
-// nothing is written to the visitor's clipboard. The notes are the
-// designers' own, beside the Prompt Box's three states and the Clipboard
-// Copy's on the file's Organisms page.
+// nothing is written to the visitor's clipboard.
 const PROMPTS_DEMO: Array<DemoStep> = [
   {
     on: ".cds-prompt",

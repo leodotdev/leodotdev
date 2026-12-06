@@ -21,4 +21,3 @@ export const IntThemeContext = createContext<{
 }>({ theme: "dark", pick: () => {} })
 
 export const useIntTheme = () => useContext(IntThemeContext).theme
-export const useIntThemePick = () => useContext(IntThemeContext).pick

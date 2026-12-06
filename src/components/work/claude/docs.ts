@@ -1,24 +1,16 @@
-import chapters from "@/lib/claude-work.json"
-import type { GalleryFrame } from "@/components/work/frame-gallery"
-
 // The topics of the Claude.com design system docs at /work/claude, in order.
 // They are grouped the way the system's Figma file is, by its four pages:
 // Atoms (color, type, grid, icons), Molecules (buttons, links, inputs, menus),
 // Organisms (the sections built from them) and Templates (whole pages). Each
-// group of topics is one page (a tab). A "live" topic is built in HTML and
-// CSS (src/components/work/claude/pages); a "frames" topic shows frames
-// exported from the Figma file. Only the Templates group is frames now: whole
-// pages, kept as pictures.
+// group of topics is one page (a tab), and every topic is built in HTML and
+// CSS (src/components/work/claude/pages).
 
 export type Doc = {
   slug: string
   title: string
   group: string
   summary: string
-} & (
-  | { kind: "live" }
-  | { kind: "frames"; ratio: number; frames: Array<GalleryFrame> }
-)
+}
 
 // The five palettes claude.com ships: its main, accent and neutral themes,
 // and the two they switch to in dark mode.
@@ -32,103 +24,53 @@ export const THEMES = [
 
 export type ThemeId = (typeof THEMES)[number]["id"]
 
-const chapter = (title: string) => {
-  const found = chapters.find((c) => c.title === title)
-  if (!found) throw new Error(`No chapter called ${title}`)
-  return found
-}
-
 const live = (
   group: string,
   slug: string,
   title: string,
   summary: string
-): Doc => ({ slug, title, group, summary, kind: "live" })
+): Doc => ({ slug, title, group, summary })
 
-/** A frames page: some groups of a chapter's frames (all of them if no labels). */
-function frames(
-  group: string,
-  slug: string,
-  title: string,
-  summary: string,
-  chapterTitle: string,
-  labels?: Array<string>
-): Doc {
-  const source = chapter(chapterTitle)
-  return {
-    slug,
-    title,
-    group,
-    summary,
-    kind: "frames",
-    ratio: source.ratio,
-    frames: labels
-      ? labels.flatMap((label) =>
-          source.frames.filter((f) => f.label === label)
-        )
-      : source.frames,
-  }
-}
-
-// The templates still shown as frames: a chapter's slug, its title, its
-// line, and the label its frames carry in claude-work.json.
+// The templates after Home (pages/templates/<slug>.tsx): a chapter's slug,
+// its title, and its line.
 const TEMPLATES = [
   [
     "claude-code",
     "Claude Code",
     "The Claude Code product page, on desktop and mobile.",
-    "Claude Code",
   ],
   [
     "customer-story",
     "Customer Story",
-    "One customer's story, on desktop and mobile.",
-    "Customer story",
+    "One customer’s story, on desktop and mobile.",
   ],
   [
     "customer-story-index",
     "Customer Story Index",
     "Every customer story, as a grid or a list.",
-    "Customer stories",
   ],
   [
     "contact-sales",
     "Contact Sales",
     "The contact forms, for sales and for the Education team.",
-    "Contact sales",
   ],
   [
     "pricing",
     "Pricing",
     "Plans and prices: individual, Team & Enterprise, and API.",
-    "Pricing",
   ],
-  ["api", "API", "The API's page, on desktop and mobile.", "API"],
+  ["api", "API", "The API’s page, on desktop and mobile."],
   // The three plan pages are one chapter, and so are the six solution pages
   // (Leo, 2026-11-29: "group all the plans templates… and group all the
   // solutions ones"): a block each, named for its plan or its solution
   // (pages/templates/groups.tsx).
-  ["plans", "Plans", "A page per plan: Max, Team, and Enterprise.", "Plans"],
+  ["plans", "Plans", "A page per plan: Max, Team, and Enterprise."],
   [
     "solutions",
     "Solutions",
     "A page per solution: AI Agents, Coding, Customer Support, Education, Financial Services, and Government.",
-    "Solutions",
   ],
-] as Array<[slug: string, title: string, summary: string, label: string]>
-
-// The templates built live so far (pages/templates/<slug>.tsx); the others
-// show their frames.
-const BUILT = new Set([
-  "api",
-  "customer-story",
-  "customer-story-index",
-  "contact-sales",
-  "pricing",
-  "claude-code",
-  "plans",
-  "solutions",
-])
+] as Array<[slug: string, title: string, summary: string]>
 
 export const DOCS: Array<Doc> = [
   live(
@@ -239,13 +181,11 @@ export const DOCS: Array<Doc> = [
     "The logo wall, the video lightbox, and the video reel."
   ),
 
-  // The templates, a chapter each. Home is built live, from the organisms;
-  // the rest are still frames from the file, to be built in turn.
+  // The templates, a chapter each: Home, built from the organisms, then
+  // the rest.
   live("Templates", "home", "Home", "The home page, built from the organisms."),
-  ...TEMPLATES.map(([slug, title, summary, label]) =>
-    BUILT.has(slug)
-      ? live("Templates", slug, title, summary)
-      : frames("Templates", slug, title, summary, "Templates", [label])
+  ...TEMPLATES.map(([slug, title, summary]) =>
+    live("Templates", slug, title, summary)
   ),
 ]
 
