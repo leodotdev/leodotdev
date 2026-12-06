@@ -426,7 +426,7 @@ const BEFORE: Partial<Record<string, { pains: Array<Pain>; after: string }>> = {
       },
     ],
     after:
-      "Several stickers in one dialog, each named, labelled, grouped, and put in order before any of them is added.",
+      "Several stickers in one dialog, each named, labeled, grouped, and put in order before any of them is added.",
   },
 }
 

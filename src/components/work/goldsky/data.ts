@@ -5,7 +5,7 @@
 // its tokens and its latest transactions as the file has them; the
 // Explore page's recent searches are the file's three. What the file does
 // not draw is worked out to match and marked so: the dropdown's Best, Top,
-// and Rising lists (well-known public addresses, labelled as Etherscan
+// and Rising lists (well-known public addresses, labeled as Etherscan
 // labels them), and the address page's Portfolio and Activity tabs.
 
 export type Address = {

@@ -5,6 +5,7 @@ import { BROWSER_BAR, BrowserBar } from "@/components/work/browser-bar"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { useDriftStrip, usePicture } from "@/components/work/claude/media"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import type { FigureNote } from "@/components/work/claude/figure-notes"
 import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { InternalApp } from "@/components/work/internal/app"
 import type { Start } from "@/components/work/internal/app"
@@ -144,6 +145,60 @@ function Stage({
   )
 }
 
+// What the overview's tour and the Views tab's figures both say, written
+// once: a view's figure tells the note the tour tells at that view (two of
+// them with a line more, pointing to Explorations).
+const SAID = {
+  panels: {
+    kind: "direction",
+    title: "Panels",
+    text: "I set an app’s first page as panels on one grid, each a list of the same two-line items.",
+    on: "[data-panel='intercoms']",
+  },
+  rows: {
+    kind: "direction",
+    title: "Rows",
+    text: "I kept the rows borderless: a row has no box of its own until it is selected, when it fills.",
+    on: "[data-row='george']",
+  },
+  summary: {
+    kind: "direction",
+    title: "Summary",
+    text: "I kept the selected lead’s summary beside the list, so a row can be read without leaving it.",
+    on: "[data-summary]",
+  },
+  second: {
+    kind: "direction",
+    title: "A Second View",
+    text: "I gave the list a second view and kept everything around it where it was, so only the list changes: the same leads as cards, in a column for each status.",
+    on: "[data-col='New']",
+  },
+  continuity: {
+    kind: "direction",
+    title: "Continuity",
+    text: "I kept a lead’s page in the frame of the list it came from: the nav, the header, and the side column stay where they were.",
+    on: "[data-contact]",
+  },
+  actions: {
+    kind: "direction",
+    title: "Actions",
+    text: "I put what can be done to a lead in a panel of its own, beside whichever tab is open.",
+    on: "[data-actions]",
+  },
+  tabs: {
+    kind: "direction",
+    title: "Tabs",
+    text: "I set the tabs as the same element as the nav’s items, each with an emoji.",
+    on: ".int-tabs",
+  },
+  form: {
+    kind: "direction",
+    title: "One Element",
+    text: "I drew the form from the same interactive element as everything else: a field, a select, and a radio are its variants.",
+    on: "[data-dialog]",
+  },
+} satisfies Record<string, FigureNote>
+
 // The overview's demo (Leo, 2026-12-03: "lets have a whole demo right
 // here, with demo cursor going quickly through workflows, and
 // notes/anotations explaining everything I decided"): one round of the
@@ -172,12 +227,7 @@ const TOUR: Array<DemoStep> = [
     on: "[data-app='customers']",
     click: true,
     rest: 600,
-    note: {
-      kind: "direction",
-      title: "Panels",
-      text: "I set an app’s first page as panels on one grid, each a list of the same two-line items.",
-      on: "[data-panel='intercoms']",
-    },
+    note: SAID.panels,
   },
   {
     on: "[data-panel='review']",
@@ -225,23 +275,13 @@ const TOUR: Array<DemoStep> = [
     on: "[data-row='george']",
     click: true,
     rest: 500,
-    note: {
-      kind: "direction",
-      title: "Rows",
-      text: "I kept the rows borderless: a row has no box of its own until it is selected, when it fills.",
-      on: "[data-row='george']",
-    },
+    note: SAID.rows,
   },
   {
     on: "[data-row='donna']",
     click: true,
     rest: 500,
-    note: {
-      kind: "direction",
-      title: "Summary",
-      text: "I kept the selected lead’s summary beside the list, so a row can be read without leaving it.",
-      on: "[data-summary]",
-    },
+    note: SAID.summary,
   },
   { on: "[data-sort]", click: true, rest: 450 },
   { on: "[data-sort]", click: true, rest: 300 },
@@ -264,45 +304,25 @@ const TOUR: Array<DemoStep> = [
     on: "[data-view='board']",
     click: true,
     rest: 600,
-    note: {
-      kind: "direction",
-      title: "A Second View",
-      text: "I gave the list a second view and kept everything round it where it was, so only the list changes: the same leads as cards, in a column for each status.",
-      on: "[data-col='New']",
-    },
+    note: SAID.second,
   },
   { on: "[data-card='april']", click: true, rest: 400 },
   {
     on: "[data-open]",
     click: true,
     rest: 600,
-    note: {
-      kind: "direction",
-      title: "Continuity",
-      text: "I kept a lead’s page in the frame of the list it came from: the nav, the header, and the side column stay where they were.",
-      on: "[data-contact]",
-    },
+    note: SAID.continuity,
   },
   {
     on: "[data-actions] button",
     rest: 500,
-    note: {
-      kind: "direction",
-      title: "Actions",
-      text: "I put what can be done to a lead in a panel of its own, beside whichever tab is open.",
-      on: "[data-actions]",
-    },
+    note: SAID.actions,
   },
   {
     on: "[data-tab='documents']",
     click: true,
     rest: 500,
-    note: {
-      kind: "direction",
-      title: "Tabs",
-      text: "I set the tabs as the same element as the nav’s items, each with an emoji.",
-      on: ".int-tabs",
-    },
+    note: SAID.tabs,
   },
   { on: "[data-tab='intercom']", click: true, rest: 500 },
   // From a lead's opportunity to the pages the nav names besides Leads.
@@ -318,12 +338,7 @@ const TOUR: Array<DemoStep> = [
     on: "[data-new]",
     click: true,
     rest: 400,
-    note: {
-      kind: "direction",
-      title: "One Element",
-      text: "I drew the form from the same interactive element as everything else: a field, a select, and a radio are its variants.",
-      on: "[data-dialog]",
-    },
+    note: SAID.form,
   },
   { on: "[data-first]", type: "Leslie", rest: 200 },
   { on: "[data-last]", type: "Knope", rest: 200 },
@@ -361,12 +376,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         on: "[data-panel='opportunities']",
         idle: true,
         rest: 600,
-        note: {
-          kind: "direction",
-          title: "Panels",
-          text: "I set an app’s first page as panels on one grid, each a list of the same two-line items.",
-          on: "[data-panel='intercoms']",
-        },
+        note: SAID.panels,
       },
       { on: "[data-review='titus']", click: true, rest: 900 },
       { on: "[data-nav='home']", click: true, rest: 500 },
@@ -382,22 +392,15 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         click: true,
         rest: 700,
         note: {
-          kind: "direction",
-          title: "Rows",
-          text: "I kept the rows borderless: a row has no box of its own until it is selected, when it fills. A version with lines between them is in Explorations.",
-          on: "[data-row='george']",
+          ...SAID.rows,
+          text: `${SAID.rows.text} A version with lines between them is in Explorations.`,
         },
       },
       {
         on: "[data-row='donna']",
         click: true,
         rest: 700,
-        note: {
-          kind: "direction",
-          title: "Summary",
-          text: "I kept the selected lead’s summary beside the list, so a row can be read without leaving it.",
-          on: "[data-summary]",
-        },
+        note: SAID.summary,
       },
       { on: "[data-sort]", click: true, rest: 600 },
       { on: "[data-sort]", click: true, rest: 400 },
@@ -415,12 +418,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         on: "[data-card='titus']",
         click: true,
         rest: 700,
-        note: {
-          kind: "direction",
-          title: "A Second View",
-          text: "I gave the list a second view and kept everything round it where it was, so only the list changes: the same leads as cards, in a column for each status.",
-          on: "[data-col='New']",
-        },
+        note: SAID.second,
       },
       { on: "[data-card='max']", click: true, rest: 600 },
       { on: "[data-view='table']", click: true, rest: 800 },
@@ -436,12 +434,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
       {
         on: "[data-back]",
         rest: 600,
-        note: {
-          kind: "direction",
-          title: "Continuity",
-          text: "I kept a lead’s page in the frame of the list it came from: the nav, the header, and the side column stay where they were.",
-          on: ".int-nav",
-        },
+        note: { ...SAID.continuity, on: ".int-nav" },
       },
       {
         on: "[data-contact]",
@@ -459,12 +452,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
       {
         on: "[data-actions] button",
         rest: 700,
-        note: {
-          kind: "direction",
-          title: "Actions",
-          text: "I put what can be done to a lead in a panel of its own, beside whichever tab is open.",
-          on: "[data-actions]",
-        },
+        note: SAID.actions,
       },
       { on: "[data-back]", click: true, rest: 700 },
       { on: "[data-open]", click: true, rest: 500 },
@@ -480,10 +468,8 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         click: true,
         rest: 700,
         note: {
-          kind: "direction",
-          title: "Tabs",
-          text: "I set the tabs as the same element as the nav’s items, each with an emoji. A version with a track behind them is in Explorations.",
-          on: ".int-tabs",
+          ...SAID.tabs,
+          text: `${SAID.tabs.text} A version with a track behind them is in Explorations.`,
         },
       },
       { on: "[data-docs] button", rest: 500 },
@@ -499,12 +485,7 @@ const VIEWS: Record<string, { start: Start; steps: Array<DemoStep> }> = {
         on: "[data-first]",
         type: "Leslie",
         rest: 300,
-        note: {
-          kind: "direction",
-          title: "One Element",
-          text: "I drew the form from the same interactive element as everything else: a field, a select, and a radio are its variants.",
-          on: "[data-dialog]",
-        },
+        note: SAID.form,
       },
       { on: "[data-last]", type: "Knope", rest: 300 },
       { on: "[data-radio='no']", click: true, rest: 300 },

@@ -133,7 +133,7 @@ const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   },
   "stickers/upload": {
     title: "Upload",
-    text: "Uploading was one sticker, then a refresh, then a search for it. I designed a dialog that takes several stickers at once, each named, labelled, grouped, and put in order before any is added.",
+    text: "Uploading was one sticker, then a refresh, then a search for it. I designed a dialog that takes several stickers at once, each named, labeled, grouped, and put in order before any is added.",
   },
   "stickers/explorations": {
     title: "Explorations",

@@ -259,7 +259,7 @@ const STATE_COLUMNS = [
   ["focus", "Focus", "focus"],
 ] as const
 
-/** The file's "Button Interactive States": each variant, labelled and icon-only. */
+/** The file's "Button Interactive States": each variant, labeled and icon-only. */
 function ButtonStates() {
   return (
     <Specimen figure className="max-lg:overflow-x-auto">

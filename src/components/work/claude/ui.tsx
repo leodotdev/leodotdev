@@ -476,7 +476,7 @@ export function ThemeStrip({
   return figure ? <Figure>{strip}</Figure> : strip
 }
 
-/** A labelled cell inside a specimen: what is shown, then the thing itself. */
+/** A labeled cell inside a specimen: what is shown, then the thing itself. */
 export function Cell({
   label,
   className,

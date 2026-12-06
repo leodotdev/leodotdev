@@ -57,7 +57,7 @@ import { cn } from "@/lib/utils"
 // product's own, of the same kind and about as long (Leo, later: "can we
 // show fake names that are similar"; before that the name was bars, one
 // to a word, and for a few minutes he asked for the real names, then took
-// it back). The switch is labelled "Show names" (Leo, 2026-12-03: "call it
+// it back). The switch is labeled "Show names" (Leo, 2026-12-03: "call it
 // show names, not fake names on the toggle label"; "Fake names" for a few
 // hours before), with an info mark after it whose tooltip says the names are
 // stand-ins, and why (Leo, 2026-12-03: "call it fake names with a little info
