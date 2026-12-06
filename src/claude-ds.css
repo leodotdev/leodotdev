@@ -4498,26 +4498,28 @@ figure:has(.cds-resize[data-sized], [data-paged], [data-types])
   --cds-vw: 100cqw;
 }
 
-/* A figure's spotlight (`Spotlight` in spotlight.tsx): a veil in the
-   figure's own ground over the rest of the preview, with a hole round each
-   part the figure is about, fading in and out. */
+/* A figure's spotlight (`Spotlight` in spotlight.tsx): a dark shade over
+   the rest of the preview, with a hole round each part the figure is about
+   or a note is telling, fading in and out. It is the one shade whatever
+   picks the part out, on a figure of any theme (Leo, 2026-12-06: "i see
+   demo cursor dimming everything it isnt highlighting, that isnt necessary,
+   what i like is it getting the spotlight treatment and everything else is
+   shaded overlay dark"). Until then only a note's part was shaded; a part
+   picked out as a round started, or by a step, had the rest washed back
+   toward the figure's own ground, 72% of it, which read as the preview
+   fading out. */
 .cds-spot {
   position: absolute;
   z-index: 30;
   top: 0;
   left: 0;
-  fill: color-mix(in srgb, var(--cds-bg, #fff) 72%, transparent);
+  fill: rgb(0 0 0 / 0.42);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .cds-spot[data-on] {
   opacity: 1;
-}
-/* Round the part a note is about (Leo, 2026-12-04: "dim, dark, shade
-   everything else in the preview"): a shade, on a figure of any theme. */
-.cds-spot[data-shade] {
-  fill: rgb(0 0 0 / 0.42);
 }
 @starting-style {
   .cds-spot[data-on] {

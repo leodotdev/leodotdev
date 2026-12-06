@@ -5,12 +5,14 @@ import { useEffect, useId, useState } from "react"
  * (Leo, 2026-12-04: "instead of 2 figs, 1 showing component, 1 showing use
  * case preview, just show the preview and start by highlighting the
  * component(s) being discussed… by dimming the rest of preview except the
- * componen(s), until the democursor gets to step 2 or 3"). A veil in the
- * figure's own ground lies over the rest of the preview, washing it back,
- * with a hole round each part, a little larger than the part and with its
- * corners. It fades in and out; the demo cursor says when (`spot` and
- * `spotUntil` on `DemoCursor`). The parts are measured every frame while it
- * shows, since a figure moves under it (it narrows, a carousel turns).
+ * componen(s), until the democursor gets to step 2 or 3"). A dark shade
+ * lies over the rest of the preview, with a hole round each part, a little
+ * larger than the part and with its corners (Leo, 2026-12-06: the rest is
+ * shaded dark, never washed back toward the figure's ground, which it was
+ * unless the part was a note's). It fades in and out; the demo cursor says
+ * when (`spot` and `spotUntil` on `DemoCursor`). The parts are measured
+ * every frame while it shows, since a figure moves under it (it narrows, a
+ * carousel turns).
  */
 export function Spotlight({
   root,
@@ -98,8 +100,6 @@ export function Spotlight({
       aria-hidden
       className="cds-spot"
       data-on={on || undefined}
-      // A note's part: the rest is shaded, not only washed back.
-      data-shade={typeof spot === "string" ? undefined : ""}
       width={w}
       height={h}
       viewBox={`0 0 ${w} ${h}`}
