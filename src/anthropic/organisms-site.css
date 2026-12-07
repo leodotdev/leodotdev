@@ -1467,6 +1467,19 @@
   pointer-events: none;
   transition: border-radius 0.4s cubic-bezier(0.2, 0, 0, 1);
 }
+/* Under a browser's bar the sheet's top is the bar's bottom line, not the
+   figure's edge, and the figure's top corners are the bar's (Leo,
+   2026-12-07: the menu showed a rounded corner under the bar): the copy
+   has no line along its top and its top corners are square. It starts
+   higher by the ring's thickness, where the sheet cuts it off. */
+.pl-safari-box + .ads-demo-nav-figure .ads-xnav {
+  clip-path: inset(0 -2px -2px 0);
+}
+.pl-safari-box + .ads-demo-nav-figure .ads-xnav::after {
+  top: calc(-2px - var(--cds-hair, 1px));
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
 /* The end of a list over the footer's figure (`SkeletonListEnd`): the
    reverse of the carousel's. The figure is Slate and so is its ring; this
    page end wears the picked theme, so it rises over the ring and edges its
@@ -1500,6 +1513,12 @@
   box-shadow: inset 0 0 0 var(--ring) var(--cds-ring);
   content: "";
   pointer-events: none;
+}
+/* Under a browser's bar its top is the bar's bottom line, as the expanded
+   menu's is: no line along it, and square corners. */
+.pl-safari-box + .cds-resize-box .ads-demo-skel-end::after {
+  top: calc(-1 * var(--ring));
+  border-radius: 0;
 }
 /* The figure round it leaves its Slate ground and ring out above the line
    the page end reaches down to (`--skel-end`, which `SkeletonListEnd` sets
