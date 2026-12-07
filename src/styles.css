@@ -1027,7 +1027,8 @@ html:has([data-accent="goldsky"]) {
 }
 
 /*
- * The first page of a visit shows as a skeleton of itself until the wave
+ * A page loaded afresh (every load, a refresh included) shows as a
+ * skeleton of itself until the wave
  * that carries it in (`arrive` in src/lib/wave.ts, which takes the mark
  * away; Leo, 2026-12-07: "lets do B, full skeleton", of five first views he
  * was shown, worried the first second would be nothing: until then the

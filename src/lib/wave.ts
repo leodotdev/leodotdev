@@ -267,14 +267,17 @@ function afterPlaying(el: Element, fn: () => void) {
 /*
  * The first visit's wave (Leo, 2026-11-30: "can loading on to the site the
  * 1st time have the wave effect too, like when transitioning between work
- * routes"; once per visit, his pick over every load). The first page of a
- * visit arrives as a work row's page does: the window starts as the bare
- * background, and a wave from its middle carries the page in.
+ * routes"; once per visit at first, his pick over every load; since 2026-12-07 on
+ * every load, a refresh and a hard refresh included: "lets have the wave
+ * effect on every refresh and hard refresh", so the tab's session storage
+ * no longer remembers a first one). A page loaded afresh arrives as a work
+ * row's page does: the window starts as a skeleton of the page, and a wave
+ * from its middle carries the page in.
  *
  * It takes three parts. A script in the head (`ARRIVE_SCRIPT`) decides,
  * before anything is painted, whether this is such a load, and if so marks
- * the document twice: the first page this tab has opened (the tab's session
- * storage remembers), with waves on, and not the admin. The class `arriving`
+ * the document twice: any page loaded afresh, with waves on, and not the
+ * admin. The class `arriving`
  * shows the page as a skeleton of itself (rules in src/styles.css: bars
  * for its text and blocks for its pictures and previews) until the wave's
  * change takes it away; the attribute `data-arrival` stays until
@@ -308,7 +311,6 @@ const ARRIVING = "arriving"
 /** Set once the wave is on its way: the head script's own three seconds no longer apply. */
 const HELD = "arriving-held"
 const ARRIVAL = "data-arrival"
-const ARRIVED_KEY = "arrived"
 /** How long after the page was first seen a first wave is still worth playing, in milliseconds. */
 const ARRIVE_BY = 2500
 /** How long the wave has to show the page, once it is on its way, before the page is shown without it. */
@@ -316,7 +318,7 @@ const ARRIVE_GUARD = 4000
 /** With the app never started, the head's script shows the page after this long. */
 const ARRIVE_ANYWAY = 3000
 
-export const ARRIVE_SCRIPT = `(function(){try{if(sessionStorage.getItem("${ARRIVED_KEY}"))return;sessionStorage.setItem("${ARRIVED_KEY}","1");if(location.pathname.indexOf("/admin")===0)return;var w=localStorage.getItem("${WAVES_KEY}");if(w==="off"||(w!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var d=document,e=d.documentElement,h=function(){return d.prerendering||d.visibilityState!=="visible"},n=function(){return String(Math.round(performance.now()))};var t=function(){setTimeout(function(){if(!e.classList.contains("${HELD}"))e.classList.remove("${ARRIVING}")},${ARRIVE_ANYWAY})};e.classList.add("${ARRIVING}");if(!h()){e.setAttribute("${ARRIVAL}",n());t();return}e.setAttribute("${ARRIVAL}","");var s=function(){if(h())return;d.removeEventListener("visibilitychange",s);d.removeEventListener("prerenderingchange",s);if(e.getAttribute("${ARRIVAL}")===""){e.setAttribute("${ARRIVAL}",n());t()}};d.addEventListener("visibilitychange",s);d.addEventListener("prerenderingchange",s)}catch(_){}})()`
+export const ARRIVE_SCRIPT = `(function(){try{if(location.pathname.indexOf("/admin")===0)return;var w=localStorage.getItem("${WAVES_KEY}");if(w==="off"||(w!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var d=document,e=d.documentElement,h=function(){return d.prerendering||d.visibilityState!=="visible"},n=function(){return String(Math.round(performance.now()))};var t=function(){setTimeout(function(){if(!e.classList.contains("${HELD}"))e.classList.remove("${ARRIVING}")},${ARRIVE_ANYWAY})};e.classList.add("${ARRIVING}");if(!h()){e.setAttribute("${ARRIVAL}",n());t();return}e.setAttribute("${ARRIVAL}","");var s=function(){if(h())return;d.removeEventListener("visibilitychange",s);d.removeEventListener("prerenderingchange",s);if(e.getAttribute("${ARRIVAL}")===""){e.setAttribute("${ARRIVAL}",n());t()}};d.addEventListener("visibilitychange",s);d.addEventListener("prerenderingchange",s)}catch(_){}})()`
 
 let arrivalStarted = false
 
