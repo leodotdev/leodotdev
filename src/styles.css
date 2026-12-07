@@ -1154,6 +1154,24 @@ html.arriving
 }
 
 /*
+ * A section's wave draws its own border along its top and bottom (`edges`
+ * in src/lib/wave.ts), in place of the lines there: the divider before or
+ * after a waving section, and the line under the band above a docs tab's
+ * page, are not drawn while it plays, and come back softly after.
+ */
+[role="separator"] {
+  transition: background-color 0.4s ease;
+}
+[role="separator"]:has(+ [data-waving]),
+[data-waving] + [role="separator"] {
+  background-color: transparent;
+  transition: none;
+}
+.border-b:has(+ main[data-waving]) {
+  border-bottom-color: transparent;
+}
+
+/*
  * The waves switch (src/components/WaveSwitcher.tsx): a 20px ball filled
  * with a gradient mesh of the wave's own colors, soft patches of them
  * laid over one another (yellow and red above, blue and purple below,

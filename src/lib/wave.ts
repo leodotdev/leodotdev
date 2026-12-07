@@ -29,8 +29,8 @@ const DEFAULTS: DistortionWaveOptions = {
 }
 
 /**
- * A wave over the whole window (the theme switch, a page arriving, a docs
- * tab, a work row's page) is a little different from one on an element
+ * A wave over the whole window (the theme switch, a page arriving, a work
+ * row's page) is a little different from one on an element
  * (Leo, 2026-12-07: "full viewport wave effects (global theme switching for
  * example) should be slightly different than the rest, namely it doesnt need
  * the border aspect, and I think it can speed up at the end / it can wrap up
@@ -54,6 +54,31 @@ function fillsWindow(el: Element) {
   const w = Math.min(r.right, innerWidth) - Math.max(r.left, 0)
   const h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)
   return w > 0 && h > 0 && w * h >= innerWidth * innerHeight * 0.9
+}
+
+/**
+ * A section as wide as the window (a home section's Show more, a docs tab's
+ * page) is not the whole window: its wave keeps the border, along its top
+ * and bottom alone, where its dividers are, since its sides are the window's
+ * own (Leo, 2026-12-07: "section (experience, references) wave effects (like
+ * from clicking show more) should have top and bottom wave border effects (in
+ * places of their top and bottom dividers)", and the tabs the same). The
+ * dividers themselves are hidden while it plays (`[data-waving]` in
+ * src/styles.css). `edges` comes from the local patch of the library.
+ */
+function isBand(el: Element) {
+  if (el === document.documentElement || el === document.body) return false
+  if (el.id === "app") return false
+  const r = el.getBoundingClientRect()
+  return r.left <= 0.5 && r.right >= innerWidth - 0.5
+}
+function bandOptions(el: Element): DistortionWaveOptions {
+  const r = el.getBoundingClientRect()
+  // Neither edge in sight (scrolled deep into a long tab): there is no
+  // border to show, so the wave wraps up as a whole-window one does.
+  if (r.top < 0 && r.bottom > innerHeight) return WHOLE
+  const dark = document.documentElement.classList.contains("dark")
+  return { edges: "y", ...(!dark && { hairTone: 0, hairLean: 0.35 }) }
 }
 
 /**
@@ -529,7 +554,9 @@ export function wave(
       // would otherwise play a quieter version for reduced motion.
       reducedMotion: false,
       ...(colors && { palette: colors }),
-      ...(fillsWindow(target) && WHOLE),
+      ...(isBand(target)
+        ? bandOptions(target)
+        : fillsWindow(target) && WHOLE),
       ...rest,
     })
     // `ready` settles the moment the canvas is on the page, before that
