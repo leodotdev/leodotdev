@@ -1027,29 +1027,118 @@ html:has([data-accent="goldsky"]) {
 }
 
 /*
- * The first page of a visit waits out of sight for the wave that carries it in
- * (`arrive` in src/lib/wave.ts, which takes the mark away): the window shows
- * the page's bare background meanwhile. If nothing has taken the mark away
- * after three seconds (the app never started), the page shows itself.
+ * The first page of a visit shows as a skeleton of itself until the wave
+ * that carries it in (`arrive` in src/lib/wave.ts, which takes the mark
+ * away; Leo, 2026-12-07: "lets do B, full skeleton", of five first views he
+ * was shown, worried the first second would be nothing: until then the
+ * window showed the page's bare background). It is the server's own page,
+ * laid out as it will be, with only its paint changed, so nothing moves when
+ * the mark goes: every run of text is a bar exactly as long as its line (the
+ * glyphs unfilled, and a thick line through them, which is the one way CSS
+ * has to draw on a line of text whatever element holds it), a picture is a
+ * block the size of its box, an icon is drawn in the bars' tone, and a
+ * preview (a figure, a product's stage, a strip's tile) is one block with
+ * its contents out of sight. The bars are one opaque tone, not a tint: a
+ * line through text is drawn again by every element between the text and the
+ * page, and a tint would darken with each. A new kind of preview joins the
+ * list of blocks below. If nothing has taken the mark away three seconds
+ * after the page was first seen (the app never started), the script that set
+ * it takes it away (`ARRIVE_SCRIPT`).
  */
-html.arriving #app > * {
-  visibility: hidden;
-  animation: arrive-anyway 0s linear 3s forwards;
+html.arriving {
+  --arrive-bar: color-mix(
+    in oklab,
+    var(--color-foreground) 9%,
+    var(--color-background)
+  );
 }
-/*
- * The three seconds are counted from when the page is first seen: a page
- * loaded out of sight (its mark has no time yet) waits without them, and
- * they start as it is shown. Once the wave is on its way (`arriving-held`)
- * they give way to a timer of the wave's own.
- */
-html.arriving[data-arrival=""] #app > *,
-html.arriving.arriving-held #app > * {
-  animation: none;
+html.arriving #app *,
+html.arriving #app *::before,
+html.arriving #app *::after {
+  -webkit-text-fill-color: transparent !important;
+  text-decoration-line: line-through !important;
+  text-decoration-style: solid !important;
+  text-decoration-color: var(--arrive-bar) !important;
+  text-decoration-thickness: 0.62em !important;
+  text-shadow: none !important;
 }
-@keyframes arrive-anyway {
-  to {
-    visibility: visible;
-  }
+html.arriving #app :is(img, video, canvas) {
+  object-fit: none !important;
+  object-position: -9999px -9999px !important;
+  background: var(--arrive-bar) !important;
+}
+html.arriving #app svg {
+  color: var(--arrive-bar) !important;
+}
+/* The round switches and theme dots, which are colors of their own. */
+html.arriving #app .h-5.w-5.rounded-full {
+  background: var(--arrive-bar) !important;
+  border-color: transparent !important;
+  outline-color: transparent !important;
+  box-shadow: none !important;
+}
+html.arriving
+  #app
+  :is(
+    [data-figure],
+    .cds-frame,
+    .stkf-box,
+    .psf-box,
+    .intf-window,
+    .amo-phone,
+    .pl-desk,
+    .mk-tile,
+    .amor-tile,
+    .wave-ball
+  ) {
+  background: var(--arrive-bar) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html.arriving
+  #app
+  :is(
+    [data-figure],
+    .cds-frame,
+    .stkf-box,
+    .psf-box,
+    .intf-window,
+    .amo-phone,
+    .pl-desk,
+    .mk-tile,
+    .amor-tile,
+    .wave-ball
+  )
+  > *,
+html.arriving
+  #app
+  :is(
+    [data-figure],
+    .cds-frame,
+    .stkf-box,
+    .psf-box,
+    .intf-window,
+    .amo-phone,
+    .pl-desk,
+    .mk-tile,
+    .amor-tile,
+    .wave-ball
+  )::before,
+html.arriving
+  #app
+  :is(
+    [data-figure],
+    .cds-frame,
+    .stkf-box,
+    .psf-box,
+    .intf-window,
+    .amo-phone,
+    .pl-desk,
+    .mk-tile,
+    .amor-tile,
+    .wave-ball
+  )::after {
+  visibility: hidden !important;
 }
 /*
  * While a distortion wave plays on an element (src/lib/wave.ts), nothing in it

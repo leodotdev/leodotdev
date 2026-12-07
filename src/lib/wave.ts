@@ -275,8 +275,9 @@ function afterPlaying(el: Element, fn: () => void) {
  * before anything is painted, whether this is such a load, and if so marks
  * the document twice: the first page this tab has opened (the tab's session
  * storage remembers), with waves on, and not the admin. The class `arriving`
- * keeps the page's contents out of sight (a rule in src/styles.css) until
- * the wave's change takes it away; the attribute `data-arrival` stays until
+ * shows the page as a skeleton of itself (rules in src/styles.css: bars
+ * for its text and blocks for its pictures and previews) until the wave's
+ * change takes it away; the attribute `data-arrival` stays until
  * the wave is over, for whatever must be settled under it (`arriving`,
  * `afterWave`, the Back pill's rule in src/styles.css). And `arrive`, called
  * once the page is running, plays the wave.
@@ -293,16 +294,18 @@ function afterPlaying(el: Element, fn: () => void) {
  * has no time yet: its value is empty until the page is shown, and the wave
  * waits for that, where it used to play to nobody.
  *
- * Nothing here may leave the page blank: with no script the marks are never
- * set; with the script but no app (a bundle that failed) the same rule
- * shows the page three seconds after it was first seen; and `arrive` takes
- * the marks away whatever happens to the wave, on a timer of its own once
- * it has taken the rule's place. A page that took too long to start running
+ * Nothing here may leave the page a skeleton: with no script the marks are
+ * never set; with the script but no app (a bundle that failed) the same
+ * script takes the class away three seconds after the page was first seen
+ * (a timer, where a CSS animation on the hidden page did it until the
+ * skeleton, whose rules are on every element); and `arrive` takes the
+ * marks away whatever happens to the wave, on a timer of its own once it
+ * has taken that one's place (`arriving-held`). A page that took too long to start running
  * is simply shown, since a wave then would arrive after the visitor has
  * waited for nothing.
  */
 const ARRIVING = "arriving"
-/** Set once the wave is on its way: the stylesheet's own three seconds no longer apply. */
+/** Set once the wave is on its way: the head script's own three seconds no longer apply. */
 const HELD = "arriving-held"
 const ARRIVAL = "data-arrival"
 const ARRIVED_KEY = "arrived"
@@ -310,8 +313,10 @@ const ARRIVED_KEY = "arrived"
 const ARRIVE_BY = 2500
 /** How long the wave has to show the page, once it is on its way, before the page is shown without it. */
 const ARRIVE_GUARD = 4000
+/** With the app never started, the head's script shows the page after this long. */
+const ARRIVE_ANYWAY = 3000
 
-export const ARRIVE_SCRIPT = `(function(){try{if(sessionStorage.getItem("${ARRIVED_KEY}"))return;sessionStorage.setItem("${ARRIVED_KEY}","1");if(location.pathname.indexOf("/admin")===0)return;var w=localStorage.getItem("${WAVES_KEY}");if(w==="off"||(w!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var d=document,e=d.documentElement,h=function(){return d.prerendering||d.visibilityState!=="visible"},n=function(){return String(Math.round(performance.now()))};e.classList.add("${ARRIVING}");if(!h()){e.setAttribute("${ARRIVAL}",n());return}e.setAttribute("${ARRIVAL}","");var s=function(){if(h())return;d.removeEventListener("visibilitychange",s);d.removeEventListener("prerenderingchange",s);if(e.getAttribute("${ARRIVAL}")==="")e.setAttribute("${ARRIVAL}",n())};d.addEventListener("visibilitychange",s);d.addEventListener("prerenderingchange",s)}catch(_){}})()`
+export const ARRIVE_SCRIPT = `(function(){try{if(sessionStorage.getItem("${ARRIVED_KEY}"))return;sessionStorage.setItem("${ARRIVED_KEY}","1");if(location.pathname.indexOf("/admin")===0)return;var w=localStorage.getItem("${WAVES_KEY}");if(w==="off"||(w!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var d=document,e=d.documentElement,h=function(){return d.prerendering||d.visibilityState!=="visible"},n=function(){return String(Math.round(performance.now()))};var t=function(){setTimeout(function(){if(!e.classList.contains("${HELD}"))e.classList.remove("${ARRIVING}")},${ARRIVE_ANYWAY})};e.classList.add("${ARRIVING}");if(!h()){e.setAttribute("${ARRIVAL}",n());t();return}e.setAttribute("${ARRIVAL}","");var s=function(){if(h())return;d.removeEventListener("visibilitychange",s);d.removeEventListener("prerenderingchange",s);if(e.getAttribute("${ARRIVAL}")===""){e.setAttribute("${ARRIVAL}",n());t()}};d.addEventListener("visibilitychange",s);d.addEventListener("prerenderingchange",s)}catch(_){}})()`
 
 let arrivalStarted = false
 
