@@ -29,6 +29,34 @@ const DEFAULTS: DistortionWaveOptions = {
 }
 
 /**
+ * A wave over the whole window (the theme switch, a page arriving, a docs
+ * tab, a work row's page) is a little different from one on an element
+ * (Leo, 2026-12-07: "full viewport wave effects (global theme switching for
+ * example) should be slightly different than the rest, namely it doesnt need
+ * the border aspect, and I think it can speed up at the end / it can wrap up
+ * a little sooner (it lingers too long)"). It leaves no glow and no line on
+ * the window's edge, which is not an element's edge, and it is over once the
+ * band has crossed and its sparks have gone: about 1.3s, where the outline's
+ * slow clearing kept it on the page for 2.1s.
+ */
+const WHOLE: DistortionWaveOptions = {
+  rimStrength: 0,
+  hairWidth: 0,
+  rimFade: 0.6,
+  hairDelay: 0,
+  hairFade: 0.6,
+  particleLife: 1.7,
+}
+
+/** Whether an element fills the window, or near enough: nine tenths of it. */
+function fillsWindow(el: Element) {
+  const r = el.getBoundingClientRect()
+  const w = Math.min(r.right, innerWidth) - Math.max(r.left, 0)
+  const h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)
+  return w > 0 && h > 0 && w * h >= innerWidth * innerHeight * 0.9
+}
+
+/**
  * The outline a wave leaves on its element, at the library's own pace. Once
  * the wave has passed, a soft glow and a thin line stay on the element's edge
  * and clear slowly, so an element with no border of its own wears one for a
@@ -501,6 +529,7 @@ export function wave(
       // would otherwise play a quieter version for reduced motion.
       reducedMotion: false,
       ...(colors && { palette: colors }),
+      ...(fillsWindow(target) && WHOLE),
       ...rest,
     })
     // `ready` settles the moment the canvas is on the page, before that
