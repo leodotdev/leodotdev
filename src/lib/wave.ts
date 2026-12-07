@@ -281,25 +281,47 @@ function afterPlaying(el: Element, fn: () => void) {
  * `afterWave`, the Back pill's rule in src/styles.css). And `arrive`, called
  * once the page is running, plays the wave.
  *
+ * The attribute's value is when the visitor could first see the page, in
+ * milliseconds on the page's own clock, and that is where the wave's time
+ * is counted from (Leo, 2026-12-07: "i just went to leo.dev in a new tab
+ * and out wave effect didnt happen on initial load"). It used to be counted
+ * from when the tab asked for the page, so the wait for the server, a
+ * second or more on a new connection, came out of it: on the live site the
+ * wave was ready 2.3 to 2.9 seconds after the page was asked for, against
+ * a limit of 2.5. A page loaded out of sight (a tab opened in the
+ * background, a browser loading its best guess before Return is pressed)
+ * has no time yet: its value is empty until the page is shown, and the wave
+ * waits for that, where it used to play to nobody.
+ *
  * Nothing here may leave the page blank: with no script the marks are never
  * set; with the script but no app (a bundle that failed) the same rule
- * shows the page after three seconds; and `arrive` takes the marks away
- * whatever happens to the wave. A page that took too long to start running
+ * shows the page three seconds after it was first seen; and `arrive` takes
+ * the marks away whatever happens to the wave, on a timer of its own once
+ * it has taken the rule's place. A page that took too long to start running
  * is simply shown, since a wave then would arrive after the visitor has
  * waited for nothing.
  */
 const ARRIVING = "arriving"
+/** Set once the wave is on its way: the stylesheet's own three seconds no longer apply. */
+const HELD = "arriving-held"
 const ARRIVAL = "data-arrival"
 const ARRIVED_KEY = "arrived"
-/** How long after the page was asked for a first wave is still worth playing, in milliseconds. */
+/** How long after the page was first seen a first wave is still worth playing, in milliseconds. */
 const ARRIVE_BY = 2500
+/** How long the wave has to show the page, once it is on its way, before the page is shown without it. */
+const ARRIVE_GUARD = 4000
 
-export const ARRIVE_SCRIPT = `(function(){try{if(sessionStorage.getItem("${ARRIVED_KEY}"))return;sessionStorage.setItem("${ARRIVED_KEY}","1");if(location.pathname.indexOf("/admin")===0)return;var w=localStorage.getItem("${WAVES_KEY}");if(w==="off"||(w!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var e=document.documentElement;e.classList.add("${ARRIVING}");e.setAttribute("${ARRIVAL}","")}catch(_){}})()`
+export const ARRIVE_SCRIPT = `(function(){try{if(sessionStorage.getItem("${ARRIVED_KEY}"))return;sessionStorage.setItem("${ARRIVED_KEY}","1");if(location.pathname.indexOf("/admin")===0)return;var w=localStorage.getItem("${WAVES_KEY}");if(w==="off"||(w!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var d=document,e=d.documentElement,h=function(){return d.prerendering||d.visibilityState!=="visible"},n=function(){return String(Math.round(performance.now()))};e.classList.add("${ARRIVING}");if(!h()){e.setAttribute("${ARRIVAL}",n());return}e.setAttribute("${ARRIVAL}","");var s=function(){if(h())return;d.removeEventListener("visibilitychange",s);d.removeEventListener("prerenderingchange",s);if(e.getAttribute("${ARRIVAL}")==="")e.setAttribute("${ARRIVAL}",n())};d.addEventListener("visibilitychange",s);d.addEventListener("prerenderingchange",s)}catch(_){}})()`
 
 let arrivalStarted = false
 
 /** Whether the page is waiting for, or in, the first visit's wave. For effects only: the server never is. */
 export const arriving = () => document.documentElement.hasAttribute(ARRIVAL)
+
+/** Whether a page marked for the first visit's wave has not been seen yet (it was loaded out of sight). */
+const unseen = () =>
+  (document as Document & { prerendering?: boolean }).prerendering === true ||
+  document.visibilityState !== "visible"
 
 /** Plays the first visit's wave if this load was marked for one. */
 export function arrive() {
@@ -308,33 +330,69 @@ export function arrive() {
   // second wave on the page would end the first.
   if (arrivalStarted || !html.hasAttribute(ARRIVAL)) return
   arrivalStarted = true
-  const show = () => html.classList.remove(ARRIVING)
+  let guard = 0
+  // (Once the page is showing there is nothing left to guard: the timer
+  // must not end the arrival while the wave is still playing over it.)
+  const show = () => {
+    window.clearTimeout(guard)
+    html.classList.remove(ARRIVING)
+  }
   const over = () => {
     show()
+    html.classList.remove(HELD)
     html.removeAttribute(ARRIVAL)
   }
   const app = document.getElementById("app")
-  if (!app || !wavesOn() || performance.now() > ARRIVE_BY) return over()
-  // The page is shown in its own fonts: the wave waits for them (for as long
-  // as a wave is still worth playing), so the first thing a visitor sees is
-  // not text in a stand-in font that is then set again.
-  const fonts = Promise.race([
-    document.fonts.ready,
-    new Promise((done) =>
-      setTimeout(done, Math.max(0, ARRIVE_BY - performance.now()))
-    ),
-  ])
-  void Promise.all([loadWave(), fonts])
-    .then(() => {
-      if (performance.now() > ARRIVE_BY) return
-      // From a point, so nothing gathers on it first (as the light switch's).
-      return wave(app, show, {
-        source: { x: innerWidth / 2, y: innerHeight / 3 },
-        gatherGlow: 0,
-        gatherDots: 0,
+  if (!app || !wavesOn()) return over()
+  const play = () => {
+    // Counted from when the page was first seen, not from when it was asked
+    // for: the wait for the server is not a wait on this page.
+    const seen = Number(html.getAttribute(ARRIVAL)) || 0
+    const late = () => performance.now() - seen > ARRIVE_BY
+    if (late()) return over()
+    // The page is shown in its own fonts: the wave waits for them (for as
+    // long as a wave is still worth playing), so the first thing a visitor
+    // sees is not text in a stand-in font that is then set again.
+    const fonts = Promise.race([
+      document.fonts.ready,
+      new Promise((done) =>
+        setTimeout(done, Math.max(0, seen + ARRIVE_BY - performance.now()))
+      ),
+    ])
+    void Promise.all([loadWave(), fonts])
+      .then(() => {
+        if (late()) return
+        // The wave is on its way, and its picture of the page takes a
+        // moment more: the stylesheet's three seconds give way to a timer
+        // here, so the page is not shown a moment before the wave covers
+        // it again.
+        html.classList.add(HELD)
+        guard = window.setTimeout(over, ARRIVE_GUARD)
+        // From a point, so nothing gathers on it first (as the light switch's).
+        return wave(app, show, {
+          source: { x: innerWidth / 2, y: innerHeight / 3 },
+          gatherGlow: 0,
+          gatherDots: 0,
+        })
       })
-    })
-    .finally(over)
+      .finally(over)
+  }
+  if (html.getAttribute(ARRIVAL) !== "") return play()
+  // Loaded out of sight: the wave waits until the page is shown, with the
+  // library fetched meanwhile. (The head's script writes the time; this
+  // writes it too, in case it runs first.)
+  void loadWave()
+  const shown = () => {
+    if (unseen()) return
+    document.removeEventListener("visibilitychange", shown)
+    document.removeEventListener("prerenderingchange", shown)
+    if (html.getAttribute(ARRIVAL) === "")
+      html.setAttribute(ARRIVAL, String(Math.round(performance.now())))
+    play()
+  }
+  document.addEventListener("visibilitychange", shown)
+  document.addEventListener("prerenderingchange", shown)
+  shown()
 }
 
 /**

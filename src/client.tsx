@@ -4,6 +4,12 @@
 import { StrictMode, startTransition } from "react"
 import { hydrateRoot } from "react-dom/client"
 import { StartClient } from "@tanstack/react-start/client"
+import { arriving, loadWave } from "@/lib/wave"
+
+// A page marked for the first visit's wave (src/lib/wave.ts) starts fetching
+// the wave now, while the app starts, not once it is running: the page waits
+// out of sight for that wave.
+if (arriving()) void loadWave()
 
 startTransition(() => {
   hydrateRoot(

@@ -1034,6 +1034,16 @@ html.arriving #app > * {
   visibility: hidden;
   animation: arrive-anyway 0s linear 3s forwards;
 }
+/*
+ * The three seconds are counted from when the page is first seen: a page
+ * loaded out of sight (its mark has no time yet) waits without them, and
+ * they start as it is shown. Once the wave is on its way (`arriving-held`)
+ * they give way to a timer of the wave's own.
+ */
+html.arriving[data-arrival=""] #app > *,
+html.arriving.arriving-held #app > * {
+  animation: none;
+}
 @keyframes arrive-anyway {
   to {
     visibility: visible;
