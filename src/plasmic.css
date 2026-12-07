@@ -521,11 +521,17 @@ html:not(.dark) .fig-notes {
   margin-right: 6px;
   font-variant-numeric: tabular-nums;
 }
+/* The chevrons are half as large again as the line's text (Leo,
+   2026-12-07: "make chevrons bigger"), on the line's own height, so the
+   line is no taller for them. */
 .fig-pager button {
   position: relative;
-  padding: 0 4px;
+  padding: 0 3px;
   color: var(--color-foreground);
   font: inherit;
+  font-size: 18px;
+  /* (At that size the glyph sits a pixel under the middle of the digits.) */
+  translate: 0 -1px;
   transition: color 0.15s ease;
 }
 /* (A larger place to press than the glyph.) */
@@ -543,22 +549,22 @@ html:not(.dark) .fig-notes {
     color: var(--color-tint);
   }
 }
-/* The line under a figure is centered as a whole, whatever is on it: the
-   figure's types, its layout's name, and the way between its steps, in
-   that order (Leo, 2026-12-06: "fig captions arent staying centered"; the
-   name alone kept the middle, with the types hung off its left and the
-   steps off its right, so a line with only one of the two sat to one
-   side). Everything on it is there from the moment the app runs (the demo
-   cursor puts its steps there as it mounts, not when it first plays), so
-   the name never moves over for something arriving later. */
+/* The line under a figure is centered as a whole, whatever is on it: its
+   layout's name, the figure's types, and the way between its steps, in
+   that order, with a bullet between each (Leo, 2026-12-07: "put the device
+   size 1st, and separate these with bullets"; the types came first until
+   then, and nothing but a gap parted the three). It is centered as a whole
+   since 2026-12-06 ("fig captions arent staying centered"; the name alone
+   kept the middle, with the types hung off its left and the steps off its
+   right, so a line with only one of the two sat to one side). Everything
+   on it is there from the moment the app runs (the demo cursor puts its
+   steps there as it mounts, not when it first plays), so the name never
+   moves over for something arriving later. */
 .fig-size:has(> .fig-pager, > .fig-type) {
   display: flex;
   justify-content: center;
-  column-gap: 16px;
+  column-gap: 12px;
   white-space: nowrap;
-}
-.fig-size > .fig-size-name {
-  order: 1;
 }
 /* Under a figure that names its layout, nothing on the line shows before
    the name does (it is written a frame after the rest, once the figure's
@@ -576,10 +582,23 @@ figure:has(.cds-resize[data-sized])
 }
 /* A figure's types, where one figure shows several in turn (the Article
    Hero's News and Team: `HeroFigure` in organisms-article.tsx): their
-   names before the layout's, the one showing in the text color. */
+   names after the layout's, the one showing in the text color. */
 .fig-size > .fig-type {
   display: flex;
+  order: 1;
   gap: 12px;
+}
+/* The bullets: one before the types where a name comes before them, and
+   one before the steps where anything does. Each is part of what it comes
+   before, so it is there, and gone, with it. */
+.fig-size:has(> .fig-size-name) > .fig-type::before,
+.fig-size:has(> .fig-size-name, > .fig-type) > .fig-pager::before {
+  content: "\2022";
+  color: var(--color-muted-foreground);
+  opacity: 0.5;
+}
+.fig-size > .fig-pager::before {
+  margin-right: 12px;
 }
 /* On a phone the types take a row of their own, over the layout's name and
    the steps: on one row the three ran past the line, and a type's name
@@ -591,7 +610,13 @@ figure:has(.cds-resize[data-sized])
   }
   .fig-size > .fig-type {
     flex-basis: 100%;
+    order: -1;
     justify-content: center;
+  }
+  /* (No bullet at the start of a row.) */
+  .fig-size:has(> .fig-size-name) > .fig-type::before,
+  .fig-size:has(> .fig-type):not(:has(> .fig-size-name)) > .fig-pager::before {
+    content: none;
   }
   figure:has([data-types]) > .fig-size,
   figure:has([data-types]) > .fig-size:empty {
