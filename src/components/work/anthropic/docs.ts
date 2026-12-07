@@ -1,3 +1,5 @@
+import { gather } from "@/components/work/claude/parts"
+
 // The topics of the Anthropic.com design system docs at /work/anthropic, in
 // order. They are grouped and ordered as /work/claude's are (Leo,
 // 2026-11-20): Atoms, the system's base (color, type, grids and spacing,
@@ -14,6 +16,10 @@ export type Doc = {
   title: string
   group: string
   summary: string
+  /** Older addresses that lead here. */
+  also?: Array<string>
+  /** The topics a chapter gathers, shown one at a time (`Parts`). */
+  parts?: Array<Doc>
 }
 
 /** The system's five themes, the file's "Themes" collection. */
@@ -34,7 +40,9 @@ const doc = (
   summary: string
 ): Doc => ({ slug, title, group, summary })
 
-export const DOCS: Array<Doc> = [
+// Every topic, in order. A tab's chapters are these gathered into a few
+// (`DOCS`, below).
+const TOPICS: Array<Doc> = [
   doc(
     "Atoms",
     "color",
@@ -288,6 +296,81 @@ export const DOCS: Array<Doc> = [
 ]
 
 /** The docs' tabs after Overview: one page per group. */
+// The chapters: a tab's topics gathered into a few, each showing its parts
+// one at a time (Leo, 2026-12-07; `Parts` in ../claude/parts.tsx). The
+// chapters' names and lines are a draft he has not read. Templates, whose
+// six fit the row, stay a chapter each.
+export const DOCS: Array<Doc> = gather(TOPICS, [
+  {
+    title: "Typography",
+    summary: "The type styles, and the captions and headlines set in them.",
+    parts: ["typography", "captions", "rich-text"],
+    names: { typography: "Type Styles" },
+  },
+  {
+    title: "Layout",
+    summary: "Grids, breakpoints, and spacing, then shadows, rings, and radii.",
+    parts: ["grids", "effects"],
+  },
+  {
+    title: "Media & Marks",
+    summary: "Images and video, and the Powered by Claude mark.",
+    parts: ["media", "powered-by-claude"],
+  },
+  {
+    title: "Buttons",
+    summary: "The buttons, alone and in a group.",
+    parts: ["buttons", "button-group"],
+    names: { buttons: "Button" },
+  },
+  {
+    title: "Forms",
+    summary: "Radio, checkbox, text input, select, and slider.",
+    parts: ["selection", "inputs", "slider"],
+  },
+  {
+    title: "Menus & Tabs",
+    summary: "Menus, the buttons that open them, tabs, and pagination.",
+    parts: ["menu", "menu-button", "tabs", "pagination"],
+  },
+  {
+    title: "Article Pieces",
+    summary: "What a post is read with: audio, video, metadata, and its subnav.",
+    parts: ["audio-player", "video", "analysis-metadata", "article-subnav"],
+  },
+  {
+    title: "Header & Footer",
+    summary: "What begins and ends every page.",
+    parts: ["navigation", "footer"],
+  },
+  {
+    title: "Heroes",
+    summary: "What opens the home page, and what opens an article.",
+    parts: ["hero-carousel", "article"],
+  },
+  {
+    title: "Cards & Lists",
+    summary: "Stats, cards, and the lists a page gathers posts in.",
+    parts: ["stats", "cards", "lists", "latest-updates"],
+  },
+  {
+    title: "Article",
+    summary: "A long piece’s running text, code, narration, and tooltips.",
+    parts: ["article-typography", "code-block", "claude-narrator", "tooltip"],
+    names: { "article-typography": "Typography" },
+  },
+  {
+    title: "Table, Form & Accordion",
+    summary: "The research table, the form, the accordion, and the fly-out.",
+    parts: ["table", "form", "accordion", "fly-out"],
+  },
+  {
+    title: "Quotes & Media",
+    summary: "Quotes, the media carousel, and the video playlist.",
+    parts: ["quotes", "media-carousel"],
+  },
+])
+
 export const GROUPS = [...new Set(DOCS.map((d) => d.group))].map((name) => ({
   name,
   slug: name.toLowerCase(),

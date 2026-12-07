@@ -1,6 +1,7 @@
 import { TabIntro } from "@/components/work/tab-intro"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { useEffect, useRef } from "react"
+import { Parts } from "@/components/work/claude/parts"
 import { GROUPS, findGroup } from "@/components/work/claude/docs"
 import { ButtonsDoc } from "@/components/work/claude/pages/buttons"
 import { CardsDoc } from "@/components/work/claude/pages/cards"
@@ -15,17 +16,22 @@ import { FormsDoc } from "@/components/work/claude/pages/forms"
 import { FeaturesDoc, HeroesDoc } from "@/components/work/claude/pages/heroes"
 import { LayoutDoc } from "@/components/work/claude/pages/layout"
 import { ArtifactsDoc } from "@/components/work/claude/pages/artifacts"
-import { HeadersDoc } from "@/components/work/claude/pages/headers"
+import { FooterDoc, HeadersDoc } from "@/components/work/claude/pages/headers"
 import { HomeDoc } from "@/components/work/claude/pages/home"
 import { ApiDoc } from "@/components/work/claude/pages/templates/api"
 import { ContactSalesDoc } from "@/components/work/claude/pages/templates/contact-sales"
 import { CustomerStoryDoc } from "@/components/work/claude/pages/templates/customer-story"
 import { CustomerStoryIndexDoc } from "@/components/work/claude/pages/templates/customer-story-index"
 import { ClaudeCodeDoc } from "@/components/work/claude/pages/templates/claude-code"
-import {
-  PlansDoc,
-  SolutionsDoc,
-} from "@/components/work/claude/pages/templates/groups"
+import { PlansEnterpriseDoc } from "@/components/work/claude/pages/templates/plans-enterprise"
+import { PlansMaxDoc } from "@/components/work/claude/pages/templates/plans-max"
+import { PlansTeamDoc } from "@/components/work/claude/pages/templates/plans-team"
+import { SolutionsAiAgentsDoc } from "@/components/work/claude/pages/templates/solutions-ai-agents"
+import { SolutionsCodingDoc } from "@/components/work/claude/pages/templates/solutions-coding"
+import { SolutionsCustomerSupportDoc } from "@/components/work/claude/pages/templates/solutions-customer-support"
+import { SolutionsEducationDoc } from "@/components/work/claude/pages/templates/solutions-education"
+import { SolutionsFinancialServicesDoc } from "@/components/work/claude/pages/templates/solutions-financial-services"
+import { SolutionsGovernmentDoc } from "@/components/work/claude/pages/templates/solutions-government"
 import { PricingDoc } from "@/components/work/claude/pages/templates/pricing"
 import { IconographyDoc } from "@/components/work/claude/pages/iconography"
 import { MediaDoc } from "@/components/work/claude/pages/media"
@@ -55,6 +61,7 @@ const LIVE: Record<string, () => React.ReactNode> = {
   carousel: CarouselDoc,
   navigation: NavigationDoc,
   headers: HeadersDoc,
+  footer: FooterDoc,
   artifacts: ArtifactsDoc,
   heroes: HeroesDoc,
   features: FeaturesDoc,
@@ -68,8 +75,15 @@ const LIVE: Record<string, () => React.ReactNode> = {
   "contact-sales": ContactSalesDoc,
   pricing: PricingDoc,
   "claude-code": ClaudeCodeDoc,
-  plans: PlansDoc,
-  solutions: SolutionsDoc,
+  "plans-max": PlansMaxDoc,
+  "plans-team": PlansTeamDoc,
+  "plans-enterprise": PlansEnterpriseDoc,
+  "solutions-ai-agents": SolutionsAiAgentsDoc,
+  "solutions-coding": SolutionsCodingDoc,
+  "solutions-customer-support": SolutionsCustomerSupportDoc,
+  "solutions-education": SolutionsEducationDoc,
+  "solutions-financial-services": SolutionsFinancialServicesDoc,
+  "solutions-government": SolutionsGovernmentDoc,
 }
 
 export const Route = createFileRoute("/_site/work/claude/$doc")({
@@ -103,7 +117,13 @@ function GroupPage() {
   useEffect(() => {
     const el = page.current
     const id = decodeURIComponent(window.location.hash.slice(1))
-    const chapter = id ? document.getElementById(id) : null
+    // (A part's address lands on the chapter that holds it: `Parts`.)
+    const holder = group?.docs.find((d) =>
+      d.parts?.some((part) => part.slug === id || part.also?.includes(id))
+    )
+    const chapter = id
+      ? document.getElementById(holder ? holder.slug : id)
+      : null
     if (!el || !chapter) return
     const align = () => {
       const margin = parseFloat(getComputedStyle(chapter).scrollMarginTop) || 0
@@ -126,7 +146,7 @@ function GroupPage() {
     for (const type of ["wheel", "touchstart", "keydown", "pointerdown"])
       window.addEventListener(type, stop, { passive: true })
     return stop
-  }, [slug])
+  }, [slug, group])
 
   if (!group) return null
   const next = GROUPS.at(GROUPS.indexOf(group) + 1)
@@ -152,14 +172,21 @@ function GroupPage() {
             >
               {/* The chapter's name and, under it, the line the overview
                   gives it (the topic's summary, repeated where its row
-                  leads), over its blocks. */}
-              <div className="flex flex-col gap-1 pb-6">
-                <h2 className="font-semibold">{doc.title}</h2>
-                <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
-                  {doc.summary}
-                </p>
-              </div>
-              {Live && <Live />}
+                  leads), over its blocks; or, for a chapter that gathers
+                  several topics, its parts, one at a time. */}
+              {doc.parts ? (
+                <Parts title={doc.title} parts={doc.parts} live={LIVE} />
+              ) : (
+                <>
+                  <div className="flex flex-col gap-1 pb-6">
+                    <h2 className="font-semibold">{doc.title}</h2>
+                    <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
+                      {doc.summary}
+                    </p>
+                  </div>
+                  {Live && <Live />}
+                </>
+              )}
             </article>
           )
         })}

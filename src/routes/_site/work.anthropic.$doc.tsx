@@ -1,6 +1,7 @@
 import { TabIntro } from "@/components/work/tab-intro"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { useEffect, useRef } from "react"
+import { Parts } from "@/components/work/claude/parts"
 import { GROUPS, findGroup } from "@/components/work/anthropic/docs"
 import { ATOMS } from "@/components/work/anthropic/pages/atoms"
 import { FOUNDATIONS } from "@/components/work/anthropic/pages/foundations"
@@ -66,7 +67,13 @@ function GroupPage() {
   useEffect(() => {
     const el = page.current
     const id = decodeURIComponent(window.location.hash.slice(1))
-    const chapter = id ? document.getElementById(id) : null
+    // (A part's address lands on the chapter that holds it: `Parts`.)
+    const holder = group?.docs.find((d) =>
+      d.parts?.some((part) => part.slug === id || part.also?.includes(id))
+    )
+    const chapter = id
+      ? document.getElementById(holder ? holder.slug : id)
+      : null
     if (!el || !chapter) return
     const align = () => {
       const margin = parseFloat(getComputedStyle(chapter).scrollMarginTop) || 0
@@ -89,7 +96,7 @@ function GroupPage() {
     for (const type of ["wheel", "touchstart", "keydown", "pointerdown"])
       window.addEventListener(type, stop, { passive: true })
     return stop
-  }, [slug])
+  }, [slug, group])
 
   if (!group) return null
   const next = GROUPS.at(GROUPS.indexOf(group) + 1)
@@ -114,17 +121,23 @@ function GroupPage() {
               className="group/chapter rule-t scroll-mt-[calc(var(--docs-bar)-1px)] pt-12 first:pt-0 first:before:hidden"
             >
               {/* The chapter's name and, under it, the line the overview
-                  gives it (the topic's summary, repeated where its row
-                  leads), over its blocks. */}
-              <div className="flex flex-col gap-1 pb-6">
-                <h2 className="font-semibold">{doc.title}</h2>
-                {doc.summary && (
-                  <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
-                    {doc.summary}
-                  </p>
-                )}
-              </div>
-              {Live && <Live />}
+                  gives it, over its blocks; or, for a chapter that gathers
+                  several topics, its parts, one at a time. */}
+              {doc.parts ? (
+                <Parts title={doc.title} parts={doc.parts} live={LIVE} />
+              ) : (
+                <>
+                  <div className="flex flex-col gap-1 pb-6">
+                    <h2 className="font-semibold">{doc.title}</h2>
+                    {doc.summary && (
+                      <p className="max-w-cols-11 text-xs text-pretty text-muted-foreground">
+                        {doc.summary}
+                      </p>
+                    )}
+                  </div>
+                  {Live && <Live />}
+                </>
+              )}
             </article>
           )
         })}

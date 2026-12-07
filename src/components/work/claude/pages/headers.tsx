@@ -624,22 +624,26 @@ function FooterFigure() {
   )
 }
 
+/** The Headers part of Heroes & Headers. */
 export function HeadersDoc() {
   return (
-    <>
-      <Section
-        title="Headers"
-        caption="The header that opens a section, in five sizes, centered or aligned left. These two are P1, centered, and P3, aligned left. The buttons and the pictogram can be turned off."
-      >
-        <HeaderFigure />
-      </Section>
+    <Section
+      title="Headers"
+      caption="The header that opens a section, in five sizes, centered or aligned left. These two are P1, centered, and P3, aligned left. The buttons and the pictogram can be turned off."
+    >
+      <HeaderFigure />
+    </Section>
+  )
+}
 
-      <Section
-        title="Footer"
-        caption="A glimpse of Claude from any page: example prompts guide people into other ways to start, and the prompt input sends text to Claude, starting a session in the web app. A second footer, Minimal, keeps to the links, for desktop and mobile."
-      >
-        <FooterFigure />
-      </Section>
-    </>
+/** The Footer part of Navigation & Footer. */
+export function FooterDoc() {
+  return (
+    <Section
+      title="Footer"
+      caption="A glimpse of Claude from any page: example prompts guide people into other ways to start, and the prompt input sends text to Claude, starting a session in the web app. A second footer, Minimal, keeps to the links, for desktop and mobile."
+    >
+      <FooterFigure />
+    </Section>
   )
 }

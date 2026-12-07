@@ -1,3 +1,5 @@
+import { gather } from "@/components/work/claude/parts"
+
 // The topics of the Claude.com design system docs at /work/claude, in order.
 // They are grouped the way the system's Figma file is, by its four pages:
 // Atoms (color, type, grid, icons), Molecules (buttons, links, inputs, menus),
@@ -10,6 +12,10 @@ export type Doc = {
   title: string
   group: string
   summary: string
+  /** Older addresses that lead here. */
+  also?: Array<string>
+  /** The topics a chapter gathers, shown one at a time (`Parts`). */
+  parts?: Array<Doc>
 }
 
 // The five palettes claude.com ships: its main, accent and neutral themes,
@@ -60,19 +66,30 @@ const TEMPLATES = [
     "Plans and prices: individual, Team & Enterprise, and API.",
   ],
   ["api", "API", "The API’s page, on desktop and mobile."],
-  // The three plan pages are one chapter, and so are the six solution pages
-  // (Leo, 2026-11-29: "group all the plans templates… and group all the
-  // solutions ones"): a block each, named for its plan or its solution
-  // (pages/templates/groups.tsx).
-  ["plans", "Plans", "A page per plan: Max, Team, and Enterprise."],
+  // A page per plan and a page per solution (pages/templates/plans-*.tsx,
+  // solutions-*.tsx), each a part of its chapter.
+  ["plans-max", "Max", "The Max plan’s page."],
+  ["plans-team", "Team", "The Team plan’s page."],
+  ["plans-enterprise", "Enterprise", "The Enterprise plan’s page."],
+  ["solutions-ai-agents", "AI Agents", "The page for AI agents."],
+  ["solutions-coding", "Coding", "The page for coding."],
   [
-    "solutions",
-    "Solutions",
-    "A page per solution: AI Agents, Coding, Customer Support, Education, Financial Services, and Government.",
+    "solutions-customer-support",
+    "Customer Support",
+    "The page for customer support.",
   ],
+  ["solutions-education", "Education", "The page for education."],
+  [
+    "solutions-financial-services",
+    "Financial Services",
+    "The page for financial services.",
+  ],
+  ["solutions-government", "Government", "The page for government."],
 ] as Array<[slug: string, title: string, summary: string]>
 
-export const DOCS: Array<Doc> = [
+// Every topic, in the file's order. A tab's chapters are these gathered
+// into a few (`DOCS`, below).
+const TOPICS: Array<Doc> = [
   live(
     "Atoms",
     "color",
@@ -129,12 +146,8 @@ export const DOCS: Array<Doc> = [
     "Navigation",
     "The site header, with its menus and breadcrumb bar."
   ),
-  live(
-    "Organisms",
-    "headers",
-    "Headers & Footer",
-    "The header that opens a section, and the footer that ends a page."
-  ),
+  live("Organisms", "headers", "Headers", "The header that opens a section."),
+  live("Organisms", "footer", "Footer", "The footer that ends a page."),
   live("Organisms", "heroes", "Page Heroes", "Three page-hero layouts."),
   live(
     "Organisms",
@@ -188,6 +201,79 @@ export const DOCS: Array<Doc> = [
     live("Templates", slug, title, summary)
   ),
 ]
+
+// The chapters: where a tab had many, its topics are gathered into a few,
+// each showing its parts one at a time (Leo, 2026-12-07; `Parts`). The
+// chapters' names and lines are a draft he has not read.
+const also = (slug: string, ...older: Array<string>) => {
+  const topic = TOPICS.find((t) => t.slug === slug)
+  if (topic) topic.also = older
+}
+also("plans-max", "plans")
+
+export const DOCS: Array<Doc> = gather(TOPICS, [
+  {
+    title: "Navigation & Footer",
+    summary: "The site header, and the footer that ends every page.",
+    parts: ["navigation", "footer"],
+  },
+  {
+    title: "Heroes & Headers",
+    summary: "What opens a page, and what opens each of its sections.",
+    parts: ["heroes", "headers", "features"],
+  },
+  {
+    title: "Cards & Prompts",
+    summary: "Cards, prompts, the artifact viewer, and the cards in a margin.",
+    parts: ["cards", "artifacts", "carousel"],
+    names: { cards: "Cards" },
+  },
+  {
+    title: "Tabs, Select & Accordion",
+    summary: "Controls that show one thing at a time.",
+    parts: ["tabs", "select", "accordion"],
+  },
+  {
+    title: "Proof & Media",
+    summary: "Customers’ words and logos, and video.",
+    parts: ["proof", "media"],
+  },
+  {
+    title: "Products",
+    summary: "The Claude Code and API pages.",
+    parts: ["claude-code", "api"],
+  },
+  {
+    title: "Customers",
+    summary: "One customer’s story, and the index of them all.",
+    parts: ["customer-story", "customer-story-index"],
+    names: { "customer-story": "Story", "customer-story-index": "Index" },
+  },
+  {
+    title: "Pricing & Plans",
+    summary: "Prices, a page per plan, and the contact forms.",
+    parts: [
+      "pricing",
+      "plans-max",
+      "plans-team",
+      "plans-enterprise",
+      "contact-sales",
+    ],
+  },
+  {
+    title: "Solutions",
+    summary:
+      "A page per solution: AI Agents, Coding, Customer Support, Education, Financial Services, and Government.",
+    parts: [
+      "solutions-ai-agents",
+      "solutions-coding",
+      "solutions-customer-support",
+      "solutions-education",
+      "solutions-financial-services",
+      "solutions-government",
+    ],
+  },
+])
 
 /** The docs' tabs after Overview: one page per group. */
 export const GROUPS = [...new Set(DOCS.map((d) => d.group))].map((name) => ({

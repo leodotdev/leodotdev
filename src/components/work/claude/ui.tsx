@@ -1,3 +1,4 @@
+import { useFlat } from "@/components/work/claude/parts"
 import {
   createContext,
   useContext,
@@ -187,12 +188,14 @@ export function Section({
   caption?: React.ReactNode
   children: React.ReactNode
 }) {
+  // (In a chapter of parts the block has no name or caption: `Parts`.)
+  const flat = useFlat()
   return (
     <section
       id={id}
       className="flex scroll-mt-[calc(var(--docs-bar)+24px)] flex-col gap-4 pb-12"
     >
-      {(title || caption) && (
+      {!flat && (title || caption) && (
         <div className={cn("flex flex-col gap-1", !title && "-mt-5")}>
           {title && <h3 className="font-medium">{title}</h3>}
           {caption && (
