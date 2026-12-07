@@ -1045,8 +1045,12 @@ html:has([data-accent="goldsky"]) {
  * list of blocks below. If nothing has taken the mark away three seconds
  * after the page was first seen (the app never started), the script that set
  * it takes it away (`ARRIVE_SCRIPT`).
+ *
+ * The rows a Show more brings in wear the same skeleton until its wave
+ * carries them in (`data-skel`, set by `useShowMore`).
  */
-html.arriving {
+html.arriving,
+[data-skel] {
   --arrive-bar: color-mix(
     in oklab,
     var(--color-foreground) 9%,
@@ -1055,7 +1059,11 @@ html.arriving {
 }
 html.arriving #app *,
 html.arriving #app *::before,
-html.arriving #app *::after {
+html.arriving #app *::after,
+[data-skel],
+[data-skel] *,
+[data-skel] *::before,
+[data-skel] *::after {
   -webkit-text-fill-color: transparent !important;
   text-decoration-line: line-through !important;
   text-decoration-style: solid !important;
@@ -1063,12 +1071,14 @@ html.arriving #app *::after {
   text-decoration-thickness: 0.62em !important;
   text-shadow: none !important;
 }
-html.arriving #app :is(img, video, canvas) {
+html.arriving #app :is(img, video, canvas),
+[data-skel] :is(img, video, canvas) {
   object-fit: none !important;
   object-position: -9999px -9999px !important;
   background: var(--arrive-bar) !important;
 }
-html.arriving #app svg {
+html.arriving #app svg,
+[data-skel] svg {
   color: var(--arrive-bar) !important;
 }
 /* The round switches and theme dots, which are colors of their own. */

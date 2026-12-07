@@ -64,10 +64,11 @@ export const SHEET = "bleed -my-12 bg-background py-12"
  * So the box the wave plays in is the section at its taller height, both
  * ways, and what the neighbors do is a glide:
  *
- * - Show more. At the press the section takes its taller height with the
- *   old list in it, and the sections after it are held where they were (a
- *   `translate`), over the room that has opened. They glide down to their
- *   new place as the wave, under them, swaps the list.
+ * - Show more. At the press the list is drawn at its new length, the rows
+ *   it gains as skeletons, and the sections after it are held where they
+ *   were (a `translate`), over the room that has opened. They glide down
+ *   to their new place as the wave, under them, turns the skeletons into
+ *   the rows.
  * - Show less. Nothing moves at the press. The wave swaps the long list for
  *   the short one, set at the foot of the box so the button stays where it
  *   was pressed, and the sections before it glide down over the room the
@@ -177,6 +178,8 @@ export function useShowMore<T>(
     }
 
     let swapped = false
+    // Show more: the rows the list gained, skeletons until the wave.
+    const fresh: Array<Element> = []
     // Show less: how far the page is scrolled back, and how much the list
     // lost (more than that only near the top of the page, where the window
     // cannot be scrolled back so far).
@@ -189,8 +192,9 @@ export function useShowMore<T>(
       if (swapped) return
       swapped = true
       if (more) {
-        flushSync(() => setCount(next))
-        style.removeProperty("min-height")
+        // The rows are already there, as skeletons: the wave turns them
+        // into themselves.
+        for (const el of fresh) el.removeAttribute("data-skel")
         return
       }
       // The box keeps its height through the swap: a page that is
@@ -251,7 +255,10 @@ export function useShowMore<T>(
       flight.current = null
       cancelAnimationFrame(frame)
       const had = swapped
-      if (!swapped) plain(next, button)
+      if (!swapped) {
+        if (more) for (const el of fresh) el.removeAttribute("data-skel")
+        else plain(next, button)
+      }
       swapped = true
       const y = window.scrollY - back
       put(before, 0)
@@ -269,16 +276,21 @@ export function useShowMore<T>(
     flight.current = end
 
     if (more) {
-      // The taller height is read off the list drawn at its new length and
-      // put straight back, all before the browser paints.
+      // The list is drawn at its new length at once, the rows it gains as
+      // skeletons of themselves, as a page arriving is (Leo, 2026-12-07:
+      // "show more items can have the same skeletons right before wave");
+      // the wave's change is taking the skeleton off them. What is new is
+      // whatever the section did not hold before.
+      const short = section.offsetHeight
+      const had = new Set(section.querySelectorAll("*"))
       flushSync(() => setCount(next))
-      const tall = section.offsetHeight
-      flushSync(() => setCount(count))
-      const room = tall - section.offsetHeight
-      if (room > 0) {
-        style.setProperty("min-height", `${tall}px`)
-        glide([{ els: after, from: -room, to: 0 }])
-      }
+      for (const el of section.querySelectorAll("*"))
+        if (!had.has(el) && el.parentElement && had.has(el.parentElement)) {
+          el.setAttribute("data-skel", "")
+          fresh.push(el)
+        }
+      const room = section.offsetHeight - short
+      if (room > 0) glide([{ els: after, from: -room, to: 0 }])
     }
     void wave(section, swap, {
       // From where the button was pressed: growing, the button itself has
