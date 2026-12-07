@@ -617,7 +617,9 @@ html:has([data-accent="goldsky"]) {
    2026-12-04: "dont wrap the subsubnav, it can just overflow visible").
    Where the pills are wider than the window too (Organisms' eighteen), the
    row scrolls sideways, with no arrows and no fade, starting at its first
-   pill. The first and last pills' auto margins center it while it fits
+   pill, and follows the page: `ChapterNav` sets its scroll so the chapter
+   being read is in the middle of the window (Leo, 2026-12-07: "lets try
+   B"). The first and last pills' auto margins center it while it fits
    (`justify-content: center` would put its start out of reach once it
    does not). */
 .chapter-row {

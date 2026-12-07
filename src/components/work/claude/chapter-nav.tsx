@@ -12,7 +12,9 @@ import { cn } from "@/lib/utils"
  * like a button group… maybe clipping mask effect for progress
  * scrolling"; then "i dont think we'll need these 01 / 04 numbers"): the
  * tabs' pills, small and joined, each holding its chapter's title in mono,
- * centered on one row that runs past the bar's ends where it must. Until then
+ * centered on one row that runs past the bar's ends where it must, and
+ * that, where it is wider than the window, slides as the page scrolls so
+ * the chapter being read stays in the middle (2026-12-07). Until then
  * each chapter was a segment as long as the chapter, as on a video's
  * progress bar, with the chapter being read named under the bar, "01 /
  * 04" and its title. The fill is the progress: a chapter read is filled,
@@ -86,14 +88,46 @@ function Chapters({
       // none, and flashed empty: Leo, 2026-12-04, "the subsub nav items
       // flash when they fill up".)
       const part = Math.min(1, Math.max(0.04, through))
-      track.current
-        ?.querySelectorAll<HTMLElement>(".chapter-seg")
-        .forEach((pill, i) =>
-          pill.style.setProperty(
-            "--fill",
-            String(i < at ? 1 : i === at ? part : 0)
-          )
+      const pills = Array.from(
+        track.current?.querySelectorAll<HTMLElement>(".chapter-seg") ?? []
+      )
+      pills.forEach((pill, i) =>
+        pill.style.setProperty(
+          "--fill",
+          String(i < at ? 1 : i === at ? part : 0)
         )
+      )
+      // The row follows the page (Leo, 2026-12-07, of five directions he
+      // was shown: "lets try B"): where the pills are wider than the
+      // window, the row is moved so the place the page has reached, the
+      // edge of the fill in the pill being read, is in the middle of the
+      // window, in the same frame as the fill. It is the row's own
+      // sideways scroll that is set, so it stops with its first pill at
+      // the row's start and its last at its end, with no empty stretch
+      // either side, and a visitor can still scroll it by hand to look
+      // along it: the next scroll of the page brings it back. A row that
+      // fits is centered and never moves.
+      const el = row.current
+      if (el && el.scrollWidth > el.clientWidth + 1) {
+        const pill = at >= 0 ? pills.at(at) : undefined
+        let to = 0
+        if (pill) {
+          const left =
+            pill.getBoundingClientRect().left -
+            el.getBoundingClientRect().left +
+            el.scrollLeft
+          to = left + pill.offsetWidth * part - el.clientWidth / 2
+        }
+        // (Whole pixels, so the titles rest sharp.)
+        to = Math.round(
+          Math.min(Math.max(0, to), el.scrollWidth - el.clientWidth)
+        )
+        if (Math.abs(el.scrollLeft - to) >= 1) {
+          // A pill's hover wave shows a picture of it where it was.
+          stopWaves(el)
+          el.scrollLeft = to
+        }
+      }
     }
     const queue = () => {
       frame ||= requestAnimationFrame(measure)
@@ -130,22 +164,6 @@ function Chapters({
     )
   }
 
-  // The chapter being read is kept in sight, in a row too long for the
-  // window.
-  useEffect(() => {
-    const el = row.current
-    const pill = el?.querySelector<HTMLElement>("[aria-current]")
-    if (!el || !pill || el.scrollWidth <= el.clientWidth) return
-    const left =
-      pill.getBoundingClientRect().left -
-      el.getBoundingClientRect().left +
-      el.scrollLeft
-    const start = left - 48
-    const end = left + pill.offsetWidth + 48 - el.clientWidth
-    if (el.scrollLeft > start) el.scrollLeft = start
-    else if (el.scrollLeft < end) el.scrollLeft = end
-  }, [reading])
-
   const index = Math.max(
     0,
     group.docs.findIndex((doc) => doc.slug === reading)
@@ -162,7 +180,8 @@ function Chapters({
           are wider than it (Leo, 2026-12-04: "the subsubnav can be
           centered and not clip with fade and chevron", then "dont wrap…
           it can just overflow visible"; it was one row that scrolled
-          sideways, with an arrow over a faded end). */}
+          sideways, with an arrow over a faded end). A row wider than the
+          window follows the page (`measure`, above). */}
       <nav
         ref={row}
         aria-label={`${group.name} chapters`}
