@@ -103,7 +103,7 @@ export function Demo({
     <Dialog.Root open={work !== null} onOpenChange={(open) => !open && close()}>
       <Dialog.Portal>
         <Dialog.Backdrop className="imd-veil" />
-        <Dialog.Popup className="imd im">
+        <Dialog.Popup className="imd im" data-no-wave>
           {kept && <Body key={kept.slug} work={kept} />}
         </Dialog.Popup>
       </Dialog.Portal>
@@ -239,6 +239,7 @@ export function ClipBox({
         <Dialog.Backdrop className="imd-veil" data-dark="" />
         <Dialog.Popup
           className="imc im"
+          data-no-wave
           onKeyDown={(e) => {
             if (e.key === "ArrowLeft") step(-1)
             if (e.key === "ArrowRight") step(1)
