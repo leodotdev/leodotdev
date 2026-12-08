@@ -24,7 +24,7 @@ import { afterWave, inPageWave } from "@/lib/wave"
 // it (a clip starting, a picture decoding again) read as the strip loading
 // a second time.
 
-type Clip = {
+export type Clip = {
   /** Mux playback id. */
   id: string
   /** Width over height. */
@@ -47,7 +47,7 @@ type Still = {
 /** One tile of a strip: a clip or a still picture. */
 export type StripItem = Clip | Still
 
-const CLIPS: Array<Clip> = [
+export const CLIPS: Array<Clip> = [
   {
     id: "JH7L315NR8Mi6SR02ROb2ceyJ02IA1eiUN5MhZXPozKcQ",
     ratio: 1,
@@ -92,11 +92,11 @@ const CLIPS: Array<Clip> = [
   },
 ]
 
-const stream = (id: string) =>
+export const stream = (id: string) =>
   `https://stream.mux.com/${id}.m3u8?min_resolution=720p`
-const still = (id: string) =>
+export const still = (id: string) =>
   `https://image.mux.com/${id}/thumbnail.webp?width=640&time=1`
-const animated = (id: string) =>
+export const animated = (id: string) =>
   `https://image.mux.com/${id}/animated.webp?width=640&fps=15`
 
 // The tile's own box, as tall as the strip, as wide as its ratio makes it.

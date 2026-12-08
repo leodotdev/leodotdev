@@ -11,6 +11,8 @@ import {
 import { NoteSinkProvider } from "@/components/work/claude/note-sink"
 import { FlatProvider } from "@/components/work/claude/parts"
 import type { FigureNote } from "@/components/work/claude/figure-notes"
+import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
+import { CLIPS, animated, still, stream } from "@/components/work/claude/media"
 import type { Work } from "@/components/work/thread/script"
 
 // A piece of the work, full screen: the docs' own part, live, with its demo
@@ -50,6 +52,31 @@ const LIVE: Record<string, React.LazyExoticComponent<() => React.ReactNode>> = {
     "HeroesDoc"
   ),
   home: part(() => import("@/components/work/claude/pages/home"), "HomeDoc"),
+  color: part(() => import("@/components/work/claude/pages/color"), "ColorDoc"),
+  layout: part(
+    () => import("@/components/work/claude/pages/layout"),
+    "LayoutDoc"
+  ),
+  iconography: part(
+    () => import("@/components/work/claude/pages/iconography"),
+    "IconographyDoc"
+  ),
+  menu: part(
+    () => import("@/components/work/claude/pages/overlays"),
+    "MenuDoc"
+  ),
+  tooltip: part(
+    () => import("@/components/work/claude/pages/overlays"),
+    "TooltipDoc"
+  ),
+  "claude-code": part(
+    () => import("@/components/work/claude/pages/templates/claude-code"),
+    "ClaudeCodeDoc"
+  ),
+  "customer-story": part(
+    () => import("@/components/work/claude/pages/templates/customer-story"),
+    "CustomerStoryDoc"
+  ),
   pricing: part(
     () => import("@/components/work/claude/pages/templates/pricing"),
     "PricingDoc"
@@ -185,5 +212,109 @@ function Body({ work }: { work: Work }) {
         </ol>
       </aside>
     </>
+  )
+}
+
+/**
+ * One of the studio's clips, large, over the thread: the video where the
+ * browser can stream it, its moving picture where it cannot, with arrows
+ * (on the page and the keyboard) to the clips before and after.
+ */
+export function ClipBox({
+  at,
+  go,
+}: {
+  /** The clip showing, by its place in `CLIPS`, or none. */
+  at: number | null
+  go: (index: number | null) => void
+}) {
+  const [kept, setKept] = useState(at)
+  if (at !== null && at !== kept) setKept(at)
+  const index = kept ?? 0
+  const clip = CLIPS[index]
+  const step = (by: number) => go((index + by + CLIPS.length) % CLIPS.length)
+  return (
+    <Dialog.Root open={at !== null} onOpenChange={(open) => !open && go(null)}>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="imd-veil" data-dark="" />
+        <Dialog.Popup
+          className="imc im"
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") step(-1)
+            if (e.key === "ArrowRight") step(1)
+          }}
+        >
+          <header className="imc-bar">
+            <Dialog.Title className="imc-count">
+              {index + 1} of {CLIPS.length}
+            </Dialog.Title>
+            <Dialog.Close className="imd-done">Done</Dialog.Close>
+          </header>
+          <div className="imc-stage">
+            <button
+              type="button"
+              className="imc-step"
+              aria-label="Previous clip"
+              onClick={() => step(-1)}
+            >
+              <TbChevronLeft aria-hidden />
+            </button>
+            <ClipPlayer
+              key={clip.id}
+              id={clip.id}
+              ratio={clip.ratio}
+              label={clip.label}
+            />
+            <button
+              type="button"
+              className="imc-step"
+              aria-label="Next clip"
+              onClick={() => step(1)}
+            >
+              <TbChevronRight aria-hidden />
+            </button>
+          </div>
+          <p className="imc-label">{clip.label}</p>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}
+
+function ClipPlayer({
+  id,
+  ratio,
+  label,
+}: {
+  id: string
+  ratio: number
+  label: string
+}) {
+  const video = useRef<HTMLVideoElement>(null)
+  // The stream where the browser plays HLS itself; elsewhere the clip's
+  // moving picture.
+  const [streams, setStreams] = useState(true)
+  useEffect(() => {
+    const el = video.current
+    if (!el) return
+    if (!el.canPlayType("application/vnd.apple.mpegurl")) {
+      void Promise.resolve().then(() => setStreams(false))
+      return
+    }
+    el.src = stream(id)
+    el.play().catch(() => {})
+  }, [id])
+  return (
+    <div
+      className="imc-clip"
+      style={{ "--ratio": ratio } as React.CSSProperties}
+    >
+      <img src={still(id)} alt="" aria-hidden />
+      {streams ? (
+        <video ref={video} aria-label={label} muted loop playsInline controls />
+      ) : (
+        <img src={animated(id).replace("width=640", "width=960")} alt={label} />
+      )}
+    </div>
   )
 }

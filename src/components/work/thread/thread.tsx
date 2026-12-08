@@ -1,33 +1,44 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import {
-  TbArrowUp,
-  TbPlayerPlayFilled,
-  TbPlayerStopFilled,
-  TbPlus,
-} from "react-icons/tb"
-import { Demo, warmDemo } from "@/components/work/thread/demo"
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { TbPlayerPlayFilled, TbPlayerStopFilled } from "react-icons/tb"
+import { CLIPS, still } from "@/components/work/claude/media"
+import { ClipBox, Demo, warmDemo } from "@/components/work/thread/demo"
 import { PEOPLE, THREAD } from "@/components/work/thread/script"
 import shots from "@/components/work/thread/shots.json"
 import type { Item, Tap, Who, Work } from "@/components/work/thread/script"
 
-// The thread itself: an iMessage group text that plays from its first
-// message to its last (typing dots for the friends, Leo's own typed into
-// the field and sent), or, stopped, is all there to scroll through. Styled
-// by `.im-*` in src/imessage.css.
+// The thread itself: an iMessage conversation that plays from its first
+// message to its last (typing dots before the other side's, Leo's own
+// simply sent), or, stopped, is all there to scroll through. Styled by
+// `.im-*` in src/imessage.css. There is no field at the foot and Leo's
+// messages are not typed out (Leo, 2026-12-08: "we dont need the typing or
+// this whole section").
 
 const SIZES = shots as Record<string, Array<number> | undefined>
 
-/** How long a friend's dots show before a message this long. */
-const dots = (text: string) => Math.min(1900, 650 + text.length * 22)
+/** How long the other side's dots show before a message this long. */
+const dots = (text: string) => Math.min(1900, 700 + text.length * 22)
 
-const initial = (who: Exclude<Who, "leo">) => PEOPLE[who].name[0]
-
-function Avatar({ who, small }: { who: Exclude<Who, "leo">; small?: boolean }) {
+/** A text's words, with `[words](address)` as links. */
+function Words({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/)
   return (
-    <span className="im-ava" data-who={who} data-small={small ? "" : undefined}>
-      {initial(who)}
-    </span>
+    <>
+      {parts.map((part, i) => {
+        const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
+        return link ? (
+          <a key={i} href={link[2]} target="_blank" rel="noreferrer">
+            {link[1]}
+          </a>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        )
+      })}
+    </>
   )
+}
+
+function Avatar({ who }: { who: Exclude<Who, "leo"> }) {
+  return <span className="im-ava">{PEOPLE[who].name[0]}</span>
 }
 
 function Taps({ taps, play }: { taps?: Array<Tap>; play: boolean }) {
@@ -54,16 +65,17 @@ export function Thread() {
   const [count, setCount] = useState(0)
   const [mode, setMode] = useState<"play" | "all">("play")
   const [run, setRun] = useState(0)
-  // A friend typing, and what Leo has typed into the field so far.
+  // The other side typing.
   const [typing, setTyping] = useState<Exclude<Who, "leo"> | null>(null)
-  const [draft, setDraft] = useState("")
   const [open, setOpen] = useState<Work | null>(null)
+  const [clip, setClip] = useState<number | null>(null)
 
-  // The thread waits while a demo is open, or the tab is out of sight.
+  // The thread waits while something is open over it, or the tab is out
+  // of sight.
   const held = useRef(false)
   useEffect(() => {
-    held.current = open !== null
-  }, [open])
+    held.current = open !== null || clip !== null
+  }, [open, clip])
 
   useEffect(() => {
     if (mode !== "play") return
@@ -71,7 +83,7 @@ export function Thread() {
     // (Asked through a call: read directly, the checker takes it for
     // always true, since nothing in the loop itself changes it.)
     const live = () => state.live
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const still_ = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const sleep = async (ms: number) => {
       let left = ms
       while (live() && left > 0) {
@@ -80,19 +92,19 @@ export function Thread() {
       }
     }
     void (async () => {
-      if (still) {
+      if (still_) {
         // Under reduced motion the thread is simply all there.
         await Promise.resolve()
         setCount(THREAD.length)
         setMode("all")
         return
       }
-      await sleep(700)
+      await sleep(600)
       for (let i = 0; i < THREAD.length && live(); i++) {
         const item = THREAD[i]
         if (item.kind === "time") {
           setCount(i + 1)
-          await sleep(350)
+          await sleep(300)
           continue
         }
         if (item.from !== "leo") {
@@ -100,28 +112,22 @@ export function Thread() {
           await sleep(dots(item.text))
           if (!live()) return
           setTyping(null)
-        } else if (item.kind === "text") {
-          // Typed into the field, in bursts, then sent.
-          let n = 0
-          while (live() && n < item.text.length) {
-            n = Math.min(item.text.length, n + 1 + ((n * 7) % 3))
-            setDraft(item.text.slice(0, n))
-            await sleep(40)
-          }
-          await sleep(220)
-          if (!live()) return
-          setDraft("")
-        } else await sleep(650)
-        if (!live()) return
+        }
         setCount(i + 1)
-        await sleep(item.kind === "text" && !item.taps ? 520 : 1100)
+        // Time to read it before the next: longer for longer texts, and
+        // for attachments.
+        await sleep(
+          item.kind === "text"
+            ? Math.min(2600, 700 + item.text.length * 24) +
+                (item.taps ? 600 : 0)
+            : 1900
+        )
       }
       if (live()) setMode("all")
     })()
     return () => {
       state.live = false
       setTyping(null)
-      setDraft("")
     }
   }, [mode, run])
 
@@ -171,16 +177,14 @@ export function Thread() {
   const items = THREAD.slice(0, count)
   const fromOf = (item: Item | undefined) =>
     item && item.kind !== "time" ? item.from : null
+  const other = Object.keys(PEOPLE)[0] as Exclude<Who, "leo">
 
   return (
     <div className="im">
       <header className="im-head">
-        <span className="im-group" aria-hidden>
-          <Avatar who="maya" />
-          <Avatar who="sam" />
-        </span>
+        <Avatar who={other} />
         <span className="im-group-name">
-          Maya &amp; Sam <span aria-hidden>›</span>
+          {PEOPLE[other].name} <span aria-hidden>›</span>
         </span>
         <button
           type="button"
@@ -219,62 +223,59 @@ export function Thread() {
               className="im-row"
               data-from={mine ? "out" : "in"}
               data-first={first ? "" : undefined}
-              data-last={last ? "" : undefined}
               data-new={play ? "" : undefined}
-              data-tapped={item.kind !== "link" && item.taps ? "" : undefined}
+              data-tapped={item.kind !== "clips" && item.taps ? "" : undefined}
             >
-              {item.from !== "leo" && last && <Avatar who={item.from} small />}
               <div className="im-col">
-                {item.from !== "leo" && first && (
-                  <span className="im-name">{PEOPLE[item.from].name}</span>
-                )}
                 {item.kind === "text" ? (
                   <div className="im-b" data-tail={last ? "" : undefined}>
-                    {item.text}
+                    <Words text={item.text} />
                     <Taps taps={item.taps} play={play} />
                   </div>
-                ) : item.kind === "link" ? (
-                  <a
-                    className="im-link"
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span className="im-link-art">
-                      <img
-                        src="/logo-claude.svg"
-                        alt=""
-                        width={56}
-                        height={56}
-                      />
-                    </span>
-                    <span className="im-link-text">
-                      <b>{item.title}</b>
-                      <span>{item.host}</span>
-                    </span>
-                  </a>
+                ) : item.kind === "clips" ? (
+                  <div className="im-set" data-n={CLIPS.length}>
+                    {CLIPS.map((c, n) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        className="im-shot im-clip"
+                        style={{ backgroundColor: c.tone }}
+                        onClick={() => setClip(n)}
+                        aria-label={`${c.label}: play the clip`}
+                      >
+                        <img
+                          src={still(c.id)}
+                          alt=""
+                          width={320}
+                          height={320}
+                          decoding="async"
+                        />
+                        <i aria-hidden />
+                      </button>
+                    ))}
+                  </div>
                 ) : (
-                  <button
-                    type="button"
-                    className="im-shot"
-                    onClick={() => setOpen(item.work)}
-                    onPointerEnter={() => warmDemo(item.work.slug)}
-                    aria-label={`${item.work.title}: open the live demo`}
-                    style={{
-                      aspectRatio: SIZES[item.work.slug]
-                        ? `${SIZES[item.work.slug]![0]} / ${SIZES[item.work.slug]![1]}`
-                        : "16 / 10",
-                    }}
-                  >
-                    <img
-                      src={`/work/claude/thread/${item.work.slug}.webp`}
-                      alt={`${item.work.title}, from the Claude.com design system`}
-                      width={SIZES[item.work.slug]?.[0]}
-                      height={SIZES[item.work.slug]?.[1]}
-                      decoding="async"
-                    />
+                  <div className="im-set" data-n={item.works.length}>
+                    {item.works.map((work) => (
+                      <button
+                        key={work.slug}
+                        type="button"
+                        className="im-shot"
+                        onClick={() => setOpen(work)}
+                        onPointerEnter={() => warmDemo(work.slug)}
+                        aria-label={`${work.title}: open the live demo`}
+                      >
+                        <img
+                          src={`/work/claude/thread/${work.slug}.webp`}
+                          alt={`${work.title}, from the Claude.com design system`}
+                          width={SIZES[work.slug]?.[0]}
+                          height={SIZES[work.slug]?.[1]}
+                          decoding="async"
+                        />
+                      </button>
+                    ))}
                     <Taps taps={item.taps} play={play} />
-                  </button>
+                  </div>
                 )}
                 {mine && i === items.length - 1 && !play && (
                   <span className="im-status">Delivered</span>
@@ -284,14 +285,7 @@ export function Thread() {
           )
         })}
         {typing && (
-          <li
-            className="im-row"
-            data-from="in"
-            data-last=""
-            data-first=""
-            data-new=""
-          >
-            <Avatar who={typing} small />
+          <li className="im-row" data-from="in" data-first="" data-new="">
             <div className="im-col">
               <div
                 className="im-b im-typing"
@@ -308,23 +302,8 @@ export function Thread() {
       </ol>
       <div ref={foot} className="im-foot" />
 
-      {/* The field at the window's foot, where Leo's messages are typed.
-          It is part of the picture, not a control. */}
-      <div className="im-compose" aria-hidden>
-        <span className="im-plus">
-          <TbPlus />
-        </span>
-        <span className="im-field" data-empty={draft ? undefined : ""}>
-          <span className="im-draft">{draft || "iMessage"}</span>
-          {draft && (
-            <span className="im-send">
-              <TbArrowUp />
-            </span>
-          )}
-        </span>
-      </div>
-
       <Demo work={open} close={() => setOpen(null)} />
+      <ClipBox at={clip} go={setClip} />
     </div>
   )
 }
