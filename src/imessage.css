@@ -1,9 +1,8 @@
 /* /work/claude-thread: an iMessage thread (src/components/work/thread/).
- * The look is iOS's Messages: its system colors, light and dark, Inter
- * at its 17px, 18px bubbles with their tails, tapbacks on a
- * bubble's corner, the typing dots, and the field. Nothing here uses the
- * site's two type sizes or its squircles: it is a picture of another
- * product, as the Contacts exercise's phones are. */
+ * The look is iOS's Messages: its system colors, light and dark, bubbles
+ * with their tails, tapbacks on a bubble's corner, the typing dots, and
+ * Liquid Glass over the top; the type, sizes, and spacing are the site's
+ * own. Corners are round, not the site's squircles. */
 .im {
   --im-bg: #fff;
   --im-fg: #000;
@@ -19,7 +18,7 @@
   --im-glass-rim: rgb(255 255 255 / 0.7);
   --im-glass-top: rgb(255 255 255 / 0.95);
   --im-glass-lift: 1.06;
-  --im-side: max(16px, calc(50% - 340px));
+  --im-side: max(24px, calc(50% - 432px));
   margin-inline: calc(50% - 50vw);
   min-height: 100svh;
   display: flex;
@@ -29,9 +28,13 @@
   /* Inter, the site's own, not the system's type (Leo, 2026-12-08:
      "make the font inter"). */
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 22px;
-  letter-spacing: -0.2px;
+  /* The site's own sizes and rhythm (Leo, 2026-12-08: "make the paddings
+     and spacing better match our site", "and font sizes"): 16px on 24px
+     lines for what is said, 12px Paper Mono for the small print, and
+     spaces of 4, 8, 16, 24, and 48px. */
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
 }
 .dark .im {
@@ -92,7 +95,7 @@
 }
 .im-head > * {
   pointer-events: auto;
-  margin-top: 10px;
+  margin-top: 24px;
 }
 .im-head::before {
   content: "";
@@ -115,16 +118,14 @@
   justify-items: center;
 }
 .im-who-name {
-  margin-top: -9px;
-  padding: 4px 10px 4px 12px;
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: -0.08px;
+  margin-top: -8px;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
 }
 .im-who-name span {
   color: var(--im-meta);
-  font-weight: 500;
 }
 .im-play {
   grid-column: 3;
@@ -132,11 +133,11 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 44px;
-  padding: 0 16px 0 14px;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
   font: inherit;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: scale 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -152,8 +153,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: #f0eee6;
   box-shadow:
@@ -167,31 +168,32 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 104px var(--im-side) 24px;
+  padding: 144px var(--im-side) 96px;
   list-style: none;
 }
 .im-time {
   align-self: center;
-  padding: 6px 0 4px;
+  padding: 0 0 12px;
   color: var(--im-meta);
-  font-size: 11px;
-  line-height: 13px;
-  letter-spacing: 0.06px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: normal;
 }
 .im-time b {
   font-weight: 600;
 }
 .im-row {
   display: flex;
-  gap: 6px;
-  margin-top: 2px;
+  gap: 8px;
+  margin-top: 4px;
   max-width: 100%;
 }
 .im-row[data-first] {
-  margin-top: 10px;
+  margin-top: 24px;
 }
 .im-row[data-tapped] {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 .im-row[data-from="out"] {
   justify-content: flex-end;
@@ -201,7 +203,7 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  max-width: min(75%, 420px);
+  max-width: min(75%, 480px);
 }
 .im-row[data-from="out"] .im-col {
   align-items: flex-end;
@@ -215,8 +217,8 @@
 }
 .im-b {
   position: relative;
-  padding: 7px 13px;
-  border-radius: 18px;
+  padding: 8px 16px;
+  border-radius: 20px;
   background: var(--im-in);
   color: var(--im-fg);
   overflow-wrap: anywhere;
@@ -261,12 +263,12 @@
   border-bottom-left-radius: 10px;
 }
 .im-status {
-  padding: 2px 2px 0;
+  padding: 4px 4px 0;
   color: var(--im-meta);
-  font-size: 11px;
-  line-height: 13px;
-  font-weight: 500;
-  letter-spacing: 0.06px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: normal;
 }
 
 /* A tapback: on the bubble's far corner, in a bubble of its own. */
@@ -304,9 +306,9 @@
 .im-shot {
   position: relative;
   display: block;
-  width: min(100%, 320px);
+  width: min(100%, 384px);
   padding: 0;
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--im-in);
   cursor: pointer;
 }
@@ -332,14 +334,14 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px;
-  width: min(100%, 360px);
-  border-radius: 18px;
+  gap: 4px;
+  width: min(100%, 384px);
+  border-radius: 20px;
   overflow: hidden;
 }
 .im-row:has(.im-set) .im-col {
   width: 100%;
-  max-width: min(82%, 360px);
+  max-width: min(82%, 384px);
 }
 .im-set .im-shot {
   width: 100%;
@@ -443,8 +445,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 36px;
-  padding: 0 13px;
+  height: 40px;
+  padding: 0 16px;
 }
 .im-typing::before,
 .im-typing::after {
@@ -490,7 +492,7 @@
 }
 
 .im-list > li {
-  scroll-margin-bottom: 48px;
+  scroll-margin-bottom: 96px;
 }
 
 /* Arriving, while the thread plays: a friend's bubble grows out of its
@@ -577,7 +579,7 @@
   min-width: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 48px 56px;
+  padding: 48px;
   /* The site's own type for whatever a part says of itself. */
   font-family: var(--font-sans);
   font-size: 16px;
@@ -603,10 +605,10 @@
   justify-content: space-between;
   gap: 12px;
   height: 0;
-  padding: 0 12px 0 20px;
+  padding: 0 24px;
 }
 .imd-bar > * {
-  margin-top: 64px;
+  margin-top: 86px;
 }
 .imd-bar::before {
   content: "";
@@ -626,7 +628,7 @@
 }
 .imd-done {
   position: relative;
-  height: 40px;
+  height: 38px;
   padding: 0 16px;
   font: inherit;
   font-weight: 600;
@@ -644,7 +646,7 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 76px 16px 16px;
+  padding: 96px 24px 24px;
   list-style: none;
 }
 .imd-list .im-row > .im-b {
@@ -699,7 +701,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 12px 12px 20px;
+  padding: 24px;
 }
 .imc-count {
   font-weight: 600;
@@ -715,15 +717,15 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: 24px;
   min-height: 0;
-  padding: 0 12px;
+  padding: 0 24px;
 }
 .imc-step {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   cursor: pointer;
   transition: scale 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -738,7 +740,7 @@
   position: relative;
   justify-self: center;
   /* As large as the stage allows at the clip's own shape. */
-  width: min(100%, calc((100svh - 150px) * var(--ratio)));
+  width: min(100%, calc((100svh - 176px) * var(--ratio)));
   aspect-ratio: var(--ratio);
   border-radius: 12px;
   overflow: hidden;
@@ -753,10 +755,11 @@
 }
 .imc-label {
   margin: 0;
-  padding: 14px 20px 20px;
+  padding: 24px;
   text-align: center;
   color: rgb(235 235 245 / 0.6);
-  font-size: 13px;
-  line-height: 18px;
-  letter-spacing: -0.08px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: normal;
 }
