@@ -64,7 +64,9 @@
    middle of the page, as tall as the window has under the header, that
    scrolls inside itself. On a phone it is the page. */
 @media (min-width: 768px) {
-  .im {
+  /* The thread alone: a demo and a clip viewer wear `.im` for its colors,
+     and are the whole window. */
+  .im:not(.imd, .imc) {
     --im-side: 16px;
     width: 430px;
     height: 100%;
@@ -79,7 +81,7 @@
       0 0 0 1px var(--color-border),
       0 24px 64px rgb(0 0 0 / 0.12);
   }
-  .im::-webkit-scrollbar {
+  .im:not(.imd, .imc)::-webkit-scrollbar {
     display: none;
   }
   .im .im-list {
