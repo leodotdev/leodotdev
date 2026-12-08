@@ -129,7 +129,7 @@ export function Thread() {
 
   // Playing, the page keeps to the newest message, unless the visitor has
   // scrolled away from it; back near the end, it follows again.
-  const foot = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLOListElement>(null)
   const follow = useRef(true)
   useEffect(() => {
     const away = (e: Event) => {
@@ -137,8 +137,8 @@ export function Thread() {
       follow.current = false
     }
     const near = () => {
-      const el = foot.current
-      if (el && el.getBoundingClientRect().top < window.innerHeight + 80)
+      const el = list.current?.lastElementChild
+      if (el && el.getBoundingClientRect().bottom < window.innerHeight + 80)
         follow.current = true
     }
     window.addEventListener("wheel", away, { passive: true })
@@ -151,9 +151,11 @@ export function Thread() {
     }
   }, [])
   useLayoutEffect(() => {
-    const el = foot.current
+    // (The newest message, not the thread's own foot: the thread is as
+    // tall as the window from the start, and its foot is below it.)
+    const el = list.current?.lastElementChild
     if (mode !== "play" || !follow.current || !el) return
-    if (el.getBoundingClientRect().bottom > window.innerHeight)
+    if (el.getBoundingClientRect().bottom > window.innerHeight - 48)
       el.scrollIntoView({ block: "end", behavior: "smooth" })
   }, [count, typing, mode])
 
@@ -196,7 +198,7 @@ export function Thread() {
         </button>
       </header>
 
-      <ol className="im-list">
+      <ol ref={list} className="im-list">
         {items.map((item, i) => {
           if (item.kind === "time")
             return (
@@ -291,7 +293,6 @@ export function Thread() {
           </li>
         )}
       </ol>
-      <div ref={foot} className="im-foot" />
 
       <Demo work={open} close={() => setOpen(null)} />
       <ClipBox at={clip} go={setClip} />

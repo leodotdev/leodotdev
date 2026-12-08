@@ -449,8 +449,7 @@
   }
 }
 
-.im-foot {
-  height: 1px;
+.im-list > li {
   scroll-margin-bottom: 48px;
 }
 
