@@ -59,6 +59,15 @@ const works = (...all: Array<Work>): Item => ({
   from: "leo",
   works: all,
 })
+/** Pieces sent together that the other side reacts to. */
+const loved = (emoji: string, ...all: Array<Work>): Item => ({
+  kind: "works",
+  from: "leo",
+  works: all,
+  taps: [{ by: "sam", emoji }],
+})
+const sam = (emoji: string): Tap => ({ by: "sam", emoji })
+const leo = (emoji: string): Tap => ({ by: "leo", emoji })
 const say = (from: Who, text: string, ...taps: Array<Tap>): Item => ({
   kind: "text",
   from,
@@ -157,60 +166,64 @@ const story = piece("customer-story", "Customer Story", "A customer’s story.")
 // questions and my side should do more walkthroughs of the work").
 export const THREAD: Array<Item> = [
   { kind: "time", text: "Today 9:41 AM" },
-  say("sam", "Hey, so what’s this?"),
-  say("leo", "Oh hi! This one was for [DBCo](https://dbco.online/)."),
+  say("sam", "Hey, so what’s this? 👀"),
+  say("leo", "Oh hi! 👋 This one was for [DBCo](https://dbco.online/)."),
   { kind: "clips", from: "leo" },
-  say("leo", "DBCo made those clips, not me."),
+  say("leo", "DBCo made those clips, not me 🎬", sam("😍")),
   say("sam", "Nice. What was your part?"),
   say(
     "leo",
-    "I helped design the whole atomic ⚛️ design system and page templates for the Claude.com marketing website."
+    "I helped design the whole atomic ⚛️ design system and page templates for the Claude.com marketing website.",
+    sam("👏")
   ),
   say("sam", "When was this?"),
   say(
     "leo",
     "2025–’26, with [Jordan Egstad](https://x.com/jordanegstad) and [Stewart Scott-Curran](https://x.com/stewartsc). I was the third designer, brought in to build out and fine-tune the system."
   ),
-  say("sam", "What do you mean by atomic?"),
+  say("sam", "What do you mean by atomic? 🤔"),
   say(
     "leo",
-    "I think [Brad Frost](https://atomicdesign.bradfrost.com/) championed it way back. Small things first, then bigger things made out of them."
+    "I think [Brad Frost](https://atomicdesign.bradfrost.com/) championed it way back. Small things first, then bigger things made out of them 🧱",
+    sam("👍")
   ),
   say(
     "leo",
     "Atoms are the foundation: colors, type, sizes, the basic rules of the system."
   ),
-  works(color, typography, layout, iconography),
-  say("leo", "Tap any of these, by the way. They’re live."),
-  say("sam", "Did you pick the colors?"),
+  loved("😍", color, typography, layout, iconography),
+  say("leo", "Tap any of these, by the way. They’re live 👆"),
+  say("sam", "Did you pick the colors? 🎨"),
   say(
     "leo",
     "No, the palette came from the client, Anthropic. So did the typefaces, the icons, and the illustrations."
   ),
   say(
     "leo",
-    "My part was helping document, wire up, update, and fine-tune them."
+    "My part was helping document, wire up, update, and fine-tune them 🔧",
+    sam("👍")
   ),
   say("sam", "So what did you do with the type?"),
   works(typography),
   say(
     "leo",
-    "I helped build the type ramp. Every size is fluid, so it follows the width of the page."
+    "I helped build the type ramp. Every size is fluid, so it follows the width of the page.",
+    sam("‼️")
   ),
-  say("sam", "And spacing?"),
+  say("sam", "And spacing? 📏"),
   works(layout),
   say(
     "leo",
     "Same idea. I helped build the spacing scale, then applied it everywhere."
   ),
-  say("sam", "OK, and molecules?"),
+  say("sam", "OK, and molecules? 🧪"),
   say(
     "leo",
     "Atoms put together into small working things: buttons, fields, menus, tooltips."
   ),
   works(buttons, forms, menu, tooltip),
-  say("leo", "One button. 48 variants 🫠", { by: "sam", emoji: "‼️" }),
-  say("sam", "How do you keep 48 of anything straight?"),
+  say("leo", "One button. 48 variants 🫠", sam("😂")),
+  say("sam", "How do you keep 48 of anything straight? 😵‍💫", leo("😂")),
   works(buttons),
   say(
     "leo",
@@ -218,39 +231,42 @@ export const THREAD: Array<Item> = [
   ),
   say(
     "leo",
-    "We decided what each one wears on all five themes, and I contrast tested them."
+    "We decided what each one wears on all five themes, and I contrast tested them ✅",
+    sam("👏")
   ),
-  say("sam", "Five themes?"),
+  say("sam", "Five themes?? 🖐️"),
   works(color),
   say(
     "leo",
     "White, Ivory, Neutral 1, Dark 2, and Dark 3. Every component has to hold up on each."
   ),
-  say("sam", "So organisms are the big ones?"),
+  say("sam", "So organisms are the big ones? 🦠"),
   say(
     "leo",
     "Yep, whole sections of a page: the header, the heroes, the cards, the footer."
   ),
-  works(navigation, heroes, cards, footer),
+  loved("🔥", navigation, heroes, cards, footer),
   say("sam", "Walk me through the header."),
   works(navigation),
   say(
     "leo",
-    "It folds into a menu as it narrows. In the demo, the cursor drags it down to a phone and opens it."
+    "It folds into a menu as it narrows. In the demo, the cursor drags it down to a phone and opens it 📱",
+    sam("👍")
   ),
   say(
     "leo",
     "I flexboxed and gridded everything, so it all folds down properly."
   ),
   works(footer),
-  say("leo", "The prompt box in the footer. That one is my own design 🥹", {
-    by: "sam",
-    emoji: "❤️",
-  }),
+  say(
+    "leo",
+    "The prompt box in the footer. That one is my own design 🥹",
+    sam("❤️")
+  ),
   say("leo", "Pick a chip and it writes an example prompt into the field."),
-  say("sam", "OK, flex."),
-  say("leo", "Then templates: whole pages made of all of the above."),
-  works(home, pricing, claudeCode, story),
+  say("sam", "OK, flex 💪", leo("😂")),
+  say("leo", "Then templates: whole pages made of all of the above 📄"),
+  loved("🤩", home, pricing, claudeCode, story),
   say("sam", "Did you design those pages too?"),
   say(
     "leo",
@@ -261,7 +277,7 @@ export const THREAD: Array<Item> = [
     "leo",
     "Here’s Home. Click in to scroll it yourself, or let the cursor narrow it to a tablet and a phone."
   ),
-  say("sam", "What about the motion?"),
+  say("sam", "What about the motion? ✨"),
   say(
     "leo",
     "I prototyped reveals, transitions, and motion as options for the team."
@@ -273,8 +289,9 @@ export const THREAD: Array<Item> = [
   ),
   say(
     "leo",
-    "After that I did quality assurance on the built site and filed a lot of tickets for them."
+    "After that I did quality assurance on the built site and filed a lot of tickets for them 🎟️",
+    sam("😂")
   ),
-  say("sam", "It came out really good.", { by: "leo", emoji: "❤️" }),
-  say("leo", "Thank you 🧡 A lot of people made it good."),
+  say("sam", "It came out really good 👏", leo("❤️")),
+  say("leo", "Thank you 🧡 A lot of people made it good 🙌", sam("❤️")),
 ]
