@@ -72,7 +72,11 @@
     height: 100%;
     min-height: 0;
     max-height: 932px;
-    margin-inline: auto;
+    /* Centered by its parent, a flex row, and not by `margin: auto`: the
+       wave's picture of the page resolved that margin to nothing, and the
+       phone stood at the column's left edge for the length of a wave over
+       the whole page. */
+    flex: none;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -499,6 +503,8 @@
    that lays them all out as the grid. */
 .im-batch {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
 }
 .im-row:has(.im-batch) .im-col {
@@ -512,13 +518,16 @@
   position: relative;
   width: 76%;
   aspect-ratio: 1;
-  margin: 8px 9% 12px auto;
+  /* (Set to its side by `align-self`, not an auto margin, which the
+     wave's picture loses.) */
+  align-self: flex-end;
+  margin: 8px 9% 12px;
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
 }
 .im-row[data-from="in"] .im-stack {
-  margin-inline: 9% auto;
+  align-self: flex-start;
 }
 .im .im-stack .im-shot {
   position: absolute;

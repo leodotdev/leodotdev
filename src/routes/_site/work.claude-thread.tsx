@@ -29,7 +29,10 @@ function Page() {
         <Navigation className="pb-12">
           <BackButton to="/work" label="Back to work" />
         </Navigation>
-        <main data-no-wave className="md:min-h-0 md:flex-1 md:pb-12">
+        <main
+          data-no-wave
+          className="md:flex md:min-h-0 md:flex-1 md:justify-center md:pb-12"
+        >
           <h1 className="sr-only">Claude.com Design System &amp; Web Design</h1>
           <Thread />
         </main>
