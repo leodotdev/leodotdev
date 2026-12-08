@@ -294,6 +294,9 @@ function Taps({ taps, play }: { taps?: Array<Tap>; play: boolean }) {
   )
 }
 
+/** How long after the last scroll down the thread still hurries. */
+const HURRY = 450
+
 export function Thread() {
   // How many of the thread's items are there, and whether it is playing.
   const [count, setCount] = useState(0)
@@ -319,6 +322,12 @@ export function Thread() {
     held.current = open !== null || clip !== null
   }, [open, clip])
 
+  // Scrolling down asks for more, so the thread hurries for as long as the
+  // visitor keeps at it and a moment after (Leo, 2026-12-08: "if a user
+  // scrolls down the convo should speed up"): the time of the last scroll
+  // down, by a wheel or a finger.
+  const hurry = useRef(-Infinity)
+
   useEffect(() => {
     if (mode !== "play") return
     const state = { live: true }
@@ -330,7 +339,9 @@ export function Thread() {
       let left = ms
       while (live() && left > 0) {
         await new Promise((done) => window.setTimeout(done, 40))
-        if (!held.current && !document.hidden) left -= 40
+        // (Five times as fast while the visitor is scrolling down.)
+        if (!held.current && !document.hidden)
+          left -= performance.now() - hurry.current < HURRY ? 200 : 40
       }
     }
     void (async () => {
@@ -388,10 +399,21 @@ export function Thread() {
   // nested)"); on a phone it is the page, which scrolls as before.
   const phone = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    let touchY: number | null = null
     const away = (e: Event) => {
-      if (e instanceof WheelEvent && e.deltaY >= 0) return
-      follow.current = false
+      let down = false
+      if (e instanceof WheelEvent) down = e.deltaY > 0
+      else if (e instanceof TouchEvent && e.touches.length) {
+        // A finger moving up the screen scrolls down.
+        const y = e.touches[0].clientY
+        down = touchY !== null && y < touchY
+        if (touchY !== null && y === touchY) return
+        touchY = y
+      }
+      if (down) hurry.current = performance.now()
+      else follow.current = false
     }
+    const lift = () => (touchY = null)
     const near = () => {
       const el = list.current?.lastElementChild
       if (el && el.getBoundingClientRect().bottom < floorOf(phone.current) + 80)
@@ -410,12 +432,14 @@ export function Thread() {
     window.addEventListener("wheel", away, { passive: true })
     window.addEventListener("wheel", hand, { passive: true })
     window.addEventListener("touchmove", away, { passive: true })
+    window.addEventListener("touchend", lift, { passive: true })
     window.addEventListener("scroll", near, { passive: true })
     box?.addEventListener("scroll", near, { passive: true })
     return () => {
       window.removeEventListener("wheel", away)
       window.removeEventListener("wheel", hand)
       window.removeEventListener("touchmove", away)
+      window.removeEventListener("touchend", lift)
       window.removeEventListener("scroll", near)
       box?.removeEventListener("scroll", near)
     }

@@ -377,6 +377,7 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
+  corner-shape: inherit;
   object-fit: cover;
   box-shadow: 0 0 0 0.5px var(--im-line);
 }
@@ -568,7 +569,11 @@
     rotate 0.32s cubic-bezier(0.23, 1, 0.32, 1),
     opacity 0.2s ease;
 }
+/* (The card clips its picture, so the picture has no corners of its own:
+   with the card's radius and the site's squircle it was rounded another
+   way than the card, whose ground showed in each corner.) */
 .im-stack .im-shot img {
+  border-radius: 0;
   box-shadow: none;
   object-position: 50% 0;
 }
