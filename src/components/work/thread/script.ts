@@ -160,6 +160,90 @@ const pricing = piece(
 const claudeCode = piece("claude-code", "Claude Code", "The Claude Code page.")
 const story = piece("customer-story", "Customer Story", "A customer’s story.")
 
+const headers = piece(
+  "headers",
+  "Headers",
+  "What opens each section of a page, centered or to the left."
+)
+const features = piece(
+  "features",
+  "Features",
+  "The feature highlights, as a section of a page."
+)
+const artifacts = piece(
+  "artifacts",
+  "Artifacts",
+  "The artifact viewer, at five device sizes.",
+  "Its tabs fold into a menu as it narrows."
+)
+const carousel = piece(
+  "carousel",
+  "Carousel",
+  "The cards in a page’s margin, as a deck."
+)
+const tabs = piece("tabs", "Tabs", "The tabs.")
+const select = piece("select", "Select", "The select.")
+const accordion = piece(
+  "accordion",
+  "Accordion",
+  "The accordion, on a skeleton of its page."
+)
+const proof = piece(
+  "proof",
+  "Proof",
+  "Customers’ words and logos.",
+  "The cards are a carousel that snaps."
+)
+const media = piece(
+  "media",
+  "Logo Wall & Video",
+  "The logo wall and the video."
+)
+const api = piece("api", "API", "The API’s page.")
+const storyIndex = piece(
+  "customer-story-index",
+  "Customer Story Index",
+  "Every customer story, as a grid or a list."
+)
+const contactSales = piece(
+  "contact-sales",
+  "Contact Sales",
+  "The contact forms."
+)
+const plansMax = piece("plans-max", "Max", "The Max plan’s page.")
+const plansTeam = piece("plans-team", "Team", "The Team plan’s page.")
+const plansEnterprise = piece(
+  "plans-enterprise",
+  "Enterprise",
+  "The Enterprise plan’s page."
+)
+const aiAgents = piece(
+  "solutions-ai-agents",
+  "AI Agents",
+  "The page for AI agents."
+)
+const coding = piece("solutions-coding", "Coding", "The page for coding.")
+const support = piece(
+  "solutions-customer-support",
+  "Customer Support",
+  "The page for customer support."
+)
+const education = piece(
+  "solutions-education",
+  "Education",
+  "The page for education."
+)
+const finance = piece(
+  "solutions-financial-services",
+  "Financial Services",
+  "The page for financial services."
+)
+const government = piece(
+  "solutions-government",
+  "Government",
+  "The page for government."
+)
+
 // Sentence case and full stops (Leo, 2026-12-08: "more capitalization and
 // better grammar"), the other side asking more and Leo walking through a
 // piece at a time, sent on its own ("the interviewer should ask more
@@ -245,7 +329,22 @@ export const THREAD: Array<Item> = [
     "leo",
     "Yep, whole sections of a page: the header, the heroes, the cards, the footer."
   ),
-  loved("🔥", navigation, heroes, cards, footer),
+  loved(
+    "🔥",
+    navigation,
+    heroes,
+    headers,
+    features,
+    cards,
+    artifacts,
+    carousel,
+    tabs,
+    select,
+    accordion,
+    proof,
+    media,
+    footer
+  ),
   say("sam", "Walk me through the header."),
   works(navigation),
   say(
@@ -257,7 +356,6 @@ export const THREAD: Array<Item> = [
     "leo",
     "I flexboxed and gridded everything, so it all folds down properly."
   ),
-  works(footer),
   say(
     "leo",
     "The prompt box in the footer. That one is my own design 🥹",
@@ -265,7 +363,25 @@ export const THREAD: Array<Item> = [
   ),
   say("leo", "Pick a chip and it writes an example prompt into the field."),
   say("leo", "Then templates: whole pages made of all of the above 📄"),
-  loved("🤩", home, pricing, claudeCode, story),
+  loved(
+    "🤩",
+    home,
+    claudeCode,
+    api,
+    story,
+    storyIndex,
+    pricing,
+    plansMax,
+    plansTeam,
+    plansEnterprise,
+    contactSales,
+    aiAgents,
+    coding,
+    support,
+    education,
+    finance,
+    government
+  ),
   say("sam", "Did you design those pages too?"),
   say(
     "leo",

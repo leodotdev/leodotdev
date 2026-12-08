@@ -83,6 +83,90 @@ const LIVE: Record<string, React.LazyExoticComponent<() => React.ReactNode>> = {
     () => import("@/components/work/claude/pages/templates/pricing"),
     "PricingDoc"
   ),
+  headers: part(
+    () => import("@/components/work/claude/pages/headers"),
+    "HeadersDoc"
+  ),
+  features: part(
+    () => import("@/components/work/claude/pages/heroes"),
+    "FeaturesDoc"
+  ),
+  artifacts: part(
+    () => import("@/components/work/claude/pages/artifacts"),
+    "ArtifactsDoc"
+  ),
+  carousel: part(
+    () => import("@/components/work/claude/pages/disclosure"),
+    "CarouselDoc"
+  ),
+  tabs: part(
+    () => import("@/components/work/claude/pages/disclosure"),
+    "TabsDoc"
+  ),
+  select: part(
+    () => import("@/components/work/claude/pages/disclosure"),
+    "SelectDoc"
+  ),
+  accordion: part(
+    () => import("@/components/work/claude/pages/disclosure"),
+    "AccordionDoc"
+  ),
+  proof: part(() => import("@/components/work/claude/pages/proof"), "ProofDoc"),
+  media: part(() => import("@/components/work/claude/pages/media"), "MediaDoc"),
+  api: part(
+    () => import("@/components/work/claude/pages/templates/api"),
+    "ApiDoc"
+  ),
+  "customer-story-index": part(
+    () =>
+      import("@/components/work/claude/pages/templates/customer-story-index"),
+    "CustomerStoryIndexDoc"
+  ),
+  "contact-sales": part(
+    () => import("@/components/work/claude/pages/templates/contact-sales"),
+    "ContactSalesDoc"
+  ),
+  "plans-max": part(
+    () => import("@/components/work/claude/pages/templates/plans-max"),
+    "PlansMaxDoc"
+  ),
+  "plans-team": part(
+    () => import("@/components/work/claude/pages/templates/plans-team"),
+    "PlansTeamDoc"
+  ),
+  "plans-enterprise": part(
+    () => import("@/components/work/claude/pages/templates/plans-enterprise"),
+    "PlansEnterpriseDoc"
+  ),
+  "solutions-ai-agents": part(
+    () =>
+      import("@/components/work/claude/pages/templates/solutions-ai-agents"),
+    "SolutionsAiAgentsDoc"
+  ),
+  "solutions-coding": part(
+    () => import("@/components/work/claude/pages/templates/solutions-coding"),
+    "SolutionsCodingDoc"
+  ),
+  "solutions-customer-support": part(
+    () =>
+      import("@/components/work/claude/pages/templates/solutions-customer-support"),
+    "SolutionsCustomerSupportDoc"
+  ),
+  "solutions-education": part(
+    () =>
+      import("@/components/work/claude/pages/templates/solutions-education"),
+    "SolutionsEducationDoc"
+  ),
+  "solutions-financial-services": part(
+    () =>
+      import("@/components/work/claude/pages/templates/solutions-financial-services"),
+    "SolutionsFinancialServicesDoc"
+  ),
+  "solutions-government": part(
+    () =>
+      import("@/components/work/claude/pages/templates/solutions-government"),
+    "SolutionsGovernmentDoc"
+  ),
 }
 
 /** Fetches a part ahead of its press (the pointer on its picture). */
