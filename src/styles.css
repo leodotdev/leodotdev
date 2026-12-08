@@ -23,6 +23,7 @@
 @import "./marks.css";
 @import "./powersearch.css";
 @import "./goldsky.css";
+@import "./imessage.css";
 
 @custom-variant dark (&:is(.dark *));
 

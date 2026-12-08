@@ -9,6 +9,7 @@ import {
 } from "@/components/work/claude/figure-notes"
 import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
 import { useFrame } from "@/components/work/claude/frame"
+import { useNoteSink } from "@/components/work/claude/note-sink"
 import type {
   FigureNote,
   Listed,
@@ -274,7 +275,16 @@ export function DemoCursor({
   // The bar's settings (figure-prefs.ts): whether the cursor plays, and
   // whether the notes show. Not guided, or under reduced motion: no cursor,
   // and the notes of the figure being read all at once.
-  const { guided, notes } = useFigurePrefs()
+  const prefs = useFigurePrefs()
+  // Inside a sink (note-sink.ts) the notes go there, not beside the
+  // figure, and the tour and its notes are on whatever the settings say.
+  const sink = useNoteSink()
+  const guided = sink ? true : prefs.guided
+  const notes = sink ? true : prefs.notes
+  useEffect(() => {
+    if (sink && noted && !noted.leaving)
+      sink.tell(noted.items.map((item) => item.note))
+  }, [sink, noted])
   const [listed, setListed] = useState<Listed | null>(null)
 
   useEffect(() => {
@@ -316,6 +326,10 @@ export function DemoCursor({
       // pressed had no card. Each figure's cards keep to its own stretch of
       // the gutter, down to the next figure (`FigureNotes`), so two
       // figures' cards do not lie over each other.
+      if (sink) {
+        sink.tell(steps.flatMap((step) => (step.note ? [step.note] : [])))
+        return
+      }
       if (!notes || !host || !steps.some((step) => step.note)) return
       // Each note with its part as the figure stands. A part that only
       // shows once something is pressed gives way to what the step
@@ -1187,7 +1201,7 @@ export function DemoCursor({
       tip.style.transform = ""
       tip.style.opacity = ""
     }
-  }, [steps, frame, guided, notes, spotlight, spotUntil])
+  }, [steps, frame, guided, notes, spotlight, spotUntil, sink])
 
   const tip = (
     <span ref={cursor} aria-hidden className="cds-demo-cursor">
@@ -1226,7 +1240,9 @@ export function DemoCursor({
       {children}
       {lit && veiled && <Spotlight root={veiled} spot={lit} on={spotted} />}
       {frame ? createPortal(tip, frame) : tip}
-      {noted && createPortal(<FigureNotes noted={noted} />, noted.host)}
+      {noted &&
+        !sink &&
+        createPortal(<FigureNotes noted={noted} />, noted.host)}
       {/* (Not for a figure with one note: there is nowhere to go. Leo,
           2026-12-04.) */}
       {pager &&

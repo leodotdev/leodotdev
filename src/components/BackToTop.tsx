@@ -53,7 +53,8 @@ function crowded(wide: boolean) {
  */
 export function BackToTop() {
   const { pathname } = useLocation()
-  const stage = /^\/work\/plasmic(\/|$)/.test(pathname)
+  // (Nor on the thread project, whose compose bar is at the window's foot.)
+  const stage = /^\/work\/(plasmic|claude-thread)(\/|$)/.test(pathname)
   const [scrolled, setShown] = useState(false)
   const [blocked, setBlocked] = useState(false)
   // A work project's tab leads to the next beside it (`NextTab`); on a page
@@ -124,11 +125,7 @@ export function BackToTop() {
           data-away={!shown || undefined}
           data-raised={toast || undefined}
           render={
-            <Link
-              to={next.to}
-              params={next.params as never}
-              hash={next.hash}
-            />
+            <Link to={next.to} params={next.params as never} hash={next.hash} />
           }
         >
           {next.name}

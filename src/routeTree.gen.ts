@@ -23,6 +23,7 @@ import { Route as SiteWorkIndexRouteImport } from './routes/_site/work.index'
 import { Route as SiteWorkAmoRouteImport } from './routes/_site/work.amo'
 import { Route as SiteWorkAnthropicRouteImport } from './routes/_site/work.anthropic'
 import { Route as SiteWorkClaudeRouteImport } from './routes/_site/work.claude'
+import { Route as SiteWorkClaudeThreadRouteImport } from './routes/_site/work.claude-thread'
 import { Route as SiteWorkGoldskyRouteImport } from './routes/_site/work.goldsky'
 import { Route as SiteWorkInternalRouteImport } from './routes/_site/work.internal'
 import { Route as SiteWorkMarksRouteImport } from './routes/_site/work.marks'
@@ -115,6 +116,11 @@ const SiteWorkAnthropicRoute = SiteWorkAnthropicRouteImport.update({
 const SiteWorkClaudeRoute = SiteWorkClaudeRouteImport.update({
   id: '/work/claude',
   path: '/work/claude',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteWorkClaudeThreadRoute = SiteWorkClaudeThreadRouteImport.update({
+  id: '/work/claude-thread',
+  path: '/work/claude-thread',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteWorkGoldskyRoute = SiteWorkGoldskyRouteImport.update({
@@ -251,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/work/amo': typeof SiteWorkAmoRouteWithChildren
   '/work/anthropic': typeof SiteWorkAnthropicRouteWithChildren
   '/work/claude': typeof SiteWorkClaudeRouteWithChildren
+  '/work/claude-thread': typeof SiteWorkClaudeThreadRoute
   '/work/goldsky': typeof SiteWorkGoldskyRouteWithChildren
   '/work/internal': typeof SiteWorkInternalRouteWithChildren
   '/work/marks': typeof SiteWorkMarksRoute
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/admin': typeof AdminIndexRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/work/claude-thread': typeof SiteWorkClaudeThreadRoute
   '/work/marks': typeof SiteWorkMarksRoute
   '/admin/projects/$id': typeof AdminProjectsIdRoute
   '/projects': typeof SiteProjectsIndexRoute
@@ -322,6 +330,7 @@ export interface FileRoutesById {
   '/_site/work/amo': typeof SiteWorkAmoRouteWithChildren
   '/_site/work/anthropic': typeof SiteWorkAnthropicRouteWithChildren
   '/_site/work/claude': typeof SiteWorkClaudeRouteWithChildren
+  '/_site/work/claude-thread': typeof SiteWorkClaudeThreadRoute
   '/_site/work/goldsky': typeof SiteWorkGoldskyRouteWithChildren
   '/_site/work/internal': typeof SiteWorkInternalRouteWithChildren
   '/_site/work/marks': typeof SiteWorkMarksRoute
@@ -363,6 +372,7 @@ export interface FileRouteTypes {
     | '/work/amo'
     | '/work/anthropic'
     | '/work/claude'
+    | '/work/claude-thread'
     | '/work/goldsky'
     | '/work/internal'
     | '/work/marks'
@@ -398,6 +408,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/projects/$slug'
+    | '/work/claude-thread'
     | '/work/marks'
     | '/admin/projects/$id'
     | '/projects'
@@ -433,6 +444,7 @@ export interface FileRouteTypes {
     | '/_site/work/amo'
     | '/_site/work/anthropic'
     | '/_site/work/claude'
+    | '/_site/work/claude-thread'
     | '/_site/work/goldsky'
     | '/_site/work/internal'
     | '/_site/work/marks'
@@ -564,6 +576,13 @@ declare module '@tanstack/react-router' {
       path: '/work/claude'
       fullPath: '/work/claude'
       preLoaderRoute: typeof SiteWorkClaudeRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/work/claude-thread': {
+      id: '/_site/work/claude-thread'
+      path: '/work/claude-thread'
+      fullPath: '/work/claude-thread'
+      preLoaderRoute: typeof SiteWorkClaudeThreadRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/work/goldsky': {
@@ -853,6 +872,7 @@ interface SiteRouteChildren {
   SiteWorkAmoRoute: typeof SiteWorkAmoRouteWithChildren
   SiteWorkAnthropicRoute: typeof SiteWorkAnthropicRouteWithChildren
   SiteWorkClaudeRoute: typeof SiteWorkClaudeRouteWithChildren
+  SiteWorkClaudeThreadRoute: typeof SiteWorkClaudeThreadRoute
   SiteWorkGoldskyRoute: typeof SiteWorkGoldskyRouteWithChildren
   SiteWorkInternalRoute: typeof SiteWorkInternalRouteWithChildren
   SiteWorkMarksRoute: typeof SiteWorkMarksRoute
@@ -871,6 +891,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteWorkAmoRoute: SiteWorkAmoRouteWithChildren,
   SiteWorkAnthropicRoute: SiteWorkAnthropicRouteWithChildren,
   SiteWorkClaudeRoute: SiteWorkClaudeRouteWithChildren,
+  SiteWorkClaudeThreadRoute: SiteWorkClaudeThreadRoute,
   SiteWorkGoldskyRoute: SiteWorkGoldskyRouteWithChildren,
   SiteWorkInternalRoute: SiteWorkInternalRouteWithChildren,
   SiteWorkMarksRoute: SiteWorkMarksRoute,

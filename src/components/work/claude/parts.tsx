@@ -30,6 +30,8 @@ export type Part = {
 // the tree is the tab, its chapters, and their parts.
 const Flat = createContext(false)
 export const useFlat = () => useContext(Flat)
+/** For a part shown on its own somewhere else (the thread project's demos). */
+export const FlatProvider = Flat.Provider
 
 export function Parts({
   title,

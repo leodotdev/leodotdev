@@ -1,0 +1,613 @@
+/* /work/claude-thread: an iMessage thread (src/components/work/thread/).
+ * The look is iOS's Messages: its system colors, light and dark, the
+ * system's own type at 17px, 18px bubbles with their tails, tapbacks on a
+ * bubble's corner, the typing dots, and the field. Nothing here uses the
+ * site's two type sizes or its squircles: it is a picture of another
+ * product, as the Contacts exercise's phones are. */
+.im {
+  --im-bg: #fff;
+  --im-fg: #000;
+  --im-in: #e9e9eb;
+  --im-out: #007aff;
+  --im-meta: #8e8e93;
+  --im-line: rgb(60 60 67 / 0.29);
+  --im-field: #c6c6c8;
+  --im-bar: rgb(249 249 249 / 0.8);
+  --im-dot: #9a9a9f;
+  --im-link: #e9e9eb;
+  --im-side: max(16px, calc(50% - 340px));
+  margin-inline: calc(50% - 50vw);
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--im-bg);
+  color: var(--im-fg);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui,
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.4px;
+  -webkit-font-smoothing: antialiased;
+}
+.dark .im {
+  --im-bg: #000;
+  --im-fg: #fff;
+  --im-in: #262629;
+  --im-out: #0a84ff;
+  --im-meta: #8e8e93;
+  --im-line: rgb(84 84 88 / 0.65);
+  --im-field: #3a3a3c;
+  --im-bar: rgb(29 29 31 / 0.8);
+  --im-dot: #8e8e93;
+  --im-link: #262629;
+}
+.im,
+.im *,
+.im *::before,
+.im *::after {
+  corner-shape: round;
+}
+
+/* The bar at the top: the group's faces over its name, and the one
+   control, at its right. */
+.im-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 8px var(--im-side) 7px;
+  background: var(--im-bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--im-line);
+}
+.im-group {
+  display: flex;
+}
+.im-group .im-ava + .im-ava {
+  margin-left: -10px;
+  box-shadow: 0 0 0 2px var(--im-bg);
+}
+.im-group-name {
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 0.06px;
+}
+.im-group-name span {
+  color: var(--im-meta);
+}
+.im-play {
+  position: absolute;
+  right: var(--im-side);
+  top: 50%;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  color: var(--im-out);
+  font: inherit;
+  cursor: pointer;
+}
+.im-play svg {
+  width: 15px;
+  height: 15px;
+}
+
+.im-ava {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(#a5abb8, #858992);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+}
+.im-ava[data-small] {
+  /* (Over the cut of its bubble's tail.) */
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  align-self: flex-end;
+}
+
+/* The messages. */
+.im-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 12px var(--im-side) 8px;
+  list-style: none;
+}
+.im-time {
+  align-self: center;
+  padding: 6px 0 4px;
+  color: var(--im-meta);
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 0.06px;
+}
+.im-time b {
+  font-weight: 600;
+}
+.im-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+  max-width: 100%;
+}
+.im-row[data-first] {
+  margin-top: 8px;
+}
+.im-row[data-tapped] {
+  margin-top: 22px;
+}
+.im-row[data-from="out"] {
+  justify-content: flex-end;
+}
+/* (A friend's bubbles line up past the face, which only the last has.) */
+.im-row[data-from="in"]:not(:has(> .im-ava)) {
+  padding-left: 34px;
+}
+.im-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: min(75%, 420px);
+}
+.im-row[data-from="out"] .im-col {
+  align-items: flex-end;
+}
+.im-name {
+  padding: 0 0 2px 13px;
+  color: var(--im-meta);
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 0.06px;
+}
+.im-b {
+  position: relative;
+  padding: 7px 13px;
+  border-radius: 18px;
+  background: var(--im-in);
+  color: var(--im-fg);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.im-row[data-from="out"] .im-b {
+  background: var(--im-out);
+  color: #fff;
+}
+/* The tail, on the last bubble of a run: a curl of the bubble's color,
+   cut back by one of the page's. */
+.im-b[data-tail]::before,
+.im-b[data-tail]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 18px;
+}
+.im-b[data-tail]::before {
+  left: -7px;
+  width: 20px;
+  background: var(--im-in);
+  border-bottom-right-radius: 16px 14px;
+}
+.im-b[data-tail]::after {
+  left: -26px;
+  width: 26px;
+  background: var(--im-bg);
+  border-bottom-right-radius: 10px;
+}
+.im-row[data-from="out"] .im-b[data-tail]::before {
+  left: auto;
+  right: -7px;
+  background: var(--im-out);
+  border-radius: 0;
+  border-bottom-left-radius: 16px 14px;
+}
+.im-row[data-from="out"] .im-b[data-tail]::after {
+  left: auto;
+  right: -26px;
+  border-radius: 0;
+  border-bottom-left-radius: 10px;
+}
+.im-status {
+  padding: 2px 2px 0;
+  color: var(--im-meta);
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06px;
+}
+
+/* A tapback: on the bubble's far corner, in a bubble of its own. */
+.im-taps {
+  position: absolute;
+  top: -18px;
+  right: -12px;
+  display: flex;
+  z-index: 2;
+}
+.im-row[data-from="out"] .im-taps {
+  right: auto;
+  left: -12px;
+}
+.im-tap {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--im-in);
+  box-shadow: 0 0 0 1.5px var(--im-bg);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.im-tap[data-mine] {
+  background: var(--im-out);
+}
+.im-tap + .im-tap {
+  margin-left: -6px;
+}
+
+/* A piece of work: a picture, as a photo sent. */
+.im-shot {
+  position: relative;
+  display: block;
+  width: min(100%, 320px);
+  padding: 0;
+  border-radius: 18px;
+  background: var(--im-in);
+  cursor: pointer;
+}
+.im-row:has(.im-shot) .im-col {
+  width: 100%;
+}
+.im-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  box-shadow: 0 0 0 0.5px var(--im-line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .im-shot:hover img {
+    filter: brightness(0.94);
+  }
+}
+
+/* A link, as its preview. */
+.im-link {
+  display: block;
+  width: min(100%, 260px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--im-link);
+  color: var(--im-fg);
+  text-decoration: none;
+}
+.im-row:has(.im-link) .im-col {
+  width: 100%;
+}
+.im-link-art {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  background: #f0eee6;
+}
+.im-link-text {
+  display: grid;
+  padding: 8px 12px 9px;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.23px;
+}
+.im-link-text b {
+  font-weight: 600;
+}
+.im-link-text span {
+  color: var(--im-meta);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
+}
+
+/* Someone typing: three dots in a bubble with a thought's tail. */
+.im-typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 13px;
+}
+.im-typing::before,
+.im-typing::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: var(--im-in);
+}
+.im-typing::before {
+  left: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+}
+.im-typing::after {
+  left: -6px;
+  bottom: -5px;
+  width: 5px;
+  height: 5px;
+}
+.im-typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--im-dot);
+  animation: im-dot 1.2s infinite ease-in-out;
+}
+.im-typing i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.im-typing i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes im-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+.im-foot {
+  height: 1px;
+  scroll-margin-bottom: 76px;
+}
+
+/* The field. */
+.im-compose {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 8px var(--im-side) 12px;
+  background: var(--im-bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.im-plus {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 1px;
+  border-radius: 50%;
+  background: var(--im-in);
+  color: var(--im-meta);
+}
+.im-plus svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.5;
+}
+.im-field {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 5px 6px 13px;
+  border: 1px solid var(--im-field);
+  border-radius: 18px;
+}
+.im-draft {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.im-field[data-empty] .im-draft {
+  color: var(--im-field);
+}
+.dark .im-field[data-empty] .im-draft {
+  color: #636366;
+}
+.im-send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -2px 0;
+  border-radius: 50%;
+  background: var(--im-out);
+  color: #fff;
+}
+.im-send svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 3;
+}
+
+/* Arriving, while the thread plays: a friend's bubble grows out of its
+   tail; Leo's rises from the field; a tapback pops a beat later. */
+.im-row[data-new][data-from="in"] .im-col > :not(.im-name) {
+  transform-origin: 0 100%;
+  animation: im-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+.im-row[data-new][data-from="out"] .im-col > * {
+  transform-origin: 100% 100%;
+  animation: im-out 0.36s cubic-bezier(0.2, 0.85, 0.25, 1.1) both;
+}
+.im-taps[data-new] {
+  transform-origin: 50% 100%;
+  animation: im-tap 0.4s 0.75s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+@keyframes im-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes im-out {
+  from {
+    opacity: 0;
+    transform: translateY(36px) scale(0.92);
+  }
+}
+@keyframes im-tap {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .im [data-new] *,
+  .im-typing i {
+    animation: none !important;
+  }
+}
+
+/* A piece of work, full screen: the live figure, and beside it a small
+   thread where its notes arrive. */
+.imd-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483100;
+  background: rgb(0 0 0 / 0.4);
+  transition: opacity 0.2s ease;
+}
+.imd-veil[data-starting-style],
+.imd-veil[data-ending-style] {
+  opacity: 0;
+}
+.imd.im {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483101;
+  margin: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  background: var(--color-background);
+  transition:
+    opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.imd[data-starting-style],
+.imd[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.imd-hold {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.imd-cover {
+  position: absolute;
+  inset: 0;
+}
+.imd-stage {
+  height: 100%;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 48px 56px;
+  /* The site's own type for whatever a part says of itself. */
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: normal;
+  color: var(--color-foreground);
+}
+.imd-stage > section:last-child {
+  padding-bottom: 0;
+}
+.imd-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--im-bg);
+  border-left: 0.5px solid var(--im-line);
+}
+.imd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--im-bar);
+  border-bottom: 0.5px solid var(--im-line);
+}
+.imd-title {
+  font-weight: 600;
+}
+.imd-done {
+  color: var(--im-out);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.imd-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 12px 16px 16px;
+  list-style: none;
+}
+.imd-list .im-row > .im-b {
+  max-width: 88%;
+}
+/* The note the cursor is showing now, among those already said. */
+.imd-list:has([data-now]) .im-row:not([data-now]) .imd-note {
+  opacity: 0.55;
+}
+.imd-note {
+  /* The notes are the docs' own, in sentences; here they are texts. */
+  text-transform: lowercase;
+  transition: opacity 0.25s ease;
+}
+.imd-list .im-row[data-new] > .im-b {
+  transform-origin: 100% 100%;
+  animation: im-out 0.36s cubic-bezier(0.2, 0.85, 0.25, 1.1) both;
+}
+@media (max-width: 767px) {
+  .imd.im {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 38svh);
+  }
+  .imd-stage {
+    padding: 20px 16px;
+  }
+  .imd-side {
+    border-left: 0;
+    border-top: 0.5px solid var(--im-line);
+  }
+}
