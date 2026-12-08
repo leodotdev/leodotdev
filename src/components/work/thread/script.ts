@@ -266,10 +266,14 @@ export const THREAD: Array<Item> = [
     "leo",
     "I prototyped reveals, transitions, and motion as options for the team."
   ),
-  say("sam", "And then you hand it off?"),
+  say("sam", "And then you handed it off?"),
   say(
     "leo",
-    "Not quite. I went through the client’s comments, then did quality assurance on the built site."
+    "Yep. I went through the client’s comments, and then we handed it off to the developers."
+  ),
+  say(
+    "leo",
+    "After that I did quality assurance on the built site and filed a lot of tickets for them."
   ),
   say("sam", "It came out really good.", { by: "leo", emoji: "❤️" }),
   say("leo", "Thank you 🧡 A lot of people made it good."),
