@@ -7,8 +7,12 @@ import {
   TbPlayerPlayFilled,
   TbPlayerStopFilled,
   TbStack2,
+  TbVolume,
+  TbVolumeOff,
   TbWorld,
 } from "react-icons/tb"
+import { notify } from "@/components/ui/toast"
+import { chime, wakeSound } from "@/components/work/thread/sound"
 import { CLIPS, still } from "@/components/work/claude/media"
 import { ClipBox, Demo, warmDemo } from "@/components/work/thread/demo"
 import { LINKS, PEOPLE, THREAD } from "@/components/work/thread/script"
@@ -24,6 +28,11 @@ import type { Item, Tap, Who, Work } from "@/components/work/thread/script"
 // this whole section").
 
 const SIZES = shots as Record<string, Array<number> | undefined>
+
+/** The spring the thread glides up on as a message arrives: soft, with
+    hardly any bounce, as iOS moves a conversation. */
+const GLIDE =
+  "linear(0, 0.069, 0.218, 0.388, 0.547, 0.681, 0.786, 0.864, 0.919, 0.956, 0.98, 0.994, 1.002, 1.005, 1.006, 1.006, 1.005, 1.004, 1.003, 1.002, 1.001, 1.001, 1.001, 1, 1)"
 
 /** How long the other side's dots show before a message this long. */
 const dots = (text: string) => Math.min(1900, 700 + text.length * 22)
@@ -295,6 +304,14 @@ export function Thread() {
   const [open, setOpen] = useState<Work | null>(null)
   const [clip, setClip] = useState<number | null>(null)
 
+  // Sound, off until asked for (Leo, 2026-12-08: "can we even do sound
+  // (off by default)").
+  const [sound, setSound] = useState(false)
+  const loud = useRef(false)
+  useEffect(() => {
+    loud.current = sound
+  }, [sound])
+
   // The thread waits while something is open over it, or the tab is out
   // of sight.
   const held = useRef(false)
@@ -339,6 +356,11 @@ export function Thread() {
           setTyping(null)
         }
         setCount(i + 1)
+        if (loud.current) {
+          chime(item.from === "leo" ? "out" : "in")
+          if (item.kind !== "clips" && item.taps)
+            window.setTimeout(() => loud.current && chime("tap"), 750)
+        }
         // Time to read it before the next: longer for longer texts, and
         // for attachments.
         await sleep(
@@ -403,8 +425,31 @@ export function Thread() {
     // tall as the window from the start, and its foot is below it.)
     const el = list.current?.lastElementChild
     if (mode !== "play" || !follow.current || !el) return
-    if (el.getBoundingClientRect().bottom > floorOf(phone.current) - 48)
-      el.scrollIntoView({ block: "end", behavior: "smooth" })
+    if (el.getBoundingClientRect().bottom <= floorOf(phone.current) - 48) return
+    // The thread makes room at once and glides up into it, on a soft
+    // spring, with the new message riding up from below as iOS has it
+    // (Leo, 2026-12-08: "the way the bubbles enter in should be more like
+    // ios, more asmr, more apple"). The glide is added to any still
+    // running, so messages that arrive close together do not jump.
+    const box = nestedOf(phone.current)
+    const at = () => (box ? box.scrollTop : window.scrollY)
+    const before = at()
+    el.scrollIntoView({ block: "end", behavior: "instant" })
+    const moved = at() - before
+    if (moved <= 0 || !list.current) return
+    const frames = [{ translate: `0 ${moved}px` }, { translate: "0 0" }]
+    try {
+      list.current.animate(frames, {
+        duration: 800,
+        easing: GLIDE,
+        composite: "add",
+      })
+    } catch {
+      list.current.animate(frames, {
+        duration: 500,
+        easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+      })
+    }
   }, [count, typing, mode])
 
   const stop = () => {
@@ -443,6 +488,19 @@ export function Thread() {
             Claude.com <span aria-hidden>›</span>
           </span>
         </a>
+        <button
+          type="button"
+          className="im-sound im-glass"
+          aria-pressed={sound}
+          aria-label={sound ? "Turn sound off" : "Turn sound on"}
+          onClick={() => {
+            if (!sound) wakeSound()
+            setSound(!sound)
+            notify(sound ? "Sound turned off" : "Sound turned on")
+          }}
+        >
+          {sound ? <TbVolume aria-hidden /> : <TbVolumeOff aria-hidden />}
+        </button>
         <button
           type="button"
           className="im-play im-glass"

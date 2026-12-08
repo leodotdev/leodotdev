@@ -8,8 +8,7 @@
 // that day ("use as guide, not source of truth"): they ask what this is;
 // he says who it was for, sends DBCo's clips, says what he did, when, and
 // with whom; then the system a level at a time, each level's pieces sent
-// as attachments. Texts start lowercase, but "I" and names keep their
-// capitals. What he says of his part is only what he has said of it; the
+// as attachments. Texts are sentences, capitalized and punctuated. What he says of his part is only what he has said of it; the
 // lines past his guide are a draft he has not read.
 
 export type Who = "leo" | "sam"
@@ -67,151 +66,210 @@ const say = (from: Who, text: string, ...taps: Array<Tap>): Item => ({
   taps: taps.length ? taps : undefined,
 })
 
+const color = piece(
+  "color",
+  "Color",
+  "The neutrals, the secondary colors, and the five themes.",
+  "The palette came from the client."
+)
+const typography = piece(
+  "typography",
+  "Typography",
+  "The type styles, in the system’s own faces.",
+  "Every size is fluid: it follows the width of the page."
+)
+const layout = piece(
+  "layout",
+  "Layout",
+  "The grid, the breakpoints, and the spacing scale.",
+  "I helped build the spacing scale, then applied it."
+)
+const iconography = piece(
+  "iconography",
+  "Iconography",
+  "The icons and the illustrations.",
+  "These came from the client too."
+)
+const buttons = piece(
+  "buttons",
+  "Buttons",
+  "The button, in every variant, size, and state.",
+  "Watch it go through them."
+)
+const forms = piece(
+  "forms",
+  "Forms",
+  "Fields, checkboxes, radios, and switches.",
+  "Each one in every state."
+)
+const menu = piece(
+  "menu",
+  "Menu",
+  "One menu doing three jobs: navigation, prompt suggestions, and lists."
+)
+const tooltip = piece(
+  "tooltip",
+  "Tooltip",
+  "The tooltip, on a skeleton of its page."
+)
+const navigation = piece(
+  "navigation",
+  "Navigation",
+  "The site’s header.",
+  "It folds into a menu as it narrows. The cursor drags it down to a phone."
+)
+const heroes = piece(
+  "heroes",
+  "Page Heroes",
+  "The three page heroes, one at a time.",
+  "Each on a skeleton of its page."
+)
+const cards = piece(
+  "cards",
+  "Cards",
+  "The cards, on a skeleton of the page they sit in.",
+  "They change layout as they narrow."
+)
+const footer = piece(
+  "footer",
+  "Footer",
+  "The footer.",
+  "It starts on the prompt input, which is the part that’s mine."
+)
+const home = piece(
+  "home",
+  "Home",
+  "The home page, built from the organisms.",
+  "Click in to scroll it yourself."
+)
+const pricing = piece(
+  "pricing",
+  "Pricing",
+  "The pricing page.",
+  "It narrows to a tablet and a phone as the cursor goes."
+)
+const claudeCode = piece("claude-code", "Claude Code", "The Claude Code page.")
+const story = piece("customer-story", "Customer Story", "A customer’s story.")
+
+// Sentence case and full stops (Leo, 2026-12-08: "more capitalization and
+// better grammar"), the other side asking more and Leo walking through a
+// piece at a time, sent on its own ("the interviewer should ask more
+// questions and my side should do more walkthroughs of the work").
 export const THREAD: Array<Item> = [
   { kind: "time", text: "Today 9:41 AM" },
-  say("sam", "hey, so what’s this"),
-  say("leo", "oh hi! this one was for [DBCo](https://dbco.online/)"),
+  say("sam", "Hey, so what’s this?"),
+  say("leo", "Oh hi! This one was for [DBCo](https://dbco.online/)."),
   { kind: "clips", from: "leo" },
-  say("leo", "DBCo made those clips, not me"),
-  say("leo", "I helped design the atomic ⚛️ design system"),
-  say("leo", "and I helped design the web pages and templates for the site"),
+  say("leo", "DBCo made those clips, not me."),
+  say("sam", "Nice. What was your part?"),
+  say("leo", "I helped design the atomic ⚛️ design system."),
+  say("leo", "And I helped design the web pages and templates for the site."),
+  say("sam", "When was this?"),
   say(
     "leo",
-    "this was 2025–’26, with [Jordan Egstad](https://x.com/jordanegstad) and [Stewart Scott-Curran](https://x.com/stewartsc)"
+    "2025–’26, with [Jordan Egstad](https://x.com/jordanegstad) and [Stewart Scott-Curran](https://x.com/stewartsc). I was the third designer, brought in to build out and fine-tune the system."
   ),
-  say("sam", "what do you mean atomic?"),
+  say("sam", "What do you mean by atomic?"),
   say(
     "leo",
-    "I think [Brad Frost](https://atomicdesign.bradfrost.com/) championed it way back. small things first, then bigger things made out of them"
-  ),
-  say(
-    "leo",
-    "atoms are the foundation: colors, type, sizes, the basic rules of the system"
-  ),
-  works(
-    piece(
-      "color",
-      "Color",
-      "the neutrals, the secondary colors, and the five themes",
-      "the palette came from the client"
-    ),
-    piece(
-      "typography",
-      "Typography",
-      "the type styles, in the system’s own faces",
-      "every size is fluid: it follows the width of the page"
-    ),
-    piece(
-      "layout",
-      "Layout",
-      "the grid, the breakpoints, and the spacing scale",
-      "I helped build the spacing scale, then applied it"
-    ),
-    piece(
-      "iconography",
-      "Iconography",
-      "the icons and the illustrations",
-      "these came from the client too"
-    )
-  ),
-  say("leo", "tap any of these btw, they’re live"),
-  say(
-    "leo",
-    "a lot of the atoms came from the client, Anthropic. I helped document, wire up, update, and fine-tune them"
-  ),
-  say("sam", "ok and molecules?"),
-  say(
-    "leo",
-    "atoms put together into small working things: buttons, fields, menus, tooltips"
-  ),
-  works(
-    piece(
-      "buttons",
-      "Buttons",
-      "the button, in every variant, size, and state",
-      "watch it go through them"
-    ),
-    piece(
-      "forms",
-      "Forms",
-      "fields, checkboxes, radios, and switches",
-      "each one in every state"
-    ),
-    piece(
-      "menu",
-      "Menu",
-      "one menu doing three jobs: navigation, prompt suggestions, and lists"
-    ),
-    piece("tooltip", "Tooltip", "the tooltip, on a skeleton of its page")
-  ),
-  say("leo", "one button. 48 variants 🫠", { by: "sam", emoji: "‼️" }),
-  say(
-    "leo",
-    "we decided what each one wears on all five themes, and I contrast tested them"
-  ),
-  say("sam", "so organisms are the big ones"),
-  say(
-    "leo",
-    "yep, whole sections of a page: the header, the heroes, the cards, the footer"
-  ),
-  works(
-    piece(
-      "navigation",
-      "Navigation",
-      "the site’s header",
-      "it folds into a menu as it narrows. the cursor drags it down to a phone"
-    ),
-    piece(
-      "heroes",
-      "Page Heroes",
-      "the three page heroes, one at a time",
-      "each on a skeleton of its page"
-    ),
-    piece(
-      "cards",
-      "Cards",
-      "the cards, on a skeleton of the page they sit in",
-      "they change layout as they narrow"
-    ),
-    piece(
-      "footer",
-      "Footer",
-      "the footer",
-      "it starts on the prompt input, which is the bit that’s mine"
-    )
+    "I think [Brad Frost](https://atomicdesign.bradfrost.com/) championed it way back. Small things first, then bigger things made out of them."
   ),
   say(
     "leo",
-    "I flexboxed and gridded everything, so it all folds down to a phone properly"
+    "Atoms are the foundation: colors, type, sizes, the basic rules of the system."
   ),
-  say("leo", "the prompt box in the footer is my own design 🥹", {
+  works(color, typography, layout, iconography),
+  say("leo", "Tap any of these, by the way. They’re live."),
+  say("sam", "Did you pick the colors?"),
+  say(
+    "leo",
+    "No, the palette came from the client, Anthropic. So did the typefaces, the icons, and the illustrations."
+  ),
+  say(
+    "leo",
+    "My part was helping document, wire up, update, and fine-tune them."
+  ),
+  say("sam", "So what did you do with the type?"),
+  works(typography),
+  say(
+    "leo",
+    "I helped build the type ramp. Every size is fluid, so it follows the width of the page."
+  ),
+  say("sam", "And spacing?"),
+  works(layout),
+  say(
+    "leo",
+    "Same idea. I helped build the spacing scale, then applied it everywhere."
+  ),
+  say("sam", "OK, and molecules?"),
+  say(
+    "leo",
+    "Atoms put together into small working things: buttons, fields, menus, tooltips."
+  ),
+  works(buttons, forms, menu, tooltip),
+  say("leo", "One button. 48 variants 🫠", { by: "sam", emoji: "‼️" }),
+  say("sam", "How do you keep 48 of anything straight?"),
+  works(buttons),
+  say(
+    "leo",
+    "Open this one and watch. The cursor goes through the variants, sizes, and states."
+  ),
+  say(
+    "leo",
+    "We decided what each one wears on all five themes, and I contrast tested them."
+  ),
+  say("sam", "Five themes?"),
+  works(color),
+  say(
+    "leo",
+    "White, Ivory, Neutral 1, Dark 2, and Dark 3. Every component has to hold up on each."
+  ),
+  say("sam", "So organisms are the big ones?"),
+  say(
+    "leo",
+    "Yep, whole sections of a page: the header, the heroes, the cards, the footer."
+  ),
+  works(navigation, heroes, cards, footer),
+  say("sam", "Walk me through the header."),
+  works(navigation),
+  say(
+    "leo",
+    "It folds into a menu as it narrows. In the demo, the cursor drags it down to a phone and opens it."
+  ),
+  say(
+    "leo",
+    "I flexboxed and gridded everything, so it all folds down properly."
+  ),
+  say("sam", "Which part is most yours?"),
+  works(footer),
+  say("leo", "The prompt box in the footer. That one is my own design 🥹", {
     by: "sam",
     emoji: "❤️",
   }),
-  say("sam", "ok flex"),
-  say("leo", "then templates: whole pages made of all of the above"),
-  works(
-    piece(
-      "home",
-      "Home",
-      "the home page, built from the organisms",
-      "click in to scroll it yourself"
-    ),
-    piece(
-      "pricing",
-      "Pricing",
-      "the pricing page",
-      "it narrows to a tablet and a phone as the cursor goes"
-    ),
-    piece("claude-code", "Claude Code", "the Claude Code page"),
-    piece("customer-story", "Customer Story", "a customer’s story")
-  ),
-  say("leo", "I also prototyped reveals and motion as options for the team"),
-  say("sam", "and then you hand it off?"),
+  say("leo", "Pick a chip and it writes an example prompt into the field."),
+  say("sam", "OK, flex."),
+  say("leo", "Then templates: whole pages made of all of the above."),
+  works(home, pricing, claudeCode, story),
+  say("sam", "Did you design those pages too?"),
   say(
     "leo",
-    "not quite. I went through the client’s comments, then did quality assurance on the built site"
+    "I assembled templates from the organisms, standardized the layouts, and accounted for device sizes and accessibility."
   ),
-  say("sam", "it came out really good", { by: "leo", emoji: "❤️" }),
-  say("leo", "ty 🧡 a lot of people made it good"),
+  works(home),
+  say(
+    "leo",
+    "Here’s Home. Click in to scroll it yourself, or let the cursor narrow it to a tablet and a phone."
+  ),
+  say("sam", "What about the motion?"),
+  say(
+    "leo",
+    "I prototyped reveals, transitions, and motion as options for the team."
+  ),
+  say("sam", "And then you hand it off?"),
+  say(
+    "leo",
+    "Not quite. I went through the client’s comments, then did quality assurance on the built site."
+  ),
+  say("sam", "It came out really good.", { by: "leo", emoji: "❤️" }),
+  say("leo", "Thank you 🧡 A lot of people made it good."),
 ]
