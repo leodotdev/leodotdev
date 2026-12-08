@@ -141,6 +141,71 @@ function Batch({
   const step = (by: number) => setAt((a) => (a + by + n) % n)
   const stacked = stackable && !grid
 
+  /* A sideways scroll goes through the stack (Leo, 2026-12-08: "i should
+     be able to left right scroll through batches"): two fingers on a
+     trackpad, or a wheel turned sideways. The top card follows the fingers
+     and, past a third of the way, gives up its place; the scroll's own
+     coasting after that is let run out, so one flick is one card, and a
+     new push while it coasts is the next. A native listener, since React's
+     is passive and the browser would take the swipe for Back. */
+  const stack = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = stack.current
+    if (!stacked || !box) return
+    let sum = 0
+    let held = false
+    let was = 0
+    let since = 0
+    let idle: ReturnType<typeof setTimeout> | undefined
+    const top = () => box.querySelector<HTMLElement>('[data-k="0"]')
+    const rest = (el = top()) => {
+      if (!el) return
+      delete el.dataset.drag
+      el.style.translate = ""
+      el.style.rotate = ""
+    }
+    const wheel = (e: WheelEvent) => {
+      const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX
+      if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return
+      e.preventDefault()
+      e.stopPropagation()
+      clearTimeout(idle)
+      idle = setTimeout(() => {
+        sum = 0
+        held = false
+        rest()
+      }, 140)
+      const size = Math.abs(dx)
+      const now = performance.now()
+      if (held) {
+        // Coasting dies away; a push that grows again is a new one.
+        if (now - since > 220 && size > was + 4) held = false
+        was = size
+        if (held) return
+      }
+      was = size
+      sum -= dx
+      const el = top()
+      if (!el) return
+      if (Math.abs(sum) > 72) {
+        rest(el)
+        setAt((a) => (a + (sum < 0 ? 1 : -1) + n) % n)
+        sum = 0
+        held = true
+        since = now
+        return
+      }
+      el.dataset.drag = ""
+      el.style.translate = `${sum}px 0`
+      el.style.rotate = `${sum / 24}deg`
+    }
+    box.addEventListener("wheel", wheel, { passive: false })
+    return () => {
+      clearTimeout(idle)
+      box.removeEventListener("wheel", wheel)
+    }
+  }, [stacked, n])
+
   const tile = (t: Tile, i: number) => {
     const k = (i - at + n) % n
     return (
@@ -172,6 +237,7 @@ function Batch({
     <div className="im-batch">
       {stacked ? (
         <div
+          ref={stack}
           className="im-stack"
           role="group"
           aria-label={`${n} ${noun}, ${at + 1} of ${n} on top`}

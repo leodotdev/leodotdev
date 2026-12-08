@@ -264,7 +264,6 @@ export const THREAD: Array<Item> = [
     sam("❤️")
   ),
   say("leo", "Pick a chip and it writes an example prompt into the field."),
-  say("sam", "OK, flex 💪", leo("😂")),
   say("leo", "Then templates: whole pages made of all of the above 📄"),
   loved("🤩", home, pricing, claudeCode, story),
   say("sam", "Did you design those pages too?"),
