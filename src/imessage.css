@@ -1,6 +1,6 @@
 /* /work/claude-thread: an iMessage thread (src/components/work/thread/).
- * The look is iOS's Messages: its system colors, light and dark, the
- * system's own type at 17px, 18px bubbles with their tails, tapbacks on a
+ * The look is iOS's Messages: its system colors, light and dark, Inter
+ * at its 17px, 18px bubbles with their tails, tapbacks on a
  * bubble's corner, the typing dots, and the field. Nothing here uses the
  * site's two type sizes or its squircles: it is a picture of another
  * product, as the Contacts exercise's phones are. */
@@ -26,12 +26,12 @@
   flex-direction: column;
   background: var(--im-bg);
   color: var(--im-fg);
-  font-family:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui,
-    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Inter, the site's own, not the system's type (Leo, 2026-12-08:
+     "make the font inter"). */
+  font-family: var(--font-sans);
   font-size: 17px;
   line-height: 22px;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.2px;
   -webkit-font-smoothing: antialiased;
 }
 .dark .im {
