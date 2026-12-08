@@ -242,7 +242,6 @@ export const THREAD: Array<Item> = [
     "leo",
     "I flexboxed and gridded everything, so it all folds down properly."
   ),
-  say("sam", "Which part is most yours?"),
   works(footer),
   say("leo", "The prompt box in the footer. That one is my own design 🥹", {
     by: "sam",
