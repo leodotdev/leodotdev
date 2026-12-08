@@ -293,7 +293,17 @@
   content: "";
   position: absolute;
   bottom: 0;
-  height: 18px;
+  /* As tall as the bubble's corner reaches up its side, so the tail's
+     flat top meets the side where it is straight (Leo, 2026-12-08: "needs
+     to be taller (without stretching it) to avoid the tiny cut out
+     looking thing"). At 18px it stopped part way up a squircle's corner,
+     which curves in from 32px, and left a step there. Only the height
+     grows: the curl's own radii are as they were. */
+  height: calc(20px * var(--im-k, 1));
+}
+.im-b[data-one][data-tail]::before,
+.im-b[data-one][data-tail]::after {
+  height: 20px;
 }
 .im-b[data-tail]::before {
   left: -7px;
