@@ -453,12 +453,24 @@ export function Thread() {
     // which is just under what shows of this one: how far below its place
     // that is, for its entrance to start from (`im-send`).
     // (Less what the thread's own glide already starts it lower by.)
+    // And from the middle of that foot, where the field is: how far each
+    // of its parts is to the side of it (`--im-x`). Measured once, before
+    // the entrance has moved anything.
     const rise = (e: Element, glide = 0) => {
-      if (e instanceof HTMLElement && e.dataset.from === "out")
-        e.style.setProperty(
-          "--im-rise",
-          `${Math.max(0, floorOf(phone.current) - e.getBoundingClientRect().top - glide) + 8}px`
-        )
+      if (!(e instanceof HTMLElement) || e.dataset.from !== "out") return
+      if (e.style.getPropertyValue("--im-rise")) return
+      const box = nestedOf(phone.current)?.getBoundingClientRect()
+      const mid = box ? box.left + box.width / 2 : window.innerWidth / 2
+      const floor = floorOf(phone.current)
+      const top = e.getBoundingClientRect().top
+      e.style.setProperty(
+        "--im-rise",
+        `${Math.max(0, floor - top - glide) + 8}px`
+      )
+      for (const part of e.querySelectorAll<HTMLElement>(".im-col > *")) {
+        const r = part.getBoundingClientRect()
+        part.style.setProperty("--im-x", `${mid - (r.left + r.width / 2)}px`)
+      }
     }
     if (!follow.current) return rise(el)
     if (el.getBoundingClientRect().bottom <= floorOf(phone.current) - 48)
