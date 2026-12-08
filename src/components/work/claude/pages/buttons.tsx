@@ -6,8 +6,9 @@ import {
   Figure,
   Section,
   Specimen,
-  ThemeStrip,
+  usePreviewTheme,
 } from "@/components/work/claude/ui"
+import { cn } from "@/lib/utils"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -21,7 +22,7 @@ const variant = (name: string) => `.cds-btn[data-variant="${name}"]`
 // the button's story as it goes: each note is the file's own, from the
 // designers' notes beside the Button on its Molecules page and from the
 // component's properties.
-const GRID_DEMO: Array<DemoStep> = [
+const DEMO: Array<DemoStep> = [
   {
     on: variant("primary"),
     nth: 0,
@@ -57,13 +58,10 @@ const GRID_DEMO: Array<DemoStep> = [
     nth: 4,
     rest: 700,
   },
-]
-
-// The states: the cursor only goes to each column and waits, so every
-// button shows as drawn.
-const STATES_DEMO: Array<DemoStep> = [
+  // Then the states, where the cursor only goes to a column and waits, so
+  // every button shows as drawn.
   {
-    on: ":scope > :nth-child(1)",
+    on: ".cds-btn-states > :nth-child(1)",
     at: [0.5, 0.5],
     idle: true,
     note: {
@@ -73,7 +71,7 @@ const STATES_DEMO: Array<DemoStep> = [
     },
   },
   {
-    on: ":scope > :nth-child(3)",
+    on: ".cds-btn-states > :nth-child(3)",
     at: [0.5, 0.5],
     idle: true,
   },
@@ -85,73 +83,97 @@ const LINKS_DEMO: Array<DemoStep> = [
   { on: ".cds-card-link", rest: 1400 },
 ]
 
+/** The same four buttons on each of the system's themes, as a band across
+    the foot of the figure, a tile to a theme. */
+function Themes() {
+  const { scope, themes } = usePreviewTheme()
+  return (
+    <div
+      className="grid grid-cols-5 border-t"
+      style={{ borderColor: "var(--cds-border)" }}
+    >
+      {themes.map(({ id, name }) => (
+        <div
+          key={id}
+          data-theme={id}
+          className={cn(scope, "flex min-w-0 flex-col items-center gap-4 p-6")}
+        >
+          <span
+            className={cn(`${scope}-micro`, "self-start")}
+            style={{ color: "var(--cds-fg-3)" }}
+          >
+            {name}
+          </span>
+          {VARIANTS.map((v) => (
+            <Button key={v} variant={v} size="small" />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export function ButtonsDoc() {
   return (
     <>
-      <Section title="Buttons" caption="One button, 48 variants.">
-        <Specimen figure className="max-lg:overflow-x-auto">
-          <DemoCursor
-            steps={GRID_DEMO}
-            className="grid w-max min-w-full grid-cols-[repeat(6,auto)] items-center justify-center gap-x-4 gap-y-5 p-6"
-          >
-            {COLUMNS.map((column) => (
-              <div
-                key={column}
-                className="cds-caption"
-                style={{ color: "var(--cds-fg-3)" }}
-              >
-                {column}
-              </div>
-            ))}
-            {VARIANTS.map((name) => [
-              <div key={name} className="cds-caption">
-                {cap(name)}
-              </div>,
-              <Button key="s" variant={name} size="small" />,
-              <Button key="m" variant={name} />,
-              <Button key="l" variant={name} size="large" />,
-              <Button key="lead" variant={name} icon="leading" />,
-              <Button key="only" variant={name} icon="only" />,
-            ])}
-          </DemoCursor>
-        </Specimen>
-      </Section>
-
+      {/* One figure (Leo, 2026-12-08: "this should all be 1 figure"; the
+          sizes, the states, and the themes were a figure each, under two
+          names): the grid, then the states beside the same button on each
+          theme, with a rule between. */}
       <Section
-        title="States & Themes"
-        caption="We wanted a button at rest to hold “a calm, consistent tone.” Labels run thinner on dark backgrounds."
+        title="Buttons"
+        caption="One button, 48 variants. We wanted a button at rest to hold “a calm, consistent tone.” Labels run thinner on dark backgrounds."
       >
-        <Specimen figure>
-          <DemoCursor
-            steps={STATES_DEMO}
-            className="grid justify-center gap-x-16 gap-y-6 p-6 sm:grid-cols-[repeat(3,auto)] md:p-8"
-          >
-            {(
-              [
-                ["At rest", undefined],
-                [":hover", "hover"],
-                [":focus-visible", "focus"],
-              ] as const
-            ).map(([label, state]) => (
-              <Cell
-                key={label}
-                label={label}
-                className="flex-col !items-start gap-4"
-              >
-                {VARIANTS.map((name) => (
-                  <Button key={name} variant={name} state={state} icon="none">
-                    {cap(name)}
-                  </Button>
-                ))}
-              </Cell>
-            ))}
+        <Specimen figure className="max-lg:overflow-x-auto">
+          <DemoCursor steps={DEMO} className="flex w-max min-w-full flex-col">
+            <div className="grid grid-cols-[repeat(6,auto)] items-center justify-center gap-x-4 gap-y-5 p-8">
+              {COLUMNS.map((column) => (
+                <div
+                  key={column}
+                  className="cds-caption"
+                  style={{ color: "var(--cds-fg-3)" }}
+                >
+                  {column}
+                </div>
+              ))}
+              {VARIANTS.map((name) => [
+                <div key={name} className="cds-caption">
+                  {cap(name)}
+                </div>,
+                <Button key="s" variant={name} size="small" />,
+                <Button key="m" variant={name} />,
+                <Button key="l" variant={name} size="large" />,
+                <Button key="lead" variant={name} icon="leading" />,
+                <Button key="only" variant={name} icon="only" />,
+              ])}
+            </div>
+            <div
+              className="cds-btn-states grid grid-cols-[repeat(3,auto)] justify-center gap-x-16 border-t p-8"
+              style={{ borderColor: "var(--cds-border)" }}
+            >
+              {(
+                [
+                  ["At rest", undefined],
+                  [":hover", "hover"],
+                  [":focus-visible", "focus"],
+                ] as const
+              ).map(([label, state]) => (
+                <Cell
+                  key={label}
+                  label={label}
+                  className="flex-col !items-start gap-4"
+                >
+                  {VARIANTS.map((name) => (
+                    <Button key={name} variant={name} state={state} icon="none">
+                      {cap(name)}
+                    </Button>
+                  ))}
+                </Cell>
+              ))}
+            </div>
+            <Themes />
           </DemoCursor>
         </Specimen>
-        <ThemeStrip figure>
-          {VARIANTS.map((name) => (
-            <Button key={name} variant={name} size="small" />
-          ))}
-        </ThemeStrip>
       </Section>
 
       <Section title="Links">
