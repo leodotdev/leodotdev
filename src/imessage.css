@@ -738,9 +738,8 @@
 /* Arriving, while the thread plays, as iOS has it (Leo, 2026-12-08: "the
    way the bubbles enter in should be more like ios, more asmr, more
    apple"): the thread glides up to make room (`Thread`'s own animation),
-   a friend's bubble swells out of its tail, Leo's rides up from below a
-   touch small, and each settles a few percent past its size and back on
-   a soft spring; a tapback pops a beat later. The fade is quick and on a
+   a friend's bubble swells out of its tail and a few percent past its size and back on a soft spring
+   (Leo's own are sent, below); a tapback pops a beat later. The fade is quick and on a
    curve of its own, so the bounce is not in the opacity. (The site's own
    spring, a fifth past and back, was tried for an hour: too much.) */
 .im {
@@ -784,11 +783,16 @@
     im-in var(--im-spring-time) var(--im-spring) both,
     im-fade 0.18s ease-out both;
 }
+/* One of Leo's own is sent, as Messages sends one from its field (Leo,
+   2026-12-08: "should do a better job looking like they're coming from an
+   input (not shown) just below the screen"): whole and at its full size
+   from the first frame, it comes up from under the foot of what shows of
+   the thread to its place, quick away and long to settle, with no fade
+   and no bounce, a text, a link's card, and a batch alike. `--im-rise` is
+   how far under its place the foot is, measured by `Thread` as the
+   message is added. */
 .im-row[data-new][data-from="out"] .im-col > * {
-  transform-origin: 100% 100%;
-  animation:
-    im-out var(--im-spring-time) var(--im-spring) both,
-    im-fade 0.18s ease-out both;
+  animation: im-send 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .im-taps[data-new] {
   transform-origin: 50% 100%;
@@ -809,6 +813,11 @@
 @keyframes im-out {
   from {
     transform: translateY(24px) scale(0.9);
+  }
+}
+@keyframes im-send {
+  from {
+    translate: 0 var(--im-rise, 120px);
   }
 }
 @keyframes im-tap {

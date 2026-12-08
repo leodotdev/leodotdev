@@ -448,8 +448,21 @@ export function Thread() {
     // (The newest message, not the thread's own foot: the thread is as
     // tall as the window from the start, and its foot is below it.)
     const el = list.current?.lastElementChild
-    if (mode !== "play" || !follow.current || !el) return
-    if (el.getBoundingClientRect().bottom <= floorOf(phone.current) - 48) return
+    if (mode !== "play" || !el) return
+    // One of his own is sent from the field a real thread has at its foot,
+    // which is just under what shows of this one: how far below its place
+    // that is, for its entrance to start from (`im-send`).
+    // (Less what the thread's own glide already starts it lower by.)
+    const rise = (e: Element, glide = 0) => {
+      if (e instanceof HTMLElement && e.dataset.from === "out")
+        e.style.setProperty(
+          "--im-rise",
+          `${Math.max(0, floorOf(phone.current) - e.getBoundingClientRect().top - glide) + 8}px`
+        )
+    }
+    if (!follow.current) return rise(el)
+    if (el.getBoundingClientRect().bottom <= floorOf(phone.current) - 48)
+      return rise(el)
     // The thread makes room at once and glides up into it, on a soft
     // spring, with the new message riding up from below as iOS has it
     // (Leo, 2026-12-08: "the way the bubbles enter in should be more like
@@ -460,6 +473,7 @@ export function Thread() {
     const before = at()
     el.scrollIntoView({ block: "end", behavior: "instant" })
     const moved = at() - before
+    rise(el, Math.max(0, moved))
     if (moved <= 0 || !list.current) return
     const frames = [{ translate: `0 ${moved}px` }, { translate: "0 0" }]
     try {
