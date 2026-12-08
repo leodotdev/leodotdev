@@ -555,6 +555,29 @@
 .im-batch > .im-taps {
   top: -18px;
 }
+/* On pictures a tapback is larger and sits on the picture itself, over
+   its top corner, as Messages has it (Leo, 2026-12-08: "reactions on
+   batched images are more like this on imessage rn"): on a stack that is
+   the top card's corner, which is in from the batch's edge by the stack's
+   own margin. */
+:is(.im-batch, .im-set, .im-shot) > .im-taps .im-tap {
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+}
+.im-batch > .im-taps {
+  top: -22px;
+  left: -14px;
+}
+.im-batch:has(> .im-stack) > .im-taps {
+  top: -10px;
+  left: calc(15% - 22px);
+  z-index: 6;
+}
+.im-row[data-from="in"] .im-batch:has(> .im-stack) > .im-taps {
+  left: auto;
+  right: calc(15% - 22px);
+}
 .im-stack {
   position: relative;
   width: 76%;
