@@ -1,11 +1,14 @@
 // The thread's sounds (Leo, 2026-12-08: "can we even do sound (off by
-// default)", then "use the signature imessage sounds"): made after the two
-// Messages plays inside a conversation, by ear and from memory, with Web
-// Audio. A message sent is the whoosh: one note gliding up more than an
-// octave, swelling as it goes and cut short, with a breath of noise rising
-// under it. One arriving is the soft bloop, the same shape turned over: a
-// rounder note falling. A tapback is a small pop. They are not Apple's
-// recordings, which are theirs and are not in this repo.
+// default)", then "use the signature imessage sounds", then a video of
+// them to go by): made with Web Audio after the two Messages plays inside
+// a conversation, to their measure. The pitch and loudness of each were
+// read off a recording every 10ms and are written below as curves: a
+// message sent holds near 350Hz as it swells, glides up to 456Hz at its
+// loudest, and rings out there, a third of a second in all; one arriving
+// is the same turned over, from 392Hz down to 286Hz, a little longer.
+// Both are almost pure tones, with a faint overtone two octaves up. A
+// tapback is a small pop of my own. They are not Apple's recordings, which
+// are theirs and are not in this repo.
 
 let ctx: AudioContext | null = null
 
@@ -20,105 +23,98 @@ export function wakeSound() {
   }
 }
 
-type Shape = {
-  from: number
-  to: number
-  /** Seconds the glide takes, and the whole note. */
-  glide: number
-  len: number
-  /** Seconds to its loudest, and how loud. */
-  swell: number
-  loud: number
-  at?: number
-}
+/** A curve: [seconds from the start, value] pairs. */
+type Curve = [number, number][]
 
-/** One sine note gliding from one pitch to another under an envelope. */
-function note({ from, to, glide, len, swell, loud, at = 0 }: Shape) {
+/** One sine whose pitch and loudness each follow a curve. `times` is a
+    multiple of the pitch (an overtone) and `loud` its loudest. */
+function tone(pitch: Curve, level: Curve, loud: number, times = 1) {
   if (!ctx) return
-  const t = ctx.currentTime + at
+  const t = ctx.currentTime
   const osc = ctx.createOscillator()
   const gain = ctx.createGain()
   osc.type = "sine"
-  osc.frequency.setValueAtTime(from, t)
-  osc.frequency.exponentialRampToValueAtTime(to, t + glide)
-  gain.gain.setValueAtTime(0.0001, t)
-  gain.gain.exponentialRampToValueAtTime(loud, t + swell)
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + len)
+  osc.frequency.setValueAtTime(pitch[0][1] * times, t)
+  for (const [at, hz] of pitch.slice(1))
+    osc.frequency.linearRampToValueAtTime(hz * times, t + at)
+  gain.gain.setValueAtTime(0, t)
+  for (const [at, v] of level)
+    gain.gain.linearRampToValueAtTime(v * loud, t + at)
+  const end = level[level.length - 1][0]
   osc.connect(gain).connect(ctx.destination)
   osc.start(t)
-  osc.stop(t + len + 0.02)
+  osc.stop(t + end + 0.02)
 }
 
-/** A breath of noise through a filter that rises with the whoosh. */
-function breath(from: number, to: number, len: number, loud: number) {
-  if (!ctx) return
-  const t = ctx.currentTime
-  const frames = Math.ceil(ctx.sampleRate * len)
-  const buffer = ctx.createBuffer(1, frames, ctx.sampleRate)
-  const data = buffer.getChannelData(0)
-  for (let i = 0; i < frames; i++) data[i] = Math.random() * 2 - 1
-  const src = ctx.createBufferSource()
-  src.buffer = buffer
-  const band = ctx.createBiquadFilter()
-  band.type = "bandpass"
-  band.Q.value = 1.2
-  band.frequency.setValueAtTime(from, t)
-  band.frequency.exponentialRampToValueAtTime(to, t + len)
-  const gain = ctx.createGain()
-  gain.gain.setValueAtTime(0.0001, t)
-  gain.gain.exponentialRampToValueAtTime(loud, t + len * 0.7)
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + len)
-  src.connect(band).connect(gain).connect(ctx.destination)
-  src.start(t)
-}
+// Sent: held, then up a major third in a tenth of a second, then held.
+const OUT_PITCH: Curve = [
+  [0, 340],
+  [0.05, 350],
+  [0.14, 358],
+  [0.16, 383],
+  [0.18, 416],
+  [0.2, 433],
+  [0.22, 458],
+  [0.34, 454],
+]
+const OUT_LEVEL: Curve = [
+  [0.02, 0.02],
+  [0.06, 0.08],
+  [0.1, 0.2],
+  [0.14, 0.45],
+  [0.16, 0.72],
+  [0.18, 1],
+  [0.2, 0.73],
+  [0.22, 0.33],
+  [0.25, 0.23],
+  [0.28, 0.09],
+  [0.31, 0.027],
+  [0.34, 0],
+]
+// Received: held, then down a fourth and a bit, and a longer ring.
+const IN_PITCH: Curve = [
+  [0, 392],
+  [0.06, 388],
+  [0.1, 372],
+  [0.14, 346],
+  [0.16, 339],
+  [0.2, 288],
+  [0.44, 282],
+]
+const IN_LEVEL: Curve = [
+  [0.02, 0.04],
+  [0.06, 0.13],
+  [0.1, 0.44],
+  [0.13, 0.82],
+  [0.16, 0.94],
+  [0.19, 0.75],
+  [0.23, 1],
+  [0.26, 0.75],
+  [0.3, 0.44],
+  [0.34, 0.19],
+  [0.38, 0.07],
+  [0.44, 0],
+]
 
 export function chime(kind: "out" | "in" | "tap") {
   if (!ctx || ctx.state !== "running") return
   if (kind === "out") {
-    // The whoosh: up an octave and a half, loudest near the end, then gone.
-    note({
-      from: 392,
-      to: 1245,
-      glide: 0.2,
-      len: 0.26,
-      swell: 0.17,
-      loud: 0.09,
-    })
-    note({
-      from: 784,
-      to: 2490,
-      glide: 0.2,
-      len: 0.24,
-      swell: 0.17,
-      loud: 0.018,
-    })
-    breath(900, 5200, 0.24, 0.025)
+    tone(OUT_PITCH, OUT_LEVEL, 0.16)
+    tone(OUT_PITCH, OUT_LEVEL, 0.004, 4)
   } else if (kind === "in") {
-    // The bloop: struck at once, falling a fifth, ringing a little.
-    note({
-      from: 1047,
-      to: 698,
-      glide: 0.11,
-      len: 0.34,
-      swell: 0.012,
-      loud: 0.09,
-    })
-    note({
-      from: 2094,
-      to: 1396,
-      glide: 0.11,
-      len: 0.18,
-      swell: 0.012,
-      loud: 0.02,
-    })
+    tone(IN_PITCH, IN_LEVEL, 0.16)
+    tone(IN_PITCH, IN_LEVEL, 0.004, 4)
   } else {
-    note({
-      from: 880,
-      to: 1320,
-      glide: 0.04,
-      len: 0.09,
-      swell: 0.008,
-      loud: 0.05,
-    })
+    tone(
+      [
+        [0, 620],
+        [0.04, 880],
+      ],
+      [
+        [0.008, 1],
+        [0.09, 0],
+      ],
+      0.06
+    )
   }
 }
