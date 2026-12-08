@@ -107,6 +107,8 @@
   mask-image: linear-gradient(#000 45%, transparent);
 }
 .im-who {
+  color: inherit;
+  text-decoration: none;
   grid-column: 2;
   position: relative;
   display: grid;

@@ -180,14 +180,20 @@ export function Thread() {
     <div className="im">
       <header className="im-head">
         {/* The project where a contact would be: its mark over its name. */}
-        <div className="im-who">
+        <a
+          className="im-who"
+          href="https://claude.com/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Claude.com, opens in a new tab"
+        >
           <span className="im-ava">
             <img src="/logo-claude.svg" alt="" width={30} height={30} />
           </span>
           <span className="im-who-name im-glass">
             Claude.com <span aria-hidden>›</span>
           </span>
-        </div>
+        </a>
         <button
           type="button"
           className="im-play im-glass"
