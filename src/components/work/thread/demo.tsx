@@ -184,7 +184,7 @@ function Body({ work }: { work: Work }) {
       <aside className="imd-side">
         <header className="imd-bar">
           <Dialog.Title className="imd-title">{work.title}</Dialog.Title>
-          <Dialog.Close className="imd-done">Done</Dialog.Close>
+          <Dialog.Close className="imd-done im-glass">Done</Dialog.Close>
         </header>
         <ol ref={list} className="imd-list" aria-live="polite">
           {work.says.slice(0, opened).map((text, i) => (
@@ -249,12 +249,12 @@ export function ClipBox({
             <Dialog.Title className="imc-count">
               {index + 1} of {CLIPS.length}
             </Dialog.Title>
-            <Dialog.Close className="imd-done">Done</Dialog.Close>
+            <Dialog.Close className="imd-done im-glass">Done</Dialog.Close>
           </header>
           <div className="imc-stage">
             <button
               type="button"
-              className="imc-step"
+              className="imc-step im-glass"
               aria-label="Previous clip"
               onClick={() => step(-1)}
             >
@@ -268,7 +268,7 @@ export function ClipBox({
             />
             <button
               type="button"
-              className="imc-step"
+              className="imc-step im-glass"
               aria-label="Next clip"
               onClick={() => step(1)}
             >

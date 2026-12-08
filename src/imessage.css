@@ -15,6 +15,10 @@
   --im-bar: rgb(249 249 249 / 0.8);
   --im-dot: #9a9a9f;
   --im-link: #e9e9eb;
+  --im-glass: rgb(255 255 255 / 0.62);
+  --im-glass-rim: rgb(255 255 255 / 0.7);
+  --im-glass-top: rgb(255 255 255 / 0.95);
+  --im-glass-lift: 1.06;
   --im-side: max(16px, calc(50% - 340px));
   margin-inline: calc(50% - 50vw);
   min-height: 100svh;
@@ -41,6 +45,10 @@
   --im-bar: rgb(29 29 31 / 0.8);
   --im-dot: #8e8e93;
   --im-link: #262629;
+  --im-glass: rgb(58 58 62 / 0.5);
+  --im-glass-rim: rgb(255 255 255 / 0.14);
+  --im-glass-top: rgb(255 255 255 / 0.3);
+  --im-glass-lift: 1.25;
 }
 .im,
 .im *,
@@ -49,48 +57,89 @@
   corner-shape: round;
 }
 
-/* The bar at the top: the group's faces over its name, and the one
-   control, at its right. */
+/* Liquid Glass, as iOS has had it since 26: what floats over the thread
+   is a clear lens, not a bar. A tint of the ground, what is behind it
+   blurred and made more vivid, a bright rim that is strongest along the
+   top, and a soft shadow under it. */
+.im-glass {
+  background: var(--im-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(var(--im-glass-lift));
+  backdrop-filter: blur(14px) saturate(190%) brightness(var(--im-glass-lift));
+  box-shadow:
+    inset 0 0 0 0.5px var(--im-glass-rim),
+    inset 0 1px 0.5px var(--im-glass-top),
+    inset 0 -1px 0.5px rgb(255 255 255 / 0.06),
+    0 6px 20px rgb(0 0 0 / 0.14),
+    0 1px 3px rgb(0 0 0 / 0.08);
+  border-radius: 999px;
+  color: var(--im-fg);
+}
+
+/* The top of the thread: nothing behind it but the thread itself, fading
+   out and blurring as it goes under. In the middle the project, as a
+   contact is shown: its mark, and its name in a glass capsule; at the
+   right the one control. */
 .im-head {
   position: sticky;
   top: 0;
   z-index: 5;
-  /* (Only the one control, at its right: Leo had the face and name in
-     its middle taken out, 2026-12-08.) */
-  height: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  height: 0;
   padding: 0 var(--im-side);
-  background: var(--im-bar);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 0.5px solid var(--im-line);
+  pointer-events: none;
 }
-.im-group {
-  display: flex;
+.im-head > * {
+  pointer-events: auto;
+  margin-top: 10px;
 }
-.im-group .im-ava + .im-ava {
-  margin-left: -10px;
-  box-shadow: 0 0 0 2px var(--im-bg);
+.im-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 132px;
+  pointer-events: none;
+  background: linear-gradient(var(--im-bg) 12%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
 }
-.im-group-name {
-  font-size: 11px;
-  line-height: 13px;
-  letter-spacing: 0.06px;
+.im-who {
+  grid-column: 2;
+  position: relative;
+  display: grid;
+  justify-items: center;
 }
-.im-group-name span {
+.im-who-name {
+  margin-top: -9px;
+  padding: 4px 10px 4px 12px;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: -0.08px;
+}
+.im-who-name span {
   color: var(--im-meta);
+  font-weight: 500;
 }
 .im-play {
-  position: absolute;
-  right: var(--im-side);
-  top: 50%;
-  translate: 0 -50%;
+  grid-column: 3;
+  justify-self: end;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 4px;
-  color: var(--im-out);
+  gap: 6px;
+  height: 44px;
+  padding: 0 16px 0 14px;
   font: inherit;
+  font-weight: 500;
   cursor: pointer;
+  transition: scale 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.im-play:active {
+  scale: 0.96;
 }
 .im-play svg {
   width: 15px;
@@ -101,24 +150,13 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: linear-gradient(#a5abb8, #858992);
-  color: #fff;
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: 0;
-  font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
-}
-.im-ava[data-small] {
-  /* (Over the cut of its bubble's tail.) */
-  position: relative;
-  z-index: 1;
-  width: 28px;
-  height: 28px;
-  font-size: 13px;
-  align-self: flex-end;
+  background: #f0eee6;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.08),
+    0 4px 14px rgb(0 0 0 / 0.14);
 }
 
 /* The messages. */
@@ -127,7 +165,7 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 12px var(--im-side) 8px;
+  padding: 104px var(--im-side) 24px;
   list-style: none;
 }
 .im-time {
@@ -556,22 +594,45 @@
   border-left: 0.5px solid var(--im-line);
 }
 .imd-bar {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 16px;
-  background: var(--im-bar);
-  border-bottom: 0.5px solid var(--im-line);
+  height: 0;
+  padding: 0 12px 0 20px;
+}
+.imd-bar > * {
+  margin-top: 64px;
+}
+.imd-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 96px;
+  pointer-events: none;
+  background: linear-gradient(var(--im-bg) 20%, transparent);
+  -webkit-mask-image: linear-gradient(#000 50%, transparent);
+  mask-image: linear-gradient(#000 50%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 .imd-title {
+  position: relative;
   font-weight: 600;
 }
 .imd-done {
-  color: var(--im-out);
+  position: relative;
+  height: 40px;
+  padding: 0 16px;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: scale 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.imd-done:active {
+  scale: 0.96;
 }
 .imd-list {
   flex: 1;
@@ -581,7 +642,7 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 12px 16px 16px;
+  padding: 76px 16px 16px;
   list-style: none;
 }
 .imd-list .im-row > .im-b {
@@ -636,13 +697,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 20px;
+  padding: 12px 12px 12px 20px;
 }
 .imc-count {
   font-weight: 600;
 }
-.imc .imd-done {
-  color: #0a84ff;
+.imc .im-glass {
+  --im-fg: #fff;
+  --im-glass: rgb(58 58 62 / 0.5);
+  --im-glass-rim: rgb(255 255 255 / 0.14);
+  --im-glass-top: rgb(255 255 255 / 0.3);
+  --im-glass-lift: 1.25;
 }
 .imc-stage {
   display: grid;
@@ -657,18 +722,15 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  color: #fff;
   cursor: pointer;
+  transition: scale 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.imc-step:active {
+  scale: 0.94;
 }
 .imc-step svg {
-  width: 26px;
-  height: 26px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .imc-step:hover {
-    background: rgb(255 255 255 / 0.14);
-  }
+  width: 22px;
+  height: 22px;
 }
 .imc-clip {
   position: relative;

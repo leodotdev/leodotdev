@@ -179,9 +179,18 @@ export function Thread() {
   return (
     <div className="im">
       <header className="im-head">
+        {/* The project where a contact would be: its mark over its name. */}
+        <div className="im-who">
+          <span className="im-ava">
+            <img src="/logo-claude.svg" alt="" width={30} height={30} />
+          </span>
+          <span className="im-who-name im-glass">
+            Claude.com <span aria-hidden>›</span>
+          </span>
+        </div>
         <button
           type="button"
-          className="im-play"
+          className="im-play im-glass"
           onClick={play ? stop : replay}
           aria-label={
             play
