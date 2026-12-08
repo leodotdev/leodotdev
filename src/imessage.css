@@ -330,6 +330,13 @@
   border-radius: 0;
   border-bottom-left-radius: 10px;
 }
+.im-status b {
+  font-weight: 600;
+}
+/* (It fades in where it is: it is not sent up with the message.) */
+.im .im-row[data-new] .im-col > .im-status {
+  animation: im-fade 0.25s ease-out both;
+}
 .im-status {
   padding: 4px 4px 0;
   color: var(--im-meta);

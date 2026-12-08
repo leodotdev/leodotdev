@@ -317,6 +317,10 @@ function Taps({ taps, play }: { taps?: Array<Tap>; play: boolean }) {
   )
 }
 
+/** When a message this far into the thread was read: the thread starts
+    at 9:41 and a minute passes every eight messages or so. */
+const readAt = (i: number) => `9:${41 + Math.floor(i / 8)} AM`
+
 /** How long after the last scroll down the thread still hurries. */
 const HURRY = 450
 
@@ -547,6 +551,14 @@ export function Thread() {
 
   const play = mode === "play"
   const items = THREAD.slice(0, count)
+  // Under the last message he sent, as Messages says it (Leo, 2026-12-08:
+  // "it needs the delivered and read metadata to feel more authentic"):
+  // Delivered while it is the newest thing in the thread, and Read, with
+  // the time, from the moment the other side starts to answer.
+  const lastOut = items.reduce(
+    (at, item, i) => (item.kind !== "time" && item.from === "leo" ? i : at),
+    -1
+  )
   const fromOf = (item: Item | undefined) =>
     item && item.kind !== "time" ? item.from : null
 
@@ -678,9 +690,16 @@ export function Thread() {
                     <Taps taps={item.taps} play={play} />
                   </Batch>
                 )}
-                {mine && i === items.length - 1 && !play && (
-                  <span className="im-status">Delivered</span>
-                )}
+                {i === lastOut &&
+                  (i === items.length - 1 && !typing ? (
+                    <span className="im-status" key="delivered">
+                      Delivered
+                    </span>
+                  ) : (
+                    <span className="im-status" key="read">
+                      <b>Read</b> {readAt(i)}
+                    </span>
+                  ))}
               </div>
             </li>
           )
