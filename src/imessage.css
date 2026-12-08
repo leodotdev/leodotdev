@@ -17,7 +17,7 @@
   --im-link: #e9e9eb;
   --im-side: max(16px, calc(50% - 340px));
   margin-inline: calc(50% - 50vw);
-  min-height: 70svh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   background: var(--im-bg);

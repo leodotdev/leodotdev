@@ -311,7 +311,16 @@ function ClipPlayer({
     >
       <img src={still(id)} alt="" aria-hidden />
       {streams ? (
-        <video ref={video} aria-label={label} muted loop playsInline controls />
+        <video
+          ref={video}
+          aria-label={label}
+          muted
+          loop
+          playsInline
+          controls
+          // (A browser that says it streams and then cannot.)
+          onError={() => setStreams(false)}
+        />
       ) : (
         <img src={animated(id).replace("width=640", "width=960")} alt={label} />
       )}
