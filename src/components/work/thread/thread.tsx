@@ -37,10 +37,6 @@ function Words({ text }: { text: string }) {
   )
 }
 
-function Avatar({ who }: { who: Exclude<Who, "leo"> }) {
-  return <span className="im-ava">{PEOPLE[who].name[0]}</span>
-}
-
 function Taps({ taps, play }: { taps?: Array<Tap>; play: boolean }) {
   if (!taps) return null
   return (
@@ -177,15 +173,10 @@ export function Thread() {
   const items = THREAD.slice(0, count)
   const fromOf = (item: Item | undefined) =>
     item && item.kind !== "time" ? item.from : null
-  const other = Object.keys(PEOPLE)[0] as Exclude<Who, "leo">
 
   return (
     <div className="im">
       <header className="im-head">
-        <Avatar who={other} />
-        <span className="im-group-name">
-          {PEOPLE[other].name} <span aria-hidden>›</span>
-        </span>
         <button
           type="button"
           className="im-play"

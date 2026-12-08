@@ -55,10 +55,10 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  padding: 8px var(--im-side) 7px;
+  /* (Only the one control, at its right: Leo had the face and name in
+     its middle taken out, 2026-12-08.) */
+  height: 44px;
+  padding: 0 var(--im-side);
   background: var(--im-bar);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
