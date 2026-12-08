@@ -228,6 +228,44 @@ function Batch({
   )
 }
 
+/** A text's bubble. One that is a single line is fully round, as iOS
+    draws it, and one of several lines a squircle (Leo, 2026-12-08: "i like
+    the squircles but them full round if 1 line"). The server guesses by
+    the text's length; the bubble's own height then says, written straight
+    to the element as its width changes. */
+function Bubble({
+  text,
+  tail,
+  children,
+}: {
+  text: string
+  tail: boolean
+  children?: ReactNode
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const plain = text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const mark = () => el.toggleAttribute("data-one", el.offsetHeight < 56)
+    mark()
+    const seen = new ResizeObserver(mark)
+    seen.observe(el)
+    return () => seen.disconnect()
+  }, [])
+  return (
+    <div
+      ref={ref}
+      className="im-b"
+      data-tail={tail ? "" : undefined}
+      data-one={plain.length <= 24 ? "" : undefined}
+    >
+      <Words text={text} />
+      {children}
+    </div>
+  )
+}
+
 function Taps({ taps, play }: { taps?: Array<Tap>; play: boolean }) {
   if (!taps) return null
   return (
@@ -448,15 +486,12 @@ export function Thread() {
               <div className="im-col">
                 {item.kind === "text" ? (
                   <>
-                    <div
-                      className="im-b"
-                      data-tail={
-                        last && !linksOf(item.text).length ? "" : undefined
-                      }
+                    <Bubble
+                      text={item.text}
+                      tail={last && !linksOf(item.text).length}
                     >
-                      <Words text={item.text} />
                       <Taps taps={item.taps} play={play} />
-                    </div>
+                    </Bubble>
                     {linksOf(item.text).map((href) => (
                       <LinkCard key={href} href={href} />
                     ))}
