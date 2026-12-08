@@ -18,6 +18,13 @@ const SIZES = shots as Record<string, Array<number> | undefined>
 /** How long the other side's dots show before a message this long. */
 const dots = (text: string) => Math.min(1900, 700 + text.length * 22)
 
+/** The phone, where the thread scrolls inside it (from a tablet up). */
+const nestedOf = (box: HTMLElement | null) =>
+  box && getComputedStyle(box).overflowY === "auto" ? box : null
+/** Where the thread's sight ends: the phone's foot, or the window's. */
+const floorOf = (box: HTMLElement | null) =>
+  nestedOf(box)?.getBoundingClientRect().bottom ?? window.innerHeight
+
 /** A text's words, with `[words](address)` as links. */
 function Words({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/)
@@ -131,6 +138,11 @@ export function Thread() {
   // scrolled away from it; back near the end, it follows again.
   const list = useRef<HTMLOListElement>(null)
   const follow = useRef(true)
+  // From a tablet up the thread is in a phone and scrolls inside it
+  // (Leo, 2026-12-08: "put the whole thing in a rounded phone container
+  // with nested scrolling (but scrolling on the main site scrolls the
+  // nested)"); on a phone it is the page, which scrolls as before.
+  const phone = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const away = (e: Event) => {
       if (e instanceof WheelEvent && e.deltaY >= 0) return
@@ -138,16 +150,30 @@ export function Thread() {
     }
     const near = () => {
       const el = list.current?.lastElementChild
-      if (el && el.getBoundingClientRect().bottom < window.innerHeight + 80)
+      if (el && el.getBoundingClientRect().bottom < floorOf(phone.current) + 80)
         follow.current = true
     }
+    // A wheel turned anywhere on the page scrolls the phone: over the
+    // phone it scrolls by itself, and elsewhere it is handed on. (Not
+    // while something is open over the page.)
+    const hand = (e: WheelEvent) => {
+      const box = nestedOf(phone.current)
+      if (!box || !(e.target instanceof Node) || box.contains(e.target)) return
+      if (!document.getElementById("app")?.contains(e.target)) return
+      box.scrollTop += e.deltaY
+    }
+    const box = phone.current
     window.addEventListener("wheel", away, { passive: true })
+    window.addEventListener("wheel", hand, { passive: true })
     window.addEventListener("touchmove", away, { passive: true })
     window.addEventListener("scroll", near, { passive: true })
+    box?.addEventListener("scroll", near, { passive: true })
     return () => {
       window.removeEventListener("wheel", away)
+      window.removeEventListener("wheel", hand)
       window.removeEventListener("touchmove", away)
       window.removeEventListener("scroll", near)
+      box?.removeEventListener("scroll", near)
     }
   }, [])
   useLayoutEffect(() => {
@@ -155,7 +181,7 @@ export function Thread() {
     // tall as the window from the start, and its foot is below it.)
     const el = list.current?.lastElementChild
     if (mode !== "play" || !follow.current || !el) return
-    if (el.getBoundingClientRect().bottom > window.innerHeight - 48)
+    if (el.getBoundingClientRect().bottom > floorOf(phone.current) - 48)
       el.scrollIntoView({ block: "end", behavior: "smooth" })
   }, [count, typing, mode])
 
@@ -166,6 +192,7 @@ export function Thread() {
   const replay = () => {
     follow.current = true
     window.scrollTo({ top: 0, behavior: "instant" })
+    phone.current?.scrollTo({ top: 0, behavior: "instant" })
     setCount(0)
     setMode("play")
     setRun((n) => n + 1)
@@ -177,7 +204,7 @@ export function Thread() {
     item && item.kind !== "time" ? item.from : null
 
   return (
-    <div className="im">
+    <div ref={phone} className="im">
       <header className="im-head">
         {/* The project where a contact would be: its mark over its name. */}
         <a

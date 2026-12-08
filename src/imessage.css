@@ -60,6 +60,34 @@
   corner-shape: round;
 }
 
+/* From a tablet up the thread is in a phone: a tall rounded box in the
+   middle of the page, as tall as the window has under the header, that
+   scrolls inside itself. On a phone it is the page. */
+@media (min-width: 768px) {
+  .im {
+    --im-side: 16px;
+    width: 430px;
+    height: 100%;
+    min-height: 0;
+    max-height: 932px;
+    margin-inline: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    border-radius: 48px;
+    box-shadow:
+      0 0 0 1px var(--color-border),
+      0 24px 64px rgb(0 0 0 / 0.12);
+  }
+  .im::-webkit-scrollbar {
+    display: none;
+  }
+  .im .im-list {
+    flex: none;
+    padding-bottom: 48px;
+  }
+}
+
 /* Liquid Glass, as iOS has had it since 26: what floats over the thread
    is a clear lens, not a bar. A tint of the ground, what is behind it
    blurred and made more vivid, a bright rim that is strongest along the
@@ -103,7 +131,7 @@
   inset: 0 0 auto;
   height: 132px;
   pointer-events: none;
-  background: linear-gradient(var(--im-bg) 12%, transparent);
+  background: linear-gradient(var(--im-bg) 30%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   -webkit-mask-image: linear-gradient(#000 45%, transparent);
@@ -762,4 +790,28 @@
   font-size: 12px;
   line-height: 17px;
   letter-spacing: normal;
+}
+
+/* A message's corners are squircles, as Figma smooths a corner at 60%
+   (Leo, 2026-12-08: "make the corners (of the messages) squircle 60
+   smoothing with safari fallback (like we do on the site)"), done the way
+   Internal.io's app is: the radius times 1.6 drawn as a superellipse,
+   which passes where the plain arc did. Where `corner-shape` is not
+   supported, as in Safari, `--im-k` stays 1 and the corners are plain
+   arcs. A one-line bubble is not as tall as two such radii, so the
+   browser scales them back to half its height. Tails, tapbacks, dots, and
+   the glass pills stay round. */
+@supports (corner-shape: superellipse(1.78)) {
+  .im {
+    --im-k: 1.6;
+  }
+}
+.im .im-b,
+.im .im-set,
+.im .im-col > .im-shot {
+  border-radius: calc(20px * var(--im-k, 1));
+  corner-shape: superellipse(1.78);
+}
+.im .im-typing {
+  corner-shape: round;
 }

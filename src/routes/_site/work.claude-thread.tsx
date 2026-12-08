@@ -23,13 +23,17 @@ export const Route = createFileRoute("/_site/work/claude-thread")({
 function Page() {
   return (
     <ThemeProvider>
-      <Navigation className="pb-12">
-        <BackButton to="/work" label="Back to work" />
-      </Navigation>
-      <main data-no-wave>
-        <h1 className="sr-only">Claude.com Design System &amp; Web Design</h1>
-        <Thread />
-      </main>
+      {/* From a tablet up the page is one window tall and does not scroll:
+          the thread is in a phone under the header, and scrolls in it. */}
+      <div className="md:flex md:h-svh md:flex-col md:overflow-hidden">
+        <Navigation className="pb-12">
+          <BackButton to="/work" label="Back to work" />
+        </Navigation>
+        <main data-no-wave className="md:min-h-0 md:flex-1 md:pb-12">
+          <h1 className="sr-only">Claude.com Design System &amp; Web Design</h1>
+          <Thread />
+        </main>
+      </div>
     </ThemeProvider>
   )
 }
