@@ -39,6 +39,17 @@ export type Item =
   /** Pieces of the work, sent together. */
   | { kind: "works"; from: "leo"; works: Array<Work>; taps?: Array<Tap> }
 
+/** What a link's preview says of it, by its address: the card a link gets
+    under the text that holds it, as Messages makes one of a link sent. */
+export const LINKS: Record<string, { title: string } | undefined> = {
+  "https://dbco.online/": { title: "DBCo" },
+  "https://x.com/jordanegstad": { title: "Jordan Egstad (@jordanegstad)" },
+  "https://x.com/stewartsc": { title: "Stewart Scott-Curran (@stewartsc)" },
+  "https://atomicdesign.bradfrost.com/": {
+    title: "Atomic Design by Brad Frost",
+  },
+}
+
 const piece = (slug: string, title: string, ...says: Array<string>): Work => ({
   slug,
   title,

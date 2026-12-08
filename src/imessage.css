@@ -73,6 +73,7 @@
     min-height: 0;
     max-height: 932px;
     margin-inline: auto;
+    overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
@@ -434,13 +435,20 @@
   color: var(--im-out);
 }
 
-/* A link, as its preview. */
+/* A link, as its preview: the card Messages makes of a link sent, under
+   the text that holds it (Leo, 2026-12-08: "imessage makes it a little
+   piece of rich embed media"). The site's mark on a tile, its title, and
+   its host; gray on both sides of the thread, as a link's card is. */
 .im-link {
-  display: block;
-  width: min(100%, 260px);
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--im-link);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 300px);
+  margin-top: 4px;
+  padding: 8px 16px 8px 8px;
+  border-radius: calc(20px * var(--im-k, 1));
+  corner-shape: superellipse(1.78);
+  background: var(--im-in);
   color: var(--im-fg);
   text-decoration: none;
 }
@@ -448,27 +456,183 @@
   width: 100%;
 }
 .im-link-art {
+  flex: none;
   display: grid;
   place-items: center;
-  height: 120px;
-  background: #f0eee6;
+  width: 48px;
+  height: 48px;
+  border-radius: calc(12px * var(--im-k, 1));
+  corner-shape: superellipse(1.78);
+  background: var(--im-bg);
+  color: var(--im-meta);
+  font-size: 24px;
 }
 .im-link-text {
   display: grid;
-  padding: 8px 12px 9px;
-  font-size: 15px;
-  line-height: 20px;
-  letter-spacing: -0.23px;
+  min-width: 0;
 }
 .im-link-text b {
+  display: -webkit-box;
+  overflow: hidden;
   font-weight: 600;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 .im-link-text span {
   color: var(--im-meta);
+  font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0;
+  line-height: 17px;
 }
+@media (hover: hover) and (pointer: fine) {
+  .im-link:hover {
+    filter: brightness(0.96);
+  }
+}
+
+/* Four or more sent together: a stack, as Messages shows them (Leo,
+   2026-12-08: "show batches of attachments and links the new way iOS
+   does it"). The one on top is straight; the next two lean out from
+   behind it; the rest wait under them. A swipe, an arrow, or a press on
+   one behind brings another up. Under it, how many there are and a button
+   that lays them all out as the grid. */
+.im-batch {
+  position: relative;
+  width: 100%;
+}
+.im-row:has(.im-batch) .im-col {
+  width: 100%;
+  max-width: min(82%, 384px);
+}
+.im-batch > .im-taps {
+  top: -18px;
+}
+.im-stack {
+  position: relative;
+  width: 76%;
+  aspect-ratio: 1;
+  margin: 8px 9% 12px auto;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.im-row[data-from="in"] .im-stack {
+  margin-inline: 9% auto;
+}
+.im .im-stack .im-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(20px * var(--im-k, 1));
+  corner-shape: superellipse(1.78);
+  box-shadow:
+    0 0 0 0.5px var(--im-line),
+    0 4px 16px rgb(0 0 0 / 0.16);
+  transition:
+    transform 0.32s cubic-bezier(0.23, 1, 0.32, 1),
+    translate 0.32s cubic-bezier(0.23, 1, 0.32, 1),
+    rotate 0.32s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.2s ease;
+}
+.im-stack .im-shot img {
+  box-shadow: none;
+  object-position: 50% 0;
+}
+.im-stack .im-clip img {
+  object-position: 50% 50%;
+}
+.im-stack .im-shot[data-drag] {
+  transition: none;
+  cursor: grabbing;
+}
+.im-stack .im-shot[data-k="0"] {
+  z-index: 3;
+}
+.im-stack .im-shot[data-k="1"] {
+  z-index: 2;
+  transform: translate(8%, 1%) rotate(5deg) scale(0.95);
+}
+.im-stack .im-shot[data-k="2"] {
+  z-index: 1;
+  transform: translate(-8%, 2%) rotate(-5deg) scale(0.92);
+}
+.im-stack .im-shot[data-k="rest"],
+.im-stack .im-shot[data-k="gone"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+/* (The one just sent to the back leaves the way it was swiped.) */
+.im-stack .im-shot[data-k="gone"] {
+  transform: translate(-14%, 2%) rotate(-8deg) scale(0.9);
+}
+.im-stack :is([data-k="1"], [data-k="2"]) i {
+  opacity: 0;
+}
+.im-stack-step {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 50%;
+  color: var(--im-fg);
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.im-stack-step[data-way="back"] {
+  left: -16px;
+}
+.im-stack-step[data-way="on"] {
+  right: -16px;
+}
+.im-stack-step:focus-visible {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .im-stack:hover .im-stack-step {
+    opacity: 1;
+  }
+}
+.im-batch-cap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 4px 4px 0;
+  color: var(--im-meta);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+}
+.im-row[data-from="in"] .im-batch-cap {
+  justify-content: flex-start;
+}
+.im-batch-cap button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--im-in);
+  color: var(--im-out);
+  font-size: 16px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .im .im-stack .im-shot {
+    transition: none;
+  }
+}
+
 
 /* Someone typing: three dots in a bubble with a thought's tail. */
 .im-typing {
@@ -816,4 +980,10 @@
 }
 .im .im-typing {
   corner-shape: round;
+}
+
+/* The thread never scrolls sideways (Leo, 2026-12-08): a tail, a tapback,
+   and a stack's leaning cards reach past its sides. */
+.im:not(.imd, .imc) {
+  overflow-x: clip;
 }

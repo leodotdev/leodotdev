@@ -1,9 +1,19 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react"
-import { TbPlayerPlayFilled, TbPlayerStopFilled } from "react-icons/tb"
+import {
+  TbBrandX,
+  TbChevronLeft,
+  TbChevronRight,
+  TbLayoutGrid,
+  TbPlayerPlayFilled,
+  TbPlayerStopFilled,
+  TbStack2,
+  TbWorld,
+} from "react-icons/tb"
 import { CLIPS, still } from "@/components/work/claude/media"
 import { ClipBox, Demo, warmDemo } from "@/components/work/thread/demo"
-import { PEOPLE, THREAD } from "@/components/work/thread/script"
+import { LINKS, PEOPLE, THREAD } from "@/components/work/thread/script"
 import shots from "@/components/work/thread/shots.json"
+import type { ReactNode } from "react"
 import type { Item, Tap, Who, Work } from "@/components/work/thread/script"
 
 // The thread itself: an iMessage conversation that plays from its first
@@ -41,6 +51,180 @@ function Words({ text }: { text: string }) {
         )
       })}
     </>
+  )
+}
+
+/** The addresses linked in a text, in order. */
+const linksOf = (text: string) =>
+  [...text.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1])
+
+/** A link's preview: the card Messages makes of a link sent, its site's
+    mark, its title, and its host. */
+function LinkCard({ href }: { href: string }) {
+  const host = new URL(href).hostname.replace(/^www\./, "")
+  return (
+    <a className="im-link" href={href} target="_blank" rel="noreferrer">
+      <span className="im-link-art" aria-hidden>
+        {host === "x.com" ? <TbBrandX /> : <TbWorld />}
+      </span>
+      <span className="im-link-text">
+        <b>{LINKS[href]?.title ?? host}</b>
+        <span>{host}</span>
+      </span>
+    </a>
+  )
+}
+
+type Tile = {
+  key: string
+  /** What a press on it does, said for a screen reader. */
+  label: string
+  open: () => void
+  warm?: () => void
+  tone?: string
+  clip?: boolean
+  picture: ReactNode
+}
+
+/** Things sent together, as Messages shows four or more: a stack, the
+    first on top and the next two leaning out from behind it, swiped (or
+    stepped with the arrows) through, over how many there are and a button
+    that lays them all out as a grid. Fewer than four are the grid. */
+function Batch({
+  tiles,
+  noun,
+  children,
+}: {
+  tiles: Array<Tile>
+  noun: string
+  children?: ReactNode
+}) {
+  const n = tiles.length
+  const stackable = n >= 4
+  const [grid, setGrid] = useState(false)
+  const [at, setAt] = useState(0)
+  const drag = useRef<{ x: number; moved: boolean; el: HTMLElement } | null>(
+    null
+  )
+  const step = (by: number) => setAt((a) => (a + by + n) % n)
+  const stacked = stackable && !grid
+
+  const tile = (t: Tile, i: number) => {
+    const k = (i - at + n) % n
+    return (
+      <button
+        key={t.key}
+        type="button"
+        className={t.clip ? "im-shot im-clip" : "im-shot"}
+        style={t.tone ? { backgroundColor: t.tone } : undefined}
+        data-k={
+          stacked ? (k < 3 ? k : k === n - 1 ? "gone" : "rest") : undefined
+        }
+        tabIndex={stacked && k !== 0 ? -1 : undefined}
+        aria-hidden={stacked && k !== 0 ? true : undefined}
+        aria-label={t.label}
+        onPointerEnter={t.warm}
+        onClick={() => {
+          if (drag.current?.moved) return
+          if (stacked && k !== 0) setAt(i)
+          else t.open()
+        }}
+      >
+        {t.picture}
+        {t.clip && <i aria-hidden />}
+      </button>
+    )
+  }
+
+  return (
+    <div className="im-batch">
+      {stacked ? (
+        <div
+          className="im-stack"
+          role="group"
+          aria-label={`${n} ${noun}, ${at + 1} of ${n} on top`}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") step(1)
+            else if (e.key === "ArrowLeft") step(-1)
+          }}
+          onPointerDown={(e) => {
+            const el =
+              e.currentTarget.querySelector<HTMLElement>('[data-k="0"]')
+            if (el) drag.current = { x: e.clientX, moved: false, el }
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current
+            if (!d || !(e.buttons || e.pointerType === "touch")) return
+            const dx = e.clientX - d.x
+            if (!d.moved && Math.abs(dx) < 6) return
+            d.moved = true
+            d.el.dataset.drag = ""
+            d.el.style.translate = `${dx}px 0`
+            d.el.style.rotate = `${dx / 24}deg`
+          }}
+          onPointerUp={(e) => {
+            const d = drag.current
+            if (!d) return
+            const dx = e.clientX - d.x
+            delete d.el.dataset.drag
+            d.el.style.translate = ""
+            d.el.style.rotate = ""
+            if (d.moved && Math.abs(dx) > 48) step(dx < 0 ? 1 : -1)
+            // (The click that follows a drag is let go by `moved`.)
+            setTimeout(() => (drag.current = null))
+          }}
+          onPointerCancel={() => {
+            const d = drag.current
+            if (!d) return
+            delete d.el.dataset.drag
+            d.el.style.translate = ""
+            d.el.style.rotate = ""
+            drag.current = null
+          }}
+        >
+          {tiles.map(tile)}
+          <button
+            type="button"
+            className="im-stack-step im-glass"
+            data-way="back"
+            onClick={() => step(-1)}
+            aria-label="The one before"
+          >
+            <TbChevronLeft aria-hidden />
+          </button>
+          <button
+            type="button"
+            className="im-stack-step im-glass"
+            data-way="on"
+            onClick={() => step(1)}
+            aria-label="The next one"
+          >
+            <TbChevronRight aria-hidden />
+          </button>
+        </div>
+      ) : (
+        <div className="im-set" data-n={n}>
+          {tiles.map(tile)}
+        </div>
+      )}
+      {stackable && (
+        <div className="im-batch-cap">
+          <span>
+            {n} {noun}
+          </span>
+          <button
+            type="button"
+            onClick={() => setGrid(!grid)}
+            aria-label={
+              grid ? "Show them as a stack" : "Show them all as a grid"
+            }
+          >
+            {grid ? <TbStack2 aria-hidden /> : <TbLayoutGrid aria-hidden />}
+          </button>
+        </div>
+      )}
+      {children}
+    </div>
   )
 }
 
@@ -263,54 +447,63 @@ export function Thread() {
             >
               <div className="im-col">
                 {item.kind === "text" ? (
-                  <div className="im-b" data-tail={last ? "" : undefined}>
-                    <Words text={item.text} />
-                    <Taps taps={item.taps} play={play} />
-                  </div>
+                  <>
+                    <div
+                      className="im-b"
+                      data-tail={
+                        last && !linksOf(item.text).length ? "" : undefined
+                      }
+                    >
+                      <Words text={item.text} />
+                      <Taps taps={item.taps} play={play} />
+                    </div>
+                    {linksOf(item.text).map((href) => (
+                      <LinkCard key={href} href={href} />
+                    ))}
+                  </>
                 ) : item.kind === "clips" ? (
-                  <div className="im-set" data-n={CLIPS.length}>
-                    {CLIPS.map((c, n) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        className="im-shot im-clip"
-                        style={{ backgroundColor: c.tone }}
-                        onClick={() => setClip(n)}
-                        aria-label={`${c.label}: play the clip`}
-                      >
+                  <Batch
+                    noun="Videos"
+                    tiles={CLIPS.map((c, n) => ({
+                      key: c.id,
+                      label: `${c.label}: play the clip`,
+                      open: () => setClip(n),
+                      tone: c.tone,
+                      clip: true,
+                      picture: (
                         <img
                           src={still(c.id)}
                           alt=""
                           width={320}
                           height={320}
                           decoding="async"
+                          draggable={false}
                         />
-                        <i aria-hidden />
-                      </button>
-                    ))}
-                  </div>
+                      ),
+                    }))}
+                  />
                 ) : (
-                  <div className="im-set" data-n={item.works.length}>
-                    {item.works.map((work) => (
-                      <button
-                        key={work.slug}
-                        type="button"
-                        className="im-shot"
-                        onClick={() => setOpen(work)}
-                        onPointerEnter={() => warmDemo(work.slug)}
-                        aria-label={`${work.title}: open the live demo`}
-                      >
+                  <Batch
+                    noun="Photos"
+                    tiles={item.works.map((work) => ({
+                      key: work.slug,
+                      label: `${work.title}: open the live demo`,
+                      open: () => setOpen(work),
+                      warm: () => warmDemo(work.slug),
+                      picture: (
                         <img
                           src={`/work/claude/thread/${work.slug}.webp`}
                           alt={`${work.title}, from the Claude.com design system`}
                           width={SIZES[work.slug]?.[0]}
                           height={SIZES[work.slug]?.[1]}
                           decoding="async"
+                          draggable={false}
                         />
-                      </button>
-                    ))}
+                      ),
+                    }))}
+                  >
                     <Taps taps={item.taps} play={play} />
-                  </div>
+                  </Batch>
                 )}
                 {mine && i === items.length - 1 && !play && (
                   <span className="im-status">Delivered</span>
