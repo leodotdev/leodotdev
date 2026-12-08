@@ -101,7 +101,8 @@
    top, and a soft shadow under it. */
 .im-glass {
   background: var(--im-glass);
-  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(var(--im-glass-lift));
+  -webkit-backdrop-filter: blur(14px) saturate(190%)
+    brightness(var(--im-glass-lift));
   backdrop-filter: blur(14px) saturate(190%) brightness(var(--im-glass-lift));
   box-shadow:
     inset 0 0 0 0.5px var(--im-glass-rim),
@@ -668,7 +669,6 @@
     transition: none;
   }
 }
-
 
 /* Someone typing: three dots in a bubble with a thought's tail. */
 .im-typing {
