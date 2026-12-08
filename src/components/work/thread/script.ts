@@ -162,8 +162,10 @@ export const THREAD: Array<Item> = [
   { kind: "clips", from: "leo" },
   say("leo", "DBCo made those clips, not me."),
   say("sam", "Nice. What was your part?"),
-  say("leo", "I helped design the atomic ⚛️ design system."),
-  say("leo", "And I helped design the web pages and templates for the site."),
+  say(
+    "leo",
+    "I helped design the whole atomic ⚛️ design system and page templates for the Claude.com marketing website."
+  ),
   say("sam", "When was this?"),
   say(
     "leo",
