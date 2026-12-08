@@ -1077,6 +1077,15 @@ html.arriving #app :is(img, video, canvas),
   object-position: -9999px -9999px !important;
   background: var(--arrive-bar) !important;
 }
+/* A row's mark drawn small (Internal.io's dark tile) is the others' size
+ * as a block: among plain blocks a smaller one only looks like a mistake. */
+html.arriving #app [data-small-logo],
+[data-skel] [data-small-logo] {
+  margin: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+}
 html.arriving #app svg,
 [data-skel] svg {
   color: var(--arrive-bar) !important;

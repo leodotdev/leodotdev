@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 
 // One row of the home page's lists, shared by Experience and Recent work so
 // the two read as one kind of list: a mark, a title over a line of detail,
@@ -44,15 +44,29 @@ export function RowContent({
     <div className="flex w-full items-center justify-between gap-4 p-6">
       <div className="flex min-w-0 flex-row items-center gap-3">
         <Avatar
+          data-small-logo={smallLogo ? "" : undefined}
           className={cn(
             !roundLogo && "rounded-md",
             smallLogo && "m-[3px] size-[26px] rounded-[5px]"
           )}
         >
-          <AvatarImage src={logo ?? undefined} alt="" />
-          <AvatarFallback className="text-muted-foreground">
-            {fallback}
-          </AvatarFallback>
+          {/* A plain image, in the server's HTML: Base UI's waits until the
+              app is running and the file has loaded, and shows the letter
+              meanwhile, so every load opened on letters. */}
+          {logo ? (
+            <img
+              src={logo}
+              alt=""
+              width={32}
+              height={32}
+              decoding="async"
+              className="aspect-square h-full w-full"
+            />
+          ) : (
+            <AvatarFallback className="text-muted-foreground">
+              {fallback}
+            </AvatarFallback>
+          )}
         </Avatar>
         <div className="flex min-w-0 flex-col gap-1">
           {title && <div>{title}</div>}
