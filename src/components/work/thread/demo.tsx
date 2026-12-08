@@ -10,6 +10,8 @@ import {
 } from "react"
 import { NoteSinkProvider } from "@/components/work/claude/note-sink"
 import { FlatProvider } from "@/components/work/claude/parts"
+import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
+import { cn } from "@/lib/utils"
 import type { FigureNote } from "@/components/work/claude/figure-notes"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import { CLIPS, animated, still, stream } from "@/components/work/claude/media"
@@ -157,8 +159,9 @@ function Body({ work }: { work: Work }) {
   const from = useRef<[number, number] | null>(null)
 
   return (
-    <>
+    <ThemeProvider>
       <div className="imd-hold">
+        <Themes />
         <div className="imd-stage" data-scaled>
           <NoteSinkProvider value={sink}>
             <FlatProvider value>
@@ -211,7 +214,34 @@ function Body({ work }: { work: Work }) {
           ))}
         </ol>
       </aside>
-    </>
+    </ThemeProvider>
+  )
+}
+
+/** The theme the demo's figures wear: the system's five dots, as the docs'
+    bar has them, at the top center of the figure's side (Leo, 2026-12-08:
+    "we lost the option to switch subthemes, can we bring that back but to
+    top center of the figure"; a demo had no way to pick one). */
+function Themes() {
+  const { theme, setTheme, themes } = usePreviewTheme()
+  return (
+    <div className="imd-themes" role="group" aria-label="Theme">
+      {themes.map(({ id, name }) => (
+        <button
+          key={id}
+          type="button"
+          data-theme={id}
+          aria-label={`${name} theme`}
+          aria-pressed={theme === id}
+          title={name}
+          onClick={(e) => setTheme(id, e)}
+          className={cn(
+            "cds h-5 w-5 rounded-full outline outline-1 -outline-offset-1 outline-[color:var(--cds-border-2)] [corner-shape:round]",
+            theme === id && "outline-2 outline-offset-1 outline-tint"
+          )}
+        />
+      ))}
+    </div>
   )
 }
 

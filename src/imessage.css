@@ -781,7 +781,6 @@
   transform-origin: 0 100%;
   animation:
     im-in var(--im-spring-time) var(--im-spring) both,
-    im-goo 0.85s linear both,
     im-fade 0.18s ease-out both;
 }
 /* One of Leo's own is sent, as Messages sends one from its field (Leo,
@@ -795,9 +794,7 @@
    of it the middle is, measured by `Thread` as the message is added. */
 .im-row[data-new][data-from="out"] .im-col > * {
   transform-origin: 50% 100%;
-  animation:
-    im-send 0.6s cubic-bezier(0.22, 1, 0.36, 1) both,
-    im-goo 0.85s linear both;
+  animation: im-send 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 /* Its parts go one after another, not as a block ("all messages from my
    side should be better staggered (more asmr)"): the bubble, then what is
@@ -875,32 +872,9 @@
     translate: var(--im-x, 0) var(--im-rise, 120px);
   }
 }
-/* The goo (Leo, 2026-12-08: "both should come in a bit more gooey like
-   apple iphone imessages does"): a bubble is soft as it arrives, drawn
-   out tall while it travels, flattened a little wide as it lands, and
-   wobbling back to its shape, each swing smaller than the last. On
-   `scale` alone, so it adds to the travel and the swell. */
-@keyframes im-goo {
-  0% {
-    scale: 0.93 1.09;
-    animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1);
-  }
-  38% {
-    scale: 1.04 0.955;
-    animation-timing-function: ease-in-out;
-  }
-  62% {
-    scale: 0.988 1.014;
-    animation-timing-function: ease-in-out;
-  }
-  82% {
-    scale: 1.004 0.996;
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    scale: 1 1;
-  }
-}
+/* (For a few minutes both sides' bubbles also arrived soft, drawn out
+   tall, flattened as they landed, and wobbling back: Leo, 2026-12-08,
+   "okay nm on the gooeyness, too much".) */
 @keyframes im-tap {
   from {
     transform: scale(0.3);
@@ -952,6 +926,17 @@
 .imd-cover {
   position: absolute;
   inset: 0;
+}
+/* The figures' theme dots, over the top center of the figure's side, above
+   the cover so they can be pressed from the start. */
+.imd-themes {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+  translate: -50% 0;
 }
 .imd-stage {
   height: 100%;
