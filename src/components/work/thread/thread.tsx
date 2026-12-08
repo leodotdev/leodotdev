@@ -34,8 +34,31 @@ const SIZES = shots as Record<string, Array<number> | undefined>
 const GLIDE =
   "linear(0, 0.069, 0.218, 0.388, 0.547, 0.681, 0.786, 0.864, 0.919, 0.956, 0.98, 0.994, 1.002, 1.005, 1.006, 1.006, 1.005, 1.004, 1.003, 1.002, 1.001, 1.001, 1.001, 1, 1)"
 
-/** How long the other side's dots show before a message this long. */
-const dots = (text: string) => Math.min(1900, 700 + text.length * 22)
+// The thread's cadence is two people's, not a metronome's (Leo, 2026-12-08:
+// "lets make the cadence of everything more natural"). Whoever speaks next
+// first takes in what was just said, if the other said it: a beat for a
+// short line, longer for a long one or for pictures. Then they write: the
+// other side's dots show for as long as its line would take to type, and
+// Leo's own, whose typing is not shown, arrives after as long. So a short
+// reply is quick and a long one takes its time, his follow-ups come close
+// on each other, and pictures he had ready follow his words at once. Each
+// wait is also a little off its measure, by the message's place, the same
+// every time.
+
+/** A wait between 0.82 and 1.18 of itself, by the message's place. */
+const about = (ms: number, i: number) =>
+  ms * (0.82 + 0.36 * (((i * 2654435761) >>> 0) / 4294967296))
+
+/** Taking in what the other side just said. */
+const take = (last: Item | undefined) =>
+  !last || last.kind === "time"
+    ? 300
+    : last.kind === "text"
+      ? Math.min(1500, 350 + last.text.length * 13) + (last.taps ? 500 : 0)
+      : 1700
+
+/** Writing a line this long. */
+const write = (text: string) => Math.min(2400, 450 + text.length * 26)
 
 /** The phone, where the thread scrolls inside it (from a tablet up). */
 const nestedOf = (box: HTMLElement | null) =>
@@ -355,32 +378,39 @@ export function Thread() {
       await sleep(600)
       for (let i = 0; i < THREAD.length && live(); i++) {
         const item = THREAD[i]
+        const last = i ? THREAD[i - 1] : undefined
         if (item.kind === "time") {
           setCount(i + 1)
           await sleep(300)
           continue
         }
+        // The other side has spoken: this one takes it in first.
+        const turn = !last || last.kind === "time" || last.from !== item.from
+        if (turn) await sleep(about(take(last), i))
         if (item.from !== "leo") {
           setTyping(item.from)
-          await sleep(dots(item.text))
+          await sleep(about(write(item.text), i))
           if (!live()) return
           setTyping(null)
+        } else if (item.kind === "text") {
+          // (A follow-up of his own is already half written.)
+          await sleep(about(write(item.text) * (turn ? 1 : 0.8), i))
+        } else {
+          // Pictures: found and sent, quicker after his own words.
+          await sleep(about(turn ? 1100 : 650, i))
         }
+        if (!live()) return
         setCount(i + 1)
         if (loud.current) {
           chime(item.from === "leo" ? "out" : "in")
           if (item.kind !== "clips" && item.taps)
             window.setTimeout(() => loud.current && chime("tap"), 750)
         }
-        // Time to read it before the next: longer for longer texts, and
-        // for attachments.
-        await sleep(
-          item.kind === "text"
-            ? Math.min(2600, 700 + item.text.length * 24) +
-                (item.taps ? 600 : 0)
-            : 1900
-        )
+        // A breath before anything else moves.
+        await sleep(250)
       }
+      // (The last message is read before the thread stops playing.)
+      await sleep(1200)
       if (live()) setMode("all")
     })()
     return () => {
