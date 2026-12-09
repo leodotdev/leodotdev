@@ -84,17 +84,30 @@ const STEPS: Array<DemoStep> = [
   { on: ".ads-meta-icon", nth: 2, rest: 600, spot: ".ads-meta-page-info" },
   { on: ".ads-meta-link", rest: 900, spot: ".ads-meta-page-info" },
   ...stretch("Audio Player", ".stg-post-audio", [
-    { on: ".ads-audio-play", nth: 0, click: true, rest: 1400 },
-    { on: ".ads-audio-bar", nth: 0, at: [0.3, 0.5], click: true, rest: 800 },
-    { on: ".ads-audio-play", nth: 0, click: true, rest: 500 },
     {
       on: '.ads-audio[data-version="2"] .ads-audio-play',
       click: true,
       rest: 1600,
-      spot: '.ads-audio[data-version="2"]',
     },
     { on: '.ads-audio[data-version="2"] .ads-audio-play', click: true },
     { on: ".ads-audio-voice", rest: 900 },
+    {
+      on: '.ads-audio[data-version="1"] .ads-audio-play',
+      click: true,
+      rest: 1400,
+      spot: '.ads-audio[data-version="1"]',
+    },
+    {
+      on: '.ads-audio[data-version="1"] .ads-audio-bar',
+      at: [0.3, 0.5],
+      click: true,
+      rest: 800,
+    },
+    {
+      on: '.ads-audio[data-version="1"] .ads-audio-play',
+      click: true,
+      rest: 500,
+    },
     {
       on: ".stg-post-narrow .ads-audio-play",
       click: true,
@@ -131,9 +144,12 @@ const STEPS: Array<DemoStep> = [
 function Players() {
   return (
     <div className="stg-post-audio flex flex-col gap-5">
-      <AudioPlayer />
-      <Lines count={3} last="58%" />
+      {/* The post's own player comes first: the Claude state, which reads
+          the article aloud (Leo, 2026-12-09, of the podcast's player at
+          the head of the post: "this should be the inline"). */}
       <AudioPlayer version={2} />
+      <Lines count={3} last="58%" />
+      <AudioPlayer />
       <Lines count={2} last="76%" />
       <div className="stg-post-narrow flex flex-wrap gap-5">
         <div className="w-[295px] max-w-full">
