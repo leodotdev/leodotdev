@@ -126,6 +126,25 @@
   --color-muted-foreground: var(--cds-gray-500);
   --color-border: var(--cds-gray-700);
 }
+/* The Anthropic.com system's themes (its own names; Ivory and White are
+   as above). Image, its dark theme for parts set over a photo, is Slate
+   here. */
+.stg-box[data-theme="ivory-medium"] {
+  --stg-ground: var(--cds-gray-200);
+  --color-background: var(--cds-gray-150);
+  --color-card: var(--cds-gray-300);
+  --color-border: var(--cds-gray-350);
+}
+.stg-box[data-theme="slate"],
+.stg-box[data-theme="image"] {
+  --stg-ground: var(--cds-gray-850);
+  --color-background: var(--cds-gray-950);
+  --color-card: var(--cds-gray-750);
+  --color-foreground: var(--cds-gray-050);
+  --color-secondary: var(--cds-gray-400);
+  --color-muted-foreground: var(--cds-gray-500);
+  --color-border: var(--cds-gray-700);
+}
 .stg-main {
   container-type: inline-size;
 }
@@ -690,6 +709,14 @@ html:root:has(.stg) {
   --color-tint: var(--accent-claude);
   --color-ring: var(--accent-claude);
   --demo-ring: var(--accent-claude);
+}
+/* (Anthropic.com's figures wear that project's own: its focus blue, and
+   Sky for the demo cursor's ring, which shows on every theme.) */
+.stg-box[data-system="ads"] .stg-view {
+  --tint: var(--accent-anthropic);
+  --color-tint: var(--accent-anthropic);
+  --color-ring: var(--accent-anthropic);
+  --demo-ring: var(--ads-sky);
 }
 
 /* The slightest of shadows under each figure (Leo, 2026-12-09: "give the

@@ -1,6 +1,7 @@
 import { SpringLists } from "@/components/projects/show-more"
 import { useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
+import { ANTHROPIC } from "@/components/stage/anthropic"
 import { CLAUDE } from "@/components/stage/claude"
 import { Side } from "@/components/stage/side"
 import { Stage } from "@/components/stage/stage"
@@ -12,7 +13,8 @@ import { getHomePage } from "@/server/content"
 // timeline of segments with its writing underneath. Unlisted; nothing
 // links here, and the site's other pages are as they were.
 
-const PROJECTS = [CLAUDE]
+// (Newest first, as the Recent Work list has them.)
+const PROJECTS = [ANTHROPIC, CLAUDE]
 
 export const Route = createFileRoute("/_site/stage")({
   loader: () => getHomePage(),

@@ -6,7 +6,8 @@ import {
   stream,
   useDriftStrip,
 } from "@/components/work/claude/media"
-import type { Clip } from "@/components/work/claude/media"
+import type { Clip, StripItem } from "@/components/work/claude/media"
+import { ANTHROPIC_MEDIA } from "@/components/work/anthropic/media"
 
 // The studio's clips of the finished site, as one large row in the Stage
 // that scrolls sideways (Leo, 2026-12-09: "overview vidoes/images can be a
@@ -18,16 +19,40 @@ import type { Clip } from "@/components/work/claude/media"
 // Laid out by `.stg-strip` in src/stage.css.
 
 export function ClipsStrip() {
-  const { strip, items } = useDriftStrip(CLIPS)
+  return <Strip all={CLIPS} />
+}
+
+/** Anthropic.com's: the studio's clips of that work, and three stills. */
+export function AnthropicStrip() {
+  return <Strip all={ANTHROPIC_MEDIA} />
+}
+
+function Strip({ all }: { all: Array<StripItem> }) {
+  const { strip, items } = useDriftStrip(all)
   return (
     <ul
       ref={strip}
       aria-label="Clips of the finished site"
       className="stg-strip"
     >
-      {items.map((clip) => (
-        <Tile key={clip.id} {...clip} />
-      ))}
+      {items.map((item) =>
+        "id" in item ? (
+          <Tile key={item.id} {...item} />
+        ) : (
+          // A still, from the studio's image host, which sizes it by `w`.
+          <li
+            key={item.src}
+            className="stg-clip"
+            style={{ aspectRatio: item.ratio, background: item.tone }}
+          >
+            <img
+              src={`${item.src}?w=1280&auto=format`}
+              alt={item.label}
+              draggable={false}
+            />
+          </li>
+        )
+      )}
     </ul>
   )
 }

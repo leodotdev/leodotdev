@@ -265,7 +265,12 @@ export function Stage({ project }: { project: StageProject }) {
   // in the stage").
 
   return (
-    <ThemeProvider accent={project.accent} whole=".stg-box">
+    <ThemeProvider
+      accent={project.accent}
+      scope={project.scope}
+      themes={project.themes}
+      whole=".stg-box"
+    >
       <Box set={setBox}>
         <div className="stg-top">
           {segment.parts.length > 1 ? (
@@ -420,16 +425,22 @@ function Box({
   set: (el: HTMLDivElement | null) => void
   children: React.ReactNode
 }) {
-  const { theme } = usePreviewTheme()
+  const { theme, scope } = usePreviewTheme()
   return (
-    <div ref={set} className="stg-box" data-theme={theme} data-no-wave>
+    <div
+      ref={set}
+      className="stg-box"
+      data-system={scope}
+      data-theme={theme}
+      data-no-wave
+    >
       {children}
     </div>
   )
 }
 
 function Themes() {
-  const { theme, setTheme, themes } = usePreviewTheme()
+  const { theme, setTheme, themes, scope } = usePreviewTheme()
   return (
     <div className="stg-themes" role="group" aria-label="Theme">
       {themes.map(({ id, name }) => (
@@ -442,7 +453,8 @@ function Themes() {
           title={name}
           onClick={(e) => setTheme(id, e)}
           className={cn(
-            "cds h-5 w-5 rounded-full outline outline-1 -outline-offset-1 outline-[color:var(--cds-border-2)] [corner-shape:round]",
+            scope,
+            "h-5 w-5 rounded-full outline outline-1 -outline-offset-1 outline-[color:var(--cds-border-2)] [corner-shape:round]",
             theme === id && "outline-2 outline-offset-1 outline-tint"
           )}
         />

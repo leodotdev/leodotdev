@@ -6,7 +6,7 @@ export type StagePart = {
   /** Not a figure of the system: no theme dots over it. */
   plain?: boolean
   /** Something built for the Stage alone (a bento of several parts). */
-  view?: () => React.ReactNode
+  view?: React.ComponentType
   /** How long it shows as the presentation plays, in ms. */
   time?: number
 }
@@ -26,5 +26,9 @@ export type StageProject = {
   /** Its row in the Recent work list, by the row's address. */
   to: string
   accent: string
+  /** The class that scopes its system's tokens; Claude.com's by default. */
+  scope?: string
+  /** Its system's themes, for the dots; Claude.com's by default. */
+  themes?: ReadonlyArray<{ id: string; name: string }>
   segments: Array<StageSegment>
 }
