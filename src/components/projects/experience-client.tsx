@@ -84,22 +84,29 @@ function ProjectLinks({ exp }: { exp: Experience }) {
 // plain round 6px in a browser without `corner-shape` (Safari,
 // Firefox), where a round corner reads rounder than a squircle
 // of its radius, as the menu's 20px is 12px there.
-export function ResumeButtons() {
+export function ResumeButtons({
+  short,
+}: {
+  /** The Stage layout's: "Resume" and "PDF", in the regular weight. */
+  short?: boolean
+}) {
   return (
     <div role="group" aria-label="Résumé" className="flex gap-0.5">
       <Button
         variant="pill"
         className={cn(
+          short && "font-normal",
           "rounded-l-[19px] rounded-r-[6px] pr-3 [corner-shape:round_squircle_squircle_round] supports-[corner-shape:squircle]:rounded-r-[10px]"
         )}
         render={<a href="/resume" target="_blank" />}
       >
-        View résumé
+        {short ? "Resume" : "View résumé"}
         <TbArrowUpRight className="-mr-1 ml-1 h-4 w-4 text-muted-foreground" />
       </Button>
       <Button
         variant="pill"
         className={cn(
+          short && "font-normal",
           "rounded-l-[6px] rounded-r-[19px] pr-[19px] pl-3 [corner-shape:squircle_round_round_squircle] supports-[corner-shape:squircle]:rounded-l-[10px]"
         )}
         data-wave-click
@@ -110,21 +117,24 @@ export function ResumeButtons() {
           />
         }
       >
-        Download PDF
+        {short ? "PDF" : "Download PDF"}
         <TbDownload className="-mr-1 ml-1 h-4 w-4 text-muted-foreground" />
       </Button>
     </div>
   )
 }
 
-export function ExperienceClient({ experiences }: ExperienceClientProps) {
+export function ExperienceClient({
+  experiences,
+  short,
+}: ExperienceClientProps & { short?: boolean }) {
   const { sectionRef, visible, toggle } = useShowMore(experiences, "experience")
 
   return (
     <div id="experience" ref={sectionRef} className={SHEET}>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pb-6 md:px-12">
         <div className="font-semibold">Experience</div>
-        <ResumeButtons />
+        <ResumeButtons short={short} />
       </div>
 
       <div className="flex flex-col [&>*+*]:-mt-[0.5px]">

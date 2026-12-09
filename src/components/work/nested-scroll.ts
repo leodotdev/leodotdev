@@ -1,4 +1,11 @@
-import { useEffect } from "react"
+import { createContext, useContext, useEffect } from "react"
+
+/**
+ * Where the figures' own scrolls are simply live, with no click first (the
+ * Stage; Leo, 2026-12-09: "remove click to scroll juast have nested
+ * scrolling in the stage").
+ */
+export const FreeScroll = createContext(false)
 
 /**
  * Click to scroll, for every figure with something in it that scrolls up
@@ -22,8 +29,9 @@ import { useEffect } from "react"
  * mark: its own overflow, hidden by the rule, no longer says it scrolls.
  */
 export function useNestedScroll(root: HTMLElement | null | undefined) {
+  const free = useContext(FreeScroll)
   useEffect(() => {
-    if (!root) return
+    if (!root || free) return
     root.setAttribute("data-nest-root", "")
     const hint = document.createElement("span")
     hint.className = "nest-hint"
@@ -144,5 +152,5 @@ export function useNestedScroll(root: HTMLElement | null | undefined) {
       root.removeAttribute("data-live")
       hint.remove()
     }
-  }, [root])
+  }, [root, free])
 }

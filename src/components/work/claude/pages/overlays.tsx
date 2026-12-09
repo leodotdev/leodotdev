@@ -14,7 +14,7 @@ import type { DemoStep } from "@/components/work/claude/demo-cursor"
 
 const quiet = { "data-wave-hover": "off", "data-wave-manual": true } as const
 
-function Item({
+export function Item({
   icon,
   external,
   children,
@@ -33,7 +33,7 @@ function Item({
 }
 
 /** A term that explains itself: hover, focus or tap the dotted word. */
-function Tooltip() {
+export function Tooltip() {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLParagraphElement>(null)
 

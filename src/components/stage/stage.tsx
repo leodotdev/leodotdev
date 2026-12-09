@@ -1,8 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
-import { animated, still, stream } from "@/components/work/claude/media"
-import { useNestedScroll } from "@/components/work/nested-scroll"
+import { FreeScroll } from "@/components/work/nested-scroll"
 import { NoteSinkProvider } from "@/components/work/claude/note-sink"
 import { FlatProvider } from "@/components/work/claude/parts"
 import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
@@ -26,29 +25,89 @@ import { cn } from "@/lib/utils"
  */
 export function Stage({ project }: { project: StageProject }) {
   const { segments } = project
-  const [at, setAt] = useState(0)
-  // Which of a segment's parts shows, kept per segment for the visit.
-  const [picks, setPicks] = useState<Record<string, number>>({})
-  const segment = segments[at]
-  const pick = Math.min(picks[segment.slug] ?? 0, segment.parts.length - 1)
+  // Where the presentation is: the segment, and which of its parts.
+  const [pos, setPos] = useState({ at: 0, pick: 0 })
+  const segment = segments[pos.at]
+  const { at } = pos
+  const pick = Math.min(pos.pick, segment.parts.length - 1)
   const part = segment.parts[pick]
 
-  const go = (to: number) =>
-    setAt(Math.max(0, Math.min(segments.length - 1, to)))
+  // The presentation plays through on its own, as a video does (Leo,
+  // 2026-12-09: "play through the entire presentation"): each part shows
+  // for its time, then the next, then the next segment's first, to the end
+  // of the project. The timeline's bar for the segment fills as it goes,
+  // written in the frame itself. It waits while the visitor's pointer is in
+  // the Stage's view or they have clicked in to scroll, while the page is
+  // hidden or the Stage is off screen, and it does not play at all under
+  // reduced motion.
+  const spent = useRef(0)
+  const line = useRef<HTMLOListElement>(null)
+  const over = useRef(false)
+  const [box, setBox] = useState<HTMLDivElement | null>(null)
+  const go = (to: number, toPick = 0) => {
+    spent.current = 0
+    setPos({ at: Math.max(0, Math.min(segments.length - 1, to)), pick: toPick })
+  }
+  useEffect(() => {
+    if (!box) return
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let seen = true
+    const watch = new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting
+    })
+    watch.observe(box)
+    const paint = () => {
+      const seg = segments[at]
+      const total = seg.parts.reduce((sum, p) => sum + timeOf(p), 0)
+      const before = seg.parts
+        .slice(0, pick)
+        .reduce((sum, p) => sum + timeOf(p), 0)
+      const bar = line.current?.children[at] as HTMLElement | undefined
+      bar?.style.setProperty(
+        "--fill",
+        String(Math.min(1, (before + spent.current) / total))
+      )
+    }
+    paint()
+    let last = performance.now()
+    let frame = requestAnimationFrame(function tick(now) {
+      frame = requestAnimationFrame(tick)
+      const by = Math.min(100, now - last)
+      last = now
+      if (calm.matches || over.current || !seen || document.hidden) return
+      spent.current += by
+      if (spent.current < timeOf(segments[at].parts[pick])) return paint()
+      spent.current = 0
+      if (pick + 1 < segments[at].parts.length) setPos({ at, pick: pick + 1 })
+      else if (at + 1 < segments.length) setPos({ at: at + 1, pick: 0 })
+      else {
+        // The end: it rests on the last part, its bar full.
+        spent.current = timeOf(segments[at].parts[pick])
+        paint()
+      }
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      watch.disconnect()
+    }
+  }, [box, segments, at, pick])
 
   // ← and → step through the timeline, outside fields.
+  const step = useRef(go)
+  useEffect(() => {
+    step.current = go
+  })
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const el = e.target as HTMLElement | null
       if (el?.closest("input, textarea, select, [contenteditable]")) return
-      if (e.key === "ArrowRight")
-        setAt((i) => Math.min(segments.length - 1, i + 1))
-      if (e.key === "ArrowLeft") setAt((i) => Math.max(0, i - 1))
+      if (e.key === "ArrowRight") step.current(at + 1)
+      if (e.key === "ArrowLeft") step.current(at - 1)
     }
     window.addEventListener("keydown", key)
     return () => window.removeEventListener("keydown", key)
-  }, [segments.length])
+  }, [at])
 
   // Nothing is said beside a figure here.
   const sink = useMemo(() => ({ tell: () => {}, quiet: true }), [])
@@ -59,12 +118,10 @@ export function Stage({ project }: { project: StageProject }) {
     view.current?.scrollTo({ top: 0 })
   }, [part.slug])
 
-  // A part taller than the Stage scrolls inside it, for a visitor who has
-  // clicked in, as everywhere else on the site (nested-scroll.ts; Leo,
-  // 2026-12-09: "Scroll inside"). At rest a wheel over the Stage scrolls
-  // the page.
-  const [box, setBox] = useState<HTMLDivElement | null>(null)
-  useNestedScroll(box)
+  // A part taller than the Stage scrolls inside it, straight away, and so
+  // does anything that scrolls inside a figure here: no click to scroll
+  // (Leo, 2026-12-09: "remove click to scroll juast have nested scrolling
+  // in the stage").
 
   return (
     <ThemeProvider accent={project.accent}>
@@ -81,9 +138,7 @@ export function Stage({ project }: { project: StageProject }) {
                   key={p.slug}
                   type="button"
                   aria-pressed={i === pick}
-                  onClick={() =>
-                    setPicks((had) => ({ ...had, [segment.slug]: i }))
-                  }
+                  onClick={() => go(at, i)}
                 >
                   {p.name}
                 </button>
@@ -92,23 +147,37 @@ export function Stage({ project }: { project: StageProject }) {
           ) : (
             <span />
           )}
-          {!part.clip && <Themes />}
+          {!part.plain && <Themes />}
         </div>
 
-        <div ref={view} className="stg-view" data-scaled>
-          <NoteSinkProvider value={sink}>
-            <FlatProvider value>
-              <Suspense fallback={null}>
-                <Shown key={part.slug} part={part} />
-              </Suspense>
-            </FlatProvider>
-          </NoteSinkProvider>
+        <div
+          ref={view}
+          className="stg-view"
+          data-scaled
+          onPointerEnter={() => (over.current = true)}
+          onPointerLeave={() => (over.current = false)}
+        >
+          <FreeScroll value>
+            <NoteSinkProvider value={sink}>
+              <FlatProvider value>
+                <Suspense fallback={null}>
+                  <Shown key={part.slug} part={part} />
+                </Suspense>
+              </FlatProvider>
+            </NoteSinkProvider>
+          </FreeScroll>
         </div>
 
         <div className="stg-foot">
-          <ol className="stg-line" aria-label="Timeline">
+          <ol ref={line} className="stg-line" aria-label="Timeline">
             {segments.map((s, i) => (
-              <li key={s.slug}>
+              <li
+                key={s.slug}
+                // A bar is as long as its segment plays for.
+                style={{
+                  flexGrow: s.parts.reduce((sum, p) => sum + timeOf(p), 0),
+                }}
+              >
                 <button
                   type="button"
                   aria-label={s.title}
@@ -116,7 +185,9 @@ export function Stage({ project }: { project: StageProject }) {
                   data-done={i < at ? "" : undefined}
                   title={s.title}
                   onClick={() => go(i)}
-                />
+                >
+                  <i />
+                </button>
               </li>
             ))}
           </ol>
@@ -160,56 +231,13 @@ export function Stage({ project }: { project: StageProject }) {
   )
 }
 
+/** How long a part shows before the presentation moves on, in ms. */
+const timeOf = (part: StagePart) => part.time ?? 16000
+
 function Shown({ part }: { part: StagePart }) {
-  if (part.clip) return <Clip {...part.clip} />
+  if (part.view) return <part.view />
   const Live = LIVE[part.slug] as (typeof LIVE)[string] | undefined
   return Live ? <Live /> : null
-}
-
-/** One of the studio's clips, filling the Stage's view. */
-function Clip({
-  id,
-  ratio,
-  label,
-  tone,
-}: {
-  id: string
-  ratio: number
-  label: string
-  tone: string
-}) {
-  const video = useRef<HTMLVideoElement>(null)
-  const [streams, setStreams] = useState(true)
-  useEffect(() => {
-    const el = video.current
-    if (!el) return
-    if (!el.canPlayType("application/vnd.apple.mpegurl")) {
-      void Promise.resolve().then(() => setStreams(false))
-      return
-    }
-    el.src = stream(id)
-    el.play().catch(() => {})
-  }, [id])
-  return (
-    <div
-      className="stg-clip"
-      style={{ "--ratio": ratio, background: tone } as React.CSSProperties}
-    >
-      <img src={still(id)} alt="" aria-hidden />
-      {streams ? (
-        <video
-          ref={video}
-          aria-label={label}
-          muted
-          loop
-          playsInline
-          onError={() => setStreams(false)}
-        />
-      ) : (
-        <img src={animated(id).replace("width=640", "width=960")} alt={label} />
-      )}
-    </div>
-  )
 }
 
 /** The figures' theme dots, at the Stage's top right. */

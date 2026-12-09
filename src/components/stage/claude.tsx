@@ -1,5 +1,6 @@
+import { ClipsBento } from "@/components/stage/clips"
+import { MoleculesBento } from "@/components/stage/claude-molecules"
 import type { StageProject } from "@/components/stage/types"
-import { CLIPS } from "@/components/work/claude/media"
 
 // The Claude.com project as the Stage plays it (Leo, 2026-12-09: "removed
 // project tab layout, more a detailed slide show", then "segments are
@@ -29,11 +30,15 @@ export const CLAUDE: StageProject = {
         "A new marketing site for Claude, designed with Design Business Company in 2025–'26. I joined as the third designer on the team, brought in to build and fine-tune the design system, assemble its page templates, and see the built pages through Quality Assurance.",
         "The system is atomic: atoms make molecules, molecules make organisms, and organisms make the templates every page is built from. The rest of this goes up through it a level at a time.",
       ],
-      parts: CLIPS.map((clip, i) => ({
-        slug: `clip-${i}`,
-        name: `${i + 1}`,
-        clip,
-      })),
+      parts: [
+        {
+          slug: "clips",
+          name: "Clips",
+          view: ClipsBento,
+          plain: true,
+          time: 20000,
+        },
+      ],
     },
     {
       slug: "atoms",
@@ -52,15 +57,18 @@ export const CLAUDE: StageProject = {
     {
       slug: "molecules",
       title: "Molecules",
+      caption: "Buttons, Forms, Menus & Tooltip",
       text: [
         "Atoms put together into the small components a page is made of: buttons and links, forms, menus, and the tooltip. I laid each one out in flexbox and grid and worked out its colors across the five themes with the team.",
         "I drew every state of every control, focus included, so the build never had to guess. The button’s hover is one of a few I prototyped as options for the team to choose from. The three kinds of menu are one component underneath, and since a phone has no hover, each component has an answer for touch.",
       ],
       parts: [
-        part("buttons", "Buttons"),
-        part("forms", "Forms"),
-        part("menu", "Menus"),
-        part("tooltip", "Tooltip"),
+        {
+          slug: "molecules",
+          name: "Molecules",
+          view: MoleculesBento,
+          time: 24000,
+        },
       ],
     },
     {

@@ -32,7 +32,7 @@
   margin-inline: 0;
 }
 .stg-side [class~="p-6"] {
-  padding: 8px 16px;
+  padding: 7px 16px;
 }
 .stg-rule {
   margin: 0 16px;
@@ -53,7 +53,7 @@
   overflow: hidden;
   height: min(100cqw, 100svh - 144px);
   min-height: 480px;
-  border-radius: 48px;
+  border-radius: 64px;
   background: color-mix(
     in srgb,
     var(--color-card) 55%,
@@ -118,18 +118,26 @@
   display: none;
 }
 
+/* The clips, as a bento: rows that share the view's height, a clip as wide
+   in its row as its shape asks. */
+.stg-clips {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100cqh;
+}
+.stg-clips > div {
+  display: flex;
+  flex-basis: 0;
+  gap: 12px;
+  min-height: 0;
+}
 .stg-clip {
   position: relative;
-  height: 100%;
-  max-width: 100%;
-  aspect-ratio: var(--ratio);
-  margin-inline: auto;
+  flex-basis: 0;
+  min-width: 0;
   overflow: hidden;
-  border-radius: 24px;
-}
-.stg-view:has(.stg-clip) {
-  overflow: hidden;
-  padding-bottom: 96px;
+  border-radius: 20px;
 }
 .stg-clip > * {
   position: absolute;
@@ -160,29 +168,42 @@
   gap: 4px;
   min-width: 0;
 }
+/* A bar is as long as its segment plays for (its `flex-grow`), and never
+   too short to press. */
 .stg-line li {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: 12px;
 }
 .stg-line button {
-  display: block;
+  display: grid;
+  align-items: center;
   width: 100%;
   /* A bar 12px tall in a place 38px tall to press. */
   height: 38px;
-  background: linear-gradient(var(--bar), var(--bar)) center / 100% 12px
-    no-repeat;
-  --bar: color-mix(in srgb, var(--color-foreground) 10%, transparent);
-  clip-path: inset(13px 0 round 6px);
-  transition: --bar 0.15s ease;
 }
-.stg-line button:hover {
-  --bar: color-mix(in srgb, var(--color-foreground) 22%, transparent);
+/* The bar: filled as far as the presentation has come through its segment
+   (`--fill`, written by the Stage in the frame), whole for those gone by. */
+.stg-line i {
+  --off: color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  --on: color-mix(in srgb, var(--color-foreground) 68%, transparent);
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  corner-shape: round;
+  background: linear-gradient(
+    to right,
+    var(--on) calc(var(--fill, 0) * 100%),
+    var(--off) 0
+  );
 }
-.stg-line button[data-done] {
-  --bar: color-mix(in srgb, var(--color-foreground) 34%, transparent);
+.stg-line button:hover i {
+  --off: color-mix(in srgb, var(--color-foreground) 22%, transparent);
 }
-.stg-line button[aria-current] {
-  --bar: color-mix(in srgb, var(--color-foreground) 68%, transparent);
+.stg-line button[data-done] i {
+  background: var(--on);
+}
+.stg-line button:not([data-done], [aria-current]) i {
+  background: var(--off);
 }
 .stg-steps {
   display: flex;
@@ -252,7 +273,69 @@
   display: none;
 }
 
-/* "Click to scroll", clear of the timeline. */
-.stg-box > .nest-hint {
-  bottom: 84px;
+/* A template's window scrolls straight away here too, with no hint. */
+.stg-view .cds-tpl-window {
+  overflow-y: auto;
 }
+.stg-view .cds-tpl-hint {
+  display: none;
+}
+
+/* A bento box: several components at once, a tile each (the Claude.com
+   molecules). Twelve columns; a tile is a themed box with its component in
+   the middle. */
+.stg-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+.stg-bento-a {
+  grid-column: span 7;
+}
+.stg-bento-b {
+  grid-column: span 5;
+}
+.stg-bento-c {
+  grid-column: span 5;
+}
+.stg-bento-d {
+  grid-column: span 7;
+}
+.stg-bento > * > .stg-bento-tile,
+.stg-bento-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 32px;
+}
+
+/* The steps counter under a figure is not for the Stage either. */
+.stg-view .fig-pager {
+  display: none;
+}
+
+/* The bento fills the Stage's view: its rows share whatever height is left
+   over (the view is drawn at 80% from 1024px, so the height is that much
+   more as laid out). */
+.stg-view {
+  container-type: size;
+}
+.stg-bento {
+  min-height: 100cqh;
+}
+@media (min-width: 1024px) {
+  .stg-bento {
+    min-height: calc(100cqh / 0.8);
+  }
+}
+
+/* The column's buttons are plain until the pointer is on them, as the
+   sketch draws them (Contact, Show more, Resume, PDF). */
+.stg-side :is(a, button)[class~="bg-card"][class~="rounded-full"] {
+  background: transparent;
+}
+.stg-side :is(a, button)[class~="bg-card"][class~="rounded-full"]:hover {
+  background: var(--color-card);
+}
+

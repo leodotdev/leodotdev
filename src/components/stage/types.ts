@@ -1,11 +1,14 @@
-import type { Clip } from "@/components/work/claude/media"
-
 /** One thing a segment can show in the Stage, picked at its top left. */
 export type StagePart = {
-  /** The docs' part (`LIVE` in thread/demo.tsx), unless it is a clip. */
+  /** The docs' part (`LIVE` in thread/demo.tsx), unless it has a `view`. */
   slug: string
   name: string
-  clip?: Clip
+  /** Not a figure of the system: no theme dots over it. */
+  plain?: boolean
+  /** Something built for the Stage alone (a bento of several parts). */
+  view?: () => React.ReactNode
+  /** How long it shows as the presentation plays, in ms. */
+  time?: number
 }
 
 /** One segment of a project's timeline. */
