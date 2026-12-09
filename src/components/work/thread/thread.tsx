@@ -94,6 +94,7 @@ const linksOf = (text: string) =>
     mark, its title, and its host. */
 function LinkCard({ href }: { href: string }) {
   const host = new URL(href).hostname.replace(/^www\./, "")
+  const link = LINKS[href]
   return (
     <a className="im-link" href={href} target="_blank" rel="noreferrer">
       <span
@@ -110,9 +111,20 @@ function LinkCard({ href }: { href: string }) {
         ) : (
           <TbWorld />
         )}
+        {link?.art ? (
+          <img
+            className="im-link-pic"
+            data-fit={link.fit}
+            src={link.art}
+            alt=""
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={(e) => e.currentTarget.remove()}
+          />
+        ) : null}
       </span>
       <span className="im-link-text">
-        <b>{LINKS[href]?.title ?? host}</b>
+        <b>{link?.title ?? host}</b>
         <span>{host}</span>
       </span>
     </a>

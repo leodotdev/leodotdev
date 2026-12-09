@@ -40,14 +40,34 @@ export type Item =
 
 /** What a link's preview says of it, by its address: the card a link gets
     under the text that holds it, as Messages makes one of a link sent. */
-export const LINKS: Record<string, { title: string } | undefined> = {
-  "https://dbco.online/": { title: "DBCo" },
+/** A link's card: its title, and a picture for its tile where the site has
+    one (Leo, 2026-12-08: "get images for links if you can"). The pictures
+    are not copied into this repo, since they are other people's: each is
+    the site's own, at its own address (a site's share picture, a book's
+    cover, an X account's picture by way of unavatar.io, which follows the
+    account). The card's mark shows until one loads, and if it never does. */
+export const LINKS: Record<
+  string,
+  { title: string; art?: string; fit?: "contain" } | undefined
+> = {
+  "https://dbco.online/": {
+    title: "DBCo",
+    art: "https://cdn.sanity.io/images/5jjj3zhb/production/26d57083c256073568048be49d8b0f3ff5858657-1200x630.png?w=192&h=192&fit=crop",
+  },
   "https://claude.com/": { title: "Claude" },
   "https://www.anthropic.com/": { title: "Anthropic" },
-  "https://x.com/jordanegstad": { title: "Jordan Egstad (@jordanegstad)" },
-  "https://x.com/stewartsc": { title: "Stewart Scott-Curran (@stewartsc)" },
+  "https://x.com/jordanegstad": {
+    title: "Jordan Egstad (@jordanegstad)",
+    art: "https://unavatar.io/x/jordanegstad",
+  },
+  "https://x.com/stewartsc": {
+    title: "Stewart Scott-Curran (@stewartsc)",
+    art: "https://unavatar.io/x/stewartsc",
+  },
   "https://atomicdesign.bradfrost.com/": {
     title: "Atomic Design by Brad Frost",
+    art: "https://atomicdesign.bradfrost.com/images/book-cover.svg",
+    fit: "contain",
   },
 }
 
@@ -55,11 +75,6 @@ const piece = (slug: string, title: string, ...says: Array<string>): Work => ({
   slug,
   title,
   says,
-})
-const works = (...all: Array<Work>): Item => ({
-  kind: "works",
-  from: "leo",
-  works: all,
 })
 /** Pieces sent together that the other side reacts to. */
 const loved = (emoji: string, ...all: Array<Work>): Item => ({
@@ -250,6 +265,10 @@ const government = piece(
 // better grammar"), the other side asking more and Leo walking through a
 // piece at a time, sent on its own ("the interviewer should ask more
 // questions and my side should do more walkthroughs of the work").
+// Since then the sections are grouped, a message of Leo's to each, and a
+// piece is not sent again on its own after its batch ("no need to converse
+// on every section, they can be better grouped, like color and themes, type
+// and size, units and spacing and corners").
 export const THREAD: Array<Item> = [
   { kind: "time", text: "Today 9:41 AM" },
   say("sam", "Hey, so what’s this? 👀"),
@@ -289,42 +308,29 @@ export const THREAD: Array<Item> = [
     "My part was helping document, wire up, update, and fine-tune them 🔧",
     sam("👍")
   ),
-  say("sam", "So what did you do with the type?"),
-  works(typography),
   say(
     "leo",
-    "I helped build the type ramp. Every size is fluid, so it follows the width of the page.",
+    "Color and themes: there are five, White, Ivory, Neutral 1, Dark 2, and Dark 3. We decided what every component wears on each, and I contrast tested them ✅",
+    sam("👏")
+  ),
+  say(
+    "leo",
+    "Type and size: I helped build the type ramp. Every size is fluid, so it follows the width of the page.",
     sam("‼️")
   ),
-  say("sam", "And spacing? 📏"),
-  works(layout),
   say(
     "leo",
-    "Same idea. I helped build the spacing scale, then applied it everywhere."
+    "Units, spacing, and corners: same idea. I helped build the spacing scale, then applied it everywhere 📏"
   ),
   say("sam", "OK, and molecules? 🧪"),
   say(
     "leo",
     "Atoms put together into small working things: buttons, fields, menus, tooltips."
   ),
-  works(buttons, forms, menu, tooltip),
-  say("leo", "One button. 48 variants 🫠", sam("😂")),
-  say("sam", "How do you keep 48 of anything straight? 😵‍💫", leo("😂")),
-  works(buttons),
+  loved("😂", buttons, forms, menu, tooltip),
   say(
     "leo",
-    "Open this one and watch. The cursor goes through the variants, sizes, and states."
-  ),
-  say(
-    "leo",
-    "We decided what each one wears on all five themes, and I contrast tested them ✅",
-    sam("👏")
-  ),
-  say("sam", "Five themes?? 🖐️"),
-  works(color),
-  say(
-    "leo",
-    "White, Ivory, Neutral 1, Dark 2, and Dark 3. Every component has to hold up on each."
+    "One button, 48 variants 🫠 Open it and watch the cursor go through the variants, sizes, and states."
   ),
   say("sam", "So organisms are the big ones? 🦠"),
   say(
@@ -347,23 +353,16 @@ export const THREAD: Array<Item> = [
     media,
     footer
   ),
-  say("sam", "Walk me through the header."),
-  works(navigation),
   say(
     "leo",
-    "It folds into a menu as it narrows. In the demo, the cursor drags it down to a phone and opens it 📱",
+    "I flexboxed and gridded everything, so it all folds down properly. The header folds into a menu on a phone 📱",
     sam("👍")
   ),
   say(
     "leo",
-    "I flexboxed and gridded everything, so it all folds down properly."
-  ),
-  say(
-    "leo",
-    "The prompt box in the footer. That one is my own design 🥹",
+    "The prompt box in the footer is my own design 🥹 Pick a chip and it writes an example prompt into the field.",
     sam("❤️")
   ),
-  say("leo", "Pick a chip and it writes an example prompt into the field."),
   say("leo", "Then templates: whole pages made of all of the above 📄"),
   loved(
     "🤩",
@@ -387,12 +386,7 @@ export const THREAD: Array<Item> = [
   say("sam", "Did you design those pages too?"),
   say(
     "leo",
-    "I assembled templates from the organisms, standardized the layouts, and accounted for device sizes and accessibility."
-  ),
-  works(home),
-  say(
-    "leo",
-    "Here’s Home. Click in to scroll it yourself, or let the cursor narrow it to a tablet and a phone."
+    "I assembled templates from the organisms, standardized the layouts, and accounted for device sizes and accessibility. Click into one to scroll it yourself."
   ),
   say("sam", "What about the motion? ✨"),
   say(
