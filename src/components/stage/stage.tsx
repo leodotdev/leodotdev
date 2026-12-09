@@ -59,14 +59,19 @@ export function Stage({ project }: { project: StageProject }) {
   // transitions in the stage and remove all the fig and bento transitions,
   // didnt work too slow and distracting"). With waves off it simply
   // changes.
+  //
+  // Only a change of segment, since that evening: a segment's parts are
+  // all in the one preview, one under another, and going to another of
+  // them is the preview scrolling to it and the demo cursor taking it up
+  // there ("these should all be in the same 1 preview below in the stage,
+  // and instead of clicking on them wave effecting to a new fig, instead
+  // the demo cursor should advance to showcasing that component in the
+  // preview, sometimes means scrolling to it", then "this should be the
+  // same pattern everywhere").
   const move = (next: { at: number; pick: number }) => {
-    if (!box || (next.at === at && next.pick === pick)) return setPos(next)
-    const source =
-      next.at === at
-        ? box.querySelectorAll(".stg-parts button")[next.pick]
-        : line.current?.children[next.at]
+    if (!box || next.at === at) return setPos(next)
     void wave(box, () => flushSync(() => setPos(next)), {
-      source: source ?? box,
+      source: line.current?.children[next.at] ?? box,
     })
   }
   const mover = useRef(move)
@@ -196,7 +201,6 @@ export function Stage({ project }: { project: StageProject }) {
             on: "",
             out: "theme",
           })
-        if (now.pick + 1 < now.parts) list.push({ on: "", out: "next" })
         return list
       },
       reach: async (what: string, start: { x: number; y: number }) => {
@@ -204,19 +208,13 @@ export function Stage({ project }: { project: StageProject }) {
         const top = tip?.closest(".stg-box")
         if (!tip || !top) return
         const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
-        let to: HTMLElement | null = null
-        if (what === "next")
-          to = top.querySelector<HTMLElement>(
-            '.stg-parts button[aria-pressed="true"] + button'
-          )
-        else {
-          const dots = [
-            ...top.querySelectorAll<HTMLElement>(
-              '.stg-themes button[aria-pressed="false"]'
-            ),
-          ]
-          to = dots[Math.floor(Math.random() * dots.length)] ?? null
-        }
+        if (what !== "theme") return
+        const dots = [
+          ...top.querySelectorAll<HTMLElement>(
+            '.stg-themes button[aria-pressed="false"]'
+          ),
+        ]
+        const to = dots.at(Math.floor(Math.random() * dots.length))
         if (!to) return
         const ground = top.getBoundingClientRect()
         const goal = to.getBoundingClientRect()
@@ -239,7 +237,7 @@ export function Stage({ project }: { project: StageProject }) {
         await wait(260)
         delete to.dataset.state
         to.click()
-        await wait(what === "next" ? 200 : 700)
+        await wait(700)
         tip.style.opacity = "0"
       },
       step: (now: number, of: number) => {
@@ -253,11 +251,84 @@ export function Stage({ project }: { project: StageProject }) {
     []
   )
 
-  // A new part starts from its top.
+  // The parts not being shown: nothing plays in them until their turn.
+  const still = useMemo(
+    () => ({ tell: () => {}, quiet: true, still: true }),
+    []
+  )
+
+  // A new segment starts from its top; another part of the same one is
+  // scrolled to, where it sits as it would alone in the Stage.
   const view = useRef<HTMLDivElement>(null)
+  const was = useRef(at)
+  // (The visitor scrolled to this part themself: nothing to scroll to.)
+  const theirs = useRef(false)
   useEffect(() => {
-    view.current?.scrollTo({ top: 0 })
-  }, [part.slug])
+    const port = view.current
+    if (!port) return
+    const fresh = was.current !== at
+    was.current = at
+    if (theirs.current) {
+      theirs.current = false
+      return
+    }
+    // (No `return port.scrollTo()`: in newer browsers it returns a
+    // promise, which an effect must not.)
+    if (fresh) {
+      port.scrollTo({ top: 0 })
+      return
+    }
+    const to = port.querySelector<HTMLElement>(`[data-part="${pick}"]`)
+    if (!to) return
+    const top =
+      to.getBoundingClientRect().top -
+      port.getBoundingClientRect().top +
+      port.scrollTop -
+      parseFloat(getComputedStyle(port).paddingTop)
+    port.scrollTo({
+      top,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    })
+  }, [at, pick])
+  // A visitor who scrolls the preview to another part is at that part:
+  // its name is the one marked, and its demo cursor the one that plays.
+  useEffect(() => {
+    const port = view.current
+    if (!port) return
+    let own = false
+    let timer = 0
+    const took = () => {
+      own = true
+    }
+    const settle = () => {
+      window.clearTimeout(timer)
+      if (!own) return
+      timer = window.setTimeout(() => {
+        own = false
+        const middle = port.getBoundingClientRect().top + port.clientHeight / 2
+        const parts = [...port.querySelectorAll<HTMLElement>("[data-part]")]
+        const found = parts.findIndex((el) => {
+          const r = el.getBoundingClientRect()
+          return r.top <= middle && r.bottom > middle
+        })
+        if (found < 0 || found === where.current.pick) return
+        theirs.current = true
+        spent.current = 0
+        setPos({ at: where.current.at, pick: found })
+      }, 180)
+    }
+    port.addEventListener("wheel", took, { passive: true })
+    port.addEventListener("touchmove", took, { passive: true })
+    port.addEventListener("scroll", settle, { passive: true })
+    return () => {
+      window.clearTimeout(timer)
+      port.removeEventListener("wheel", took)
+      port.removeEventListener("touchmove", took)
+      port.removeEventListener("scroll", settle)
+    }
+  }, [])
 
   // A part taller than the Stage scrolls inside it, straight away, and so
   // does anything that scrolls inside a figure here: no click to scroll
@@ -300,20 +371,28 @@ export function Stage({ project }: { project: StageProject }) {
           ref={view}
           className="stg-view"
           data-scaled
-          // A bento stacked on a phone is taller than the Stage: its demo
-          // cursor scrolls this box to the tile it is going to.
-          data-demo-scroll={part.view ? "" : undefined}
+          // The demo cursor scrolls this box to what it is going to: a
+          // bento's tile stacked on a phone, or something further down a
+          // part taller than the Stage.
+          data-demo-scroll=""
           onPointerEnter={() => (over.current = true)}
           onPointerLeave={() => (over.current = false)}
         >
           <FreeScroll value>
-            <NoteSinkProvider value={sink}>
-              <FlatProvider value>
-                <Suspense fallback={null}>
-                  <Shown key={part.slug} part={part} />
-                </Suspense>
-              </FlatProvider>
-            </NoteSinkProvider>
+            <FlatProvider value>
+              {segment.parts.map((p, i) => (
+                // Every part of the segment, one under another, each as
+                // tall as the Stage's view at least; only the one being
+                // shown has its demo cursor.
+                <div key={p.slug} className="stg-part" data-part={i}>
+                  <NoteSinkProvider value={i === pick ? sink : still}>
+                    <Suspense fallback={null}>
+                      <Shown part={p} />
+                    </Suspense>
+                  </NoteSinkProvider>
+                </div>
+              ))}
+            </FlatProvider>
           </FreeScroll>
         </div>
 

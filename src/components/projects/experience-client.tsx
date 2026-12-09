@@ -107,7 +107,7 @@ export function ResumeButtons({
         )}
         render={<a href="/resume" target="_blank" />}
       >
-        {short ? "Resume" : "View résumé"}
+        {short ? "Résumé" : "View résumé"}
         <TbArrowUpRight className="-mr-1 ml-1 h-4 w-4 text-muted-foreground" />
       </Button>
       <Button

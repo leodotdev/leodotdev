@@ -20,6 +20,11 @@ export type NoteSink = {
    */
   quiet?: boolean
   /**
+   * No demo cursor plays at all (a part of the Stage's preview that is
+   * not the one being shown: its turn comes).
+   */
+  still?: boolean
+  /**
    * How far the demo cursor is through its steps: called as it sets off
    * for step `at` of `of`, and with `at` equal to `of` as a round ends
    * (the Stage's timeline, which fills as the cursor goes).

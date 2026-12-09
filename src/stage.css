@@ -198,16 +198,29 @@
   display: flex;
   flex-direction: column;
 }
-.stg-view > :first-child {
+/* A segment's parts, one under another in the one preview (Leo,
+   2026-12-09: "these should all be in the same 1 preview"): each takes
+   the view's whole height at least, so the one being shown sits as it
+   would alone, and the next starts under the Stage's foot. */
+.stg-view {
+  gap: 80px;
+}
+.stg-part {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-height: 100cqh;
+}
+.stg-part > :first-child {
   margin-top: auto;
 }
-.stg-view > :last-child {
+.stg-part > :last-child {
   margin-bottom: auto;
 }
 .stg-view::-webkit-scrollbar {
   display: none;
 }
-.stg-view > section:last-child {
+.stg-part > section:last-child {
   padding-bottom: 0;
 }
 /* The line under a figure (its layout's name, its steps): the Stage has a
@@ -811,12 +824,16 @@ html:root:has(.stg) {
   box-shadow: inset 0 0 0 var(--cds-hair, 1px) var(--color-border);
 }
 
-/* A title and the small line under it are 4px apart everywhere in the
-   column (Leo, 2026-12-09: "the space between title and caption should
-   all be the same"): the rows already were, and the name over "Designer &
-   Developer" had none. */
+/* A title and the small line under it sit right under each other
+   everywhere in the column, with no space between their lines (Leo,
+   2026-12-09: "the space between title and caption should all be the
+   same", when it was 4px, then "these should be closer"): the name over
+   "Designer & Developer", and a row's title over its company. */
 .stg-side .font-semibold + .text-xs {
-  margin-top: 4px;
+  margin-top: 0;
+}
+.stg-side .min-w-0.flex-col.gap-1 {
+  gap: 0;
 }
 
 /* The Stage's own demo cursor, for a trip out of a figure to a part's

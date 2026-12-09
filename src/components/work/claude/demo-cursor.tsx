@@ -286,7 +286,7 @@ export function DemoCursor({
   // Inside a sink (note-sink.ts) the notes go there, not beside the
   // figure, and the tour and its notes are on whatever the settings say.
   const sink = useNoteSink()
-  const guided = sink ? true : prefs.guided
+  const guided = sink ? !sink.still : prefs.guided
   const notes = sink ? !sink.quiet : prefs.notes
   useEffect(() => {
     if (sink && noted && !noted.leaving)
