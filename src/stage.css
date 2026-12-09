@@ -6,9 +6,14 @@
 .stg {
   /* Out of the site's 960px column, to the window's edges. */
   margin-inline: calc(50% - 50vw);
+  /* The page's grid (Leo, 2026-12-09: "lets actually get everything on
+     grid. left can be 4 col, right can be the rest, 72 margins, 24
+     gutters"): twelve columns across the window, 72px in from its edges,
+     24px apart. The lists take four and the Stage the other eight. */
   display: grid;
-  grid-template-columns: 460px minmax(0, 1fr);
-  gap: 72px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 48px;
   align-items: start;
   padding: 72px;
 }
@@ -20,6 +25,10 @@
   flex-direction: column;
   gap: 24px;
   min-width: 0;
+  grid-column: span 4;
+  /* What it says starts on the column's own edge: a row's fill and a
+     button's reach 16px past it, into the margin and the gutter. */
+  margin-inline: -16px;
 }
 .stg-side .bleed {
   margin: 0;
@@ -42,6 +51,9 @@
 
 .stg-main {
   min-width: 0;
+  grid-column: span 8;
+  /* One of the Stage's eight columns, for what is laid out inside it. */
+  --col: calc((100cqw - 7 * 24px) / 8);
 }
 
 /* The Stage itself: a step off the page's ground, square where the window
@@ -104,7 +116,9 @@
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: none;
-  padding: 28px 72px 96px;
+  /* The figure keeps to the six columns in the middle of the Stage's
+     eight. */
+  padding: 28px calc(var(--col) + 24px) 96px;
 }
 .stg-view::-webkit-scrollbar {
   display: none;
@@ -237,16 +251,19 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 460px;
+  /* Four columns, as the lists are. */
+  max-width: calc(var(--col) * 4 + 3 * 24px);
   margin-top: 24px;
 }
 
 /* Narrow: one column, the Stage first. */
 @media (max-width: 1099px) {
   .stg {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
     padding: 24px;
+  }
+  .stg-side,
+  .stg-main {
+    grid-column: 1 / -1;
   }
   .stg-main {
     order: -1;
@@ -254,8 +271,30 @@
   .stg-view {
     padding-inline: 16px;
   }
+  .stg-text {
+    max-width: none;
+  }
   .stg-box {
     border-radius: 32px;
+  }
+}
+
+/* The layout overlay on this page: its columns are the page's, across the
+   window and not the site's 960px column. */
+html.show-grid:has(.stg) body::after {
+  left: 0;
+  width: 100%;
+  translate: none;
+}
+@media (min-width: 1100px) {
+  html.show-grid:has(.stg) body::after {
+    --margin: 72px;
+    --cols: 12;
+  }
+}
+@media (max-width: 1099px) {
+  html.show-grid:has(.stg) body::after {
+    --margin: 24px;
   }
 }
 
@@ -338,4 +377,3 @@
 .stg-side :is(a, button)[class~="bg-card"][class~="rounded-full"]:hover {
   background: var(--color-card);
 }
-
