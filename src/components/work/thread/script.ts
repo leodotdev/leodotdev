@@ -404,5 +404,5 @@ export const THREAD: Array<Item> = [
     sam("😂")
   ),
   say("sam", "It came out really good 👏", leo("❤️")),
-  say("leo", "Thank you 🧡 A lot of people made it good 🙌", sam("❤️")),
+  say("leo", "Thank you 🧡 A lot of people made it great 🙌", sam("❤️")),
 ]
