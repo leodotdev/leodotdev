@@ -8,7 +8,7 @@ import {
 } from "@/components/work/claude/ui"
 import { cn } from "@/lib/utils"
 
-const GRAYS = [
+export const GRAYS = [
   ["000", "#ffffff", "White"],
   ["050", "#faf9f5", "Ivory"],
   ["100", "#f5f4ed"],
@@ -33,7 +33,7 @@ const GRAYS = [
 ]
 
 // name, value, and whether its label is light
-const ACCENTS: Array<[string, string, boolean?]> = [
+export const ACCENTS: Array<[string, string, boolean?]> = [
   ["Heather", "#cbcadb"],
   ["Cactus", "#bcd1ca"],
   ["Peach", "#ebc9b7"],
@@ -43,7 +43,7 @@ const ACCENTS: Array<[string, string, boolean?]> = [
 ]
 
 // Clay and its two darker shades, then the two colors with one job each.
-const CLAY = [
+export const CLAY = [
   ["Clay", "#d97757"],
   ["Clay Interactive", "#c6613f"],
   ["Clay Dark", "#c46849"],

@@ -3,8 +3,8 @@ import { Pic } from "@/components/work/pic"
 
 // One illustration and one pictogram from the system's sets, exported from
 // the Figma file as SVGs.
-const ILLUSTRATION = "/work/claude/illustrations/hand-abacus.svg"
-const PICTOGRAM = "/work/claude/illustrations/hand-link.svg"
+export const ILLUSTRATION = "/work/claude/illustrations/hand-abacus.svg"
+export const PICTOGRAM = "/work/claude/illustrations/hand-link.svg"
 
 function Sizes({ src, widths }: { src: string; widths: Array<number> }) {
   return (

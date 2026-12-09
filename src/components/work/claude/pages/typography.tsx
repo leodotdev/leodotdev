@@ -6,7 +6,7 @@ const SUBHEAD = "AI that thinks with you, not for you"
 const BODY =
   "Its purpose is to showcase how the type system performs across different scales."
 
-const FAMILIES = [
+export const FAMILIES = [
   {
     name: "Anthropic Serif",
     stack: "var(--cds-serif)",

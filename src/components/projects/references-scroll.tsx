@@ -9,10 +9,16 @@ import type { Reference } from "@/server/db/schema"
 
 interface ReferencesScrollProps {
   references: Reference[]
+  /** How many show before Show more; the Stage layout starts with one. */
+  first?: number
 }
 
-export function ReferencesScroll({ references }: ReferencesScrollProps) {
-  const { sectionRef, visible, toggle } = useShowMore(references, "references")
+export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
+  const { sectionRef, visible, toggle } = useShowMore(
+    references,
+    "references",
+    first
+  )
 
   return (
     <div id="references" ref={sectionRef} className={cn(SHEET, "pb-24")}>

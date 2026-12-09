@@ -94,7 +94,7 @@ export function Side({
       <hr className="stg-rule" />
       <ExperienceClient experiences={experiences} short />
       <hr className="stg-rule" />
-      <ReferencesScroll references={references} />
+      <ReferencesScroll references={references} first={1} />
     </div>
   )
 }

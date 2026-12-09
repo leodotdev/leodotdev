@@ -2,7 +2,7 @@ import { Section, Specimen } from "@/components/work/claude/ui"
 
 // The outer margin grows from 32px on a 320px screen to 64px at 1440px, where
 // the content stops growing; these are its values at four common widths.
-const BREAKPOINTS = [
+export const BREAKPOINTS = [
   { name: "Mobile", width: 390, columns: 1, gutter: 0, margin: 34 },
   { name: "Tablet", width: 744, columns: 1, gutter: 0, margin: 44 },
   { name: "Laptop", width: 1280, columns: 12, gutter: 32, margin: 59 },
@@ -13,7 +13,7 @@ const UNITS = [
   2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 128, 200,
 ] as const
 
-const RADII = [2, 4, 6, 8, 12, 16, 24, 32, 48, 64] as const
+export const RADII = [2, 4, 6, 8, 12, 16, 24, 32, 48, 64] as const
 
 const SHADOWS = [
   ["Small", "var(--cds-shadow-sm)", "0 2px 8px, black at 4%"],

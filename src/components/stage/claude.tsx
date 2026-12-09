@@ -1,3 +1,4 @@
+import { AtomsBento } from "@/components/stage/claude-atoms"
 import { ClipsBento } from "@/components/stage/clips"
 import { MoleculesBento } from "@/components/stage/claude-molecules"
 import type { StageProject } from "@/components/stage/types"
@@ -47,12 +48,8 @@ export const CLAUDE: StageProject = {
         "The smallest parts of the system: color, typography, layout, and iconography. The palette, the typefaces, the icons, and the illustrations came from the client, Anthropic. Our part was to make a system of them.",
         "There are five themes, and what every component wears on each was ours to decide. I contrast tested those choices. I helped build the type ramp, whose sizes are fluid between a phone and a wide desktop, and the spacing scale, and then applied both across the system.",
       ],
-      parts: [
-        part("color", "Color"),
-        part("typography", "Typography"),
-        part("layout", "Layout"),
-        part("iconography", "Iconography"),
-      ],
+      caption: "Color, Typography, Layout & Iconography",
+      parts: [{ slug: "atoms", name: "Atoms", view: AtomsBento, time: 20000 }],
     },
     {
       slug: "molecules",
