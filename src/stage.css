@@ -281,6 +281,28 @@
   .stg-main {
     order: -1;
   }
+  /* The header stays at the top of the window on a phone (Leo,
+     2026-12-09: "keep this sticky at the top on mobile"). It is in the
+     lists' column, which comes after the Stage here, so the column's
+     things are laid out as the page's own and the header goes first. */
+  .stg {
+    row-gap: 24px;
+  }
+  .stg-side {
+    display: contents;
+  }
+  .stg-side > * {
+    grid-column: 1 / -1;
+  }
+  .stg-side > :first-child {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    order: -2;
+    margin: -24px -24px 0;
+    padding: 16px 24px;
+    background: var(--color-background);
+  }
   .stg-view {
     padding-inline: 16px;
   }
