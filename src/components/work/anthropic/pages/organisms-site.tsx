@@ -293,7 +293,7 @@ function HeroCarouselDoc() {
 
 // The cursor opens each kind in turn. Its notes are the file's "Tooltip"
 // component: its six types and its two switches.
-const TOOLTIP_DEMO: Array<DemoStep> = [
+export const TOOLTIP_DEMO: Array<DemoStep> = [
   {
     on: ".ads-tip-anchor[data-type='max'] .ads-tip-trigger",
     rest: 1200,
@@ -340,6 +340,50 @@ function Line({
   )
 }
 
+/** An article with an anchor of each kind in its text. */
+export function TooltipArticle() {
+  return (
+    <div className="ads-demo-tip-figure">
+      {/* An article: its tools at the top (the label tooltip's
+          button), then its text, where the other kinds open. */}
+      <div className="ads-demo-tip-article">
+        <span className="ads-demo-tip-tools">
+          <Bar w={84} h={10} />
+          <TooltipAnchor type="label" align="end">
+            <TbSearch aria-hidden />
+          </TooltipAnchor>
+        </span>
+        <Line before="18%">
+          <TooltipAnchor type="max">Related articles</TooltipAnchor>
+        </Line>
+        <Lines count={2} last="100%" />
+        <Line before="46%">
+          <TooltipAnchor type="min">risks</TooltipAnchor>
+        </Line>
+        <Lines count={1} last="100%" />
+        <Line before="58%">
+          <TooltipAnchor type="citation" align="end">
+            1
+          </TooltipAnchor>
+        </Line>
+        <Lines count={2} last="100%" />
+        <Line before="30%">
+          <TooltipAnchor type="footnote">01</TooltipAnchor>
+        </Line>
+        <Lines count={3} last="64%" />
+        {/* (The text runs on under the last anchor, so the tooltips
+            that open downward open over the piece, as on the site:
+            the figure kept their room empty under it. Leo,
+            2026-12-04: "tooltip fig has a strange bottom gap".) */}
+        <span className="ads-demo-tip-para" aria-hidden>
+          <Lines count={4} last="100%" />
+          <Lines count={3} last="48%" />
+        </span>
+      </div>
+    </div>
+  )
+}
+
 function TooltipDoc() {
   return (
     <Section>
@@ -349,44 +393,7 @@ function TooltipDoc() {
           // Every anchor in the text, and a tooltip as it opens.
           spotlight=".ads-tip-trigger, .ads-tip"
         >
-          <div className="ads-demo-tip-figure">
-            {/* An article: its tools at the top (the label tooltip's
-                button), then its text, where the other kinds open. */}
-            <div className="ads-demo-tip-article">
-              <span className="ads-demo-tip-tools">
-                <Bar w={84} h={10} />
-                <TooltipAnchor type="label" align="end">
-                  <TbSearch aria-hidden />
-                </TooltipAnchor>
-              </span>
-              <Line before="18%">
-                <TooltipAnchor type="max">Related articles</TooltipAnchor>
-              </Line>
-              <Lines count={2} last="100%" />
-              <Line before="46%">
-                <TooltipAnchor type="min">risks</TooltipAnchor>
-              </Line>
-              <Lines count={1} last="100%" />
-              <Line before="58%">
-                <TooltipAnchor type="citation" align="end">
-                  1
-                </TooltipAnchor>
-              </Line>
-              <Lines count={2} last="100%" />
-              <Line before="30%">
-                <TooltipAnchor type="footnote">01</TooltipAnchor>
-              </Line>
-              <Lines count={3} last="64%" />
-              {/* (The text runs on under the last anchor, so the tooltips
-                  that open downward open over the piece, as on the site:
-                  the figure kept their room empty under it. Leo,
-                  2026-12-04: "tooltip fig has a strange bottom gap".) */}
-              <span className="ads-demo-tip-para" aria-hidden>
-                <Lines count={4} last="100%" />
-                <Lines count={3} last="48%" />
-              </span>
-            </div>
-          </div>
+          <TooltipArticle />
         </DemoCursor>
       </Specimen>
     </Section>

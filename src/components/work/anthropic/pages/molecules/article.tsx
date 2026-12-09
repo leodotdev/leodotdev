@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useId, useRef, useState } from "react"
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react"
 import {
   TbArrowRight,
   TbBrandFacebook,
@@ -304,11 +311,18 @@ const BODY: Array<{ card?: boolean; paragraphs: Array<number> }> = [
 export function SubnavArticle({
   top,
   inserts,
+  blocks,
 }: {
   /** Something real over the piece, under the subnav (its metadata). */
   top?: React.ReactNode
   /** Something real in a section, under its heading, by the section. */
   inserts?: Record<number, React.ReactNode>
+  /**
+   * Something real after a section, by the section, as wide as the page
+   * (a block with a column of its own): the piece's text carries on under
+   * it.
+   */
+  blocks?: Record<number, React.ReactNode>
 } = {}) {
   const win = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(0)
@@ -360,28 +374,40 @@ export function SubnavArticle({
     })
   }
 
+  // The sections, in runs that each end where a block comes.
+  const chunks: Array<Array<number>> = [[]]
+  BODY.forEach((_, i) => {
+    chunks[chunks.length - 1].push(i)
+    if (blocks?.[i] && i < BODY.length - 1) chunks.push([])
+  })
+
   return (
     <div ref={win} className="ads-article-window">
       <div className="ads-article">
         <HeaderSkeleton />
         <ArticleSubnav current={current} onPick={goTo} />
         {top}
-        <div className="ads-article-body" aria-hidden={!inserts}>
-          {BODY.map((section, i) => (
-            <section key={i} className="ads-article-section">
-              <Bar w={`${36 + ((i * 17) % 30)}%`} h={22} r={4} />
-              {inserts?.[i]}
-              {section.card && <Bar w="100%" h={220} r={16} />}
-              {section.paragraphs.map((lines, p) => (
-                <Lines
-                  key={p}
-                  count={lines}
-                  last={`${48 + (((i + p) * 13) % 40)}%`}
-                />
+        {chunks.map((chunk) => (
+          <Fragment key={chunk[0]}>
+            <div className="ads-article-body" aria-hidden={!inserts}>
+              {chunk.map((i) => (
+                <section key={i} className="ads-article-section">
+                  <Bar w={`${36 + ((i * 17) % 30)}%`} h={22} r={4} />
+                  {inserts?.[i]}
+                  {BODY[i].card && <Bar w="100%" h={220} r={16} />}
+                  {BODY[i].paragraphs.map((lines, p) => (
+                    <Lines
+                      key={p}
+                      count={lines}
+                      last={`${48 + (((i + p) * 13) % 40)}%`}
+                    />
+                  ))}
+                </section>
               ))}
-            </section>
-          ))}
-        </div>
+            </div>
+            {blocks?.[chunk[chunk.length - 1]]}
+          </Fragment>
+        ))}
       </div>
     </div>
   )

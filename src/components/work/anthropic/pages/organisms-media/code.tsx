@@ -338,7 +338,7 @@ export function ClaudeTerminal({
 // it scrolls down the code and back and presses Copy; on the snippet it
 // rests, then presses Copy; on the terminal it waits while the session
 // plays, then presses Copy. Its note is the terminal's.
-const CODE_DEMO: Array<DemoStep> = [
+export const CODE_DEMO: Array<DemoStep> = [
   {
     on: "[data-part=block] .ads-code-body",
     scroll: 70,
@@ -398,30 +398,37 @@ const CODE_DEMO: Array<DemoStep> = [
   },
 ]
 
+/** An article's column with the three in it, between skeleton paragraphs. */
+export function CodeArticle() {
+  return (
+    <div className="ads-om-page">
+      <div className="ads-om-article">
+        <ArticleText count={4} />
+        <div className="ads-om-column" data-part="block">
+          <CodeBlock name="package.json" note="(optional)" />
+          <FigCaption label="Step 1a">(optional) {ROBODOG}</FigCaption>
+        </div>
+        <ArticleText />
+        <div className="ads-om-column" data-part="snippet">
+          <CodeBlock code={SAMPLE_SNIPPET} expand={false} />
+        </div>
+        <ArticleText count={4} />
+        <div className="ads-om-column" data-part="terminal">
+          <ClaudeTerminal name="package.json" note="(optional)" />
+          <FigCaption label="Step 1a">(optional) {ROBODOG}</FigCaption>
+        </div>
+        <ArticleText count={4} />
+      </div>
+    </div>
+  )
+}
+
 export function CodeDoc() {
   return (
     <Section>
       <Specimen figure>
         <DemoCursor steps={CODE_DEMO}>
-          <div className="ads-om-page">
-            <div className="ads-om-article">
-              <ArticleText count={4} />
-              <div className="ads-om-column" data-part="block">
-                <CodeBlock name="package.json" note="(optional)" />
-                <FigCaption label="Step 1a">(optional) {ROBODOG}</FigCaption>
-              </div>
-              <ArticleText />
-              <div className="ads-om-column" data-part="snippet">
-                <CodeBlock code={SAMPLE_SNIPPET} expand={false} />
-              </div>
-              <ArticleText count={4} />
-              <div className="ads-om-column" data-part="terminal">
-                <ClaudeTerminal name="package.json" note="(optional)" />
-                <FigCaption label="Step 1a">(optional) {ROBODOG}</FigCaption>
-              </div>
-              <ArticleText count={4} />
-            </div>
-          </div>
+          <CodeArticle />
         </DemoCursor>
       </Specimen>
     </Section>

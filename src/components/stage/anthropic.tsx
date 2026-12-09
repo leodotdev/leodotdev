@@ -61,18 +61,21 @@ export const ANTHROPIC: StageProject = {
       slug: "post",
       title: "A Post’s Pieces",
       text: [
-        "Much of the site is long reading, so the system has small parts made for it: a table of contents that stays under the header, who wrote a piece and when, a player to listen to a post, and the cover that plays a video.",
-        "I worked out their colors across the five themes with the team, and accounted for device sizes and accessibility practice.",
+        "Much of the site is long reading, so the system has parts made for it, shown here in one post: a table of contents that stays under the header, who wrote a piece and when, a player to listen to it, and the cover that plays a video.",
+        "Then the text itself, with its drop caps, citations, footnotes, and quotes, code to read, Claude at work in a terminal, the notes that open from the text, and a narrator held in the corner.",
+        "I worked out their colors across the five themes with the team, and accounted for device sizes and accessibility practice. The type ramps I helped build are what these pages are set in.",
       ],
       parts: [
-        // One figure, a skeleton post with the four in it, in this
-        // order (Leo, 2026-12-09: "subnav and metadata should be 1st").
+        // One figure, a skeleton post with every piece in it, the subnav
+        // and the metadata first (Leo, 2026-12-09: "subnav and metadata
+        // should be 1st"), and what was the Article segment after them
+        // ("bring article into this Post pieces too").
         {
           slug: "post",
           name: "A Post",
           view: PostPage,
           stops: POST_STOPS,
-          time: 30000,
+          time: 60000,
         },
       ],
     },
@@ -127,28 +130,6 @@ export const ANTHROPIC: StageProject = {
           name: "Latest Updates",
           view: organismContent("latest-updates"),
         },
-      ],
-    },
-    {
-      slug: "article",
-      title: "Article",
-      text: [
-        "A long piece’s running text, with its quotes, citations, footnotes, and drop caps, then code to read, Claude at work in a terminal, a narrator, and the notes that open from the text.",
-        "The type ramps I helped build are what these pages are set in.",
-      ],
-      parts: [
-        {
-          slug: "article-typography",
-          name: "Typography",
-          view: organismArticle("article-typography"),
-        },
-        { slug: "code-block", name: "Code", view: organismMedia("code-block") },
-        {
-          slug: "claude-narrator",
-          name: "Narrator",
-          view: organismMedia("claude-narrator"),
-        },
-        { slug: "tooltip", name: "Tooltip", view: organismSite("tooltip") },
       ],
     },
     {

@@ -3,7 +3,6 @@ import { wave } from "@/lib/wave"
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
-import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { FreeScroll } from "@/components/work/nested-scroll"
 import { NoteSinkProvider } from "@/components/work/claude/note-sink"
 import { FlatProvider } from "@/components/work/claude/parts"
@@ -191,26 +190,14 @@ export function Stage({ project }: { project: StageProject }) {
   useEffect(() => {
     where.current = { at, pick, parts: segment.parts.length }
   })
-  const themed = useRef(new Map<string, boolean>())
   const sink = useMemo(
     () => ({
       tell: () => {},
       quiet: true,
-      weave: (steps: Array<DemoStep>) => {
-        const now = where.current
-        if (steps.length < 2) return steps
-        const key = `${now.at}:${now.pick}`
-        // (About one part in two, settled once for the part.)
-        if (!themed.current.has(key))
-          themed.current.set(key, Math.random() < 0.5)
-        const list = [...steps]
-        if (themed.current.get(key) && steps.length > 3)
-          list.splice(Math.ceil(steps.length / 2), 0, {
-            on: "",
-            out: "theme",
-          })
-        return list
-      },
+      // (No trips of the cursor's own to a theme dot any more: Leo,
+      // 2026-12-09, "remove demo cursor randomly changing subthemes, its
+      // too unexpected". `reach` is still here for an `out` step a figure
+      // may ask for itself.)
       reach: async (what: string, start: { x: number; y: number }) => {
         const tip = hand.current
         const top = tip?.closest(".stg-box")
@@ -522,7 +509,7 @@ export function Stage({ project }: { project: StageProject }) {
 /** How long a part shows before the presentation moves on, in ms. */
 const timeOf = (part: StagePart) => part.time ?? 16000
 /** The longest a part waits on its demo cursor. */
-const LONGEST = 90000
+const LONGEST = 240000
 
 function Shown({ part }: { part: StagePart }) {
   if (part.view) return <part.view />

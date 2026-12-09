@@ -172,7 +172,7 @@ export function ClaudeNarrator({
 // the figure until the narrator runs across the foot of the page, plays
 // and pauses there, and lets the figure out again. Its notes are the
 // "Claude Narrator" component's sample words and its boards.
-const NARRATOR_DEMO: Array<DemoStep> = [
+export const NARRATOR_DEMO: Array<DemoStep> = [
   {
     on: ".ads-narrator-play",
     click: true,

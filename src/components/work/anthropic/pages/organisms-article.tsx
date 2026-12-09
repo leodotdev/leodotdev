@@ -170,7 +170,7 @@ function ArticleDoc() {
 // is short, only spacing the real parts. The notes are the two the
 // figures had: the contextual footnote's and the
 // blockquote's.
-const TYPOGRAPHY_DEMO: Array<DemoStep> = [
+export const TYPOGRAPHY_DEMO: Array<DemoStep> = [
   {
     on: ".ads-lr-drop",
     idle: true,
@@ -245,6 +245,42 @@ function SkelPara({
   return <Lines count={count} last={last} className="ads-lr-skel-para" />
 }
 
+/** The piece's column of text: its real parts between skeleton paragraphs. */
+export function TypographyText() {
+  return (
+    <ArticleText>
+      <DropCapParagraph size={1} lead="Millions of people">
+        {PARAGRAPHS.millions.slice("Millions of people".length)}
+      </DropCapParagraph>
+      <SkelPara />
+      <div className="ads-lr-refs">
+        <p>
+          To test <Citation>Anthropic Interviewer</Citation>, we had it run
+          1,250 interviews with professionals—the general workforce (N=1,000),
+          scientists (N=125), and creatives (N=125)—about their views on AI.
+          <Footnote n={1} />
+        </p>
+        <FootnoteNote n={1} />
+        <p>
+          If we want a comprehensive picture of AI’s changing role in people’s
+          lives, we need to ask people <TextLink>directly</TextLink>.
+          <Footnote n={2} contextual />
+        </p>
+      </div>
+      <SkelPara last="48%" />
+      <div className="ads-lr-findings">
+        <h3 className="ads-heading-5">What we found</h3>
+        <LeadList items={FINDINGS} />
+      </div>
+      <SkelPara />
+      <SpotlightQuote size="large" />
+      <SkelPara last="72%" />
+      <Blockquote size="large" />
+      <SkelPara last="56%" />
+    </ArticleText>
+  )
+}
+
 /**
  * A piece's page with each of its text's parts in it, real, and the rest a
  * skeleton: the site's header, the piece's topic, headline, and byline,
@@ -261,37 +297,7 @@ function TypographyPage() {
           <Bar w="72%" h={40} r={8} />
           <Bar w={180} />
         </div>
-        <ArticleText>
-          <DropCapParagraph size={1} lead="Millions of people">
-            {PARAGRAPHS.millions.slice("Millions of people".length)}
-          </DropCapParagraph>
-          <SkelPara />
-          <div className="ads-lr-refs">
-            <p>
-              To test <Citation>Anthropic Interviewer</Citation>, we had it run
-              1,250 interviews with professionals—the general workforce
-              (N=1,000), scientists (N=125), and creatives (N=125)—about their
-              views on AI.
-              <Footnote n={1} />
-            </p>
-            <FootnoteNote n={1} />
-            <p>
-              If we want a comprehensive picture of AI’s changing role in
-              people’s lives, we need to ask people{" "}
-              <TextLink>directly</TextLink>.<Footnote n={2} contextual />
-            </p>
-          </div>
-          <SkelPara last="48%" />
-          <div className="ads-lr-findings">
-            <h3 className="ads-heading-5">What we found</h3>
-            <LeadList items={FINDINGS} />
-          </div>
-          <SkelPara />
-          <SpotlightQuote size="large" />
-          <SkelPara last="72%" />
-          <Blockquote size="large" />
-          <SkelPara last="56%" />
-        </ArticleText>
+        <TypographyText />
       </div>
     </div>
   )

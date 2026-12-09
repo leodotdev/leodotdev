@@ -872,6 +872,17 @@ html:root:has(.stg) {
   }
 }
 
+/* In the post, a run of sections that a wide block follows ends without
+   the page's last padding, and a block has none of the height its own
+   page gave it. */
+.stg-post .ads-article-body:not(:last-child) {
+  padding-bottom: 0;
+}
+.stg-post .stg-post-block,
+.stg-post .stg-post-block > * {
+  height: auto;
+}
+
 /* The Stage's own demo cursor, for a trip out of a figure to a part's
    name or a theme dot (`reach` in stage.tsx): the docs' arrow at its own
    size, over everything in the Stage. */
