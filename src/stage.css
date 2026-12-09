@@ -845,6 +845,13 @@ html:root:has(.stg) {
   line-height: 17px;
 }
 
+/* The header's three round switches are 8px apart in the column (Leo,
+   2026-12-09: "make smallr the gap btwn these"; 16px, as on the other
+   pages), still 16px after Contact. */
+.stg-side .shrink-0.gap-4 > button + button + button {
+  margin-left: -8px;
+}
+
 /* The Stage's own demo cursor, for a trip out of a figure to a part's
    name or a theme dot (`reach` in stage.tsx): the docs' arrow at its own
    size, over everything in the Stage. */
