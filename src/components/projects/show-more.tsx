@@ -1,8 +1,42 @@
 import { useLocation } from "@tanstack/react-router"
-import { useRef, useState } from "react"
+import { createContext, useContext, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { Button } from "@/components/ui/button"
 import { stopWaves, wave, wavesOn } from "@/lib/wave"
+
+/**
+ * Where a list opens and closes on a spring, with no wave (the Stage
+ * layout; Leo, 2026-12-09: "show more show less doesnt need the wave
+ * effect, but i do like the skeleton, maybe some smooth liquidy bouncy
+ * slick reveal down and up"). See `spring` in `useShowMore`.
+ */
+export const SpringLists = createContext(false)
+
+/** A soft spring from 0 to 1, about 8% past and back, settled by `SPRING`. */
+const SPRING = 700
+const sprung = (t: number) => {
+  const z = 0.62
+  const w = 14
+  const d = w * Math.sqrt(1 - z * z)
+  const s = (t * SPRING) / 1000
+  return t >= 1
+    ? 1
+    : 1 -
+        Math.exp(-z * w * s) *
+          (Math.cos(d * s) + ((z * w) / d) * Math.sin(d * s))
+}
+/** Keyframes along that spring, from one value to another. */
+const springFrames = <T,>(at: (p: number) => T) =>
+  Array.from({ length: 41 }, (_, i) => at(sprung(i / 40)))
+
+/** Everything in `root` laid out after `el`, outermost last. */
+const following = (el: Element, root: Element) => {
+  const out: Array<HTMLElement> = []
+  for (let at: Element | null = el; at && at !== root; at = at.parentElement)
+    for (let n = at.nextElementSibling; n; n = n.nextElementSibling)
+      out.push(n as HTMLElement)
+  return out
+}
 
 type Toggle = {
   label: string
@@ -110,6 +144,7 @@ export function useShowMore<T>(
     kept.set(key, next)
     setShown(next)
   }
+  const springy = useContext(SpringLists)
   const sectionRef = useRef<HTMLDivElement>(null)
   /** Finishes the change under way, if there is one (see `end`). */
   const flight = useRef<(() => boolean) | null>(null)
@@ -123,6 +158,106 @@ export function useShowMore<T>(
     const at = button.getBoundingClientRect().top + window.scrollY
     if (next < count && Math.abs(at - top - window.scrollY) >= 1)
       window.scrollTo({ top: at - top, behavior: "instant" })
+  }
+
+  /**
+   * The change on a spring, with no wave (`SpringLists`). Show more: the
+   * list is drawn at its new length at once, the rows it gains as
+   * skeletons; the section is clipped back to where it ended, and that
+   * edge, with everything under it, springs down to its new place, a touch
+   * past and back; then the skeletons become their rows, one after
+   * another. Show less: the edge and everything under it rise over the
+   * rows that go, quickly and with no bounce, and then the list is cut.
+   * Only `translate` and `clip-path` move.
+   */
+  const spring = (
+    next: number,
+    section: HTMLElement,
+    after: Array<HTMLElement>
+  ) => {
+    const anims: Array<Animation> = []
+    const timers: Array<number> = []
+    const fresh: Array<Element> = []
+    const more = next > count
+    let cut = more
+    const end = () => {
+      if (flight.current !== end) return true
+      flight.current = null
+      for (const a of anims) a.cancel()
+      for (const t of timers) window.clearTimeout(t)
+      for (const el of fresh) el.removeAttribute("data-skel")
+      if (!cut) flushSync(() => setCount(next))
+      cut = true
+      return true
+    }
+    flight.current = end
+    const clip = (y: number) => `inset(-64px -64px ${y}px -64px)`
+
+    if (more) {
+      const short = section.offsetHeight
+      const had = new Set(section.querySelectorAll("*"))
+      flushSync(() => setCount(next))
+      for (const el of section.querySelectorAll("*"))
+        if (!had.has(el) && el.parentElement && had.has(el.parentElement)) {
+          el.setAttribute("data-skel", "")
+          fresh.push(el)
+        }
+      const room = section.offsetHeight - short
+      const last = fresh.at(-1)
+      if (room <= 0 || !last) return void end()
+      const timing = { duration: SPRING, fill: "backwards" as const }
+      for (const el of [...following(last, section), ...after])
+        anims.push(
+          el.animate(
+            springFrames((p) => ({ translate: `0 ${room * (p - 1)}px` })),
+            timing
+          )
+        )
+      anims.push(
+        section.animate(
+          springFrames((p) => ({ clipPath: clip(room * (1 - p)) })),
+          timing
+        )
+      )
+      // The skeletons become their rows as the edge passes them.
+      fresh.forEach((el, n) =>
+        timers.push(
+          window.setTimeout(() => el.removeAttribute("data-skel"), 260 + n * 70)
+        )
+      )
+      timers.push(window.setTimeout(end, SPRING + fresh.length * 70))
+      return
+    }
+
+    // Show less. The rows are the children of the one box in the section
+    // that holds as many as are showing.
+    const list = [...section.querySelectorAll("*")].find(
+      (el) => el.children.length === count
+    )
+    const keep = list?.children[next - 1]
+    const lastRow = list?.lastElementChild
+    if (!keep || !lastRow) return void end()
+    const lost = Math.round(
+      lastRow.getBoundingClientRect().bottom -
+        keep.getBoundingClientRect().bottom
+    )
+    if (lost <= 0) return void end()
+    const timing = {
+      duration: 320,
+      easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+      fill: "forwards" as const,
+    }
+    for (const el of [...following(lastRow, section), ...after])
+      anims.push(
+        el.animate(
+          [{ translate: "0 0" }, { translate: `0 ${-lost}px` }],
+          timing
+        )
+      )
+    anims.push(
+      section.animate([{ clipPath: clip(0) }, { clipPath: clip(lost) }], timing)
+    )
+    timers.push(window.setTimeout(end, 320))
   }
 
   const show = (next: number, e: React.MouseEvent<HTMLElement>) => {
@@ -139,6 +274,11 @@ export function useShowMore<T>(
       ? ([...section.parentElement.children] as Array<HTMLElement>)
       : []
     const i = section ? all.indexOf(section) : -1
+    if (springy && section && i >= 0) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return flushSync(() => setCount(next))
+      return spring(next, section, all.slice(i + 1))
+    }
     if (!section || i < 0 || !wavesOn()) return plain(next, button)
     const before = all.slice(0, i)
     const after = all.slice(i + 1)

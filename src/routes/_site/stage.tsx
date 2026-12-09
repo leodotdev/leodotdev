@@ -1,3 +1,4 @@
+import { SpringLists } from "@/components/projects/show-more"
 import { useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { CLAUDE } from "@/components/stage/claude"
@@ -28,13 +29,15 @@ function Page() {
   const project = PROJECTS.find((p) => p.to === current) ?? PROJECTS[0]
   return (
     <div className="stg">
-      <Side
-        experiences={experiences}
-        references={references}
-        staged={PROJECTS.map((p) => p.to)}
-        current={current}
-        pick={setCurrent}
-      />
+      <SpringLists value>
+        <Side
+          experiences={experiences}
+          references={references}
+          staged={PROJECTS.map((p) => p.to)}
+          current={current}
+          pick={setCurrent}
+        />
+      </SpringLists>
       <main className="stg-main">
         <h1 className="sr-only">Leo Succar</h1>
         <Stage key={project.to} project={project} />

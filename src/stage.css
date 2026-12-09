@@ -12,7 +12,8 @@
      24px apart. The lists take four and the Stage the other eight. */
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 24px;
+  --gut: 24px;
+  column-gap: var(--gut);
   row-gap: 48px;
   align-items: start;
   padding: 72px;
@@ -54,7 +55,7 @@
   min-width: 0;
   grid-column: span 8;
   /* One of the Stage's eight columns, for what is laid out inside it. */
-  --col: calc((100cqw - 7 * 24px) / 8);
+  --col: calc((100cqw - 7 * var(--gut)) / 8);
 }
 
 /* The Stage itself: a step off the page's ground, square where the window
@@ -119,7 +120,18 @@
   scrollbar-width: none;
   /* The figure keeps to the six columns in the middle of the Stage's
      eight. */
-  padding: 28px calc(var(--col) + 24px) 96px;
+  padding: 38px calc(var(--col) + var(--gut)) 96px;
+  /* A preview shorter than the Stage sits in its middle (Leo, 2026-12-09:
+     "center the previews within the stage"), as far from the Stage's top
+     as from its foot; a taller one starts at the top and scrolls. */
+  display: flex;
+  flex-direction: column;
+}
+.stg-view > :first-child {
+  margin-top: auto;
+}
+.stg-view > :last-child {
+  margin-bottom: auto;
 }
 .stg-view::-webkit-scrollbar {
   display: none;
@@ -253,7 +265,7 @@
   flex-direction: column;
   gap: 24px;
   /* Four columns, as the lists are. */
-  max-width: calc(var(--col) * 4 + 3 * 24px);
+  max-width: calc(var(--col) * 4 + 3 * var(--gut));
   margin-top: 24px;
 }
 
@@ -377,4 +389,15 @@ html.show-grid:has(.stg) body::after {
 }
 .stg-side :is(a, button)[class~="bg-card"][class~="rounded-full"]:hover {
   background: var(--color-card);
+}
+
+/* Wider gutters on a large screen (Leo, 2026-12-09: "try 36 gutters on
+   large screens"), from 1440px, and the overlay's with them. */
+@media (min-width: 1440px) {
+  .stg {
+    --gut: 36px;
+  }
+  html.show-grid:has(.stg) body::after {
+    --gap: 36px;
+  }
 }
