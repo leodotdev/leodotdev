@@ -788,6 +788,12 @@ html:root:has(.stg) {
 .stg-view .stg-basics .stg-m-forms .gap-3 {
   gap: 8px;
 }
+.stg-view .stg-basics .stg-forms-col {
+  gap: 14px;
+}
+.stg-view .stg-basics .stg-forms-slider {
+  width: 100%;
+}
 .stg-view .stg-basics .stg-m-forms .pt-2 {
   padding-top: 2px;
 }

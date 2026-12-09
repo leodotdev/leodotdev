@@ -250,16 +250,20 @@ function FormsTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Forms</span>
       <div className="stg-bento-tile">
-        <div className="flex w-full flex-col gap-3">
+        {/* One column of one width in the middle of the tile, every row
+            as wide as it: the field, the three choices spread across, and
+            the slider (Leo, 2026-12-09: "can be nicer laid out"; the field
+            ran the tile's width over a short slider at the left). */}
+        <div className="stg-forms-col flex w-full max-w-[300px] flex-col">
           <TextInput label={null} aria-label="Text input" />
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="flex items-center justify-between gap-3">
             <Checkbox defaultChecked>On</Checkbox>
             <Radio name="ads-bento-radio" defaultChecked>
               One
             </Radio>
             <Radio name="ads-bento-radio">Two</Radio>
           </div>
-          <Slider size="small" />
+          <Slider size="small" className="stg-forms-slider" />
         </div>
       </div>
     </Specimen>
