@@ -756,3 +756,11 @@ html:root:has(.stg) {
   bottom: 12px;
   left: auto;
 }
+
+/* A title and the small line under it are 4px apart everywhere in the
+   column (Leo, 2026-12-09: "the space between title and caption should
+   all be the same"): the rows already were, and the name over "Designer &
+   Developer" had none. */
+.stg-side .font-semibold + .text-xs {
+  margin-top: 4px;
+}
