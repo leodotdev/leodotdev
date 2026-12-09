@@ -76,6 +76,11 @@ const piece = (slug: string, title: string, ...says: Array<string>): Work => ({
   title,
   says,
 })
+const works = (...all: Array<Work>): Item => ({
+  kind: "works",
+  from: "leo",
+  works: all,
+})
 /** Pieces sent together that the other side reacts to. */
 const loved = (emoji: string, ...all: Array<Work>): Item => ({
   kind: "works",
@@ -269,6 +274,9 @@ const government = piece(
 // piece is not sent again on its own after its batch ("no need to converse
 // on every section, they can be better grouped, like color and themes, type
 // and size, units and spacing and corners").
+// The atoms are not a batch: each is sent on its own, over the text about
+// it ("these dont need to be a batch and can be down with each text about
+// thems").
 export const THREAD: Array<Item> = [
   { kind: "time", text: "Today 9:41 AM" },
   say("sam", "Hey, so what’s this? 👀"),
@@ -296,28 +304,31 @@ export const THREAD: Array<Item> = [
     "leo",
     "Atoms are the foundation: colors, type, sizes, the basic rules of the system."
   ),
-  loved("😍", color, typography, layout, iconography),
-  say("leo", "Tap any of these, by the way. They’re live 👆"),
-  say("sam", "Did you pick the colors? 🎨"),
-  say(
-    "leo",
-    "No, the palette came from the client, [Anthropic](https://www.anthropic.com/). So did the typefaces, the icons, and the illustrations."
-  ),
-  say(
-    "leo",
-    "My part was helping document, wire up, update, and fine-tune them 🔧",
-    sam("👍")
-  ),
+  works(color),
   say(
     "leo",
     "Color and themes: there are five, White, Ivory, Neutral 1, Dark 2, and Dark 3. We decided what every component wears on each, and I contrast tested them ✅",
     sam("👏")
   ),
+  say("leo", "Tap these, by the way. They’re live 👆"),
+  say("sam", "Did you pick the colors? 🎨"),
+  say(
+    "leo",
+    "No, the palette came from the client, [Anthropic](https://www.anthropic.com/). So did the typefaces, the icons, and the illustrations."
+  ),
+  works(iconography),
+  say(
+    "leo",
+    "My part was helping document, wire up, update, and fine-tune them 🔧",
+    sam("👍")
+  ),
+  works(typography),
   say(
     "leo",
     "Type and size: I helped build the type ramp. Every size is fluid, so it follows the width of the page.",
     sam("‼️")
   ),
+  works(layout),
   say(
     "leo",
     "Units, spacing, and corners: same idea. I helped build the spacing scale, then applied it everywhere 📏"
