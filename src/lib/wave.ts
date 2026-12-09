@@ -63,8 +63,8 @@ function fillsWindow(el: Element) {
  * own (Leo, 2026-12-07: "section (experience, references) wave effects (like
  * from clicking show more) should have top and bottom wave border effects (in
  * places of their top and bottom dividers)", and the tabs the same). The
- * dividers themselves are hidden while it plays (`[data-waving]` in
- * src/styles.css). `edges` comes from the local patch of the library.
+ * dividers themselves stay drawn while it plays (they were hidden for a day,
+ * which he did not want). `edges` comes from the local patch of the library.
  */
 function isBand(el: Element) {
   if (el === document.documentElement || el === document.body) return false
