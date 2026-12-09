@@ -33,6 +33,9 @@ export function Side({
     <div className="stg-side">
       <Navigation className="px-4 pt-0 md:px-4" />
 
+      {/* One line over Recent Work, as between the sections under it. */}
+      <hr className="stg-rule" />
+
       <div id="recent-work" ref={sectionRef} className="bg-background">
         <div className="px-4 pb-6 font-semibold">Recent Work</div>
         <div className="flex flex-col gap-1">

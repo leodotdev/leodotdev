@@ -87,16 +87,23 @@ function ProjectLinks({ exp }: { exp: Experience }) {
 export function ResumeButtons({
   short,
 }: {
-  /** The Stage layout's: "Resume" and "PDF", in the regular weight. */
+  /** The Stage layout's: "Resume" and "PDF", in the regular weight, as two
+      buttons of their own and not a pair joined in the middle (Leo,
+      2026-12-09: "resume and pdf can be 2 separate buttons"). */
   short?: boolean
 }) {
   return (
-    <div role="group" aria-label="Résumé" className="flex gap-0.5">
+    <div
+      role="group"
+      aria-label="Résumé"
+      className={cn("flex", !short && "gap-0.5")}
+    >
       <Button
         variant="pill"
         className={cn(
-          short && "font-normal",
-          "rounded-l-[19px] rounded-r-[6px] pr-3 [corner-shape:round_squircle_squircle_round] supports-[corner-shape:squircle]:rounded-r-[10px]"
+          short
+            ? "font-normal"
+            : "rounded-l-[19px] rounded-r-[6px] pr-3 [corner-shape:round_squircle_squircle_round] supports-[corner-shape:squircle]:rounded-r-[10px]"
         )}
         render={<a href="/resume" target="_blank" />}
       >
@@ -106,8 +113,9 @@ export function ResumeButtons({
       <Button
         variant="pill"
         className={cn(
-          short && "font-normal",
-          "rounded-l-[6px] rounded-r-[19px] pr-[19px] pl-3 [corner-shape:squircle_round_round_squircle] supports-[corner-shape:squircle]:rounded-l-[10px]"
+          short
+            ? "font-normal"
+            : "rounded-l-[6px] rounded-r-[19px] pr-[19px] pl-3 [corner-shape:squircle_round_round_squircle] supports-[corner-shape:squircle]:rounded-l-[10px]"
         )}
         data-wave-click
         render={
