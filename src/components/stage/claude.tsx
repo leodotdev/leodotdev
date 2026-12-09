@@ -1,5 +1,5 @@
 import { BasicsBento } from "@/components/stage/claude-basics"
-import { ClipsBento } from "@/components/stage/clips"
+import { ClipsStrip } from "@/components/stage/clips"
 import {
   CardsPage,
   ControlsPage,
@@ -42,7 +42,7 @@ export const CLAUDE: StageProject = {
         {
           slug: "clips",
           name: "Clips",
-          view: ClipsBento,
+          view: ClipsStrip,
           plain: true,
           time: 20000,
         },

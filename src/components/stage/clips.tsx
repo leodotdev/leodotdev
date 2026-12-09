@@ -1,37 +1,34 @@
 import { useEffect, useRef, useState } from "react"
-import { CLIPS, animated, still, stream } from "@/components/work/claude/media"
+import {
+  CLIPS,
+  animated,
+  still,
+  stream,
+  useDriftStrip,
+} from "@/components/work/claude/media"
 import type { Clip } from "@/components/work/claude/media"
 
-// The studio's clips of the finished site, all at once in the Stage as a
-// bento (Leo, 2026-12-09: "show the overview images in a bento or masonry
-// in 1st slide/segment"): three rows that share the Stage's height, each
-// clip as wide in its row as its shape asks, cropped a little to fit.
-// Laid out by `.stg-clips` in src/stage.css.
+// The studio's clips of the finished site, as one large row in the Stage
+// that scrolls sideways (Leo, 2026-12-09: "overview vidoes/images can be a
+// large hscroll like we had before this whole redesign, but within the
+// stage"; for a day they were a bento of three rows, all in sight at once):
+// each clip as tall as the Stage has and as wide as its shape asks, the row
+// reaching the Stage's two edges, drifting slowly from its start to its end
+// and taking a drag and a throw, as the docs' strip does (`useDriftStrip`).
+// Laid out by `.stg-strip` in src/stage.css.
 
-// Which clips share a row, by their place in `CLIPS`.
-const ROWS = [
-  [4, 0],
-  [1, 2, 5],
-  [6, 3],
-]
-
-export function ClipsBento() {
+export function ClipsStrip() {
+  const { strip, items } = useDriftStrip(CLIPS)
   return (
-    <div className="stg-clips">
-      {ROWS.map((row) => (
-        <div
-          key={row.join()}
-          // A row of wider clips is shorter.
-          style={{
-            flexGrow: 1 / row.reduce((sum, i) => sum + CLIPS[i].ratio, 0),
-          }}
-        >
-          {row.map((i) => (
-            <Tile key={CLIPS[i].id} {...CLIPS[i]} />
-          ))}
-        </div>
+    <ul
+      ref={strip}
+      aria-label="Clips of the finished site"
+      className="stg-strip"
+    >
+      {items.map((clip) => (
+        <Tile key={clip.id} {...clip} />
       ))}
-    </div>
+    </ul>
   )
 }
 
@@ -52,13 +49,7 @@ function Tile({ id, ratio, label, tone }: Clip) {
     el.play().catch(() => {})
   }, [id])
   return (
-    <div
-      className="stg-clip"
-      style={{
-        flexGrow: ratio,
-        background: tone,
-      }}
-    >
+    <li className="stg-clip" style={{ aspectRatio: ratio, background: tone }}>
       <img src={still(id)} alt="" aria-hidden />
       {streams ? (
         <video
@@ -72,6 +63,6 @@ function Tile({ id, ratio, label, tone }: Clip) {
       ) : (
         <img src={animated(id)} alt={label} />
       )}
-    </div>
+    </li>
   )
 }

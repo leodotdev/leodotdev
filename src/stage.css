@@ -197,24 +197,36 @@
   display: none;
 }
 
-/* The clips, as a bento: rows that share the view's height, a clip as wide
-   in its row as its shape asks. */
-.stg-clips {
+/* The clips, as one large row that scrolls sideways in the Stage (see
+   clips.tsx): as tall as the view has, reaching the Stage's two edges, the
+   first clip starting on the figure's column. */
+.stg-strip {
   display: flex;
-  flex-direction: column;
+  flex: none;
   gap: 12px;
   height: 100cqh;
+  /* The view's side padding, worked out from the view's own width: inside
+     the view, a size container, `--col`'s `cqw` is the view's and not the
+     Stage's. */
+  --side: calc((100cqw + var(--gut)) / 6);
+  margin-inline: calc(-1 * var(--side));
+  padding-inline: var(--side);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
 }
-.stg-clips > div {
-  display: flex;
-  flex-basis: 0;
-  gap: 12px;
-  min-height: 0;
+.stg-strip::-webkit-scrollbar {
+  display: none;
+}
+.stg-strip[data-dragging] {
+  cursor: grabbing;
 }
 .stg-clip {
   position: relative;
-  flex-basis: 0;
-  min-width: 0;
+  flex: none;
+  height: 100%;
   overflow: hidden;
   border-radius: 20px;
 }
