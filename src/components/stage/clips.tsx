@@ -13,9 +13,12 @@ import { ANTHROPIC_MEDIA } from "@/components/work/anthropic/media"
 // that scrolls sideways (Leo, 2026-12-09: "overview vidoes/images can be a
 // large hscroll like we had before this whole redesign, but within the
 // stage"; for a day they were a bento of three rows, all in sight at once):
-// each clip as tall as the Stage has and as wide as its shape asks, the row
-// reaching the Stage's two edges, drifting slowly from its start to its end
-// and taking a drag and a throw, as the docs' strip does (`useDriftStrip`).
+// each clip the size it is in the docs' strip ("items can be small, like
+// their actual size"), the row reaching the Stage's two edges, drifting
+// slowly from its start to its end and taking a grab, a drag, and a throw,
+// as the docs' strip does (`useDriftStrip`). No picture in it is draggable
+// on its own: the browser's drag of an image took the press from the grab
+// ("i should be able to gesture grab and drag and fling").
 // Laid out by `.stg-strip` in src/stage.css.
 
 export function ClipsStrip() {
@@ -75,7 +78,7 @@ function Tile({ id, ratio, label, tone }: Clip) {
   }, [id])
   return (
     <li className="stg-clip" style={{ aspectRatio: ratio, background: tone }}>
-      <img src={still(id)} alt="" aria-hidden />
+      <img src={still(id)} alt="" aria-hidden draggable={false} />
       {streams ? (
         <video
           ref={video}
@@ -86,7 +89,7 @@ function Tile({ id, ratio, label, tone }: Clip) {
           onError={() => setStreams(false)}
         />
       ) : (
-        <img src={animated(id)} alt={label} />
+        <img src={animated(id)} alt={label} draggable={false} />
       )}
     </li>
   )

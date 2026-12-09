@@ -216,14 +216,16 @@
   display: none;
 }
 
-/* The clips, as one large row that scrolls sideways in the Stage (see
-   clips.tsx): as tall as the view has, reaching the Stage's two edges, the
-   first clip starting on the figure's column. */
+/* The clips, as one row that scrolls sideways in the Stage (see clips.tsx):
+   the size they are in the docs' strip, 384px tall (Leo, 2026-12-09: "items
+   can be small, like their actual size"; for a few hours each was as tall
+   as the Stage), in the middle of the Stage's height, reaching its two
+   edges, the first clip starting on the figure's column. */
 .stg-strip {
   display: flex;
   flex: none;
   gap: 12px;
-  height: 100cqh;
+  height: min(384px, 100cqh);
   /* The view's side padding, worked out from the view's own width: inside
      the view, a size container, `--col`'s `cqw` is the view's and not the
      Stage's. */
@@ -255,6 +257,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* A picture is not picked up by the browser's own drag, which took the
+   press from the row's grab. */
+.stg-clip img {
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 /* The foot: the timeline, a bar to a segment, then back and next. */
