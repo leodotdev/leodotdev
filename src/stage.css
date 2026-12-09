@@ -74,11 +74,57 @@
   height: min(75cqw, 100svh - 144px);
   min-height: 420px;
   border-radius: 64px;
-  background: color-mix(
-    in srgb,
-    var(--color-card) 55%,
-    var(--color-background)
-  );
+  background: var(--stg-ground);
+  color: var(--color-foreground);
+}
+/* The whole Stage wears the figures' theme, not each figure on its own
+   (Leo, 2026-12-09: "maybe sugthemes should effect the whole stage
+   actually, not just the figures individually", after the figures' rings
+   and grips came out wrong as a pick's wave played on each of them): its
+   ground is the theme's second ground, a step off the figures', and
+   everything of the Stage's own (the parts' names, the timeline, the
+   arrows, the fades, the figures' rings) is in the theme's tones, by the
+   site's own color names set again here. A pick is one wave over the
+   Stage (`whole` on `ThemeProvider`). The Stage is Ivory until a theme
+   is picked, as the figures are, whatever the page wears. */
+.stg-box {
+  --stg-ground: var(--cds-gray-100);
+  --color-background: var(--cds-gray-050);
+  --color-card: var(--cds-gray-200);
+  --color-foreground: var(--cds-gray-950);
+  --color-secondary: var(--cds-gray-750);
+  --color-muted-foreground: var(--cds-gray-600);
+  --color-border: var(--cds-gray-300);
+}
+.stg-box[data-theme="white"] {
+  --stg-ground: var(--cds-gray-050);
+  --color-background: var(--cds-gray-000);
+  --color-card: var(--cds-gray-150);
+  --color-border: var(--cds-gray-250);
+}
+.stg-box[data-theme="neutral-1"] {
+  --stg-ground: var(--cds-gray-200);
+  --color-background: var(--cds-gray-150);
+  --color-card: var(--cds-gray-300);
+  --color-border: var(--cds-gray-350);
+}
+.stg-box[data-theme="dark-2"] {
+  --stg-ground: var(--cds-gray-800);
+  --color-background: var(--cds-gray-850);
+  --color-card: var(--cds-gray-700);
+  --color-foreground: var(--cds-gray-050);
+  --color-secondary: var(--cds-gray-350);
+  --color-muted-foreground: var(--cds-gray-450);
+  --color-border: var(--cds-gray-650);
+}
+.stg-box[data-theme="dark-3"] {
+  --stg-ground: var(--cds-gray-900);
+  --color-background: var(--cds-gray-950);
+  --color-card: var(--cds-gray-800);
+  --color-foreground: var(--cds-gray-050);
+  --color-secondary: var(--cds-gray-400);
+  --color-muted-foreground: var(--cds-gray-500);
+  --color-border: var(--cds-gray-700);
 }
 .stg-main {
   container-type: inline-size;
@@ -189,11 +235,7 @@
   align-items: center;
   gap: 24px;
   padding: 24px 24px 24px 40px;
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--color-card) 55%, var(--color-background)) 40%,
-    transparent
-  );
+  background: linear-gradient(to top, var(--stg-ground) 40%, transparent);
 }
 .stg-line {
   display: flex;
@@ -758,10 +800,6 @@ html:root:has(.stg) {
   /* (Under the dots, whose ring reaches a little below the row.) */
   z-index: -1;
   height: 36px;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-card) 55%, var(--color-background)) 10%,
-    transparent
-  );
+  background: linear-gradient(to bottom, var(--stg-ground) 10%, transparent);
   pointer-events: none;
 }

@@ -72,8 +72,14 @@ export function ThemeProvider({
   scope = "cds",
   themes = THEMES,
   accent = "claude",
+  whole,
   children,
 }: {
+  /**
+   * One box that wears the pick whole (a selector: the Stage's): a pick's
+   * wave plays on it alone, not on each figure inside it.
+   */
+  whole?: string
   /** The project whose accent these pages wear (`data-accent`). */
   accent?: string
   /** The class that scopes the system's tokens (see `ThemeContext`). */
@@ -107,7 +113,8 @@ export function ThemeProvider({
     // footer's, whose page end above it does) takes the wave too.
     const figures = [
       ...document.querySelectorAll(
-        '[data-figure="themed"], [data-figure="fixed"]:has([data-picked-theme])'
+        whole ??
+          '[data-figure="themed"], [data-figure="fixed"]:has([data-picked-theme])'
       ),
     ].filter((figure) => {
       const box = figure.getBoundingClientRect()

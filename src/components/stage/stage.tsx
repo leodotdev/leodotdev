@@ -265,8 +265,8 @@ export function Stage({ project }: { project: StageProject }) {
   // in the stage").
 
   return (
-    <ThemeProvider accent={project.accent}>
-      <div ref={setBox} className="stg-box" data-no-wave>
+    <ThemeProvider accent={project.accent} whole=".stg-box">
+      <Box set={setBox}>
         <div className="stg-top">
           {segment.parts.length > 1 ? (
             <div
@@ -372,7 +372,7 @@ export function Stage({ project }: { project: StageProject }) {
             </Button>
           </div>
         </div>
-      </div>
+      </Box>
 
       <p className="stg-cap">
         {/* A bento's tiles are named in the tiles; the Stage's own caption
@@ -412,6 +412,22 @@ function Shown({ part }: { part: StagePart }) {
 }
 
 /** The figures' theme dots, at the Stage's top right. */
+/** The Stage's box, in the theme its figures wear. */
+function Box({
+  set,
+  children,
+}: {
+  set: (el: HTMLDivElement | null) => void
+  children: React.ReactNode
+}) {
+  const { theme } = usePreviewTheme()
+  return (
+    <div ref={set} className="stg-box" data-theme={theme} data-no-wave>
+      {children}
+    </div>
+  )
+}
+
 function Themes() {
   const { theme, setTheme, themes } = usePreviewTheme()
   return (
