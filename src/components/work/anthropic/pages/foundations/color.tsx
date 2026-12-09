@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils"
 // docs' figures.
 
 // step and value; the file's names for four of the steps are in the title
-const GRAYS: Array<[string, string, string?]> = [
+export const GRAYS: Array<[string, string, string?]> = [
   ["000", "#FFFFFF", "White"],
   ["050", "#FAF9F5", "Ivory"],
   ["100", "#F5F4ED"],
@@ -41,7 +41,7 @@ const GRAYS: Array<[string, string, string?]> = [
 
 // name, value, and whether its label is light; in the file's order, each
 // darker color beside its lighter partner
-const SECONDARY: Array<[string, string, boolean?]> = [
+export const SECONDARY: Array<[string, string, boolean?]> = [
   ["Fig", "#C46686", true],
   ["Orchid", "#E5CADA"],
   ["Poppy", "#DE6262", true],

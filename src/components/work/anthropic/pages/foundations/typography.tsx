@@ -37,7 +37,7 @@ export const BREAKPOINTS: Sizes = [
   ["Mobile SM", 767],
 ]
 
-const FAMILIES = [
+export const FAMILIES = [
   ["Anthropic Sans", "var(--ads-sans)", 500],
   ["Anthropic Serif", "var(--ads-serif)", 400],
   ["Anthropic Mono", "var(--ads-mono)", 400],

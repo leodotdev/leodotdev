@@ -6,6 +6,7 @@ import {
   organismSite,
   template,
 } from "@/components/stage/anthropic-live"
+import { AnthropicBasics } from "@/components/stage/anthropic-basics"
 import { AnthropicStrip } from "@/components/stage/clips"
 import type { StageProject } from "@/components/stage/types"
 import { THEMES } from "@/components/work/anthropic/docs"
@@ -46,11 +47,22 @@ export const ANTHROPIC: StageProject = {
       ],
     },
     {
+      slug: "basics",
+      title: "Atoms & Molecules",
+      text: [
+        "The foundations and the small components built on them: color, typography, and layout, then buttons, fields, menus, tabs, and pagination. The palette and the typefaces came from the client. Our part was to make a system of them.",
+        "I helped build the type ramps and the spacing scales and applied them, and I contrast tested the colors we chose for each of the five themes. I laid each component out in flexbox and grid.",
+      ],
+      parts: [
+        { slug: "basics", name: "Basics", view: AnthropicBasics, time: 24000 },
+      ],
+    },
+    {
       slug: "post",
       title: "A Post’s Pieces",
       text: [
         "Much of the site is long reading, so the system has small parts made for it: a player to listen to a post, the cover that plays a video, who wrote a piece and when, and a table of contents that stays under the header.",
-        "I laid each one out in flexbox and grid, worked out its colors across the five themes with the team, and accounted for device sizes and accessibility practice.",
+        "I worked out their colors across the five themes with the team, and accounted for device sizes and accessibility practice.",
       ],
       parts: [
         {

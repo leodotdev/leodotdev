@@ -8,7 +8,7 @@ import type { DemoStep } from "@/components/work/claude/demo-cursor"
 // collection's radii, named from Tiniest to Hugest. The effects' styles are
 // in src/anthropic/foundations.css.
 
-const RADII = [
+export const RADII = [
   ["Tiniest", 2],
   ["Tinier", 4],
   ["Tiny", 8],

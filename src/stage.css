@@ -563,7 +563,12 @@ html.show-grid:has(.stg) body::after {
   zoom: 0.5;
   align-content: center;
 }
-.stg-basics .cds-menu {
+.stg-basics .cds-menu,
+.stg-basics .ads-menu {
+  width: 100%;
+  min-width: 0;
+}
+.stg-basics .ads-menu .ads-menu-group {
   width: 100%;
 }
 /* The tooltip's paragraph a size down, so all of it fits its tile. */
