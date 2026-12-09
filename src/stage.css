@@ -251,3 +251,8 @@
 .stg-side [class~="md:inline"] {
   display: none;
 }
+
+/* "Click to scroll", clear of the timeline. */
+.stg-box > .nest-hint {
+  bottom: 84px;
+}

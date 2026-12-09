@@ -2,6 +2,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
 import { animated, still, stream } from "@/components/work/claude/media"
+import { useNestedScroll } from "@/components/work/nested-scroll"
 import { NoteSinkProvider } from "@/components/work/claude/note-sink"
 import { FlatProvider } from "@/components/work/claude/parts"
 import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
@@ -58,9 +59,16 @@ export function Stage({ project }: { project: StageProject }) {
     view.current?.scrollTo({ top: 0 })
   }, [part.slug])
 
+  // A part taller than the Stage scrolls inside it, for a visitor who has
+  // clicked in, as everywhere else on the site (nested-scroll.ts; Leo,
+  // 2026-12-09: "Scroll inside"). At rest a wheel over the Stage scrolls
+  // the page.
+  const [box, setBox] = useState<HTMLDivElement | null>(null)
+  useNestedScroll(box)
+
   return (
     <ThemeProvider accent={project.accent}>
-      <div className="stg-box" data-no-wave>
+      <div ref={setBox} className="stg-box" data-no-wave>
         <div className="stg-top">
           {segment.parts.length > 1 ? (
             <div
