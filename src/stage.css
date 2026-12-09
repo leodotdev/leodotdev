@@ -616,12 +616,26 @@ html.show-grid:has(.stg) body::after {
    ring, drawn over a figure in a theme of its own, is the palette's Sky,
    which shows on a light figure and a dark one. */
 html:root:has(.stg) {
-  --tint: var(--ads-focus);
+  /* (The Claude palette's Switch, `#2c84db`: Leo, later that day, of its
+     swatch, "this should be our site's accent color"; I had taken
+     "switch" for the site's own focus blue.) */
+  --tint: #2c84db;
   --demo-ring: var(--ads-sky);
 }
 .stg [data-accent-of] {
-  --color-tint: var(--ads-focus);
-  --color-ring: var(--ads-focus);
+  --color-tint: #2c84db;
+  --color-ring: #2c84db;
+}
+/* Not inside the figures, though: there the accent is the project's own,
+   as on its docs, so a focused field in a Claude.com figure is ringed in
+   Clay (Leo, 2026-12-09: "i'd didnt mean within figures, this focus state
+   is incorrect and should 1 of the clay colors"). Only Claude.com plays
+   on the Stage so far; another project needs its own accent here. */
+.stg-view {
+  --tint: var(--accent-claude);
+  --color-tint: var(--accent-claude);
+  --color-ring: var(--accent-claude);
+  --demo-ring: var(--accent-claude);
 }
 
 /* What comes onto the Stage comes in from the right, one figure after
@@ -711,50 +725,18 @@ html:root:has(.stg) {
   display: none;
 }
 
-/* A tile's caption is under it, outside it, centered, in the site's mono
-   like the Stage's own caption (Leo, 2026-12-09: "give bentos their own
-   captions", then "bento caption should be bottom center outside the
-   bentos and in paper mono"; for an hour it was inside the tile, at its
-   top left, in the system's caption style). So a tile does not clip: what
-   is in it is clipped by its own wrapper, to the tile's corners, and the
-   ring is drawn at the box's own size (its layer is 2px larger than the
-   box and that much thicker, for the box to cut; uncut, a tile's border
-   was three times as thick: "bentos still look like they have different
-   borders"). The rows leave the caption its room. */
-.stg-view .stg-bento {
-  row-gap: 30px;
-  padding-bottom: 28px;
-}
-/* (The eight-tile box gives up some padding for them.) */
-.stg-view .stg-basics > * > .stg-bento-tile {
-  padding: 5px 14px;
-}
-.stg-view .stg-basics .stg-m-forms .gap-3 {
-  gap: 8px;
-}
-.stg-view .stg-basics .stg-m-forms .pt-2 {
-  padding-top: 2px;
-}
-.stg-view .stg-bento > [data-figure] {
-  overflow: visible;
-}
-.stg-view .stg-bento > [data-figure] > :not(.stg-tile-cap) {
-  overflow: hidden;
-  border-radius: inherit;
-}
-.stg-view .stg-bento > [data-figure]::after {
-  inset: 0;
-  border-radius: var(--cds-figure-r, 20px);
-  box-shadow: inset 0 0 0 var(--cds-hair, 1px) var(--color-border);
-}
-/* (The tooltip and its tip are not clipped at all.) */
-.stg-view .stg-bento > .stg-m-tooltip > :not(.stg-tile-cap) {
-  overflow: visible;
-}
+/* A tile's caption is inside it, at the middle of its foot, in the
+   site's mono like the Stage's own caption (Leo, 2026-12-09: "give bentos
+   their own captions", then "bento caption should be bottom center outside
+   the bentos and in paper mono", "or whatever mono were using rn", then
+   "bring bento captions inside their boxes, bottom center"; it was at the
+   tile's top left in the system's caption style, then under the tile for
+   an hour). The tile keeps room for it under what it shows. */
 .stg-tile-cap {
   position: absolute;
-  top: calc(100% + 6px);
+  z-index: 3;
   right: 0;
+  bottom: 8px;
   left: 0;
   overflow: hidden;
   /* (12px as drawn, whatever the bento's scale.) */
@@ -764,13 +746,34 @@ html:root:has(.stg) {
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--color-muted-foreground);
+  color: var(--cds-fg-3);
   pointer-events: none;
 }
-@container (max-width: 560px) {
-  .stg-view .stg-bento {
-    row-gap: 40px;
-  }
+.stg-view .stg-bento > [data-figure] > .stg-bento-tile {
+  height: 100%;
+  padding-bottom: 34px;
+}
+.stg-view .stg-basics > [data-figure] > .stg-bento-tile {
+  padding: 8px 14px 34px;
+}
+.stg-view .stg-basics .stg-m-forms .gap-3 {
+  gap: 8px;
+}
+.stg-view .stg-basics .stg-m-forms .pt-2 {
+  padding-top: 2px;
+}
+/* A tile that does not clip (the tooltip's, whose tip opens over its
+   neighbors) draws its ring at the box's own size: the ring's layer is
+   2px larger than the box and that much thicker, for the box to cut, and
+   uncut it was a border three times as thick as the other tiles' (Leo,
+   2026-12-09: "bentos still look like they have different borders"). */
+.stg-view .stg-bento > .stg-m-tooltip {
+  overflow: visible;
+}
+.stg-view .stg-bento > .stg-m-tooltip::after {
+  inset: 0;
+  border-radius: var(--cds-figure-r, 20px);
+  box-shadow: inset 0 0 0 var(--cds-hair, 1px) var(--color-border);
 }
 
 /* A title and the small line under it are 4px apart everywhere in the
@@ -779,4 +782,53 @@ html:root:has(.stg) {
    Developer" had none. */
 .stg-side .font-semibold + .text-xs {
   margin-top: 4px;
+}
+
+/* The Stage's own demo cursor, for a trip out of a figure to a part's
+   name or a theme dot (`reach` in stage.tsx): the docs' arrow at its own
+   size, over everything in the Stage. */
+.stg-hand {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 19px;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 0.6s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.15s ease;
+}
+.stg-hand[src$="pointer.svg"] {
+  width: 17px;
+  height: 18px;
+  margin: 0 0 0 -5px;
+}
+.stg-parts button[data-state="hover"] {
+  color: var(--color-foreground);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-hand {
+    display: none;
+  }
+}
+
+/* A figure scrolled up fades out under the Stage's top as it does over
+   its foot (Leo, 2026-12-09: "figs that overflow fade out on the bottom
+   edge, but not the top"). */
+.stg-top::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  /* (Under the dots, whose ring reaches a little below the row.) */
+  z-index: -1;
+  height: 36px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-card) 55%, var(--color-background)) 10%,
+    transparent
+  );
+  pointer-events: none;
 }

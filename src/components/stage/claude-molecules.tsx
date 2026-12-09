@@ -32,8 +32,7 @@ const checkbox = '.stg-m-forms .cds-check input[type="checkbox"]'
 
 // Each control is pressed twice, so it comes back to how it started.
 const FORMS: Array<DemoStep> = [
-  { on: ".stg-m-forms .cds-input", nth: 0, type: "A week in Lisbon" },
-  { on: ".stg-m-forms .cds-input", nth: 1, type: "Thank-you note" },
+  { on: ".stg-m-forms .cds-input", nth: 0, type: "Thank-you note" },
   { on: ".stg-m-forms .cds-input .cds-btn", click: true },
   { on: checkbox, nth: 0, click: true },
   { on: checkbox, nth: 0, click: true, rest: 300 },
@@ -83,7 +82,6 @@ export function FormsTile({ className }: { className: string }) {
       <span className="stg-tile-cap">Forms</span>
       <div className="stg-bento-tile">
         <div className="flex w-full flex-col gap-3">
-          <TextInput leading />
           <TextInput trailing="button" />
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
             <Check defaultChecked>Selected</Check>
@@ -125,7 +123,7 @@ export function TooltipTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Tooltip</span>
-      <div className="stg-bento-tile !items-start">
+      <div className="stg-bento-tile">
         <Tooltip />
       </div>
     </Specimen>

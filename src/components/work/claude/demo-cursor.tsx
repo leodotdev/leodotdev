@@ -24,6 +24,13 @@ import { Spotlight } from "@/components/work/claude/spotlight"
  */
 export type DemoStep = {
   /**
+   * A step outside the figure, for whatever holds it to do (the Stage:
+   * `reach` on its note sink, with this name): the cursor goes out of the
+   * figure to something there, a tab or a theme dot, and presses it.
+   * `on` is not looked for. Skipped where nothing takes it.
+   */
+  out?: string
+  /**
    * A selector inside the figure. A step whose element is missing, hidden,
    * disabled (`aria-disabled`), or out of the figure's sight (scrolled out of a page that scrolls
    * inside it) is skipped; of several matches, the first in sight is used.
@@ -878,12 +885,25 @@ export function DemoCursor({
           await sleep(60)
           if (!live()) return
         }
-        for (let i = resume; i < steps.length; i++) {
+        // (What holds the figure may add steps of its own to a round.)
+        const list = sink?.weave ? sink.weave(steps) : steps
+        for (let i = resume; i < list.length; i++) {
           // Sent away during this step, it comes back to it.
           resume = i
           page(i)
-          sink?.step?.(i, steps.length)
-          const step = steps[i]
+          sink?.step?.(i, list.length)
+          const step = list[i]
+          if (step.out) {
+            if (!sink?.reach) continue
+            // It leaves the figure from where it is, and comes back in
+            // afresh once that is done.
+            const box = tip.getBoundingClientRect()
+            tip.style.opacity = "0"
+            await sink.reach(step.out, { x: box.left, y: box.top })
+            if (!live()) return
+            shown = false
+            continue
+          }
           const spot =
             step.spot ?? (spotlight && i < spotUntil ? spotlight : undefined)
           if (spot) setLit(spot)
@@ -1095,7 +1115,7 @@ export function DemoCursor({
         }
         resume = 0
         until = -1
-        sink?.step?.(steps.length, steps.length)
+        sink?.step?.(list.length, list.length)
         await sleep(900)
         if (!live()) return
         restore()

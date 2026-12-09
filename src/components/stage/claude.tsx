@@ -4,7 +4,9 @@ import {
   CardsPage,
   ControlsPage,
   NavPage,
-  OpenersPage,
+  HeroCenter,
+  HeroColumns,
+  HeroStagger,
 } from "@/components/stage/claude-organisms"
 import type { StageProject } from "@/components/stage/types"
 
@@ -76,7 +78,9 @@ export const CLAUDE: StageProject = {
       ],
       caption: "A Solutions page",
       parts: [
-        { slug: "openers", name: "Heroes", view: OpenersPage, time: 20000 },
+        { slug: "hero-columns", name: "2 Columns", view: HeroColumns },
+        { slug: "hero-stagger", name: "Stagger", view: HeroStagger },
+        { slug: "hero-center", name: "1 Column", view: HeroCenter },
       ],
     },
     {

@@ -131,11 +131,81 @@ const OPENERS: Array<DemoStep> = [
   { on: ".cds-feature .cds-card-title", nth: 2, rest: 1400 },
 ]
 
-export function OpenersPage() {
+const LEAD = (
+  <div className="cds-hero-copy">
+    <p className="cds-hero-lead m-0">
+      Claude helps universities maintain academic integrity while incorporating
+      AI tools in education, with Anthropic’s commitment to safety.
+    </p>
+    <Button size="large">Speak with our Education team</Button>
+  </div>
+)
+
+const ABACUS = (
+  <Pic
+    src="/work/claude/illustrations/hand-abacus.svg"
+    alt="A hand moving the beads of an abacus"
+  />
+)
+
+// The system's three page heroes, as the docs build them (pages/heroes.tsx)
+// from the file's Page Heroes boards: a part of the segment each, named at
+// the Stage's top left, which the demo cursor goes up and presses when it
+// is done with one (Leo, 2026-12-09: "show different heroes").
+const HEROES = {
+  columns: (
+    <div className="cds-hero">
+      <div className="cds-hero-columns">
+        <div className="cds-hero-copy">
+          <h3>Navigating AI in education together</h3>
+          {LEAD}
+        </div>
+        {ABACUS}
+      </div>
+    </div>
+  ),
+  stagger: (
+    <div className="cds-hero cds-hero-stagger">
+      <h3>
+        <span>Navigating AI in</span>
+        <span>education together</span>
+      </h3>
+      <div>
+        {ABACUS}
+        {LEAD}
+      </div>
+    </div>
+  ),
+  center: (
+    <div className="cds-hero">
+      <div className="cds-hero-center">
+        <h3>Navigating AI in education together</h3>
+        <div className="cds-hero-copy !items-center">{LEAD.props.children}</div>
+        {ABACUS}
+      </div>
+    </div>
+  ),
+}
+
+// (The first walks on down the page, to the section's header and its
+// features; the other two keep to the hero.)
+const HERO_ONLY = OPENERS.slice(0, 2)
+
+export const HeroColumns = () => <Openers hero="columns" steps={OPENERS} />
+export const HeroStagger = () => <Openers hero="stagger" steps={HERO_ONLY} />
+export const HeroCenter = () => <Openers hero="center" steps={HERO_ONLY} />
+
+function Openers({
+  hero,
+  steps,
+}: {
+  hero: keyof typeof HEROES
+  steps: Array<DemoStep>
+}) {
   return (
     <Specimen figure>
       {/* No padding: the page fills the figure. */}
-      <DemoCursor steps={OPENERS}>
+      <DemoCursor steps={steps}>
         <Resizable
           label="Page width"
           min={390}
@@ -170,25 +240,7 @@ export function OpenersPage() {
               </>
             }
           >
-            <div className="cds-hero">
-              <div className="cds-hero-columns">
-                <div className="cds-hero-copy">
-                  <h3>Navigating AI in education together</h3>
-                  <div className="cds-hero-copy">
-                    <p className="cds-hero-lead m-0">
-                      Claude helps universities maintain academic integrity
-                      while incorporating AI tools in education, with
-                      Anthropic’s commitment to safety.
-                    </p>
-                    <Button size="large">Speak with our Education team</Button>
-                  </div>
-                </div>
-                <Pic
-                  src="/work/claude/illustrations/hand-abacus.svg"
-                  alt="A hand moving the beads of an abacus"
-                />
-              </div>
-            </div>
+            {HEROES[hero]}
           </SkeletonPage>
         </Resizable>
       </DemoCursor>

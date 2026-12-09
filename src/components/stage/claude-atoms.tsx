@@ -20,13 +20,18 @@ export function ColorTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Color</span>
-      <div className="stg-bento-tile flex-col !items-stretch gap-3">
-        <div className="grid flex-1 grid-cols-[repeat(21,minmax(0,1fr))] gap-1">
+      {/* Three centered rows of swatches at their own sizes, nothing
+          stretched to fill the tile: the grays, the secondary colors,
+          then the clays and Switch on a line of their own (Leo,
+          2026-12-09: "too much stretching and clays and switch should be
+          centered on next line, more like the figma"). */}
+      <div className="stg-bento-tile flex-col gap-2">
+        <div className="flex justify-center gap-[3px]">
           {GRAYS.map(([step, value], i) => (
             <div
               key={step}
               title={value}
-              className="min-h-8 rounded-[2px]"
+              className="h-12 w-[16px] rounded-[2px]"
               style={{
                 background: value,
                 outline:
@@ -38,16 +43,18 @@ export function ColorTile({ className }: { className: string }) {
             />
           ))}
         </div>
-        <div className="grid grid-cols-[repeat(11,minmax(0,1fr))] gap-1">
-          {[...ACCENTS, ...CLAY].map(([name, value]) => (
-            <div
-              key={name}
-              title={`${name} ${value}`}
-              className="aspect-square rounded-[2px]"
-              style={{ background: value }}
-            />
-          ))}
-        </div>
+        {[ACCENTS, CLAY].map((row, i) => (
+          <div key={i} className="flex justify-center gap-1">
+            {row.map(([name, value]) => (
+              <div
+                key={name}
+                title={`${name} ${value}`}
+                className="h-8 w-8 rounded-[2px]"
+                style={{ background: value }}
+              />
+            ))}
+          </div>
+        ))}
       </div>
     </Specimen>
   )

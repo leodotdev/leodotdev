@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
+import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { FreeScroll } from "@/components/work/nested-scroll"
 import { NoteSinkProvider } from "@/components/work/claude/note-sink"
 import { FlatProvider } from "@/components/work/claude/parts"
@@ -215,10 +216,84 @@ export function Stage({ project }: { project: StageProject }) {
 
   // Nothing is said beside a figure here; its cursor only says how far
   // through its steps it is, for the timeline.
+  // One demo cursor to a segment (Leo, 2026-12-09: "should be 1 demo
+  // cursor per segment, if a segment has tabs the demo cursor should
+  // itself go click them to go to the next example", and "it would be
+  // neat if the demo cursor also switched subthemes on occasion"): a
+  // part's cursor ends its round by going up to the next part's name and
+  // pressing it, and in some parts it goes to a theme dot half way
+  // through. The figure's own cursor cannot leave its figure, so the
+  // Stage has one of its own for the trip (`.stg-hand`): the figure's
+  // hands over where it is, and comes back in when the trip is done.
+  const hand = useRef<HTMLImageElement>(null)
+  const where = useRef({ at, pick, parts: segment.parts.length })
+  useEffect(() => {
+    where.current = { at, pick, parts: segment.parts.length }
+  })
+  const themed = useRef(new Map<string, boolean>())
   const sink = useMemo(
     () => ({
       tell: () => {},
       quiet: true,
+      weave: (steps: Array<DemoStep>) => {
+        const now = where.current
+        if (steps.length < 2) return steps
+        const key = `${now.at}:${now.pick}`
+        // (About one part in two, settled once for the part.)
+        if (!themed.current.has(key))
+          themed.current.set(key, Math.random() < 0.5)
+        const list = [...steps]
+        if (themed.current.get(key) && steps.length > 3)
+          list.splice(Math.ceil(steps.length / 2), 0, {
+            on: "",
+            out: "theme",
+          })
+        if (now.pick + 1 < now.parts) list.push({ on: "", out: "next" })
+        return list
+      },
+      reach: async (what: string, start: { x: number; y: number }) => {
+        const tip = hand.current
+        const top = tip?.closest(".stg-box")
+        if (!tip || !top) return
+        const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+        let to: HTMLElement | null = null
+        if (what === "next")
+          to = top.querySelector<HTMLElement>(
+            '.stg-parts button[aria-pressed="true"] + button'
+          )
+        else {
+          const dots = [
+            ...top.querySelectorAll<HTMLElement>(
+              '.stg-themes button[aria-pressed="false"]'
+            ),
+          ]
+          to = dots[Math.floor(Math.random() * dots.length)] ?? null
+        }
+        if (!to) return
+        const ground = top.getBoundingClientRect()
+        const goal = to.getBoundingClientRect()
+        const place = (x: number, y: number) =>
+          `${Math.round(x - ground.left)}px ${Math.round(y - ground.top)}px`
+        tip.src = "/cursors/arrow.svg"
+        tip.style.transition = "none"
+        tip.style.translate = place(start.x, start.y)
+        tip.style.opacity = "1"
+        // (Drawn there before it sets off.)
+        void tip.offsetWidth
+        tip.style.transition = ""
+        tip.style.translate = place(
+          goal.left + goal.width / 2,
+          goal.top + goal.height / 2
+        )
+        await wait(620)
+        tip.src = "/cursors/pointer.svg"
+        to.dataset.state = "hover"
+        await wait(260)
+        delete to.dataset.state
+        to.click()
+        await wait(what === "next" ? 200 : 700)
+        tip.style.opacity = "0"
+      },
       step: (now: number, of: number) => {
         if (of < 2) return
         // (A round once over stays over: the cursor starts its next a
@@ -290,6 +365,14 @@ export function Stage({ project }: { project: StageProject }) {
             </NoteSinkProvider>
           </FreeScroll>
         </div>
+
+        <img
+          ref={hand}
+          className="stg-hand"
+          src="/cursors/arrow.svg"
+          alt=""
+          aria-hidden
+        />
 
         <div className="stg-foot">
           <ol ref={line} className="stg-line" aria-label="Timeline">

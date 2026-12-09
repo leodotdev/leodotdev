@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react"
+import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import type { FigureNote } from "@/components/work/claude/figure-notes"
 
 /**
@@ -24,6 +25,17 @@ export type NoteSink = {
    * (the Stage's timeline, which fills as the cursor goes).
    */
   step?: (at: number, of: number) => void
+  /**
+   * A round's steps as the holder wants them played: the figure's own,
+   * with steps of the holder's added (`out` steps, which `reach` takes).
+   */
+  weave?: (steps: Array<DemoStep>) => Array<DemoStep>
+  /**
+   * An `out` step: the cursor has left the figure at this point of the
+   * window and the holder takes it from there, to a control of its own.
+   * Resolves when the figure's cursor may carry on.
+   */
+  reach?: (what: string, from: { x: number; y: number }) => Promise<void>
 }
 
 const Sink = createContext<NoteSink | null>(null)
