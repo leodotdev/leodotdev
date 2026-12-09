@@ -51,7 +51,7 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
                     {reference.name}
                   </a>
                 </div>
-                <p className="min-w-0 text-end text-muted-foreground">
+                <p className="ref-role min-w-0 text-end text-muted-foreground">
                   {[reference.title, reference.company]
                     .filter(Boolean)
                     .join(", ")}

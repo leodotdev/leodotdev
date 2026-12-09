@@ -836,6 +836,15 @@ html:root:has(.stg) {
   gap: 0;
 }
 
+/* A reference's title and company, at the right of its name, are the small
+   mono line in the column (Leo, 2026-12-09: "this from the ref can be
+   mono"), as a row's company and dates are. */
+.stg-side .ref-role {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+}
+
 /* The Stage's own demo cursor, for a trip out of a figure to a part's
    name or a theme dot (`reach` in stage.tsx): the docs' arrow at its own
    size, over everything in the Stage. */
