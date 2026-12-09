@@ -1,5 +1,4 @@
 import {
-  molecule,
   organismArticle,
   organismContent,
   organismMedia,
@@ -7,6 +6,7 @@ import {
   template,
 } from "@/components/stage/anthropic-live"
 import { AnthropicBasics } from "@/components/stage/anthropic-basics"
+import { POST_STOPS, PostPage } from "@/components/stage/anthropic-post"
 import { AnthropicStrip } from "@/components/stage/clips"
 import type { StageProject } from "@/components/stage/types"
 import { THEMES } from "@/components/work/anthropic/docs"
@@ -65,23 +65,15 @@ export const ANTHROPIC: StageProject = {
         "I worked out their colors across the five themes with the team, and accounted for device sizes and accessibility practice.",
       ],
       parts: [
-        // (Leo, 2026-12-09: "subnav and metadata should be 1st".)
+        // One figure, a skeleton post with the four in it, in this
+        // order (Leo, 2026-12-09: "subnav and metadata should be 1st").
         {
-          slug: "article-subnav",
-          name: "Subnav",
-          view: molecule("article-subnav"),
+          slug: "post",
+          name: "A Post",
+          view: PostPage,
+          stops: POST_STOPS,
+          time: 30000,
         },
-        {
-          slug: "analysis-metadata",
-          name: "Metadata",
-          view: molecule("analysis-metadata"),
-        },
-        {
-          slug: "audio-player",
-          name: "Audio Player",
-          view: molecule("audio-player"),
-        },
-        { slug: "video", name: "Video", view: molecule("video") },
       ],
     },
     {

@@ -31,6 +31,13 @@ export type DemoStep = {
    */
   out?: string
   /**
+   * The name of the stretch of steps that begins here: one of the things
+   * a figure shows in turn (the Stage names them at its top left, marks
+   * the one the cursor is on, and sends the cursor to one that is pressed:
+   * `stop` and `jumps` on its note sink).
+   */
+  stop?: string
+  /**
    * A selector inside the figure. A step whose element is missing, hidden,
    * disabled (`aria-disabled`), or out of the figure's sight (scrolled out of a page that scrolls
    * inside it) is skipped; of several matches, the first in sight is used.
@@ -893,8 +900,14 @@ export function DemoCursor({
           page(i)
           sink?.step?.(i, list.length)
           const step = list[i]
+          if (sink?.stop) {
+            let name: string | undefined
+            for (let k = i; k >= 0 && !name; k--) name = list[k].stop
+            if (name) sink.stop(name)
+          }
           if (step.out) {
-            if (!sink?.reach) continue
+            // (Not on the way to another stop.)
+            if (!sink?.reach || i < until) continue
             // It leaves the figure from where it is, and comes back in
             // afresh once that is done.
             const box = tip.getBoundingClientRect()
@@ -1199,6 +1212,12 @@ export function DemoCursor({
     // from its first round: the line it is on is centered as a whole, so
     // the layout's name would move over as this arrived.
     page(-1)
+    // What holds the figure may send the cursor to one of its stops.
+    const unjump = sink?.jumps?.((name) => {
+      const list = sink.weave ? sink.weave(steps) : steps
+      const to = list.findIndex((step) => step.stop === name)
+      if (to >= 0) jump(to)
+    })
     watcher.observe(root)
     stage.addEventListener("pointerenter", onEnter)
     stage.addEventListener("pointerleave", onLeave)
@@ -1208,6 +1227,7 @@ export function DemoCursor({
     stage.addEventListener("click", onTap)
     return () => {
       run++
+      unjump?.()
       window.clearTimeout(comeback)
       window.clearTimeout(turn)
       window.clearTimeout(fading)

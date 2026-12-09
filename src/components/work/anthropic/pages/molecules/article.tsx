@@ -301,7 +301,15 @@ const BODY: Array<{ card?: boolean; paragraphs: Array<number> }> = [
  * piece, a skeleton. The subnav names the section being read: the last one
  * whose top has passed under it. Picking a section scrolls the window to it.
  */
-export function SubnavArticle() {
+export function SubnavArticle({
+  top,
+  inserts,
+}: {
+  /** Something real over the piece, under the subnav (its metadata). */
+  top?: React.ReactNode
+  /** Something real in a section, under its heading, by the section. */
+  inserts?: Record<number, React.ReactNode>
+} = {}) {
   const win = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(0)
 
@@ -357,10 +365,12 @@ export function SubnavArticle() {
       <div className="ads-article">
         <HeaderSkeleton />
         <ArticleSubnav current={current} onPick={goTo} />
-        <div className="ads-article-body" aria-hidden>
+        {top}
+        <div className="ads-article-body" aria-hidden={!inserts}>
           {BODY.map((section, i) => (
             <section key={i} className="ads-article-section">
               <Bar w={`${36 + ((i * 17) % 30)}%`} h={22} r={4} />
+              {inserts?.[i]}
               {section.card && <Bar w="100%" h={220} r={16} />}
               {section.paragraphs.map((lines, p) => (
                 <Lines

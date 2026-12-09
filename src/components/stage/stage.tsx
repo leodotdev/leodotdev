@@ -178,6 +178,14 @@ export function Stage({ project }: { project: StageProject }) {
   // through. The figure's own cursor cannot leave its figure, so the
   // Stage has one of its own for the trip (`.stg-hand`): the figure's
   // hands over where it is, and comes back in when the trip is done.
+  // A part that is one figure of several things names them at the top
+  // left as its stops (Leo, 2026-12-09: "i really mean for these to be in
+  // 1 figure with a mock skeleton post, except for the components", then
+  // "and should be the pattern everywhere"): the one the demo cursor is
+  // on is marked, and a press on another sends the cursor there.
+  const [stop, setStop] = useState<string | null>(null)
+  const jumper = useRef<((name: string) => void) | null>(null)
+  useEffect(() => setStop(null), [part.slug])
   const hand = useRef<HTMLImageElement>(null)
   const where = useRef({ at, pick, parts: segment.parts.length })
   useEffect(() => {
@@ -239,6 +247,13 @@ export function Stage({ project }: { project: StageProject }) {
         to.click()
         await wait(700)
         tip.style.opacity = "0"
+      },
+      stop: (name: string) => setStop(name),
+      jumps: (to: (name: string) => void) => {
+        jumper.current = to
+        return () => {
+          if (jumper.current === to) jumper.current = null
+        }
       },
       step: (now: number, of: number) => {
         if (of < 2) return
@@ -344,7 +359,27 @@ export function Stage({ project }: { project: StageProject }) {
     >
       <Box set={setBox}>
         <div className="stg-top">
-          {segment.parts.length > 1 ? (
+          {part.stops ? (
+            <div
+              className="stg-parts"
+              role="group"
+              aria-label={`${segment.title}, its parts`}
+            >
+              {part.stops.map((name, i) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={stop ? name === stop : i === 0}
+                  onClick={() => {
+                    spent.current = 0
+                    jumper.current?.(name)
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          ) : segment.parts.length > 1 ? (
             <div
               className="stg-parts"
               role="group"

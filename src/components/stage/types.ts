@@ -7,6 +7,12 @@ export type StagePart = {
   plain?: boolean
   /** Something built for the Stage alone (a bento of several parts). */
   view?: React.ComponentType
+  /**
+   * The things its one figure shows in turn, by name, in order: named at
+   * the Stage's top left where a segment's parts would be, each a `stop`
+   * of the figure's demo cursor, which a press on the name sends there.
+   */
+  stops?: Array<string>
   /** How long it shows as the presentation plays, in ms. */
   time?: number
 }

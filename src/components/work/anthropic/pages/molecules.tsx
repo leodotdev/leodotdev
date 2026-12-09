@@ -531,7 +531,7 @@ const META_TOC = ["Introduction", "Method", "Results", "Looking forward"]
  * the wide layout: on a phone the figure was drawn wide, squeezed, and then
  * laid out again 624px taller, pushing down everything after it.
  */
-function MetadataPage() {
+export function MetadataPage() {
   return (
     <div className="ads-meta-frame">
       <div className="ads-meta-page">

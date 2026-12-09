@@ -571,12 +571,16 @@ html.show-grid:has(.stg) body::after {
 .stg-basics > * > .stg-bento-tile {
   padding: 16px;
 }
-/* Three rows of one height, whatever is in them, so the box is as tall as
-   the Stage and no taller. */
+/* Three rows of one height, whatever is in them. The box is four to
+   three, as the Stage is (Leo, 2026-12-09: "can bento boxes also result
+   in 4:3"; it was as tall as the Stage's view, which on a large screen
+   made it nearly square), and never taller than the view. */
 @container (min-width: 561px) {
   .stg-basics {
     grid-template-rows: repeat(3, minmax(0, 1fr));
-    height: calc(100cqh / 0.8);
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+    max-height: calc(100cqh / 0.8);
   }
   .stg-basics > [data-figure] {
     min-height: 0;
@@ -854,6 +858,18 @@ html:root:has(.stg) {
    try 12 gap"), still 16px after Contact. */
 .stg-side .shrink-0.gap-4 > button + button + button {
   margin-left: -4px;
+}
+
+/* A post's pieces (anthropic-post.tsx): the post's window, with the
+   browser's bar over it, is as tall as the Stage's view, and the post
+   scrolls inside it. The figure is drawn at 80% from 1024px. */
+.stg-view .stg-post {
+  height: calc(100cqh - 52px);
+}
+@media (min-width: 1024px) {
+  .stg-view .stg-post {
+    height: calc(100cqh / 0.8 - 52px);
+  }
 }
 
 /* The Stage's own demo cursor, for a trip out of a figure to a part's

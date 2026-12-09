@@ -41,6 +41,13 @@ export type NoteSink = {
    * Resolves when the figure's cursor may carry on.
    */
   reach?: (what: string, from: { x: number; y: number }) => Promise<void>
+  /** The stop the cursor is on (`stop` on a `DemoStep`), as it gets there. */
+  stop?: (name: string) => void
+  /**
+   * Takes the cursor's way to a stop by its name, for the holder to call;
+   * returns what takes it back.
+   */
+  jumps?: (go: (name: string) => void) => () => void
 }
 
 const Sink = createContext<NoteSink | null>(null)
