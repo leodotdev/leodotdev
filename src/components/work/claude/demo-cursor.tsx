@@ -583,6 +583,11 @@ export function DemoCursor({
         )
           list.push(box)
       }
+      // And a box round the whole figure that asks to follow the cursor
+      // (`data-demo-scroll`: the Stage's view, where a bento is stacked on
+      // a phone and runs off its foot).
+      const outer = root.closest<HTMLElement>("[data-demo-scroll]")
+      if (outer && outer.scrollHeight - outer.clientHeight > 1) list.push(outer)
       return list
     }
     // How far a box has to scroll (in its own pixels) for an element to
@@ -877,6 +882,7 @@ export function DemoCursor({
           // Sent away during this step, it comes back to it.
           resume = i
           page(i)
+          sink?.step?.(i, steps.length)
           const step = steps[i]
           const spot =
             step.spot ?? (spotlight && i < spotUntil ? spotlight : undefined)
@@ -1089,6 +1095,7 @@ export function DemoCursor({
         }
         resume = 0
         until = -1
+        sink?.step?.(steps.length, steps.length)
         await sleep(900)
         if (!live()) return
         restore()

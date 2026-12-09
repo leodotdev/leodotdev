@@ -214,11 +214,54 @@
   /* A bar 12px tall in a place 38px tall to press. */
   height: 38px;
 }
+/* A bar names its segment over itself under the pointer or the keyboard's
+   focus (Leo, 2026-12-09: "hovering throws a tooltip"). */
+.stg-line button {
+  position: relative;
+}
+.stg-line button::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 4px 10px;
+  border-radius: 96px;
+  corner-shape: round;
+  background: var(--color-foreground);
+  color: var(--color-background);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    translate 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.stg-line button:focus-visible::after {
+  opacity: 1;
+  translate: -50% 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stg-line button:hover::after {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-line button::after {
+    translate: -50% 0;
+    transition: opacity 0.15s ease;
+  }
+}
 /* The bar: filled as far as the presentation has come through its segment
    (`--fill`, written by the Stage in the frame), whole for those gone by. */
 .stg-line i {
   --off: color-mix(in srgb, var(--color-foreground) 10%, transparent);
-  --on: color-mix(in srgb, var(--color-foreground) 68%, transparent);
+  /* Filled in the site's accent. */
+  --on: var(--color-tint);
   display: block;
   height: 12px;
   border-radius: 6px;
@@ -243,24 +286,10 @@
   flex-shrink: 0;
   gap: 8px;
 }
-.stg-steps button {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  corner-shape: round;
-  background: var(--color-card);
-  color: var(--color-foreground);
-}
-.stg-steps button:disabled {
-  color: var(--color-muted-foreground);
-  opacity: 0.5;
-}
-
 .stg-cap {
   margin-top: 8px;
   text-align: center;
+  text-wrap: balance;
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 17px;
@@ -314,6 +343,15 @@
   }
   .stg-text {
     max-width: none;
+  }
+  /* The foot gives up some of its padding, so twelve bars and the two
+     arrows fit a phone. */
+  .stg-foot {
+    gap: 12px;
+    padding: 16px 16px 16px 24px;
+  }
+  .stg-line li {
+    min-width: 6px;
   }
   .stg-box {
     /* One column: square again, since four to three of a phone's width is
@@ -384,6 +422,35 @@ html.show-grid:has(.stg) body::after {
 .stg-bento-d {
   grid-column: span 7;
 }
+/* (And by its span, for a box of another shape.) */
+.stg-span-4 {
+  grid-column: span 4;
+}
+.stg-span-5 {
+  grid-column: span 5;
+}
+.stg-span-7 {
+  grid-column: span 7;
+}
+.stg-span-12 {
+  grid-column: span 12;
+}
+.stg-rows-2 {
+  grid-row: span 2;
+}
+/* The logo wall as one short row in its tile, with no rules of its own. */
+.stg-bento .cds-logo-wall > div {
+  padding: 8px 0;
+  border: 0;
+}
+.stg-bento .stg-o-logos .stg-bento-tile {
+  padding-block: 12px;
+}
+/* The select's list opens over the tile under it, as a list does a page. */
+.stg-bento > .stg-o-select {
+  z-index: 2;
+  overflow: visible;
+}
 .stg-bento > * > .stg-bento-tile,
 .stg-bento-tile {
   display: flex;
@@ -398,6 +465,20 @@ html.show-grid:has(.stg) body::after {
   display: none;
 }
 
+/* A bento is drawn at the figures' 80% by `zoom`, not by the transform the
+   docs' figures use (Leo, 2026-12-09: "bento borders arent all equal/the
+   same, they should be"): under a transform a tile's edges fell between
+   pixels, each tile differently, so the one-pixel rings were drawn thick
+   on one tile and faint on the next; under `zoom` the browser lays every
+   tile out on whole pixels. */
+@media (min-width: 1024px) {
+  .stg-zoom {
+    zoom: 0.8;
+    --cds-hair: 1.25px;
+    --cds-unscale: 1.25;
+  }
+}
+
 /* The bento fills the Stage's view: its rows share whatever height is left
    over (the view is drawn at 80% from 1024px, so the height is that much
    more as laid out). */
@@ -410,6 +491,46 @@ html.show-grid:has(.stg) body::after {
 @media (min-width: 1024px) {
   .stg-bento {
     min-height: calc(100cqh / 0.8);
+  }
+}
+
+/* On a phone the tiles are one column, a tile to a screen of the Stage
+   (Leo, 2026-12-09: "make the bentos nice on mobile"; side by side there
+   they were 130px wide, with their contents cut off). The Stage scrolls
+   through them, and a demo cursor scrolls it to the tile it is going to
+   (`data-demo-scroll`). The view is the container, so this goes by the
+   Stage's own width. */
+@container (max-width: 560px) {
+  .stg-bento {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+  }
+  /* (The demo cursor's own element is a child too, and is no tile.) */
+  .stg-bento > :not(.cds-demo-cursor) {
+    grid-row: auto;
+    grid-column: auto;
+    min-height: 100cqh;
+  }
+  .stg-bento > * > .stg-bento-tile,
+  .stg-bento-tile {
+    padding: 24px;
+  }
+  .stg-bento {
+    --stg-aa: 44px;
+  }
+  /* The art at three fifths, so its tile is a screen tall like the rest. */
+  .stg-bento-art {
+    align-content: center;
+    zoom: 0.6;
+  }
+  /* The buttons with a leading icon give way, so a row fits the tile. */
+  .stg-bento-btns {
+    grid-template-columns: repeat(3, auto);
+    column-gap: 12px;
+  }
+  .stg-bento-btns .cds-btn[data-icon="leading"] {
+    display: none;
   }
 }
 
@@ -431,4 +552,103 @@ html.show-grid:has(.stg) body::after {
   html.show-grid:has(.stg) body::after {
     --gap: 36px;
   }
+}
+
+/* This page wears the site's own accent, the palette's switch blue, and not
+   the project's (Leo, 2026-12-09: "our site accent color should everywhere
+   in this new design, it's called switch"): links under the pointer, the
+   focus outline, a project's row, the timeline's fill. A demo cursor's
+   ring, drawn over a figure in a theme of its own, is the palette's Sky,
+   which shows on a light figure and a dark one. */
+html:root:has(.stg) {
+  --tint: var(--ads-focus);
+  --demo-ring: var(--ads-sky);
+}
+.stg [data-accent-of] {
+  --color-tint: var(--ads-focus);
+  --color-ring: var(--ads-focus);
+}
+
+/* What comes onto the Stage comes in from the right, one figure after
+   another (Leo, 2026-12-09: "have figures within the stage stagger reveal
+   enter from the right, and exit faster less staggered to the left"; the
+   leaving is in stage.tsx), on the site's spring, each a little its own
+   way ("there should be some life and bounce and spring to naturalness to
+   these animations… maybe they're a bit random and every so slightly
+   rotatating in and out"): a figure starts 56px to the right, a touch
+   small, turned a degree or three and a few pixels high or low, runs past
+   its place and settles, the turn swinging back through level as it does.
+   How far it is turned, how far off its line, and how long after the last
+   one it sets off are its own (`--r`, `--dy`, `--w`), by its place: the
+   same every time, never in a row. It fades in quickly on a curve of its
+   own, since a spring would flicker it. The figures are a bento's tiles
+   or the clips, or else the one figure. Nothing is left running once a
+   figure is in (the animations only fill backward). */
+@keyframes stg-in {
+  from {
+    /* (`--fx`, `--fy`, and `--fr` are where this lot comes from, another
+       place on the right each time: stage.tsx sets them on the view.) */
+    translate: var(--fx, 72px) calc(var(--fy, 0px) + var(--dy, 8px));
+    rotate: calc(var(--fr, 0deg) + var(--r, 1.6deg));
+    scale: 0.95;
+  }
+}
+@keyframes stg-fade {
+  from {
+    opacity: 0;
+  }
+}
+.stg-view > :not(:has(.stg-bento, .stg-clip)),
+.stg-view .stg-bento > [data-figure],
+.stg-view .stg-clip {
+  animation:
+    stg-in var(--spring-time) var(--ease-spring) backwards,
+    stg-fade 0.2s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  animation-delay: var(--w, 0ms);
+}
+.stg-bento > [data-figure]:nth-child(1) {
+  --r: 1.8deg;
+  --dy: 10px;
+}
+.stg-bento > [data-figure]:nth-child(2) {
+  --w: 70ms;
+  --r: -2.6deg;
+  --dy: -8px;
+}
+.stg-bento > [data-figure]:nth-child(3) {
+  --w: 115ms;
+  --r: 2.9deg;
+  --dy: 16px;
+}
+.stg-bento > [data-figure]:nth-child(4) {
+  --w: 195ms;
+  --r: -1.4deg;
+  --dy: -12px;
+}
+.stg-bento > [data-figure]:nth-child(5) {
+  --w: 240ms;
+  --r: 2.2deg;
+  --dy: 6px;
+}
+.stg-bento > [data-figure]:nth-child(n + 6) {
+  --w: 310ms;
+  --r: -2deg;
+  --dy: -6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-view > :not(:has(.stg-bento, .stg-clip)),
+  .stg-view .stg-bento > [data-figure],
+  .stg-view .stg-clip {
+    animation: stg-fade 0.2s ease backwards;
+  }
+}
+
+/* The slightest of shadows under each figure (Leo, 2026-12-09: "give the
+   figures the slightest of shadows, something natural and apple-esque"):
+   a tight one that seats it and a wide, soft one under it, both faint. */
+.stg-view [data-figure],
+.stg-view .stg-clip {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 12px 32px -12px rgb(0 0 0 / 0.22);
 }

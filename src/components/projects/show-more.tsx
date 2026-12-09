@@ -12,11 +12,14 @@ import { stopWaves, wave, wavesOn } from "@/lib/wave"
  */
 export const SpringLists = createContext(false)
 
-/** A soft spring from 0 to 1, about 8% past and back, settled by `SPRING`. */
-const SPRING = 700
+/**
+ * A soft spring from 0 to 1, about 8% past and back, settled by `SPRING`
+ * (0.7s until Leo asked for it snappier, 2026-12-09).
+ */
+const SPRING = 460
 const sprung = (t: number) => {
   const z = 0.62
-  const w = 14
+  const w = 21
   const d = w * Math.sqrt(1 - z * z)
   const s = (t * SPRING) / 1000
   return t >= 1
@@ -167,8 +170,8 @@ export function useShowMore<T>(
    * edge, with everything under it, springs down to its new place, a touch
    * past and back; then the skeletons become their rows, one after
    * another. Show less: the edge and everything under it rise over the
-   * rows that go, quickly and with no bounce, and then the list is cut.
-   * Only `translate` and `clip-path` move.
+   * rows that go, quickly and with no bounce, as those rows fade, and then
+   * the list is cut. Only `translate`, `clip-path`, and `opacity` move.
    */
   const spring = (
     next: number,
@@ -219,13 +222,30 @@ export function useShowMore<T>(
           timing
         )
       )
-      // The skeletons become their rows as the edge passes them.
-      fresh.forEach((el, n) =>
-        timers.push(
-          window.setTimeout(() => el.removeAttribute("data-skel"), 260 + n * 70)
+      // The skeletons come in one after another, each up a few pixels as
+      // it fades in, and become their rows in the same order (Leo,
+      // 2026-12-09: "have show more less items stagger skeleton load in,
+      // snappier").
+      fresh.forEach((el, n) => {
+        anims.push(
+          el.animate(
+            [
+              { opacity: 0, translate: "0 10px" },
+              { opacity: 1, translate: "0 0" },
+            ],
+            {
+              duration: 220,
+              delay: n * 45,
+              easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+              fill: "backwards",
+            }
+          )
         )
-      )
-      timers.push(window.setTimeout(end, SPRING + fresh.length * 70))
+        timers.push(
+          window.setTimeout(() => el.removeAttribute("data-skel"), 200 + n * 45)
+        )
+      })
+      timers.push(window.setTimeout(end, SPRING + fresh.length * 45))
       return
     }
 
@@ -242,8 +262,22 @@ export function useShowMore<T>(
         keep.getBoundingClientRect().bottom
     )
     if (lost <= 0) return void end()
+    // The rows that go fade out first, the last one first, 30ms apart.
+    ;[...keep.parentElement!.children]
+      .slice(next)
+      .reverse()
+      .forEach((el, n) =>
+        anims.push(
+          el.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 120,
+            delay: Math.min(n * 30, 90),
+            easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+            fill: "forwards",
+          })
+        )
+      )
     const timing = {
-      duration: 320,
+      duration: 240,
       easing: "cubic-bezier(0.23, 1, 0.32, 1)",
       fill: "forwards" as const,
     }
@@ -257,7 +291,7 @@ export function useShowMore<T>(
     anims.push(
       section.animate([{ clipPath: clip(0) }, { clipPath: clip(lost) }], timing)
     )
-    timers.push(window.setTimeout(end, 320))
+    timers.push(window.setTimeout(end, 240))
   }
 
   const show = (next: number, e: React.MouseEvent<HTMLElement>) => {

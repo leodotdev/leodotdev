@@ -1,5 +1,3 @@
-import { flushSync } from "react-dom"
-import { wave } from "@/lib/wave"
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
@@ -8,6 +6,7 @@ import { NoteSinkProvider } from "@/components/work/claude/note-sink"
 import { FlatProvider } from "@/components/work/claude/parts"
 import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
 import { LIVE } from "@/components/work/thread/demo"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 /**
@@ -43,17 +42,82 @@ export function Stage({ project }: { project: StageProject }) {
   // hidden or the Stage is off screen, and it does not play at all under
   // reduced motion.
   const spent = useRef(0)
+  // Where the part's demo cursor is in its steps, once it has said.
+  const cursor = useRef<{ at: number; of: number; end: boolean } | null>(null)
   const line = useRef<HTMLOListElement>(null)
   const over = useRef(false)
   const [box, setBox] = useState<HTMLDivElement | null>(null)
-  // A change of segment is carried by the site's wave over the Stage, from
-  // the segment's bar (Leo, 2026-12-09: "going from segment to segment
-  // should do the wave effect on the stage"), played on or picked; a part
-  // of the same segment simply changes.
+  // What is on the Stage leaves to the left before the next thing comes in
+  // from the right (Leo, 2026-12-09: "instead of wave effect between
+  // segments, have figures within the stage stagger reveal enter from the
+  // right, and exit faster less staggered to the left"; a change of segment
+  // was carried by the site's wave over the Stage for a few hours). The
+  // figures are a bento's tiles or the clips, or else the one figure. They
+  // go quickly, a few hundredths of a second apart, each tipping a little
+  // as it leaves ("a bit random and every so slightly rotatating in and
+  // out"); the next ones arrive on a spring by a rule in src/stage.css as
+  // they mount. Under reduced motion it simply changes.
+  const leaving = useRef(0)
+  const [from, setFrom] = useState<Record<string, string>>({})
   const move = (next: { at: number; pick: number }) => {
-    if (next.at === at || !box) return setPos(next)
-    void wave(box, () => flushSync(() => setPos(next)), {
-      source: line.current?.children[next.at] ?? box,
+    const el = view.current
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (!el || calm || (next.at === at && next.pick === pick))
+      return setPos(next)
+    const tiles = el.querySelectorAll<HTMLElement>(
+      ".stg-bento > [data-figure], .stg-clip"
+    )
+    const figures = tiles.length
+      ? [...tiles]
+      : ([...el.children] as Array<HTMLElement>)
+    const mine = ++leaving.current
+    // Where they fly off to, on the left, is another place each time, and
+    // so is where the next ones fly in from, on the right (Leo,
+    // 2026-12-09: "fly the figures in from a different place on the right
+    // each time, and fly away to a different place on the left").
+    const out = {
+      x: -(70 + Math.random() * 90),
+      y: (Math.random() * 2 - 1) * 90,
+    }
+    const start = {
+      "--fx": `${Math.round(70 + Math.random() * 110)}px`,
+      "--fy": `${Math.round((Math.random() * 2 - 1) * 110)}px`,
+      "--fr": `${((Math.random() * 2 - 1) * 2.5).toFixed(2)}deg`,
+    }
+    // Each goes its own way a little: turned a degree or three, up or
+    // down a few pixels, and not quite in step.
+    const any = (span: number) => (Math.random() * 2 - 1) * span
+    let wait = 0
+    const gone = figures.map((figure, i) => {
+      if (i) wait += 14 + Math.random() * 16
+      return figure.animate(
+        {
+          opacity: [1, 0],
+          translate: [
+            "0 0",
+            `${(out.x + any(14)).toFixed(1)}px ${(out.y + any(16)).toFixed(1)}px`,
+          ],
+          rotate: ["0deg", `${(any(2) + out.y / 40).toFixed(2)}deg`],
+          scale: [1, 0.95],
+        },
+        {
+          duration: 220,
+          delay: Math.min(wait, 120),
+          easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+          fill: "forwards",
+        }
+      )
+    })
+    // (A timer as well: a page out of sight does not run its animations.)
+    const done = new Promise((r) => setTimeout(r, 420))
+    void Promise.race([
+      Promise.allSettled(gone.map((a) => a.finished)),
+      done,
+    ]).then(() => {
+      // (A later press has taken over.)
+      if (mine !== leaving.current) return
+      setFrom(start)
+      setPos(next)
     })
   }
   const mover = useRef(move)
@@ -72,6 +136,8 @@ export function Stage({ project }: { project: StageProject }) {
       seen = entry.isIntersecting
     })
     watch.observe(box)
+    // How far through its part the Stage shows, 0 to 1.
+    let through = 0
     const paint = () => {
       const seg = segments[at]
       const total = seg.parts.reduce((sum, p) => sum + timeOf(p), 0)
@@ -81,9 +147,12 @@ export function Stage({ project }: { project: StageProject }) {
       const bar = line.current?.children[at] as HTMLElement | undefined
       bar?.style.setProperty(
         "--fill",
-        String(Math.min(1, (before + spent.current) / total))
+        String(
+          Math.min(1, (before + through * timeOf(seg.parts[pick])) / total)
+        )
       )
     }
+    cursor.current = null
     paint()
     let last = performance.now()
     let frame = requestAnimationFrame(function tick(now) {
@@ -92,13 +161,32 @@ export function Stage({ project }: { project: StageProject }) {
       last = now
       if (calm.matches || over.current || !seen || document.hidden) return
       spent.current += by
-      if (spent.current < timeOf(segments[at].parts[pick])) return paint()
+      const time = timeOf(segments[at].parts[pick])
+      // A part with a demo cursor goes by the cursor (Leo, 2026-12-09:
+      // "this should fill/progress as the demo cursor advances"): the bar
+      // fills a step at a time, gliding to each, and the part is over when
+      // the cursor's round is, or after a minute and a half whatever the
+      // cursor is doing. A part without one goes by its time.
+      const told = cursor.current
+      let done: boolean
+      if (told) {
+        const to = told.at / told.of
+        through += (to - through) * Math.min(1, by / 260)
+        done = (told.end && to - through < 0.01) || spent.current > LONGEST
+      } else {
+        through = spent.current / time
+        done = spent.current >= time
+      }
+      if (!done) return paint()
       spent.current = 0
-      if (pick + 1 < segments[at].parts.length) setPos({ at, pick: pick + 1 })
+      cursor.current = null
+      if (pick + 1 < segments[at].parts.length)
+        mover.current({ at, pick: pick + 1 })
       else if (at + 1 < segments.length) mover.current({ at: at + 1, pick: 0 })
       else {
         // The end: it rests on the last part, its bar full.
-        spent.current = timeOf(segments[at].parts[pick])
+        spent.current = time
+        through = 1
         paint()
       }
     })
@@ -125,8 +213,22 @@ export function Stage({ project }: { project: StageProject }) {
     return () => window.removeEventListener("keydown", key)
   }, [at])
 
-  // Nothing is said beside a figure here.
-  const sink = useMemo(() => ({ tell: () => {}, quiet: true }), [])
+  // Nothing is said beside a figure here; its cursor only says how far
+  // through its steps it is, for the timeline.
+  const sink = useMemo(
+    () => ({
+      tell: () => {},
+      quiet: true,
+      step: (now: number, of: number) => {
+        if (of < 2) return
+        // (A round once over stays over: the cursor starts its next a
+        // moment later, and the Stage is on its way by then.)
+        const end = cursor.current?.end || now >= of
+        cursor.current = { at: end ? of : now, of, end }
+      },
+    }),
+    []
+  )
 
   // A new part starts from its top.
   const view = useRef<HTMLDivElement>(null)
@@ -170,6 +272,11 @@ export function Stage({ project }: { project: StageProject }) {
           ref={view}
           className="stg-view"
           data-scaled
+          // A bento stacked on a phone is taller than the Stage: its demo
+          // cursor scrolls this box to the tile it is going to.
+          data-demo-scroll={part.view ? "" : undefined}
+          // (Where this part's figures fly in from: `stg-in`.)
+          style={from}
           onPointerEnter={() => (over.current = true)}
           onPointerLeave={() => (over.current = false)}
         >
@@ -199,7 +306,7 @@ export function Stage({ project }: { project: StageProject }) {
                   aria-label={s.title}
                   aria-current={i === at ? "step" : undefined}
                   data-done={i < at ? "" : undefined}
-                  title={s.title}
+                  data-name={s.title}
                   onClick={() => go(i)}
                 >
                   <i />
@@ -207,23 +314,33 @@ export function Stage({ project }: { project: StageProject }) {
               </li>
             ))}
           </ol>
+          {/* Back and next are the site's own pill buttons, with its hover
+              wave, on a press too (Leo,
+              2026-12-09: "left right chevron should be our regular button
+              components, with wave effect hover and click"). */}
           <div className="stg-steps">
-            <button
-              type="button"
+            <Button
+              variant="pill"
+              className="w-[38px] px-0"
               aria-label="Previous"
               disabled={at === 0}
+              data-wave
+              data-wave-click
               onClick={() => go(at - 1)}
             >
               <TbChevronLeft aria-hidden />
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="pill"
+              className="w-[38px] px-0"
               aria-label="Next"
               disabled={at === segments.length - 1}
+              data-wave
+              data-wave-click
               onClick={() => go(at + 1)}
             >
               <TbChevronRight aria-hidden />
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -249,6 +366,8 @@ export function Stage({ project }: { project: StageProject }) {
 
 /** How long a part shows before the presentation moves on, in ms. */
 const timeOf = (part: StagePart) => part.time ?? 16000
+/** The longest a part waits on its demo cursor. */
+const LONGEST = 90000
 
 function Shown({ part }: { part: StagePart }) {
   if (part.view) return <part.view />

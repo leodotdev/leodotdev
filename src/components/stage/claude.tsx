@@ -1,6 +1,11 @@
 import { AtomsBento } from "@/components/stage/claude-atoms"
 import { ClipsBento } from "@/components/stage/clips"
 import { MoleculesBento } from "@/components/stage/claude-molecules"
+import {
+  CardsBento,
+  ControlsBento,
+  OpenersPage,
+} from "@/components/stage/claude-organisms"
 import type { StageProject } from "@/components/stage/types"
 
 // The Claude.com project as the Stage plays it (Leo, 2026-12-09: "removed
@@ -83,10 +88,9 @@ export const CLAUDE: StageProject = {
       text: [
         "What opens a page, and what opens each of its sections. I improved and standardized these layouts so that a section holds up from a desktop down to a phone.",
       ],
+      caption: "Page Hero, Header & Feature Highlight",
       parts: [
-        part("heroes", "Page Heroes"),
-        part("headers", "Headers"),
-        part("features", "Feature Highlight"),
+        { slug: "openers", name: "Heroes", view: OpenersPage, time: 20000 },
       ],
     },
     {
@@ -96,11 +100,8 @@ export const CLAUDE: StageProject = {
         "Link and video cards, the prompt box, the artifact viewer, and the cards that sit in a long page’s margins. A card has a least and a most width, and limits like those are among the heuristics I standardized. The video card is nothing new: I assembled it from atoms the system already had. The artifact viewer has five device sizes, each laid out on its own and not shrunk from the largest.",
         "The margin cards live in the page’s gutters, so I gridded the page to leave room for them, and where several share a gutter they reuse the carousel instead of adding a new pattern.",
       ],
-      parts: [
-        part("cards", "Cards"),
-        part("artifacts", "Artifacts & Marginalia"),
-        part("carousel", "Carousel"),
-      ],
+      caption: "Link Cards, Prompt, Marginalia & Carousel",
+      parts: [{ slug: "cards", name: "Cards", view: CardsBento, time: 24000 }],
     },
     {
       slug: "controls",
@@ -109,12 +110,14 @@ export const CLAUDE: StageProject = {
         "Controls that show one thing at a time, then customers’ words and logos, and video. The tabs fold their extras into a menu as they narrow. The space between the accordion’s rows comes off the spacing scale. The testimonial holds up with a logo or without one.",
         "The video lightbox darkens the page behind it, so I checked the controls’ contrast against that too, and how the reel’s playhead follows the pointer is something I prototyped for the team.",
       ],
+      caption: "Tabs, Select, Accordion, Proof & Logo Wall",
       parts: [
-        part("tabs", "Tabs"),
-        part("select", "Select"),
-        part("accordion", "Accordion"),
-        part("proof", "Proof"),
-        part("media", "Logo Wall & Video"),
+        {
+          slug: "controls",
+          name: "Controls",
+          view: ControlsBento,
+          time: 30000,
+        },
       ],
     },
     {

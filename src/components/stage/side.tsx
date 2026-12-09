@@ -46,7 +46,15 @@ export function Side({
                 roundLogo={work.roundLogo}
                 smallLogo={work.smallLogo}
                 fallback={(work.client ?? work.title).charAt(0)}
-                title={work.title}
+                // The project on the Stage has its title in bold (Leo,
+                // 2026-12-09: "make bold title active project").
+                title={
+                  work.to === current ? (
+                    <span className="font-semibold">{work.title}</span>
+                  ) : (
+                    work.title
+                  )
+                }
                 detail={work.summary}
                 name={<span className={ROW_LINK}>{work.client}</span>}
                 duration={work.year}

@@ -7,7 +7,7 @@ import {
   TextInput,
   VARIANTS,
 } from "@/components/work/claude/specimens"
-import { Figure, Specimen } from "@/components/work/claude/ui"
+import { Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 
 // The Claude.com molecules on the Stage, all four at once as a bento box
@@ -62,11 +62,11 @@ const STEPS = [...BUTTONS, ...FORMS, ...MENU, ...TOOLTIP]
 
 export function MoleculesBento() {
   return (
-    <Figure>
+    <div className="stg-zoom">
       <DemoCursor steps={STEPS} className="stg-bento">
         <Specimen className="stg-bento-a">
           <div className="stg-bento-tile">
-            <div className="grid grid-cols-[repeat(4,auto)] items-center justify-center gap-x-4 gap-y-5">
+            <div className="stg-bento-btns grid grid-cols-[repeat(4,auto)] items-center justify-center gap-x-4 gap-y-5">
               {VARIANTS.map((name) => [
                 <Button key="s" variant={name} size="small" />,
                 <Button key="m" variant={name} />,
@@ -117,6 +117,6 @@ export function MoleculesBento() {
           </div>
         </Specimen>
       </DemoCursor>
-    </Figure>
+    </div>
   )
 }

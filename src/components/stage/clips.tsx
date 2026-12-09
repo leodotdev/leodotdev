@@ -27,7 +27,12 @@ export function ClipsBento() {
           }}
         >
           {row.map((i) => (
-            <Tile key={CLIPS[i].id} {...CLIPS[i]} />
+            // (Its place among the seven, for the order they come in.)
+            <Tile
+              key={CLIPS[i].id}
+              {...CLIPS[i]}
+              nth={ROWS.flat().indexOf(i)}
+            />
           ))}
         </div>
       ))}
@@ -36,7 +41,20 @@ export function ClipsBento() {
 }
 
 /** One clip: its poster in its own color's tile, then the clip over it. */
-function Tile({ id, ratio, label, tone }: Clip) {
+// How each clip comes onto the Stage: how long after the first it sets off,
+// how far it is turned, and how far off its line (`stg-in` in
+// src/stage.css). Uneven on purpose.
+const ARRIVE = [
+  { "--w": "0ms", "--r": "1.8deg", "--dy": "10px" },
+  { "--w": "60ms", "--r": "-2.4deg", "--dy": "-8px" },
+  { "--w": "105ms", "--r": "2.8deg", "--dy": "14px" },
+  { "--w": "180ms", "--r": "-1.4deg", "--dy": "-12px" },
+  { "--w": "220ms", "--r": "2.2deg", "--dy": "6px" },
+  { "--w": "290ms", "--r": "-2.9deg", "--dy": "-6px" },
+  { "--w": "335ms", "--r": "1.5deg", "--dy": "12px" },
+]
+
+function Tile({ id, ratio, label, tone, nth }: Clip & { nth: number }) {
   const video = useRef<HTMLVideoElement>(null)
   // The stream where the browser plays HLS itself; elsewhere the clip's
   // moving picture.
@@ -52,7 +70,16 @@ function Tile({ id, ratio, label, tone }: Clip) {
     el.play().catch(() => {})
   }, [id])
   return (
-    <div className="stg-clip" style={{ flexGrow: ratio, background: tone }}>
+    <div
+      className="stg-clip"
+      style={
+        {
+          flexGrow: ratio,
+          background: tone,
+          ...ARRIVE[nth % ARRIVE.length],
+        }
+      }
+    >
       <img src={still(id)} alt="" aria-hidden />
       {streams ? (
         <video

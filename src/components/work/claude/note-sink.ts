@@ -18,6 +18,12 @@ export type NoteSink = {
    * paragraphs under it tell the story instead).
    */
   quiet?: boolean
+  /**
+   * How far the demo cursor is through its steps: called as it sets off
+   * for step `at` of `of`, and with `at` equal to `of` as a round ends
+   * (the Stage's timeline, which fills as the cursor goes).
+   */
+  step?: (at: number, of: number) => void
 }
 
 const Sink = createContext<NoteSink | null>(null)

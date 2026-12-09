@@ -5,7 +5,7 @@ import {
 } from "@/components/work/claude/pages/iconography"
 import { BREAKPOINTS, RADII } from "@/components/work/claude/pages/layout"
 import { FAMILIES } from "@/components/work/claude/pages/typography"
-import { Figure, Specimen } from "@/components/work/claude/ui"
+import { Specimen } from "@/components/work/claude/ui"
 import { Pic } from "@/components/work/pic"
 
 // The Claude.com atoms on the Stage, all four at once as a bento box (Leo,
@@ -27,7 +27,7 @@ function Name({ children }: { children: string }) {
 
 export function AtomsBento() {
   return (
-    <Figure>
+    <div className="stg-zoom">
       <div className="stg-bento">
         <Specimen className="stg-bento-a">
           <div className="stg-bento-tile flex-col !items-stretch gap-3">
@@ -74,8 +74,9 @@ export function AtomsBento() {
                   <div
                     style={{
                       fontFamily: "var(--cds-sans)",
-                      fontSize: 56,
-                      lineHeight: "56px",
+                      // (Smaller where the tiles are stacked on a phone.)
+                      fontSize: "var(--stg-aa, 56px)",
+                      lineHeight: "var(--stg-aa, 56px)",
                     }}
                   >
                     <span
@@ -151,7 +152,7 @@ export function AtomsBento() {
         <Specimen className="stg-bento-d">
           <div className="stg-bento-tile flex-col !items-stretch gap-3">
             <Name>Iconography</Name>
-            <div className="flex flex-1 flex-wrap items-end justify-center gap-x-10 gap-y-6">
+            <div className="stg-bento-art flex flex-1 flex-wrap items-end justify-center gap-x-10 gap-y-6">
               {[200, 110].map((width) => (
                 <Pic
                   key={width}
@@ -174,6 +175,6 @@ export function AtomsBento() {
           </div>
         </Specimen>
       </div>
-    </Figure>
+    </div>
   )
 }
