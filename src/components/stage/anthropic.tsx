@@ -61,26 +61,27 @@ export const ANTHROPIC: StageProject = {
       slug: "post",
       title: "A Post’s Pieces",
       text: [
-        "Much of the site is long reading, so the system has small parts made for it: a player to listen to a post, the cover that plays a video, who wrote a piece and when, and a table of contents that stays under the header.",
+        "Much of the site is long reading, so the system has small parts made for it: a table of contents that stays under the header, who wrote a piece and when, a player to listen to a post, and the cover that plays a video.",
         "I worked out their colors across the five themes with the team, and accounted for device sizes and accessibility practice.",
       ],
       parts: [
+        // (Leo, 2026-12-09: "subnav and metadata should be 1st".)
         {
-          slug: "audio-player",
-          name: "Audio Player",
-          view: molecule("audio-player"),
+          slug: "article-subnav",
+          name: "Subnav",
+          view: molecule("article-subnav"),
         },
-        { slug: "video", name: "Video", view: molecule("video") },
         {
           slug: "analysis-metadata",
           name: "Metadata",
           view: molecule("analysis-metadata"),
         },
         {
-          slug: "article-subnav",
-          name: "Subnav",
-          view: molecule("article-subnav"),
+          slug: "audio-player",
+          name: "Audio Player",
+          view: molecule("audio-player"),
         },
+        { slug: "video", name: "Video", view: molecule("video") },
       ],
     },
     {
