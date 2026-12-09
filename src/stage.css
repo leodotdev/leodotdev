@@ -303,6 +303,14 @@
   max-width: calc(var(--col) * 4 + 3 * var(--gut));
   margin-top: 24px;
 }
+/* A paragraph is never wider than reads well, about 65 characters (the
+   `ch` unit; Leo, 2026-12-09: "dont let P blocks get too wide, put the
+   best width for reading, i think it's 50-70 characters"): the four
+   columns are wider than that on a large screen, and one column is on a
+   tablet. */
+.stg-text p {
+  max-width: 65ch;
+}
 
 /* Narrow: one column, the Stage first. */
 @media (max-width: 1099px) {
@@ -410,19 +418,10 @@ html.show-grid:has(.stg) body::after {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px;
 }
-.stg-bento-a {
-  grid-column: span 7;
+/* A tile is placed by its span. */
+.stg-span-3 {
+  grid-column: span 3;
 }
-.stg-bento-b {
-  grid-column: span 5;
-}
-.stg-bento-c {
-  grid-column: span 5;
-}
-.stg-bento-d {
-  grid-column: span 7;
-}
-/* (And by its span, for a box of another shape.) */
 .stg-span-4 {
   grid-column: span 4;
 }
@@ -458,6 +457,40 @@ html.show-grid:has(.stg) body::after {
   justify-content: center;
   height: 100%;
   padding: 32px;
+}
+
+/* The atoms and molecules together are eight tiles, so each has less room
+   round its contents, and the art is drawn smaller. */
+.stg-basics {
+  gap: 12px;
+  --stg-aa: 40px;
+}
+.stg-basics > * > .stg-bento-tile {
+  padding: 16px;
+}
+/* Three rows of one height, whatever is in them, so the box is as tall as
+   the Stage and no taller. */
+@container (min-width: 561px) {
+  .stg-basics {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    height: calc(100cqh / 0.8);
+  }
+  .stg-basics > [data-figure] {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+.stg-basics .stg-bento-art {
+  zoom: 0.5;
+  align-content: center;
+}
+.stg-basics .cds-menu {
+  width: 100%;
+}
+/* The tooltip's paragraph a size down, so all of it fits its tile. */
+.stg-basics .cds-tip-text {
+  font-size: 14px;
+  line-height: 20px;
 }
 
 /* The steps counter under a figure is not for the Stage either. */

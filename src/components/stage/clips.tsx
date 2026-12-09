@@ -72,13 +72,11 @@ function Tile({ id, ratio, label, tone, nth }: Clip & { nth: number }) {
   return (
     <div
       className="stg-clip"
-      style={
-        {
-          flexGrow: ratio,
-          background: tone,
-          ...ARRIVE[nth % ARRIVE.length],
-        }
-      }
+      style={{
+        flexGrow: ratio,
+        background: tone,
+        ...ARRIVE[nth % ARRIVE.length],
+      }}
     >
       <img src={still(id)} alt="" aria-hidden />
       {streams ? (

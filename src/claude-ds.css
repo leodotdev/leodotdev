@@ -572,7 +572,7 @@
   position: absolute;
   z-index: -1;
   inset: -1px;
-  border: 1px solid var(--cds-border-2);
+  border: var(--cds-hair, 1px) solid var(--cds-border-2);
   border-radius: 9px;
   background: var(--btn-fill);
   content: "";
@@ -608,7 +608,7 @@
   gap: 8px;
   height: 44px;
   padding: 0 8px 0 12px;
-  border: 1px solid var(--cds-border-2);
+  border: var(--cds-hair, 1px) solid var(--cds-border-2);
   border-radius: 12px;
   background: var(--cds-field-bg);
   color: var(--cds-fg);
@@ -680,7 +680,7 @@
   width: 20px;
   height: 20px;
   margin: 0;
-  border: 1px solid var(--cds-border-2);
+  border: var(--cds-hair, 1px) solid var(--cds-border-2);
   border-radius: 4px;
   background: var(--cds-check-off);
   appearance: none;
@@ -751,7 +751,7 @@
   width: 56px;
   height: 34px;
   margin: 0;
-  border: 1px solid var(--cds-border-2);
+  border: var(--cds-hair, 1px) solid var(--cds-border-2);
   border-radius: 9999px;
   background: var(--cds-switch-bg);
   appearance: none;
@@ -768,7 +768,7 @@
   box-sizing: border-box;
   width: 23px;
   height: 23px;
-  border: 1px solid var(--cds-border);
+  border: var(--cds-hair, 1px) solid var(--cds-border);
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 4px 24px rgb(0 0 0 / 0.05);
@@ -875,7 +875,7 @@
   max-width: 480px;
   min-height: 200px;
   padding: 32px 48px 24px 24px;
-  border: 1px solid var(--cds-card-border);
+  border: var(--cds-hair, 1px) solid var(--cds-card-border);
   border-radius: 32px;
   background: var(--cds-card-bg);
   color: var(--cds-fg);
@@ -969,7 +969,7 @@
   width: 300px;
   max-width: 100%;
   padding: 8px;
-  border: 1px solid var(--cds-border-3);
+  border: var(--cds-hair, 1px) solid var(--cds-border-3);
   border-radius: 12px;
   background: var(--cds-bg);
   box-shadow: var(--cds-shadow-md);
@@ -1090,7 +1090,7 @@
   width: min(273px, 70vw);
   margin-top: 8px;
   padding: 24px;
-  border: 1px solid var(--cds-card-border);
+  border: var(--cds-hair, 1px) solid var(--cds-card-border);
   border-radius: 16px;
   background: var(--cds-card-bg);
   box-shadow: var(--cds-shadow-md);
@@ -1221,7 +1221,7 @@
   width: 100%;
   height: 36px;
   padding: 0 12px 0 16px;
-  border: 1px solid var(--cds-card-border);
+  border: var(--cds-hair, 1px) solid var(--cds-card-border);
   border-radius: 12px;
   background: var(--cds-card-bg);
   color: var(--cds-fg-3);
@@ -1244,7 +1244,7 @@
   max-width: 592px;
 }
 .cds-accordion-item {
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-accordion-head {
   display: flex;
@@ -1410,7 +1410,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
-  border: 1px solid var(--cds-card-border);
+  border: var(--cds-hair, 1px) solid var(--cds-card-border);
   border-radius: 32px;
   background: var(--cds-card-bg);
 }
@@ -1507,7 +1507,7 @@
   display: flex;
   flex-direction: column;
   min-height: 280px;
-  border: 1px solid var(--cds-card-border);
+  border: var(--cds-hair, 1px) solid var(--cds-card-border);
   border-radius: 16px;
   background: var(--cds-card-bg);
   transition:
@@ -1597,7 +1597,7 @@
   .cds-prompt:not(:hover, [data-state="hover"], :has([data-state="hover"]))
   .cds-btn {
   background: transparent;
-  box-shadow: 0 0 0 1px var(--cds-border-3);
+  box-shadow: 0 0 0 var(--cds-hair, 1px) var(--cds-border-3);
   color: var(--cds-border);
 }
 
@@ -1610,7 +1610,7 @@
   max-width: 100%;
   min-height: 52px;
   padding: 12px 24px;
-  border: 1px solid var(--cds-card-border);
+  border: var(--cds-hair, 1px) solid var(--cds-card-border);
   border-radius: 12px;
   background: var(--cds-card-bg);
   color: var(--cds-fg);
@@ -1658,7 +1658,7 @@
   align-items: center;
   gap: 48px;
   padding: 96px 0;
-  border-block: 1px solid var(--cds-border-3);
+  border-block: var(--cds-hair, 1px) solid var(--cds-border-3);
   text-align: center;
 }
 .cds-pullquote blockquote {
@@ -1686,7 +1686,7 @@
   max-width: 704px;
   margin: 0;
   padding: 24px 0 24px 32px;
-  border-left: 1px solid var(--cds-border-2);
+  border-left: var(--cds-hair, 1px) solid var(--cds-border-2);
 }
 .cds-quote-inline p {
   margin: 0;
@@ -1729,7 +1729,7 @@
   box-sizing: border-box;
   min-width: 256px;
   padding: 12px 32px 16px;
-  border-left: 1px solid var(--cds-border-2);
+  border-left: var(--cds-hair, 1px) solid var(--cds-border-2);
   scroll-snap-align: start;
 }
 @container (min-width: 1216px) {
@@ -1821,7 +1821,7 @@
 .cds-testimonial {
   container-type: inline-size;
   width: 100%;
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-testimonial > div {
   display: flex;
@@ -1876,7 +1876,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 12px 24px 12px 32px;
-  border-left: 1px solid var(--cds-border-3);
+  border-left: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-meta dl {
   display: grid;
@@ -2073,7 +2073,7 @@
   flex-direction: column;
   gap: clamp(40px, 6cqw, 72px);
   padding: clamp(56px, 9cqw, 104px) var(--tpl-side);
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-tpl-section[data-tone="2"] {
   background: var(--cds-bg-2);
@@ -2134,7 +2134,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 28px 0;
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-home-feature h4 {
   display: flex;
@@ -2218,7 +2218,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 32px;
   padding: clamp(24px, 4.4cqw, 48px);
-  border: 1px solid var(--cds-card-border);
+  border: var(--cds-hair, 1px) solid var(--cds-card-border);
   border-radius: 32px;
   background: var(--cds-card-bg);
 }
@@ -2251,7 +2251,7 @@
   width: min(950px, 100%);
   margin-inline: auto;
   padding-top: 48px;
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-home-releases h4 {
   display: flex;
@@ -2277,7 +2277,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 24px 32px;
-  border: 1px solid transparent;
+  border: var(--cds-hair, 1px) solid transparent;
   border-radius: 16px;
   color: inherit;
   text-decoration: none;
@@ -2341,7 +2341,7 @@
 /* A button or a field with a line round it, and one filled in. */
 .cds-skel-outline {
   background: transparent;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cds-fg) 18%, transparent);
+  box-shadow: inset 0 0 0 var(--cds-hair, 1px) color-mix(in srgb, var(--cds-fg) 18%, transparent);
 }
 .cds-skel-solid {
   background: color-mix(in srgb, var(--cds-fg) 18%, transparent);
@@ -2386,7 +2386,7 @@
 }
 .cds-skel-nav > div:last-child {
   padding: 12px clamp(16px, 4cqw, 48px);
-  border-block: 1px solid var(--cds-border-3);
+  border-block: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-skel-nav > div:last-child > span {
   display: flex;
@@ -2455,7 +2455,7 @@
 }
 .cds-skel-prefooter {
   padding-top: 56px;
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 /* Three link cards. */
 .cds-skel-cards {
@@ -2472,7 +2472,7 @@
   aspect-ratio: 3 / 2;
   padding: 24px;
   border-radius: 24px;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cds-fg) 12%, transparent);
+  box-shadow: inset 0 0 0 var(--cds-hair, 1px) color-mix(in srgb, var(--cds-fg) 12%, transparent);
 }
 /* The top of the footer. */
 .cds-skel-footer {
@@ -2480,7 +2480,7 @@
   grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
   gap: 32px;
   padding-top: 48px;
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-skel-footer > span {
   display: flex;
@@ -2538,7 +2538,7 @@
   justify-content: space-between;
   gap: 24px;
   padding: 36px 0;
-  border-block: 1px solid var(--cds-border-3);
+  border-block: var(--cds-hair, 1px) solid var(--cds-border-3);
   overflow: hidden;
 }
 /* A section's opening, and three features in columns. */
@@ -2561,7 +2561,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 8px 32px 16px;
-  border-left: 1px solid var(--cds-border-3);
+  border-left: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 /* What follows the component on a skeleton page, in the page's margins. */
 .cds-skel-rest {
@@ -2769,7 +2769,7 @@
   flex-direction: column;
   gap: 48px;
   padding: 12px 32px 24px;
-  border-left: 1px solid var(--cds-border-3);
+  border-left: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-feature svg {
   width: 32px;
@@ -2795,7 +2795,7 @@
 .cds-feature-inline {
   container-type: inline-size;
   padding: 32px 0;
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-feature-inline > div {
   display: grid;
@@ -2989,7 +2989,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 8px max(clamp(16px, 4cqw, 48px), var(--nav-side));
-  border-block: 1px solid var(--cds-border-3);
+  border-block: var(--cds-hair, 1px) solid var(--cds-border-3);
   color: var(--cds-fg-3);
   font: 400 12px/18px var(--cds-sans);
 }
@@ -3078,7 +3078,7 @@
   width: 100%;
   padding: 16px 0;
   border: 0;
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
   background: none;
   color: var(--cds-fg);
   font: 400 17px/28px var(--cds-sans);
@@ -3156,7 +3156,7 @@
   margin-top: auto;
   margin-bottom: -24px;
   padding: 16px 0 24px;
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
   background: var(--cds-bg);
 }
 /* Between the two, Contact sales makes room for the menus. */
@@ -3302,7 +3302,7 @@
   gap: 4px;
   height: 26px;
   padding: 0 12px 0 8px;
-  border: 1px solid var(--cds-border-2);
+  border: var(--cds-hair, 1px) solid var(--cds-border-2);
   border-radius: 6px;
   background: var(--cds-bg);
   color: var(--cds-fg);
@@ -3511,7 +3511,7 @@
   height: 28px;
   margin-top: 16px;
   padding: 0 12px 0 8px;
-  border: 1px solid #ffffff;
+  border: var(--cds-hair, 1px) solid #ffffff;
   border-radius: 6px;
   background: transparent;
   color: #ffffff;
@@ -3532,7 +3532,7 @@
 }
 .cds-artifact-card {
   padding: 0 16px 24px;
-  border: 1px solid #30302e;
+  border: var(--cds-hair, 1px) solid #30302e;
   border-radius: 16px;
   background: #141413;
   box-shadow: var(--cds-shadow-md);
@@ -3567,7 +3567,7 @@
   min-width: 0;
   aspect-ratio: 1;
   padding: 16px 12px 12px;
-  border: 1px solid #30302e;
+  border: var(--cds-hair, 1px) solid #30302e;
   border-radius: 8px;
 }
 .cds-artifact-files b {
@@ -3609,7 +3609,7 @@
 .cds-artifact-sheet h5 {
   margin: 0;
   padding: 8px 0;
-  border-block: 1px solid #f0eee6;
+  border-block: var(--cds-hair, 1px) solid #f0eee6;
   font: 400 17px/28px var(--cds-serif);
 }
 .cds-artifact-sheet h6 {
@@ -3902,7 +3902,7 @@ figure:has(.cds-resize[data-sized], [data-paged], [data-types])
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-  border: 1px solid var(--cds-card-border);
+  border: var(--cds-hair, 1px) solid var(--cds-card-border);
   border-radius: 16px;
   background: var(--cds-card-bg);
   box-shadow: var(--cds-shadow-md);
@@ -3988,7 +3988,7 @@ figure:has(.cds-resize[data-sized], [data-paged], [data-types])
 }
 .cds-margin-stat + .cds-margin-stat {
   padding-top: 20px;
-  border-top: 1px solid var(--cds-card-border);
+  border-top: var(--cds-hair, 1px) solid var(--cds-card-border);
 }
 .cds-margin-stat b {
   color: var(--cds-fg);
@@ -4025,7 +4025,7 @@ figure:has(.cds-resize[data-sized], [data-paged], [data-types])
 }
 .cds-margin-file i {
   padding: 2px 8px;
-  border: 1px solid var(--cds-card-border);
+  border: var(--cds-hair, 1px) solid var(--cds-card-border);
   border-radius: 4px;
   background: var(--cds-bg);
   font: 400 10px/16px var(--cds-sans);
@@ -4091,7 +4091,7 @@ figure:has(.cds-resize[data-sized], [data-paged], [data-types])
   gap: 12px;
   margin-top: -4px;
   padding-top: 12px;
-  border-top: 1px solid var(--cds-card-border);
+  border-top: var(--cds-hair, 1px) solid var(--cds-card-border);
 }
 /* A question and its button under the card. */
 .cds-margin-below {
@@ -4157,7 +4157,7 @@ figure:has(.cds-resize[data-sized], [data-paged], [data-types])
   flex-direction: column;
   gap: 16px;
   padding: 36px 0;
-  border-top: 1px solid var(--cds-border-3);
+  border-top: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-gutters-main > div:first-child {
   padding-top: 0;
@@ -4267,7 +4267,7 @@ figure:has(.cds-resize[data-sized], [data-paged], [data-types])
   justify-content: center;
   row-gap: 48px;
   padding: 64px 0;
-  border-block: 1px solid var(--cds-border-3);
+  border-block: var(--cds-hair, 1px) solid var(--cds-border-3);
 }
 .cds-logo-wall img {
   flex: none;
@@ -4305,7 +4305,7 @@ figure:has(.cds-resize[data-sized], [data-paged], [data-types])
   place-items: center;
   width: 84px;
   height: 84px;
-  border: 1px solid var(--cds-border-2);
+  border: var(--cds-hair, 1px) solid var(--cds-border-2);
   border-radius: 16px;
   background: var(--cds-bg);
   color: var(--cds-fg-3);

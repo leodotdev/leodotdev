@@ -1,6 +1,5 @@
-import { AtomsBento } from "@/components/stage/claude-atoms"
+import { BasicsBento } from "@/components/stage/claude-basics"
 import { ClipsBento } from "@/components/stage/clips"
-import { MoleculesBento } from "@/components/stage/claude-molecules"
 import {
   CardsBento,
   ControlsBento,
@@ -12,7 +11,7 @@ import type { StageProject } from "@/components/stage/types"
 // project tab layout, more a detailed slide show", then "segments are
 // everything, tabs and sections as 1 long timeline… atoms can be 1 segment
 // and molecules 1 also and organisms can be 3-4 segments and templates 5"):
-// twelve segments, each a title, the paragraphs under the Stage, and the
+// eleven segments, each a title, the paragraphs under the Stage, and the
 // docs' own parts to show in it, one at a time, picked at the Stage's top
 // left.
 //
@@ -47,30 +46,17 @@ export const CLAUDE: StageProject = {
       ],
     },
     {
-      slug: "atoms",
-      title: "Atoms",
+      slug: "basics",
+      title: "Atoms & Molecules",
+      caption:
+        "Color, Typography, Layout, Buttons, Forms, Menu, Iconography & Tooltip",
       text: [
         "The smallest parts of the system: color, typography, layout, and iconography. The palette, the typefaces, the icons, and the illustrations came from the client, Anthropic. Our part was to make a system of them.",
         "There are five themes, and what every component wears on each was ours to decide. I contrast tested those choices. I helped build the type ramp, whose sizes are fluid between a phone and a wide desktop, and the spacing scale, and then applied both across the system.",
-      ],
-      caption: "Color, Typography, Layout & Iconography",
-      parts: [{ slug: "atoms", name: "Atoms", view: AtomsBento, time: 20000 }],
-    },
-    {
-      slug: "molecules",
-      title: "Molecules",
-      caption: "Buttons, Forms, Menus & Tooltip",
-      text: [
-        "Atoms put together into the small components a page is made of: buttons and links, forms, menus, and the tooltip. I laid each one out in flexbox and grid and worked out its colors across the five themes with the team.",
-        "I drew every state of every control, focus included, so the build never had to guess. The button’s hover is one of a few I prototyped as options for the team to choose from. The three kinds of menu are one component underneath, and since a phone has no hover, each component has an answer for touch.",
+        "Atoms put together make the small components a page is made of: buttons and links, forms, menus, and the tooltip. I laid each one out in flexbox and grid and drew every state of every control, focus included, so the build never had to guess. The button’s hover is one of a few I prototyped as options for the team to choose from.",
       ],
       parts: [
-        {
-          slug: "molecules",
-          name: "Molecules",
-          view: MoleculesBento,
-          time: 24000,
-        },
+        { slug: "basics", name: "Basics", view: BasicsBento, time: 24000 },
       ],
     },
     {
