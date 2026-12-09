@@ -1,3 +1,5 @@
+import { flushSync } from "react-dom"
+import { wave } from "@/lib/wave"
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
@@ -48,77 +50,23 @@ export function Stage({ project }: { project: StageProject }) {
   const line = useRef<HTMLOListElement>(null)
   const over = useRef(false)
   const [box, setBox] = useState<HTMLDivElement | null>(null)
-  // What is on the Stage leaves to the left before the next thing comes in
-  // from the right (Leo, 2026-12-09: "instead of wave effect between
-  // segments, have figures within the stage stagger reveal enter from the
-  // right, and exit faster less staggered to the left"; a change of segment
-  // was carried by the site's wave over the Stage for a few hours). The
-  // figures are a bento's tiles or the clips, or else the one figure. They
-  // go quickly, a few hundredths of a second apart, each tipping a little
-  // as it leaves ("a bit random and every so slightly rotatating in and
-  // out"); the next ones arrive on a spring by a rule in src/stage.css as
-  // they mount. Under reduced motion it simply changes.
-  const leaving = useRef(0)
-  const [from, setFrom] = useState<Record<string, string>>({})
+  // A change of what is on the Stage, to another segment or another part
+  // of this one, played on or picked, is carried by the site's wave over
+  // the Stage, from the segment's bar or the part's name (Leo, 2026-12-09:
+  // "going from segment to segment should do the wave effect on the
+  // stage"; then for half a day the figures flew out to the left and in
+  // from the right on a spring, until "bring back wave effect between
+  // transitions in the stage and remove all the fig and bento transitions,
+  // didnt work too slow and distracting"). With waves off it simply
+  // changes.
   const move = (next: { at: number; pick: number }) => {
-    const el = view.current
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (!el || calm || (next.at === at && next.pick === pick))
-      return setPos(next)
-    const tiles = el.querySelectorAll<HTMLElement>(
-      ".stg-bento > [data-figure], .stg-clip"
-    )
-    const figures = tiles.length
-      ? [...tiles]
-      : ([...el.children] as Array<HTMLElement>)
-    const mine = ++leaving.current
-    // Where they fly off to, on the left, is another place each time, and
-    // so is where the next ones fly in from, on the right (Leo,
-    // 2026-12-09: "fly the figures in from a different place on the right
-    // each time, and fly away to a different place on the left").
-    const out = {
-      x: -(70 + Math.random() * 90),
-      y: (Math.random() * 2 - 1) * 90,
-    }
-    const start = {
-      "--fx": `${Math.round(70 + Math.random() * 110)}px`,
-      "--fy": `${Math.round((Math.random() * 2 - 1) * 110)}px`,
-      "--fr": `${((Math.random() * 2 - 1) * 2.5).toFixed(2)}deg`,
-    }
-    // Each goes its own way a little: turned a degree or three, up or
-    // down a few pixels, and not quite in step.
-    const any = (span: number) => (Math.random() * 2 - 1) * span
-    let wait = 0
-    const gone = figures.map((figure, i) => {
-      if (i) wait += 14 + Math.random() * 16
-      return figure.animate(
-        {
-          opacity: [1, 0],
-          translate: [
-            "0 0",
-            `${(out.x + any(14)).toFixed(1)}px ${(out.y + any(16)).toFixed(1)}px`,
-          ],
-          rotate: ["0deg", `${(any(2) + out.y / 40).toFixed(2)}deg`],
-          scale: [1, 0.95],
-        },
-        {
-          duration: 220,
-          delay: Math.min(wait, 120),
-          easing: "cubic-bezier(0.23, 1, 0.32, 1)",
-          fill: "forwards",
-        }
-      )
-    })
-    // (A timer as well: a page out of sight does not run its animations.)
-    const done = new Promise((r) => setTimeout(r, 420))
-    void Promise.race([
-      Promise.allSettled(gone.map((a) => a.finished)),
-      done,
-    ]).then(() => {
-      // (A later press has taken over.)
-      if (mine !== leaving.current) return
-      setFrom(start)
-      setPos(next)
+    if (!box || (next.at === at && next.pick === pick)) return setPos(next)
+    const source =
+      next.at === at
+        ? box.querySelectorAll(".stg-parts button")[next.pick]
+        : line.current?.children[next.at]
+    void wave(box, () => flushSync(() => setPos(next)), {
+      source: source ?? box,
     })
   }
   const mover = useRef(move)
@@ -350,8 +298,6 @@ export function Stage({ project }: { project: StageProject }) {
           // A bento stacked on a phone is taller than the Stage: its demo
           // cursor scrolls this box to the tile it is going to.
           data-demo-scroll={part.view ? "" : undefined}
-          // (Where this part's figures fly in from: `stg-in`.)
-          style={from}
           onPointerEnter={() => (over.current = true)}
           onPointerLeave={() => (over.current = false)}
         >

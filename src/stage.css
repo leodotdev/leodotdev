@@ -638,78 +638,16 @@ html:root:has(.stg) {
   --demo-ring: var(--accent-claude);
 }
 
-/* What comes onto the Stage comes in from the right, one figure after
-   another (Leo, 2026-12-09: "have figures within the stage stagger reveal
-   enter from the right, and exit faster less staggered to the left"; the
-   leaving is in stage.tsx), on the site's spring, each a little its own
-   way ("there should be some life and bounce and spring to naturalness to
-   these animations… maybe they're a bit random and every so slightly
-   rotatating in and out"): a figure starts 56px to the right, a touch
-   small, turned a degree or three and a few pixels high or low, runs past
-   its place and settles, the turn swinging back through level as it does.
-   How far it is turned, how far off its line, and how long after the last
-   one it sets off are its own (`--r`, `--dy`, `--w`), by its place: the
-   same every time, never in a row. It fades in quickly on a curve of its
-   own, since a spring would flicker it. The figures are a bento's tiles
-   or the clips, or else the one figure. Nothing is left running once a
-   figure is in (the animations only fill backward). */
-@keyframes stg-in {
-  from {
-    /* (`--fx`, `--fy`, and `--fr` are where this lot comes from, another
-       place on the right each time: stage.tsx sets them on the view.) */
-    translate: var(--fx, 72px) calc(var(--fy, 0px) + var(--dy, 8px));
-    rotate: calc(var(--fr, 0deg) + var(--r, 1.6deg));
-    scale: 0.95;
-  }
-}
-@keyframes stg-fade {
-  from {
-    opacity: 0;
-  }
-}
-.stg-view > :not(:has(.stg-bento, .stg-clip)),
-.stg-view .stg-bento > [data-figure],
+/* The slightest of shadows under each figure (Leo, 2026-12-09: "give the
+   figures the slightest of shadows, something natural and apple-esque";
+   taken out for a few hours that day, "remove fig shadows", then "bring
+   back fig shadow"): a tight one that seats it and a wide, soft one under
+   it, both faint. */
+.stg-view [data-figure],
 .stg-view .stg-clip {
-  animation:
-    stg-in var(--spring-time) var(--ease-spring) backwards,
-    stg-fade 0.2s cubic-bezier(0.23, 1, 0.32, 1) backwards;
-  animation-delay: var(--w, 0ms);
-}
-.stg-bento > [data-figure]:nth-child(1) {
-  --r: 1.8deg;
-  --dy: 10px;
-}
-.stg-bento > [data-figure]:nth-child(2) {
-  --w: 70ms;
-  --r: -2.6deg;
-  --dy: -8px;
-}
-.stg-bento > [data-figure]:nth-child(3) {
-  --w: 115ms;
-  --r: 2.9deg;
-  --dy: 16px;
-}
-.stg-bento > [data-figure]:nth-child(4) {
-  --w: 195ms;
-  --r: -1.4deg;
-  --dy: -12px;
-}
-.stg-bento > [data-figure]:nth-child(5) {
-  --w: 240ms;
-  --r: 2.2deg;
-  --dy: 6px;
-}
-.stg-bento > [data-figure]:nth-child(n + 6) {
-  --w: 310ms;
-  --r: -2deg;
-  --dy: -6px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .stg-view > :not(:has(.stg-bento, .stg-clip)),
-  .stg-view .stg-bento > [data-figure],
-  .stg-view .stg-clip {
-    animation: stg-fade 0.2s ease backwards;
-  }
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 12px 32px -12px rgb(0 0 0 / 0.22);
 }
 
 /* A figure's edge on the Stage is the color of the page's dividers, on
@@ -725,36 +663,31 @@ html:root:has(.stg) {
   display: none;
 }
 
-/* A tile's caption is inside it, at the middle of its foot, in the
-   site's mono like the Stage's own caption (Leo, 2026-12-09: "give bentos
-   their own captions", then "bento caption should be bottom center outside
-   the bentos and in paper mono", "or whatever mono were using rn", then
-   "bring bento captions inside their boxes, bottom center"; it was at the
-   tile's top left in the system's caption style, then under the tile for
-   an hour). The tile keeps room for it under what it shows. */
+/* A tile's caption is inside it, at its top left, in the site's mono
+   like the Stage's own caption (Leo, 2026-12-09: "give bentos their own
+   captions", then "bento caption should be bottom center outside the
+   bentos and in paper mono", "or whatever mono were using rn", then
+   "bring bento captions inside their boxes, bottom center", then "go back
+   to top left bento captions"). The tile keeps room for it over what it
+   shows. */
 .stg-tile-cap {
   position: absolute;
   z-index: 3;
-  right: 0;
-  bottom: 8px;
-  left: 0;
-  overflow: hidden;
+  top: 10px;
+  left: 14px;
   /* (12px as drawn, whatever the bento's scale.) */
   font: 400 calc(12px * var(--cds-unscale, 1)) /
     calc(17px * var(--cds-unscale, 1)) var(--font-mono);
   letter-spacing: 0;
-  text-align: center;
-  text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--cds-fg-3);
   pointer-events: none;
 }
 .stg-view .stg-bento > [data-figure] > .stg-bento-tile {
   height: 100%;
-  padding-bottom: 34px;
 }
 .stg-view .stg-basics > [data-figure] > .stg-bento-tile {
-  padding: 8px 14px 34px;
+  padding: 30px 14px 10px;
 }
 .stg-view .stg-basics .stg-m-forms .gap-3 {
   gap: 8px;
