@@ -1,3 +1,5 @@
+import { flushSync } from "react-dom"
+import { wave } from "@/lib/wave"
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
@@ -44,9 +46,23 @@ export function Stage({ project }: { project: StageProject }) {
   const line = useRef<HTMLOListElement>(null)
   const over = useRef(false)
   const [box, setBox] = useState<HTMLDivElement | null>(null)
+  // A change of segment is carried by the site's wave over the Stage, from
+  // the segment's bar (Leo, 2026-12-09: "going from segment to segment
+  // should do the wave effect on the stage"), played on or picked; a part
+  // of the same segment simply changes.
+  const move = (next: { at: number; pick: number }) => {
+    if (next.at === at || !box) return setPos(next)
+    void wave(box, () => flushSync(() => setPos(next)), {
+      source: line.current?.children[next.at] ?? box,
+    })
+  }
+  const mover = useRef(move)
+  useEffect(() => {
+    mover.current = move
+  })
   const go = (to: number, toPick = 0) => {
     spent.current = 0
-    setPos({ at: Math.max(0, Math.min(segments.length - 1, to)), pick: toPick })
+    move({ at: Math.max(0, Math.min(segments.length - 1, to)), pick: toPick })
   }
   useEffect(() => {
     if (!box) return
@@ -79,7 +95,7 @@ export function Stage({ project }: { project: StageProject }) {
       if (spent.current < timeOf(segments[at].parts[pick])) return paint()
       spent.current = 0
       if (pick + 1 < segments[at].parts.length) setPos({ at, pick: pick + 1 })
-      else if (at + 1 < segments.length) setPos({ at: at + 1, pick: 0 })
+      else if (at + 1 < segments.length) mover.current({ at: at + 1, pick: 0 })
       else {
         // The end: it rests on the last part, its bar full.
         spent.current = timeOf(segments[at].parts[pick])
