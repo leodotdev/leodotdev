@@ -16,21 +16,11 @@ import { Pic } from "@/components/work/pic"
 // the docs' full figures. Nothing in them is pressed, so no demo cursor.
 // Laid out by `.stg-bento` in src/stage.css.
 
-const dim = { color: "var(--cds-fg-3)" }
-
-function Name({ children }: { children: string }) {
-  return (
-    <div className="cds-caption" style={dim}>
-      {children}
-    </div>
-  )
-}
-
 export function ColorTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
+      <span className="stg-tile-cap">Color</span>
       <div className="stg-bento-tile flex-col !items-stretch gap-3">
-        <Name>Color</Name>
         <div className="grid flex-1 grid-cols-[repeat(21,minmax(0,1fr))] gap-1">
           {GRAYS.map(([step, value], i) => (
             <div
@@ -66,8 +56,8 @@ export function ColorTile({ className }: { className: string }) {
 export function TypeTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
+      <span className="stg-tile-cap">Typography</span>
       <div className="stg-bento-tile flex-col !items-stretch gap-3">
-        <Name>Typography</Name>
         <div className="grid flex-1 grid-cols-3 items-center">
           {FAMILIES.map((family) => (
             <div
@@ -109,8 +99,8 @@ export function TypeTile({ className }: { className: string }) {
 export function LayoutTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
+      <span className="stg-tile-cap">Layout</span>
       <div className="stg-bento-tile flex-col !items-stretch gap-3">
-        <Name>Layout</Name>
         <div className="flex flex-1 flex-col items-center justify-center gap-2">
           {BREAKPOINTS.map((b) => (
             // The frame, as a share of the 1920px desktop frame.
@@ -158,8 +148,8 @@ export function LayoutTile({ className }: { className: string }) {
 export function ArtTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
+      <span className="stg-tile-cap">Iconography</span>
       <div className="stg-bento-tile flex-col !items-stretch gap-3">
-        <Name>Iconography</Name>
         <div className="stg-bento-art flex flex-1 flex-wrap items-end justify-center gap-x-10 gap-y-6">
           {[200, 110].map((width) => (
             <Pic

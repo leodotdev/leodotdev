@@ -83,9 +83,7 @@ export function NavBento() {
     <div className="stg-zoom">
       <DemoCursor steps={NAV} className="stg-bento stg-navbox">
         <Specimen className="stg-span-12 stg-n-nav">
-          <span className="cds-caption stg-tile-cap" data-at="foot">
-            Header
-          </span>
+          <span className="stg-tile-cap">Header</span>
           <div className="stg-mid">
             <SiteNavigation>
               <div className="cds-skel-under">
@@ -95,15 +93,13 @@ export function NavBento() {
           </div>
         </Specimen>
         <Specimen theme="dark-3" className="stg-span-8 stg-n-footer">
-          <span className="cds-caption stg-tile-cap" data-at="foot-end">
-            Footer
-          </span>
+          <span className="stg-tile-cap">Footer</span>
           <div className="stg-small">
             <Footer />
           </div>
         </Specimen>
         <Specimen className="stg-span-4 stg-n-prompt">
-          <span className="cds-caption stg-tile-cap">Prompt Input</span>
+          <span className="stg-tile-cap">Prompt Input</span>
           <div className={`${tile} !items-start !p-5`}>
             <FooterPrompt overlay />
           </div>

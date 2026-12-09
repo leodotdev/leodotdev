@@ -261,7 +261,10 @@
 .stg-line i {
   --off: color-mix(in srgb, var(--color-foreground) 10%, transparent);
   /* Filled in the site's accent. */
-  --on: var(--color-tint);
+  /* The secondary text's gray, not the accent (Leo, 2026-12-09: "this
+     shouldnt fill blue… same as secondary color"; it was blue for a few
+     hours, at his asking). */
+  --on: var(--color-muted-foreground);
   display: block;
   height: 12px;
   border-radius: 6px;
@@ -500,14 +503,13 @@ html.show-grid:has(.stg) body::after {
    (Leo, 2026-12-09: "bentobox cuting off tooltip"). */
 .stg-bento.stg-basics > .stg-m-tooltip {
   z-index: 2;
-  overflow: visible;
 }
 
 /* The navigation and footer's box: the header's row 200px, the row under
    it the rest, so the box is as tall as the Stage. The footer is drawn at
    about half size (`.stg-small`), so it has its wide layout in a tile. */
 .stg-small {
-  zoom: 0.54;
+  zoom: 0.47;
 }
 /* The header a little smaller too, so it is wide enough for all its links
    and both its buttons. */
@@ -722,39 +724,66 @@ html:root:has(.stg) {
   display: none;
 }
 
-/* A tile that lets something open past its edge (the select's list, the
-   tooltip) does not clip, so its ring is drawn at the box's own size: the
-   ring's layer is 2px larger than the box and that much thicker, for the
-   box to cut, and uncut it was a border three times as thick as the other
-   tiles' (Leo, 2026-12-09: "bentos still look like they have different
-   borders"). */
-.stg-view .stg-bento > .stg-o-select::after,
-.stg-view .stg-bento > .stg-m-tooltip::after {
+/* A tile's caption is under it, outside it, centered, in the site's mono
+   like the Stage's own caption (Leo, 2026-12-09: "give bentos their own
+   captions", then "bento caption should be bottom center outside the
+   bentos and in paper mono"; for an hour it was inside the tile, at its
+   top left, in the system's caption style). So a tile does not clip: what
+   is in it is clipped by its own wrapper, to the tile's corners, and the
+   ring is drawn at the box's own size (its layer is 2px larger than the
+   box and that much thicker, for the box to cut; uncut, a tile's border
+   was three times as thick: "bentos still look like they have different
+   borders"). The rows leave the caption its room. */
+.stg-view .stg-bento {
+  row-gap: 30px;
+  padding-bottom: 28px;
+}
+/* (The eight-tile box gives up some padding for them.) */
+.stg-view .stg-basics > * > .stg-bento-tile {
+  padding: 5px 14px;
+}
+.stg-view .stg-basics .stg-m-forms .gap-3 {
+  gap: 8px;
+}
+.stg-view .stg-basics .stg-m-forms .pt-2 {
+  padding-top: 2px;
+}
+.stg-view .stg-bento > [data-figure] {
+  overflow: visible;
+}
+.stg-view .stg-bento > [data-figure] > :not(.stg-tile-cap) {
+  overflow: hidden;
+  border-radius: inherit;
+}
+.stg-view .stg-bento > [data-figure]::after {
   inset: 0;
   border-radius: var(--cds-figure-r, 20px);
   box-shadow: inset 0 0 0 var(--cds-hair, 1px) var(--color-border);
 }
-
-/* A tile's own caption, at its top left (Leo, 2026-12-09: "give bentos
-   their own captions, and shorten stage captions"): what the tile shows,
-   in the system's caption style, dimmed. `data-at` puts it at the foot. */
+/* (The tooltip and its tip are not clipped at all.) */
+.stg-view .stg-bento > .stg-m-tooltip > :not(.stg-tile-cap) {
+  overflow: visible;
+}
 .stg-tile-cap {
   position: absolute;
-  z-index: 3;
-  top: 14px;
-  left: 16px;
-  color: var(--cds-fg-3);
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  /* (12px as drawn, whatever the bento's scale.) */
+  font: 400 calc(12px * var(--cds-unscale, 1)) /
+    calc(17px * var(--cds-unscale, 1)) var(--font-mono);
+  letter-spacing: 0;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-muted-foreground);
   pointer-events: none;
 }
-.stg-tile-cap[data-at="foot"] {
-  top: auto;
-  bottom: 12px;
-}
-.stg-tile-cap[data-at="foot-end"] {
-  top: auto;
-  right: 16px;
-  bottom: 12px;
-  left: auto;
+@container (max-width: 560px) {
+  .stg-view .stg-bento {
+    row-gap: 40px;
+  }
 }
 
 /* A title and the small line under it are 4px apart everywhere in the
