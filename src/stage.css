@@ -687,9 +687,11 @@ html:root:has(.stg) {
    it, both faint. */
 .stg-view [data-figure],
 .stg-view .stg-clip {
+  /* (Much fainter since that evening: "lessen fig and bento shadows a
+     lot"; they were 8% and 22%.) */
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.08),
-    0 12px 32px -12px rgb(0 0 0 / 0.22);
+    0 1px 2px rgb(0 0 0 / 0.03),
+    0 8px 24px -12px rgb(0 0 0 / 0.07);
 }
 
 /* A figure's edge on the Stage is the color of the page's dividers, on
