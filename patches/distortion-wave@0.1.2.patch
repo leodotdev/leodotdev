@@ -1,5 +1,5 @@
 diff --git a/dist/distortion-wave.js b/dist/distortion-wave.js
-index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc84253318e828a5 100644
+index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..6afa4790640729152f74c0a8400364aa8de1eddc 100644
 --- a/dist/distortion-wave.js
 +++ b/dist/distortion-wave.js
 @@ -50,7 +50,9 @@ function styleText(cs, def, parentCS, isRoot, onUrl) {
@@ -530,7 +530,18 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
        };
        for (const k in fl) gl.uniform1f(u(k), fl[k]);
        const cols = Array.isArray(c.palette) ? c.palette : PALETTES[c.palette] || PALETTES.aurora;
-@@ -1095,23 +1367,45 @@ function clippedShape(el, rect, radii) {
+@@ -1081,6 +1353,10 @@ function clippedShape(el, rect, radii) {
+     const inner = { tl: Math.max(0, R.tl - Math.max(bl, bt)), tr: Math.max(0, R.tr - Math.max(br, bt)), br: Math.max(0, R.br - Math.max(br, bb)), bl: Math.max(0, R.bl - Math.max(bl, bb)) };
+     const corner = (k, dx, dy) => {
+       const v = inner[k] - Math.max(dx, dy);
++      // Only where the element's own corner reaches past the ancestor's curve: a small round
++      // button set a little in from a large rounded corner lies wholly inside it, and is not cut.
++      const R = inner[k], ax = R - dx - r[k], ay = R - dy - r[k];
++      if (ax > 0 && ay > 0 && Math.hypot(ax, ay) + r[k] <= R + 0.5) return;
+       if (v > r[k] + 0.5) {
+         r[k] = v;
+         changed = true;
+@@ -1095,23 +1371,45 @@ function clippedShape(el, rect, radii) {
    const f = Math.min(1, fit(w, r.tl, r.tr), fit(w, r.bl, r.br), fit(h, r.tl, r.bl), fit(h, r.tr, r.br));
    return { x: x0, y: y0, w, h, radii: { tl: r.tl * f, tr: r.tr * f, br: r.br * f, bl: r.bl * f }, clipped: changed };
  }
@@ -579,7 +590,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
      visible: x1 > x0 && y1 > y0,
      shape: { x: sh.x + sx, y: sh.y + sy, w: sh.w, h: sh.h },
      shapeRadii: sh.radii,
-@@ -1141,8 +1435,15 @@ function deferred() {
+@@ -1141,8 +1439,15 @@ function deferred() {
    return { p, res, rej };
  }
  function pickDpr(m, maxTex) {
@@ -597,7 +608,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
  }
  var prepared = /* @__PURE__ */ new WeakMap();
  function prepareWave(target) {
-@@ -1150,8 +1451,10 @@ function prepareWave(target) {
+@@ -1150,8 +1455,10 @@ function prepareWave(target) {
    const m = measure(target);
    if (!m.visible) return Promise.resolve(null);
    const entry = { dirty: false, m, dpr: pickDpr(m, 8192), at: performance.now() };
@@ -610,7 +621,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
    });
    entry.mo.observe(target, { subtree: true, childList: true, attributes: true, characterData: true });
    entry.pending = snapshotElement(target, { dpr: entry.dpr, clip: m.clip }).then((s) => entry.shot = s, () => null);
-@@ -1172,6 +1475,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
+@@ -1172,6 +1479,8 @@ var DEFAULTS = { variant: "auto", palette: "aurora", speed: 1, particles: true,
  var WaveTransition = class {
    constructor(target, update, opts) {
      this.target = target;
@@ -619,7 +630,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
      this.update = update || (() => {
      });
      this.o = { ...DEFAULTS, ...opts };
-@@ -1210,13 +1515,18 @@ var WaveTransition = class {
+@@ -1210,13 +1519,18 @@ var WaveTransition = class {
      }
      const o = this.o, target = this.target;
      const reduced = o.reducedMotion ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -640,7 +651,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
      this.metrics.captureBefore = Math.round(performance.now() - t0);
      if (this._skipped) return this._plain();
      const base = { ...PRESETS[this._variant(before)] || BASE };
-@@ -1231,7 +1541,7 @@ var WaveTransition = class {
+@@ -1231,7 +1545,7 @@ var WaveTransition = class {
      this.dots = new Float32Array(Math.max(this.particles.length, 1) * 4);
      this.origin = this._originPage(before);
      this.canvasPage = before.page;
@@ -649,7 +660,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
      t0 = performance.now();
      r.setLayer("old", oldShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.metrics.upload = Math.round(performance.now() - t0);
-@@ -1241,14 +1551,32 @@ var WaveTransition = class {
+@@ -1241,14 +1555,32 @@ var WaveTransition = class {
      this.fadeOnly = reduced;
      this._d.ready.res();
      this._startLoop();
@@ -687,7 +698,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
      this.metrics.captureAfter = Math.round(performance.now() - t0);
      if (this._done) return;
      if (!newShot) {
-@@ -1258,7 +1586,8 @@ var WaveTransition = class {
+@@ -1258,7 +1590,8 @@ var WaveTransition = class {
      r.setLayer("new", newShot.canvas, cfg.blurNear * this.dpr, cfg.blur * this.dpr);
      this.after = after;
      this.canvasPage = union(before.page, after.page);
@@ -697,7 +708,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
      this.shapes = { from: rel(before.shape, this.canvasPage), to: rel(after.shape, this.canvasPage), r0: before.shapeRadii, r1: after.shapeRadii };
      this._resizeCanvas();
      this.gateOpen = true;
-@@ -1266,6 +1595,8 @@ var WaveTransition = class {
+@@ -1266,6 +1599,8 @@ var WaveTransition = class {
        this.mode = 3;
        this.fadeStart = this.now;
      }
@@ -706,7 +717,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
    }
    _variant(m) {
      if (this.o.variant !== "auto") return this.o.variant;
-@@ -1296,8 +1627,16 @@ var WaveTransition = class {
+@@ -1296,8 +1631,16 @@ var WaveTransition = class {
      };
    }
    _mount() {
@@ -724,7 +735,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
      this._resizeCanvas();
    }
    _resizeCanvas() {
-@@ -1308,19 +1647,67 @@ var WaveTransition = class {
+@@ -1308,19 +1651,67 @@ var WaveTransition = class {
      c.style.height = p.h + "px";
      this._place();
    }
@@ -797,7 +808,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
        if (v) this.target.style.setProperty(k, v, pr);
        else this.target.style.removeProperty(k);
      }
-@@ -1332,8 +1719,10 @@ var WaveTransition = class {
+@@ -1332,8 +1723,10 @@ var WaveTransition = class {
      this.start = performance.now();
      this.now = this.start;
      this.last = this.start;
@@ -809,7 +820,7 @@ index 2b8043fadafb7067b1ef6726c3dad04f8b71dc4b..a852124f4ef75c2bc43415bbbc842533
        const dt = Math.min(now - this.last, 100);
        this.last = now;
        this.now = now;
-@@ -1407,8 +1796,17 @@ var WaveTransition = class {
+@@ -1407,8 +1800,17 @@ var WaveTransition = class {
          this._finish();
          return;
        }
@@ -844,10 +855,26 @@ index 499226d28b9eb84c8d9bebc39119159be7c7e65e..43a4620d0276cb129e1b3319e8a44959
      out += `${p}:${v};`;
    }
 diff --git a/src/index.js b/src/index.js
-index 4409416b4aafdbf659f2b3eeb576a07cecc1b57e..da2e6941f41fa1826637fa2dc65edb15de26c49c 100644
+index 4409416b4aafdbf659f2b3eeb576a07cecc1b57e..076bb40d505c280f15223b79f5c77c48d692e179 100644
 --- a/src/index.js
 +++ b/src/index.js
-@@ -224,7 +224,12 @@ class WaveTransition {
+@@ -44,7 +44,14 @@ function clippedShape(el, rect, radii) {
+     x0 = Math.max(x0, px0); y0 = Math.max(y0, py0); x1 = Math.min(x1, px1); y1 = Math.min(y1, py1);
+     const R = parseRadii(cs, b.width, b.height);
+     const inner = { tl: Math.max(0, R.tl - Math.max(bl, bt)), tr: Math.max(0, R.tr - Math.max(br, bt)), br: Math.max(0, R.br - Math.max(br, bb)), bl: Math.max(0, R.bl - Math.max(bl, bb)) };
+-    const corner = (k, dx, dy) => { const v = inner[k] - Math.max(dx, dy); if (v > r[k] + 0.5) { r[k] = v; changed = true; } };
++    const corner = (k, dx, dy) => {
++      const v = inner[k] - Math.max(dx, dy);
++      // Only where the element's own corner reaches past the ancestor's curve: a small round
++      // button set a little in from a large rounded corner lies wholly inside it, and is not cut.
++      const R = inner[k], ax = R - dx - r[k], ay = R - dy - r[k];
++      if (ax > 0 && ay > 0 && Math.hypot(ax, ay) + r[k] <= R + 0.5) return;
++      if (v > r[k] + 0.5) { r[k] = v; changed = true; }
++    };
+     corner('tl', x0 - px0, y0 - py0); corner('tr', px1 - x1, y0 - py0); corner('br', px1 - x1, py1 - y1); corner('bl', x0 - px0, py1 - y1);
+   }
+   const w = Math.max(x1 - x0, 0), h = Math.max(y1 - y0, 0);
+@@ -224,7 +231,12 @@ class WaveTransition {
    }
    _show() {
      if (!this._saved) return;
