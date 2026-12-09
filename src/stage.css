@@ -505,27 +505,14 @@ html.show-grid:has(.stg) body::after {
   z-index: 2;
 }
 
-/* The navigation and footer's box: the header's row 200px, the row under
-   it the rest, so the box is as tall as the Stage. The footer is drawn at
-   about half size (`.stg-small`), so it has its wide layout in a tile. */
-.stg-small {
-  zoom: 0.47;
+/* The site's header in the Stage's figure, which is a little narrower
+   than the header's wide layout needs: its links sit closer, so its last
+   button is not cut off at the window's edge. */
+.stg-view .cds-nav-bar {
+  gap: 8px;
 }
-/* The header a little smaller too, so it is wide enough for all its links
-   and both its buttons. */
-.stg-mid {
-  zoom: 0.76;
-  height: calc(100% / 0.76);
-}
-@container (min-width: 561px) {
-  .stg-navbox {
-    grid-template-rows: 200px minmax(0, 1fr);
-    height: calc(100cqh / 0.8);
-  }
-  .stg-navbox > [data-figure] {
-    min-height: 0;
-    overflow: hidden;
-  }
+.stg-view .cds-nav-link {
+  padding: 0 4px 0 8px;
 }
 
 /* The steps counter under a figure is not for the Stage either. */

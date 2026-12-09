@@ -2,6 +2,7 @@ import { TbArrowUp, TbChartDots3, TbDatabase, TbStack2 } from "react-icons/tb"
 import { Resizable } from "@/components/work/claude/resizable"
 import {
   SkeletonCopy,
+  SkeletonFeatures,
   SkeletonHeader,
   SkeletonPrefooter,
   SkeletonHero,
@@ -18,11 +19,7 @@ import {
   Select,
   Tabs,
 } from "@/components/work/claude/pages/disclosure"
-import {
-  Footer,
-  FooterPrompt,
-  Header,
-} from "@/components/work/claude/pages/headers"
+import { Footer, Header } from "@/components/work/claude/pages/headers"
 import { SiteNavigation } from "@/components/work/claude/pages/navigation"
 import { ProofLogo } from "@/components/work/claude/pages/proof"
 import { Button } from "@/components/work/claude/specimens"
@@ -46,66 +43,68 @@ import { Pic } from "@/components/work/pic"
 
 const quiet = { "data-wave-hover": "off", "data-wave-manual": true } as const
 
-const tile = "stg-bento-tile"
-
 // ── Navigation & Footer ──────────────────────────────────────────────────
 
-// The site's header and footer as one bento (Leo, 2026-12-09: "bento the
-// navigation and footer too"; they were two parts picked by name, each the
-// docs' whole figure): the header across the top, over a skeleton of a
-// hero its menus open over; under it the full footer, drawn at about half
-// size so it keeps its wide layout and fits its tile, with its prompt
-// input on its own beside it. The footer is Dark 3 whatever the pick, as
-// on the site. The Minimal footer is left out: narrow, it was too tall
-// for a tile.
+// The site's header and footer on one page in a browser's window, as the
+// other organisms' segments are (Leo, 2026-12-09: "nav & footer should be
+// in examples with skeletons like heroes & headers"; for a few hours they
+// were a bento of three tiles, and before that two parts picked by name):
+// the real header at the top, its menus opening over a skeleton of a
+// page, and the real footer, with its prompt input, at the page's end.
+// The footer is Dark 3 whatever the pick, as on the site. The Stage
+// scrolls down the page as the demo cursor gets to the footer.
 
 const footerLink = ".stg-n-footer .cds-footer-block a"
 
 const NAV: Array<DemoStep> = [
-  { on: ".stg-n-nav .cds-nav-link", text: "Meet Claude", rest: 600 },
-  { on: ".stg-n-nav .cds-menu-item", text: "Claude Code" },
-  { on: ".stg-n-nav .cds-nav-link", text: "Platform", rest: 600 },
-  { on: ".stg-n-nav .cds-menu-item", text: "Developer docs" },
-  { on: ".stg-n-nav .cds-nav-link", text: "Solutions", rest: 600 },
-  { on: ".stg-n-nav .cds-menu-item", text: "Coding" },
-  { on: ".stg-n-nav .cds-nav-sub a", rest: 500 },
-  { on: ".stg-n-prompt .cds-chip", text: "Write", click: true, rest: 500 },
-  { on: ".stg-n-prompt .cds-menu-item", nth: 0 },
-  { on: ".stg-n-prompt .cds-menu-item", nth: 1, click: true, rest: 700 },
-  { on: ".stg-n-prompt .cds-input .cds-btn", click: true },
+  { on: ".cds-nav-link", text: "Meet Claude", rest: 600 },
+  { on: ".cds-nav .cds-menu-item", text: "Claude Code" },
+  { on: ".cds-nav-link", text: "Platform", rest: 600 },
+  { on: ".cds-nav .cds-menu-item", text: "Developer docs" },
+  { on: ".cds-nav-link", text: "Solutions", rest: 600 },
+  { on: ".cds-nav .cds-menu-item", text: "Coding" },
+  { on: ".cds-nav-sub a", rest: 500 },
+  { on: ".stg-n-footer .cds-chip", text: "Write", click: true, rest: 500 },
+  { on: ".stg-n-footer .cds-menu-item", nth: 0 },
+  { on: ".stg-n-footer .cds-menu-item", nth: 1, click: true, rest: 700 },
+  { on: ".stg-n-footer .cds-input .cds-btn", click: true },
   { on: footerLink, text: "Claude Code", rest: 600 },
   { on: footerLink, text: "Customer stories", rest: 600 },
   { on: ".stg-n-footer .cds-footer-social a", nth: 1, rest: 700 },
 ]
 
-export function NavBento() {
+export function NavPage() {
   return (
-    <div className="stg-zoom">
-      <DemoCursor steps={NAV} className="stg-bento stg-navbox">
-        <Specimen className="stg-span-12 stg-n-nav">
-          <span className="stg-tile-cap">Header</span>
-          <div className="stg-mid">
-            <SiteNavigation>
-              <div className="cds-skel-under">
-                <SkeletonHero />
-              </div>
-            </SiteNavigation>
-          </div>
-        </Specimen>
-        <Specimen theme="dark-3" className="stg-span-8 stg-n-footer">
-          <span className="stg-tile-cap">Footer</span>
-          <div className="stg-small">
-            <Footer />
-          </div>
-        </Specimen>
-        <Specimen className="stg-span-4 stg-n-prompt">
-          <span className="stg-tile-cap">Prompt Input</span>
-          <div className={`${tile} !items-start !p-5`}>
-            <FooterPrompt overlay />
-          </div>
-        </Specimen>
+    <Specimen figure>
+      <DemoCursor steps={NAV}>
+        <Resizable
+          label="Page width"
+          min={390}
+          bleed
+          sizes={[["Desktop"], ["Tablet", 719], ["Mobile", 560]]}
+          className="min-h-[840px]"
+        >
+          <SiteNavigation>
+            <SkeletonPage
+              nav={false}
+              rest={
+                <>
+                  <SkeletonLogos />
+                  <SkeletonCopy />
+                  <SkeletonFeatures />
+                  <SkeletonPrefooter />
+                </>
+              }
+            >
+              <SkeletonHero />
+            </SkeletonPage>
+            <div className="cds stg-n-footer" data-theme="dark-3">
+              <Footer />
+            </div>
+          </SiteNavigation>
+        </Resizable>
       </DemoCursor>
-    </div>
+    </Specimen>
   )
 }
 

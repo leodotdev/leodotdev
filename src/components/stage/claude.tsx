@@ -3,7 +3,7 @@ import { ClipsBento } from "@/components/stage/clips"
 import {
   CardsPage,
   ControlsPage,
-  NavBento,
+  NavPage,
   OpenersPage,
 } from "@/components/stage/claude-organisms"
 import type { StageProject } from "@/components/stage/types"
@@ -65,7 +65,8 @@ export const CLAUDE: StageProject = {
         "The site header and the footer that ends every page. The header’s menus are all built one way, which I standardized, and each is laid out on the page’s grid. Narrow the window and it folds into a mobile menu with variants of its own. Some templates take a second bar under it and some don’t, and I assembled both kinds.",
         "The prompt input in the footer is my own design: a field over a few chips, each opening example prompts that write themselves into the field. I made it in two sizes and refined it with the team’s feedback.",
       ],
-      parts: [{ slug: "nav", name: "Navigation", view: NavBento, time: 30000 }],
+      caption: "A page, top to foot",
+      parts: [{ slug: "nav", name: "Navigation", view: NavPage, time: 30000 }],
     },
     {
       slug: "heroes",
