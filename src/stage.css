@@ -431,6 +431,9 @@ html.show-grid:has(.stg) body::after {
 .stg-span-7 {
   grid-column: span 7;
 }
+.stg-span-8 {
+  grid-column: span 8;
+}
 .stg-span-12 {
   grid-column: span 12;
 }
@@ -491,6 +494,36 @@ html.show-grid:has(.stg) body::after {
 .stg-basics .cds-tip-text {
   font-size: 14px;
   line-height: 20px;
+}
+
+/* The tooltip opens over the tiles round its own, as it does over a page
+   (Leo, 2026-12-09: "bentobox cuting off tooltip"). */
+.stg-bento.stg-basics > .stg-m-tooltip {
+  z-index: 2;
+  overflow: visible;
+}
+
+/* The navigation and footer's box: the header's row 200px, the row under
+   it the rest, so the box is as tall as the Stage. The footer is drawn at
+   about half size (`.stg-small`), so it has its wide layout in a tile. */
+.stg-small {
+  zoom: 0.54;
+}
+/* The header a little smaller too, so it is wide enough for all its links
+   and both its buttons. */
+.stg-mid {
+  zoom: 0.76;
+  height: calc(100% / 0.76);
+}
+@container (min-width: 561px) {
+  .stg-navbox {
+    grid-template-rows: 200px minmax(0, 1fr);
+    height: calc(100cqh / 0.8);
+  }
+  .stg-navbox > [data-figure] {
+    min-height: 0;
+    overflow: hidden;
+  }
 }
 
 /* The steps counter under a figure is not for the Stage either. */
@@ -676,16 +709,6 @@ html:root:has(.stg) {
   }
 }
 
-/* The slightest of shadows under each figure (Leo, 2026-12-09: "give the
-   figures the slightest of shadows, something natural and apple-esque"):
-   a tight one that seats it and a wide, soft one under it, both faint. */
-.stg-view [data-figure],
-.stg-view .stg-clip {
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.08),
-    0 12px 32px -12px rgb(0 0 0 / 0.22);
-}
-
 /* A figure's edge on the Stage is the color of the page's dividers, on
    every theme (Leo, 2026-12-09: "fig borders ahould be same color as
    dividers"; it was each figure's own theme's ring color, as in the
@@ -697,4 +720,39 @@ html:root:has(.stg) {
 }
 .stg-view .cds-tpl-edge {
   display: none;
+}
+
+/* A tile that lets something open past its edge (the select's list, the
+   tooltip) does not clip, so its ring is drawn at the box's own size: the
+   ring's layer is 2px larger than the box and that much thicker, for the
+   box to cut, and uncut it was a border three times as thick as the other
+   tiles' (Leo, 2026-12-09: "bentos still look like they have different
+   borders"). */
+.stg-view .stg-bento > .stg-o-select::after,
+.stg-view .stg-bento > .stg-m-tooltip::after {
+  inset: 0;
+  border-radius: var(--cds-figure-r, 20px);
+  box-shadow: inset 0 0 0 var(--cds-hair, 1px) var(--color-border);
+}
+
+/* A tile's own caption, at its top left (Leo, 2026-12-09: "give bentos
+   their own captions, and shorten stage captions"): what the tile shows,
+   in the system's caption style, dimmed. `data-at` puts it at the foot. */
+.stg-tile-cap {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 16px;
+  color: var(--cds-fg-3);
+  pointer-events: none;
+}
+.stg-tile-cap[data-at="foot"] {
+  top: auto;
+  bottom: 12px;
+}
+.stg-tile-cap[data-at="foot-end"] {
+  top: auto;
+  right: 16px;
+  bottom: 12px;
+  left: auto;
 }

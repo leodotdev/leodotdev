@@ -346,8 +346,15 @@ export function Stage({ project }: { project: StageProject }) {
       </div>
 
       <p className="stg-cap">
-        {segment.caption ?? part.name}
-        <span aria-hidden> · </span>
+        {/* A bento's tiles are named in the tiles; the Stage's own caption
+            is short: what is showing where that needs saying, and the
+            segment's number. */}
+        {(segment.caption ?? (part.view ? null : part.name)) && (
+          <>
+            {segment.caption ?? part.name}
+            <span aria-hidden> · </span>
+          </>
+        )}
         {String(at + 1).padStart(2, "0")} /{" "}
         {String(segments.length).padStart(2, "0")}
       </p>

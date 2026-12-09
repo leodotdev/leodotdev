@@ -63,6 +63,7 @@ export const MOLECULE_STEPS = [...BUTTONS, ...FORMS, ...MENU, ...TOOLTIP]
 export function ButtonsTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
+      <span className="cds-caption stg-tile-cap">Buttons</span>
       <div className="stg-bento-tile">
         <div className="stg-bento-btns grid grid-cols-[repeat(3,auto)] items-center justify-center gap-x-3 gap-y-2">
           {VARIANTS.map((name) => [
@@ -79,6 +80,7 @@ export function ButtonsTile({ className }: { className: string }) {
 export function FormsTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
+      <span className="cds-caption stg-tile-cap">Forms</span>
       <div className="stg-bento-tile">
         <div className="flex w-full flex-col gap-3">
           <TextInput leading />
@@ -102,6 +104,7 @@ export function FormsTile({ className }: { className: string }) {
 export function MenuTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
+      <span className="cds-caption stg-tile-cap">Menu</span>
       <div className="stg-bento-tile">
         <div className="cds-menu" role="group" aria-label="Navigation menu">
           <div className="cds-menu-header">Products</div>
@@ -121,6 +124,7 @@ export function MenuTile({ className }: { className: string }) {
 export function TooltipTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
+      <span className="cds-caption stg-tile-cap">Tooltip</span>
       <div className="stg-bento-tile !items-start">
         <Tooltip />
       </div>

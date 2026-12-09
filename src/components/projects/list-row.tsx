@@ -20,6 +20,7 @@ export function RowContent({
   title,
   detail,
   name,
+  kind,
   location,
   duration,
 }: {
@@ -36,6 +37,8 @@ export function RowContent({
   detail?: React.ReactNode
   /** On the right: who it was with. */
   name?: React.ReactNode
+  /** Before the location, in the same small text: "Contract". */
+  kind?: string | null
   location?: string | null
   /** When, shown after the location. */
   duration?: string | null
@@ -80,6 +83,10 @@ export function RowContent({
       <div className="flex max-w-[45%] flex-col items-end gap-1 text-end md:max-w-none md:shrink-0">
         {name && <div>{name}</div>}
         <div className="flex flex-col items-end text-xs md:flex-row md:gap-2">
+          {kind && <p className="text-muted-foreground">{kind}</p>}
+          {kind && (location || duration) && (
+            <span className="hidden text-muted-foreground md:inline">·</span>
+          )}
           {location && <p className="text-muted-foreground">{location}</p>}
           {location && duration && (
             <span className="hidden text-muted-foreground md:inline">·</span>

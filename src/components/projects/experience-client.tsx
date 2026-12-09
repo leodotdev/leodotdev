@@ -132,6 +132,42 @@ export function ResumeButtons({
   )
 }
 
+/** The company, with the name it has now where it has changed. */
+const company = (exp: Experience) =>
+  exp.displayName ? (
+    <>
+      {exp.displayName} (now <CompanyLink exp={exp} />)
+    </>
+  ) : (
+    <CompanyLink exp={exp} />
+  )
+
+/** A row's team, client, and projects, as one run of small text. */
+const rest = (exp: Experience) => (
+  <>
+    {exp.team}
+    {exp.projectCompany && (
+      <>
+        Client:{" "}
+        {exp.projectCompanyUrl ? (
+          <a
+            className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+            href={exp.projectCompanyUrl}
+            target="_blank"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {exp.projectCompany}
+          </a>
+        ) : (
+          <span>{exp.projectCompany}</span>
+        )}
+        {exp.project && ", "}
+      </>
+    )}
+    {exp.project && <ProjectLinks exp={exp} />}
+  </>
+)
+
 export function ExperienceClient({
   experiences,
   short,
@@ -161,45 +197,33 @@ export function ExperienceClient({
               roundLogo={exp.roundLogo}
               fallback={exp.company.charAt(0)}
               title={exp.position}
+              // On the Stage's column the company is the small line under
+              // the title, over the team, client, and projects, and
+              // "Contract" goes to the right with the place and the dates
+              // (Leo, 2026-12-09: "also move co name under title, move
+              // contract to be alongside date and place").
               detail={
-                (exp.contract || exp.team || exp.project) && (
+                short ? (
                   <>
-                    {exp.contract && "Contract"}
-                    {exp.contract &&
-                      (exp.projectCompany || exp.project || exp.team) &&
-                      ", "}
-                    {exp.team}
-                    {exp.projectCompany && (
-                      <>
-                        Client:{" "}
-                        {exp.projectCompanyUrl ? (
-                          <a
-                            className="underline decoration-dotted hover:text-tint hover:decoration-solid"
-                            href={exp.projectCompanyUrl}
-                            target="_blank"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            {exp.projectCompany}
-                          </a>
-                        ) : (
-                          <span>{exp.projectCompany}</span>
-                        )}
-                        {exp.project && ", "}
-                      </>
+                    <span className="block">{company(exp)}</span>
+                    {(exp.team || exp.projectCompany || exp.project) && (
+                      <span className="block">{rest(exp)}</span>
                     )}
-                    {exp.project && <ProjectLinks exp={exp} />}
-                  </>
-                )
-              }
-              name={
-                exp.displayName ? (
-                  <>
-                    {exp.displayName} (now <CompanyLink exp={exp} />)
                   </>
                 ) : (
-                  <CompanyLink exp={exp} />
+                  (exp.contract || exp.team || exp.project) && (
+                    <>
+                      {exp.contract && "Contract"}
+                      {exp.contract &&
+                        (exp.projectCompany || exp.project || exp.team) &&
+                        ", "}
+                      {rest(exp)}
+                    </>
+                  )
                 )
               }
+              name={short ? undefined : company(exp)}
+              kind={short && exp.contract ? "Contract" : undefined}
               location={exp.location}
               duration={exp.duration}
             />

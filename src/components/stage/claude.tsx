@@ -1,8 +1,9 @@
 import { BasicsBento } from "@/components/stage/claude-basics"
 import { ClipsBento } from "@/components/stage/clips"
 import {
-  CardsBento,
-  ControlsBento,
+  CardsPage,
+  ControlsPage,
+  NavBento,
   OpenersPage,
 } from "@/components/stage/claude-organisms"
 import type { StageProject } from "@/components/stage/types"
@@ -30,7 +31,7 @@ export const CLAUDE: StageProject = {
     {
       slug: "overview",
       title: "Claude.com",
-      caption: "Clips of the finished site, by Design Business Company",
+      caption: "Clips by Design Business Company",
       text: [
         "A new marketing site for Claude, designed with Design Business Company in 2025–'26. I joined as the third designer on the team, brought in to build and fine-tune the design system, assemble its page templates, and see the built pages through Quality Assurance.",
         "The system is atomic: atoms make molecules, molecules make organisms, and organisms make the templates every page is built from. The rest of this goes up through it a level at a time.",
@@ -48,8 +49,6 @@ export const CLAUDE: StageProject = {
     {
       slug: "basics",
       title: "Atoms & Molecules",
-      caption:
-        "Color, Typography, Layout, Buttons, Forms, Menu, Iconography & Tooltip",
       text: [
         "The smallest parts of the system: color, typography, layout, and iconography. The palette, the typefaces, the icons, and the illustrations came from the client, Anthropic. Our part was to make a system of them.",
         "There are five themes, and what every component wears on each was ours to decide. I contrast tested those choices. I helped build the type ramp, whose sizes are fluid between a phone and a wide desktop, and the spacing scale, and then applied both across the system.",
@@ -66,7 +65,7 @@ export const CLAUDE: StageProject = {
         "The site header and the footer that ends every page. The header’s menus are all built one way, which I standardized, and each is laid out on the page’s grid. Narrow the window and it folds into a mobile menu with variants of its own. Some templates take a second bar under it and some don’t, and I assembled both kinds.",
         "The prompt input in the footer is my own design: a field over a few chips, each opening example prompts that write themselves into the field. I made it in two sizes and refined it with the team’s feedback.",
       ],
-      parts: [part("navigation", "Navigation"), part("footer", "Footer")],
+      parts: [{ slug: "nav", name: "Navigation", view: NavBento, time: 30000 }],
     },
     {
       slug: "heroes",
@@ -74,7 +73,7 @@ export const CLAUDE: StageProject = {
       text: [
         "What opens a page, and what opens each of its sections. I improved and standardized these layouts so that a section holds up from a desktop down to a phone.",
       ],
-      caption: "Page Hero, Header & Feature Highlight",
+      caption: "A Solutions page",
       parts: [
         { slug: "openers", name: "Heroes", view: OpenersPage, time: 20000 },
       ],
@@ -86,8 +85,8 @@ export const CLAUDE: StageProject = {
         "Link and video cards, the prompt box, the artifact viewer, and the cards that sit in a long page’s margins. A card has a least and a most width, and limits like those are among the heuristics I standardized. The video card is nothing new: I assembled it from atoms the system already had. The artifact viewer has five device sizes, each laid out on its own and not shrunk from the largest.",
         "The margin cards live in the page’s gutters, so I gridded the page to leave room for them, and where several share a gutter they reuse the carousel instead of adding a new pattern.",
       ],
-      caption: "Link Cards, Prompt, Marginalia & Carousel",
-      parts: [{ slug: "cards", name: "Cards", view: CardsBento, time: 24000 }],
+      caption: "A product page",
+      parts: [{ slug: "cards", name: "Cards", view: CardsPage, time: 24000 }],
     },
     {
       slug: "controls",
@@ -96,12 +95,12 @@ export const CLAUDE: StageProject = {
         "Controls that show one thing at a time, then customers’ words and logos, and video. The tabs fold their extras into a menu as they narrow. The space between the accordion’s rows comes off the spacing scale. The testimonial holds up with a logo or without one.",
         "The video lightbox darkens the page behind it, so I checked the controls’ contrast against that too, and how the reel’s playhead follows the pointer is something I prototyped for the team.",
       ],
-      caption: "Tabs, Select, Accordion, Proof & Logo Wall",
+      caption: "A support page",
       parts: [
         {
           slug: "controls",
           name: "Controls",
-          view: ControlsBento,
+          view: ControlsPage,
           time: 30000,
         },
       ],

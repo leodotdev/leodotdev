@@ -1,7 +1,10 @@
 import { TbArrowUp, TbChartDots3, TbDatabase, TbStack2 } from "react-icons/tb"
 import { Resizable } from "@/components/work/claude/resizable"
 import {
+  SkeletonCopy,
   SkeletonHeader,
+  SkeletonPrefooter,
+  SkeletonHero,
   SkeletonImage,
   SkeletonLogos,
   SkeletonPage,
@@ -15,7 +18,12 @@ import {
   Select,
   Tabs,
 } from "@/components/work/claude/pages/disclosure"
-import { Header } from "@/components/work/claude/pages/headers"
+import {
+  Footer,
+  FooterPrompt,
+  Header,
+} from "@/components/work/claude/pages/headers"
+import { SiteNavigation } from "@/components/work/claude/pages/navigation"
 import { ProofLogo } from "@/components/work/claude/pages/proof"
 import { Button } from "@/components/work/claude/specimens"
 import { Specimen } from "@/components/work/claude/ui"
@@ -27,7 +35,10 @@ import { Pic } from "@/components/work/pic"
 // 2026-12-09: "bento these", of Page Heroes, Headers & Feature Highlight;
 // then of Cards, Artifacts & Marginalia & Carousel; then of Tabs, Select,
 // Accordion, Proof & Logo Wall & Video). The first is a page in a browser's
-// window, below; the other two are bento boxes. A tile is one of the docs' own
+// window, below, and since later that day so are the other two, each with
+// its components for real among skeleton sections ("show controls proof
+// and media in examples and cards and prompts, with skeletons etc", "like
+// heroes and headers"; they were bento boxes for a few hours). A tile is one of the docs' own
 // components (pages/*.tsx), alone, where the docs show it in a skeleton of
 // its page; one demo cursor goes from tile to tile, as on the molecules.
 // The artifact viewer, the video card, and the videos are too large for a
@@ -36,6 +47,71 @@ import { Pic } from "@/components/work/pic"
 const quiet = { "data-wave-hover": "off", "data-wave-manual": true } as const
 
 const tile = "stg-bento-tile"
+
+// ── Navigation & Footer ──────────────────────────────────────────────────
+
+// The site's header and footer as one bento (Leo, 2026-12-09: "bento the
+// navigation and footer too"; they were two parts picked by name, each the
+// docs' whole figure): the header across the top, over a skeleton of a
+// hero its menus open over; under it the full footer, drawn at about half
+// size so it keeps its wide layout and fits its tile, with its prompt
+// input on its own beside it. The footer is Dark 3 whatever the pick, as
+// on the site. The Minimal footer is left out: narrow, it was too tall
+// for a tile.
+
+const footerLink = ".stg-n-footer .cds-footer-block a"
+
+const NAV: Array<DemoStep> = [
+  { on: ".stg-n-nav .cds-nav-link", text: "Meet Claude", rest: 600 },
+  { on: ".stg-n-nav .cds-menu-item", text: "Claude Code" },
+  { on: ".stg-n-nav .cds-nav-link", text: "Platform", rest: 600 },
+  { on: ".stg-n-nav .cds-menu-item", text: "Developer docs" },
+  { on: ".stg-n-nav .cds-nav-link", text: "Solutions", rest: 600 },
+  { on: ".stg-n-nav .cds-menu-item", text: "Coding" },
+  { on: ".stg-n-nav .cds-nav-sub a", rest: 500 },
+  { on: ".stg-n-prompt .cds-chip", text: "Write", click: true, rest: 500 },
+  { on: ".stg-n-prompt .cds-menu-item", nth: 0 },
+  { on: ".stg-n-prompt .cds-menu-item", nth: 1, click: true, rest: 700 },
+  { on: ".stg-n-prompt .cds-input .cds-btn", click: true },
+  { on: footerLink, text: "Claude Code", rest: 600 },
+  { on: footerLink, text: "Customer stories", rest: 600 },
+  { on: ".stg-n-footer .cds-footer-social a", nth: 1, rest: 700 },
+]
+
+export function NavBento() {
+  return (
+    <div className="stg-zoom">
+      <DemoCursor steps={NAV} className="stg-bento stg-navbox">
+        <Specimen className="stg-span-12 stg-n-nav">
+          <span className="cds-caption stg-tile-cap" data-at="foot">
+            Header
+          </span>
+          <div className="stg-mid">
+            <SiteNavigation>
+              <div className="cds-skel-under">
+                <SkeletonHero />
+              </div>
+            </SiteNavigation>
+          </div>
+        </Specimen>
+        <Specimen theme="dark-3" className="stg-span-8 stg-n-footer">
+          <span className="cds-caption stg-tile-cap" data-at="foot-end">
+            Footer
+          </span>
+          <div className="stg-small">
+            <Footer />
+          </div>
+        </Specimen>
+        <Specimen className="stg-span-4 stg-n-prompt">
+          <span className="cds-caption stg-tile-cap">Prompt Input</span>
+          <div className={`${tile} !items-start !p-5`}>
+            <FooterPrompt overlay />
+          </div>
+        </Specimen>
+      </DemoCursor>
+    </div>
+  )
+}
 
 // ── Heroes, Headers & Features ───────────────────────────────────────────
 
@@ -144,66 +220,77 @@ const CARDS: Array<DemoStep> = [
   { on: '.stg-o-deck [aria-label="1 of 3"]', click: true, rest: 700 },
 ]
 
-export function CardsBento() {
+export function CardsPage() {
   return (
-    <div className="stg-zoom">
-      <DemoCursor steps={CARDS} className="stg-bento">
-        <Specimen className="stg-span-12 stg-o-links">
-          <div className={tile}>
-            <div
-              className="cds-card-links w-full"
-              style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
-            >
-              {LINKS.map(([title, kind]) => (
-                <LinkCard key={title} title={title} kind={kind} />
-              ))}
-            </div>
-          </div>
-        </Specimen>
-
-        <Specimen className="stg-span-4 stg-o-prompt">
-          <div className={`${tile} !items-stretch`}>
-            <label className="cds-prompt w-full">
-              <textarea
-                defaultValue="Create discussion questions that build on yesterday's lecture about supply chain disruption."
-                aria-label="Prompt"
-                spellCheck={false}
-              />
-              <span className="cds-prompt-controls">
-                <button
-                  type="button"
-                  className="cds-btn"
-                  data-variant="clay"
-                  data-icon="only"
-                  {...quiet}
-                >
-                  <span>Ask Claude</span>
-                  <TbArrowUp aria-hidden />
-                </button>
-              </span>
-            </label>
-          </div>
-        </Specimen>
-
-        <Specimen className="stg-span-4 stg-o-read">
-          <div className={tile}>
-            <div className="w-[216px] max-w-full">
-              <ReadCard label="Customer story">
-                How one team plans its work with Claude
-              </ReadCard>
-            </div>
-          </div>
-        </Specimen>
-
-        <Specimen className="stg-span-4 stg-o-deck">
-          <div className={tile}>
-            <div className="w-[216px] max-w-full">
-              <Carousel />
-            </div>
-          </div>
-        </Specimen>
+    <Specimen figure>
+      <DemoCursor steps={CARDS}>
+        <Resizable
+          label="Page width"
+          min={390}
+          bleed
+          sizes={[["Desktop"], ["Tablet", 719], ["Mobile", 560]]}
+          className="min-h-[840px]"
+        >
+          <SkeletonPage
+            rest={
+              <>
+                <SkeletonHeader line />
+                <div className="cds-skel-slot stg-o-links">
+                  <div
+                    className="cds-card-links w-full"
+                    style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
+                  >
+                    {LINKS.map(([title, kind]) => (
+                      <LinkCard key={title} title={title} kind={kind} />
+                    ))}
+                  </div>
+                </div>
+                <SkeletonHeader />
+                <div className="cds-skel-slot stg-o-prompt mx-auto w-full max-w-[640px]">
+                  <label className="cds-prompt w-full">
+                    <textarea
+                      defaultValue="Create discussion questions that build on yesterday's lecture about supply chain disruption."
+                      aria-label="Prompt"
+                      spellCheck={false}
+                    />
+                    <span className="cds-prompt-controls">
+                      <button
+                        type="button"
+                        className="cds-btn"
+                        data-variant="clay"
+                        data-icon="only"
+                        {...quiet}
+                      >
+                        <span>Ask Claude</span>
+                        <TbArrowUp aria-hidden />
+                      </button>
+                    </span>
+                  </label>
+                </div>
+                <SkeletonCopy />
+                <div className="cds-skel-slot flex flex-wrap items-start justify-center gap-10">
+                  <div className="stg-o-read">
+                    <div className="w-[216px] max-w-full">
+                      <ReadCard label="Customer story">
+                        How one team plans its work with Claude
+                      </ReadCard>
+                    </div>
+                  </div>
+                  <div className="stg-o-deck">
+                    <div className="w-[216px] max-w-full">
+                      <Carousel />
+                    </div>
+                  </div>
+                </div>
+                <SkeletonPrefooter />
+              </>
+            }
+          >
+            <SkeletonHero />
+          </SkeletonPage>
+        </Resizable>
       </DemoCursor>
-    </div>
+    </Specimen>
   )
 }
 
@@ -234,63 +321,70 @@ const CONTROLS: Array<DemoStep> = [
   { on: ".stg-o-logos .cds-logo-wall", idle: true, rest: 1400 },
 ]
 
-export function ControlsBento() {
+export function ControlsPage() {
   return (
-    <div className="stg-zoom">
-      <DemoCursor steps={CONTROLS} className="stg-bento">
-        <Specimen className="stg-span-7 stg-o-tabs">
-          <div className={tile}>
-            <Tabs size="small" />
-          </div>
-        </Specimen>
-
-        {/* Two rows tall, so its list has room to open. */}
-        <Specimen className="stg-span-5 stg-rows-2 stg-o-select">
-          <div className={`${tile} !items-start`}>
-            <Select />
-          </div>
-        </Specimen>
-
-        <Specimen className="stg-span-7 stg-rows-2 stg-o-accordion">
-          <div className={`${tile} !items-start`}>
-            <Accordion />
-          </div>
-        </Specimen>
-
-        <Specimen className="stg-span-5 stg-o-proof">
-          <div className={tile}>
-            {/* (A block round it: the card's own width is a share of the
-                carousel's row.) */}
-            <div className="w-full">
-              <div className="cds-proof">
-                <ProofLogo logo={["augment-code", "Augment Code", 191, 26]} />
-                <div className="cds-proof-body" data-stat>
-                  <span className="cds-proof-stat">85%</span>
-                  <small>reduction in debugging time using Claude</small>
+    <Specimen figure>
+      <DemoCursor steps={CONTROLS}>
+        <Resizable
+          label="Page width"
+          min={390}
+          bleed
+          sizes={[["Desktop"], ["Tablet", 719], ["Mobile", 560]]}
+          className="min-h-[840px]"
+        >
+          <SkeletonPage
+            rest={
+              <>
+                <div className="cds-skel-slot stg-o-tabs flex justify-center">
+                  <Tabs />
                 </div>
-              </div>
-            </div>
-          </div>
-        </Specimen>
-
-        <Specimen className="stg-span-12 stg-o-logos">
-          <div className={`${tile} !items-stretch`}>
-            <div className="cds-logo-wall w-full">
-              <div>
-                {LOGOS.map(([file, name]) => (
-                  <Pic
-                    key={file}
-                    src={`/work/claude/logos/${file}.svg`}
-                    alt={name}
-                    width={279}
-                    height={64}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </Specimen>
+                <SkeletonImage />
+                <SkeletonHeader line />
+                <div className="cds-skel-slot stg-o-select flex min-h-[320px] justify-center">
+                  <Select />
+                </div>
+                <SkeletonHeader line />
+                <div className="cds-skel-slot stg-o-accordion">
+                  <Accordion />
+                </div>
+                <div className="cds-skel-slot stg-o-proof mx-auto w-full max-w-[420px]">
+                  {/* (A block round it: the card's own width is a share of the
+                carousel's row.) */}
+                  <div className="w-full">
+                    <div className="cds-proof">
+                      <ProofLogo
+                        logo={["augment-code", "Augment Code", 191, 26]}
+                      />
+                      <div className="cds-proof-body" data-stat>
+                        <span className="cds-proof-stat">85%</span>
+                        <small>reduction in debugging time using Claude</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="cds-skel-slot stg-o-logos">
+                  <div className="cds-logo-wall w-full">
+                    <div>
+                      {LOGOS.map(([file, name]) => (
+                        <Pic
+                          key={file}
+                          src={`/work/claude/logos/${file}.svg`}
+                          alt={name}
+                          width={279}
+                          height={64}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <SkeletonPrefooter />
+              </>
+            }
+          >
+            <SkeletonHero />
+          </SkeletonPage>
+        </Resizable>
       </DemoCursor>
-    </div>
+    </Specimen>
   )
 }
