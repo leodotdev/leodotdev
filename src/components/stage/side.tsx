@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router"
 import { Navigation } from "@/components/Navigation"
 import { ExperienceClient } from "@/components/projects/experience-client"
-import { ROW, ROW_LINK, RowContent } from "@/components/projects/list-row"
+import { ROW, RowContent } from "@/components/projects/list-row"
 import { ReferencesScroll } from "@/components/projects/references-scroll"
 import { ShowMoreButton, useShowMore } from "@/components/projects/show-more"
 import { cn } from "@/lib/utils"
@@ -55,8 +55,10 @@ export function Side({
                     work.title
                   )
                 }
-                detail={work.summary}
-                name={<span className={ROW_LINK}>{work.client}</span>}
+                // No caption here: the company is the line under the title,
+                // and the year alone is at the right (Leo, 2026-12-09:
+                // "remove the captions here, put/move the company names").
+                detail={work.client}
                 duration={work.year}
               />
             )
