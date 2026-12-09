@@ -65,8 +65,14 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  height: min(100cqw, 100svh - 144px);
-  min-height: 480px;
+  /* Four to three (Leo, 2026-12-09: "the height of the stage can be less…
+     maybe something that keeps the stage 16:9"; it was square). Most of
+     the docs' figures are 650px to 760px tall at the Stage's six columns,
+     so at 16:9 nearly every one would scroll under half its height; at
+     four to three the bentos and the clips fit whole and a page figure
+     shows about two thirds, the rest a short scroll. */
+  height: min(75cqw, 100svh - 144px);
+  min-height: 420px;
   border-radius: 64px;
   background: color-mix(
     in srgb,
@@ -120,7 +126,7 @@
   scrollbar-width: none;
   /* The figure keeps to the six columns in the middle of the Stage's
      eight. */
-  padding: 38px calc(var(--col) + var(--gut)) 96px;
+  padding: 22px calc(var(--col) + var(--gut)) 80px;
   /* A preview shorter than the Stage sits in its middle (Leo, 2026-12-09:
      "center the previews within the stage"), as far from the Stage's top
      as from its foot; a taller one starts at the top and scrolls. */
@@ -310,6 +316,9 @@
     max-width: none;
   }
   .stg-box {
+    /* One column: square again, since four to three of a phone's width is
+       too short for anything. */
+    height: min(100cqw, 100svh - 144px);
     border-radius: 32px;
   }
 }

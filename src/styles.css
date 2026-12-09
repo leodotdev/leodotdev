@@ -3,6 +3,8 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/playfair-display";
 @import "@fontsource-variable/roboto";
+@import "@fontsource/dm-mono/latin-400.css";
+@import "@fontsource/dm-mono/latin-500.css";
 @import "./claude-ds.css";
 @import "./claude-templates/api.css";
 @import "./claude-templates/customer-story.css";
@@ -105,6 +107,15 @@
   descent-override: 23.7%;
   line-gap-override: 0%;
 }
+/* DM Mono, on trial in Paper Mono's place for the 12px text (Leo,
+   2026-12-09: "lets try DM mono instead of Paper mono"). Its characters are
+   0.6em wide, a hair under Menlo's. Paper Mono's own rules stay, after it in
+   the stack, until he decides. */
+@font-face {
+  font-family: "DM Mono Fallback";
+  src: local("Menlo"), local("Menlo-Regular");
+  size-adjust: 99.67%;
+}
 @font-face {
   font-family: "Paper Mono Fallback";
   src: local("Menlo"), local("Menlo-Regular");
@@ -148,7 +159,8 @@
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-playfair: "Playfair Display Variable", "Playfair Display", serif;
   --font-mono:
-    "Paper Mono", "Paper Mono Fallback", "Paper Mono Fallback Win",
+    "DM Mono", "DM Mono Fallback", "Paper Mono", "Paper Mono Fallback",
+    "Paper Mono Fallback Win",
     "Paper Mono Fallback Else", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* The accent (links on hover, marks, the focus outline) is `tint`: blue on
