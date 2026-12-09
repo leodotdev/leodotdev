@@ -42,6 +42,8 @@ export type Item =
     under the text that holds it, as Messages makes one of a link sent. */
 export const LINKS: Record<string, { title: string } | undefined> = {
   "https://dbco.online/": { title: "DBCo" },
+  "https://claude.com/": { title: "Claude" },
+  "https://www.anthropic.com/": { title: "Anthropic" },
   "https://x.com/jordanegstad": { title: "Jordan Egstad (@jordanegstad)" },
   "https://x.com/stewartsc": { title: "Stewart Scott-Curran (@stewartsc)" },
   "https://atomicdesign.bradfrost.com/": {
@@ -257,7 +259,7 @@ export const THREAD: Array<Item> = [
   say("sam", "Nice. What was your part?"),
   say(
     "leo",
-    "I helped design the whole atomic ⚛️ design system and page templates for the Claude.com marketing website.",
+    "I helped design the whole atomic ⚛️ design system and page templates for the [Claude.com](https://claude.com/) marketing website.",
     sam("👏")
   ),
   say("sam", "When was this?"),
@@ -280,7 +282,7 @@ export const THREAD: Array<Item> = [
   say("sam", "Did you pick the colors? 🎨"),
   say(
     "leo",
-    "No, the palette came from the client, Anthropic. So did the typefaces, the icons, and the illustrations."
+    "No, the palette came from the client, [Anthropic](https://www.anthropic.com/). So did the typefaces, the icons, and the illustrations."
   ),
   say(
     "leo",

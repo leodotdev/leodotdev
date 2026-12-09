@@ -96,8 +96,20 @@ function LinkCard({ href }: { href: string }) {
   const host = new URL(href).hostname.replace(/^www\./, "")
   return (
     <a className="im-link" href={href} target="_blank" rel="noreferrer">
-      <span className="im-link-art" aria-hidden>
-        {host === "x.com" ? <TbBrandX /> : <TbWorld />}
+      <span
+        className="im-link-art"
+        data-ivory={host === "anthropic.com" ? "" : undefined}
+        aria-hidden
+      >
+        {host === "claude.com" ? (
+          <img src="/logo-claude.svg" alt="" width={22} height={22} />
+        ) : host === "anthropic.com" ? (
+          <img src="/logo-anthropic.svg" alt="" width={24} height={24} />
+        ) : host === "x.com" ? (
+          <TbBrandX />
+        ) : (
+          <TbWorld />
+        )}
       </span>
       <span className="im-link-text">
         <b>{LINKS[href]?.title ?? host}</b>

@@ -512,6 +512,10 @@
   color: var(--im-meta);
   font-size: 24px;
 }
+/* Anthropic's mark is near-black: it sits on the system's Ivory. */
+.im-link-art[data-ivory] {
+  background: #faf9f5;
+}
 .im-link-text {
   display: grid;
   min-width: 0;
