@@ -462,10 +462,18 @@
     min-width: 6px;
   }
   .stg-box {
-    /* One column: square again, since four to three of a phone's width is
-       too short for anything. */
-    height: min(100cqw, 100svh - 144px);
+    /* One column: the Stage's shape changes on the way down the devices
+       (Leo, 2026-12-09: "it can be taller on tablet, and taller on
+       mobile"): four to three on a desktop, five to six on a tablet, and
+       three to four on a phone (below), never taller than the window has.
+       It was square at both until then. */
+    height: min(120cqw, 100svh - 144px);
     border-radius: 32px;
+  }
+}
+@media (max-width: 640px) {
+  .stg-box {
+    height: min(133.33cqw, 100svh - 144px);
   }
 }
 
