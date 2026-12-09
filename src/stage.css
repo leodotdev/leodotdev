@@ -176,10 +176,13 @@
 .stg-parts button[aria-pressed="true"] {
   color: var(--color-foreground);
 }
+/* The theme dots and the header's three switches are one kind of thing:
+   20px discs, 12px apart (Leo, 2026-12-09: "these should essentially be
+   the same, lets try 12 gap"; these were 14px apart). */
 .stg-themes {
   display: flex;
   flex-shrink: 0;
-  gap: 14px;
+  gap: 12px;
 }
 
 /* What the segment shows. It runs under the Stage's foot and off its
@@ -845,11 +848,12 @@ html:root:has(.stg) {
   line-height: 17px;
 }
 
-/* The header's three round switches are 8px apart in the column (Leo,
-   2026-12-09: "make smallr the gap btwn these"; 16px, as on the other
-   pages), still 16px after Contact. */
+/* The header's three round switches are 12px apart in the column, as the
+   Stage's theme dots are (Leo, 2026-12-09: "make smallr the gap btwn
+   these", when they went from the other pages' 16px to 8px, then "lets
+   try 12 gap"), still 16px after Contact. */
 .stg-side .shrink-0.gap-4 > button + button + button {
-  margin-left: -8px;
+  margin-left: -4px;
 }
 
 /* The Stage's own demo cursor, for a trip out of a figure to a part's
