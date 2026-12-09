@@ -280,7 +280,7 @@ export function DemoCursor({
   // figure, and the tour and its notes are on whatever the settings say.
   const sink = useNoteSink()
   const guided = sink ? true : prefs.guided
-  const notes = sink ? true : prefs.notes
+  const notes = sink ? !sink.quiet : prefs.notes
   useEffect(() => {
     if (sink && noted && !noted.leaving)
       sink.tell(noted.items.map((item) => item.note))
@@ -1238,7 +1238,9 @@ export function DemoCursor({
       }
     >
       {children}
-      {lit && veiled && <Spotlight root={veiled} spot={lit} on={spotted} />}
+      {lit && veiled && !sink?.quiet && (
+        <Spotlight root={veiled} spot={lit} on={spotted} />
+      )}
       {frame ? createPortal(tip, frame) : tip}
       {noted &&
         !sink &&

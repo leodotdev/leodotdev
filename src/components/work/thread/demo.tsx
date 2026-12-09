@@ -30,7 +30,7 @@ const part = <T extends string>(
   name: T
 ) => lazy(() => load().then((m) => ({ default: m[name] })))
 
-const LIVE: Record<string, React.LazyExoticComponent<() => React.ReactNode>> = {
+export const LIVE: Record<string, React.LazyExoticComponent<() => React.ReactNode>> = {
   typography: part(
     () => import("@/components/work/claude/pages/typography"),
     "TypographyDoc"

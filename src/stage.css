@@ -1,0 +1,253 @@
+/* The Stage layout at /stage (Leo's sketch, 2026-12-09): a rough first
+   pass. The home page's lists in a 460px column at the left; at the right
+   the Stage, as wide as the window has left, with its caption and the
+   project's writing under it. Unlayered, so these win over the utilities
+   the reused home sections carry. */
+.stg {
+  /* Out of the site's 960px column, to the window's edges. */
+  margin-inline: calc(50% - 50vw);
+  display: grid;
+  grid-template-columns: 460px minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+  padding: 72px;
+}
+
+/* The left column. The home sections are sheets as wide as the window
+   (`bleed`) with the page's paddings; here they keep to the column. */
+.stg-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.stg-side .bleed {
+  margin: 0;
+  padding: 0;
+}
+.stg-side [class~="md:px-12"] {
+  padding-inline: 16px;
+}
+.stg-side [class~="md:mx-6"] {
+  margin-inline: 0;
+}
+.stg-side [class~="p-6"] {
+  padding: 8px 16px;
+}
+.stg-rule {
+  margin: 0 16px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.stg-main {
+  min-width: 0;
+}
+
+/* The Stage itself: a step off the page's ground, square where the window
+   is tall enough for it. */
+.stg-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: min(100cqw, 100svh - 144px);
+  min-height: 480px;
+  border-radius: 48px;
+  background: color-mix(
+    in srgb,
+    var(--color-card) 55%,
+    var(--color-background)
+  );
+}
+.stg-main {
+  container-type: inline-size;
+}
+
+.stg-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 34px;
+  padding: 24px 32px 0;
+}
+.stg-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+}
+.stg-parts button {
+  padding: 4px 0;
+  color: var(--color-muted-foreground);
+  transition: color 0.15s ease;
+}
+.stg-parts button:hover,
+.stg-parts button[aria-pressed="true"] {
+  color: var(--color-foreground);
+}
+.stg-themes {
+  display: flex;
+  flex-shrink: 0;
+  gap: 14px;
+}
+
+/* What the segment shows. It runs under the Stage's foot and off its
+   bottom edge, as a page does a window's, and scrolls inside. */
+.stg-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 28px 72px 96px;
+}
+.stg-view::-webkit-scrollbar {
+  display: none;
+}
+.stg-view > section:last-child {
+  padding-bottom: 0;
+}
+/* The line under a figure (its layout's name, its steps): the Stage has a
+   caption of its own. */
+.stg-view .fig-size {
+  display: none;
+}
+
+.stg-clip {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: var(--ratio);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.stg-view:has(.stg-clip) {
+  overflow: hidden;
+  padding-bottom: 96px;
+}
+.stg-clip > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The foot: the timeline, a bar to a segment, then back and next. */
+.stg-foot {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 24px 24px 40px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-card) 55%, var(--color-background)) 40%,
+    transparent
+  );
+}
+.stg-line {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+.stg-line li {
+  flex: 1;
+  min-width: 0;
+}
+.stg-line button {
+  display: block;
+  width: 100%;
+  /* A bar 12px tall in a place 38px tall to press. */
+  height: 38px;
+  background: linear-gradient(var(--bar), var(--bar)) center / 100% 12px
+    no-repeat;
+  --bar: color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  clip-path: inset(13px 0 round 6px);
+  transition: --bar 0.15s ease;
+}
+.stg-line button:hover {
+  --bar: color-mix(in srgb, var(--color-foreground) 22%, transparent);
+}
+.stg-line button[data-done] {
+  --bar: color-mix(in srgb, var(--color-foreground) 34%, transparent);
+}
+.stg-line button[aria-current] {
+  --bar: color-mix(in srgb, var(--color-foreground) 68%, transparent);
+}
+.stg-steps {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+.stg-steps button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--color-card);
+  color: var(--color-foreground);
+}
+.stg-steps button:disabled {
+  color: var(--color-muted-foreground);
+  opacity: 0.5;
+}
+
+.stg-cap {
+  margin-top: 8px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--color-muted-foreground);
+}
+.stg-text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 460px;
+  margin-top: 24px;
+}
+
+/* Narrow: one column, the Stage first. */
+@media (max-width: 1099px) {
+  .stg {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    padding: 24px;
+  }
+  .stg-main {
+    order: -1;
+  }
+  .stg-view {
+    padding-inline: 16px;
+  }
+  .stg-box {
+    border-radius: 32px;
+  }
+}
+
+/* A row's right side gives way in the narrow column: who it was for wraps
+   under itself, so the title keeps most of the row. */
+.stg-side [class~="md:max-w-none"] {
+  flex-shrink: 0;
+  max-width: 132px;
+}
+.stg-side [class~="md:flex-row"] {
+  flex-direction: column;
+  gap: 0;
+}
+.stg-side [class~="md:inline"] {
+  display: none;
+}

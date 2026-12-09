@@ -24,6 +24,7 @@
 @import "./powersearch.css";
 @import "./goldsky.css";
 @import "./imessage.css";
+@import "./stage.css";
 
 @custom-variant dark (&:is(.dark *));
 

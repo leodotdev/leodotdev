@@ -14,6 +14,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteLifeCalendarRouteImport } from './routes/_site/life-calendar'
 import { Route as SiteSoonRouteImport } from './routes/_site/soon'
+import { Route as SiteStageRouteImport } from './routes/_site/stage'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminExperienceRouteImport } from './routes/admin/experience'
 import { Route as AdminReferencesRouteImport } from './routes/admin/references'
@@ -71,6 +72,11 @@ const SiteLifeCalendarRoute = SiteLifeCalendarRouteImport.update({
 const SiteSoonRoute = SiteSoonRouteImport.update({
   id: '/soon',
   path: '/soon',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteStageRoute = SiteStageRouteImport.update({
+  id: '/stage',
+  path: '/stage',
   getParentRoute: () => SiteRoute,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -250,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/life-calendar': typeof SiteLifeCalendarRoute
   '/soon': typeof SiteSoonRoute
+  '/stage': typeof SiteStageRoute
   '/admin/experience': typeof AdminExperienceRoute
   '/admin/references': typeof AdminReferencesRoute
   '/admin/': typeof AdminIndexRoute
@@ -288,6 +295,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/life-calendar': typeof SiteLifeCalendarRoute
   '/soon': typeof SiteSoonRoute
+  '/stage': typeof SiteStageRoute
   '/admin/experience': typeof AdminExperienceRoute
   '/admin/references': typeof AdminReferencesRoute
   '/': typeof SiteIndexRoute
@@ -322,6 +330,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/_site/life-calendar': typeof SiteLifeCalendarRoute
   '/_site/soon': typeof SiteSoonRoute
+  '/_site/stage': typeof SiteStageRoute
   '/admin/experience': typeof AdminExperienceRoute
   '/admin/references': typeof AdminReferencesRoute
   '/_site/': typeof SiteIndexRoute
@@ -365,6 +374,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/life-calendar'
     | '/soon'
+    | '/stage'
     | '/admin/experience'
     | '/admin/references'
     | '/admin/'
@@ -403,6 +413,7 @@ export interface FileRouteTypes {
   to:
     | '/life-calendar'
     | '/soon'
+    | '/stage'
     | '/admin/experience'
     | '/admin/references'
     | '/'
@@ -436,6 +447,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/_site/life-calendar'
     | '/_site/soon'
+    | '/_site/stage'
     | '/admin/experience'
     | '/admin/references'
     | '/_site/'
@@ -513,6 +525,13 @@ declare module '@tanstack/react-router' {
       path: '/soon'
       fullPath: '/soon'
       preLoaderRoute: typeof SiteSoonRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/stage': {
+      id: '/_site/stage'
+      path: '/stage'
+      fullPath: '/stage'
+      preLoaderRoute: typeof SiteStageRouteImport
       parentRoute: typeof SiteRoute
     }
     '/admin/': {
@@ -867,6 +886,7 @@ const SiteWorkStickersRouteWithChildren =
 interface SiteRouteChildren {
   SiteLifeCalendarRoute: typeof SiteLifeCalendarRoute
   SiteSoonRoute: typeof SiteSoonRoute
+  SiteStageRoute: typeof SiteStageRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
   SiteWorkAmoRoute: typeof SiteWorkAmoRouteWithChildren
@@ -886,6 +906,7 @@ interface SiteRouteChildren {
 const SiteRouteChildren: SiteRouteChildren = {
   SiteLifeCalendarRoute: SiteLifeCalendarRoute,
   SiteSoonRoute: SiteSoonRoute,
+  SiteStageRoute: SiteStageRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteProjectsSlugRoute: SiteProjectsSlugRoute,
   SiteWorkAmoRoute: SiteWorkAmoRouteWithChildren,

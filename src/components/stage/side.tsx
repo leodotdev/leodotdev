@@ -1,0 +1,97 @@
+import { Link } from "@tanstack/react-router"
+import { Navigation } from "@/components/Navigation"
+import { ExperienceClient } from "@/components/projects/experience-client"
+import { ROW, ROW_LINK, RowContent } from "@/components/projects/list-row"
+import { ReferencesScroll } from "@/components/projects/references-scroll"
+import { ShowMoreButton, useShowMore } from "@/components/projects/show-more"
+import { cn } from "@/lib/utils"
+import { recentWork } from "@/lib/recent-work"
+import type { getHomePage } from "@/server/content"
+
+type PageData = Awaited<ReturnType<typeof getHomePage>>
+
+/**
+ * The left column beside the Stage: the home page in one narrow column
+ * (Leo's sketch, 2026-12-09), the name and Contact, then Recent Work,
+ * Experience, and References. A work the Stage can play is picked here and
+ * its row stays filled; the others still go to their own pages.
+ */
+export function Side({
+  experiences,
+  references,
+  staged,
+  current,
+  pick,
+}: PageData & {
+  /** The works the Stage can play, by their rows' addresses. */
+  staged: Array<string>
+  current: string
+  pick: (to: string) => void
+}) {
+  const { sectionRef, visible, toggle } = useShowMore(recentWork, "stage-work")
+  return (
+    <div className="stg-side">
+      <Navigation className="px-4 pt-0 md:px-4" />
+
+      <div id="recent-work" ref={sectionRef} className="bg-background">
+        <div className="px-4 pb-6 font-semibold">Recent Work</div>
+        <div className="flex flex-col gap-1">
+          {visible.map((work) => {
+            const content = (
+              <RowContent
+                logo={work.logo}
+                roundLogo={work.roundLogo}
+                smallLogo={work.smallLogo}
+                fallback={(work.client ?? work.title).charAt(0)}
+                title={work.title}
+                detail={work.summary}
+                name={<span className={ROW_LINK}>{work.client}</span>}
+                duration={work.year}
+              />
+            )
+            const accent = work.to?.split("/").pop()
+            if (work.to && staged.includes(work.to))
+              return (
+                <button
+                  key={work.title}
+                  type="button"
+                  aria-pressed={work.to === current}
+                  data-accent-of={accent}
+                  className={cn(
+                    ROW,
+                    "w-full text-start",
+                    work.to === current && "bg-card"
+                  )}
+                  onClick={() => pick(work.to!)}
+                >
+                  {content}
+                </button>
+              )
+            if (work.to)
+              return (
+                <Link
+                  key={work.title}
+                  to={work.to}
+                  data-accent-of={accent}
+                  className={ROW}
+                >
+                  {content}
+                </Link>
+              )
+            return (
+              <div key={work.title} className={ROW}>
+                {content}
+              </div>
+            )
+          })}
+        </div>
+        <ShowMoreButton toggle={toggle} />
+      </div>
+
+      <hr className="stg-rule" />
+      <ExperienceClient experiences={experiences} />
+      <hr className="stg-rule" />
+      <ReferencesScroll references={references} />
+    </div>
+  )
+}

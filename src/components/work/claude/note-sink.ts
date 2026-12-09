@@ -12,6 +12,12 @@ import type { FigureNote } from "@/components/work/claude/figure-notes"
 export type NoteSink = {
   /** The notes just come up: one as the cursor tells it, or all at once. */
   tell: (notes: Array<FigureNote>) => void
+  /**
+   * Nothing is said at all: the demo cursor plays without stopping for its
+   * notes, and nothing is picked out by the spotlight (the Stage, whose
+   * paragraphs under it tell the story instead).
+   */
+  quiet?: boolean
 }
 
 const Sink = createContext<NoteSink | null>(null)
