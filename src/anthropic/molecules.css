@@ -220,7 +220,11 @@
   display: inline-flex;
   max-width: 100%;
   padding: 8px;
+  /* A pill, round at both ends, as the file draws it (a 24px radius on a
+     track 44px tall): without `round` the site's squircle made it a soft
+     box (Leo, 2026-12-09: "tabs dont look right, double check figma"). */
   border-radius: 24px;
+  corner-shape: round;
   background: var(--ads-bg-3);
   overflow-x: auto;
   scrollbar-width: none;
@@ -240,6 +244,10 @@
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
+}
+/* (The file sets the tabs a pixel over each other.) */
+.ads-tab + .ads-tab {
+  margin-left: -1px;
 }
 .ads-tab:is(:hover, [data-state="hover"]):not([aria-selected="true"]) {
   color: var(--ads-fg);
