@@ -53,77 +53,81 @@ export function HeroCarousel({ theme = "slate" }: { theme?: string } = {}) {
       aria-roledescription="carousel"
       aria-label="Featured posts"
     >
-      <div className="ads-hero-carousel-media">
-        {SLIDES.map((slide, i) => (
-          <Pic
-            key={slide.image}
-            src={slide.image}
-            alt=""
-            data-current={i === index ? "" : undefined}
-            loading="lazy"
-          />
-        ))}
-      </div>
-      <div className="ads-hero-carousel-panel">
-        {/* Each post's text is laid in the same cell, so the panel keeps
-            the height of the longest and nothing below it moves. */}
-        <div className="ads-hero-carousel-slides">
+      {/* (The row is a box of its own: the section is the container its
+          layouts go by, and a container cannot restyle itself.) */}
+      <div className="ads-hero-carousel-row">
+        <div className="ads-hero-carousel-media">
           {SLIDES.map((slide, i) => (
-            <div
-              key={slide.title}
-              className="ads-hero-carousel-text"
+            <Pic
+              key={slide.image}
+              src={slide.image}
+              alt=""
               data-current={i === index ? "" : undefined}
-              aria-hidden={i !== index}
-              inert={i !== index}
-            >
-              <div className="ads-hero-carousel-meta ads-caption-1">
-                <Button
-                  variant="secondary"
-                  size="tiny"
-                  corner="round"
-                  icon="only"
-                  glyph={<TbDots aria-hidden />}
-                  aria-label="More"
-                  className="ads-hero-carousel-more"
-                />
-                <span>{slide.topic}</span>
-                <span>{slide.date}</span>
-              </div>
-              <h2 className="ads-heading-5">{slide.title}</h2>
-              <p className="ads-body-3">{slide.summary}</p>
-              <Button
-                variant="secondary"
-                size="small"
-                icon="trailing"
-                className="ads-hero-carousel-read"
-              >
-                Read more
-              </Button>
-            </div>
+              loading="lazy"
+            />
           ))}
         </div>
-        <div className="ads-hero-carousel-pages">
-          <Button
-            variant="tertiary"
-            size="small"
-            icon="only"
-            glyph={<TbArrowLeft aria-hidden />}
-            aria-label="Previous post"
-            className="ads-hero-carousel-prev"
-            onClick={() => go(-1)}
-          />
-          <span className="ads-caption-2-mono" aria-live="polite">
-            {two(index + 1)} / {two(SLIDES.length)}
-          </span>
-          <Button
-            variant="tertiary"
-            size="small"
-            icon="only"
-            glyph={<TbArrowRight aria-hidden />}
-            aria-label="Next post"
-            className="ads-hero-carousel-next"
-            onClick={() => go(1)}
-          />
+        <div className="ads-hero-carousel-panel">
+          {/* Each post's text is laid in the same cell, so the panel keeps
+            the height of the longest and nothing below it moves. */}
+          <div className="ads-hero-carousel-slides">
+            {SLIDES.map((slide, i) => (
+              <div
+                key={slide.title}
+                className="ads-hero-carousel-text"
+                data-current={i === index ? "" : undefined}
+                aria-hidden={i !== index}
+                inert={i !== index}
+              >
+                <div className="ads-hero-carousel-meta ads-caption-1">
+                  <Button
+                    variant="secondary"
+                    size="tiny"
+                    corner="round"
+                    icon="only"
+                    glyph={<TbDots aria-hidden />}
+                    aria-label="More"
+                    className="ads-hero-carousel-more"
+                  />
+                  <span>{slide.topic}</span>
+                  <span>{slide.date}</span>
+                </div>
+                <h2 className="ads-heading-5">{slide.title}</h2>
+                <p className="ads-body-3">{slide.summary}</p>
+                <Button
+                  variant="secondary"
+                  size="small"
+                  icon="trailing"
+                  className="ads-hero-carousel-read"
+                >
+                  Read more
+                </Button>
+              </div>
+            ))}
+          </div>
+          <div className="ads-hero-carousel-pages">
+            <Button
+              variant="tertiary"
+              size="small"
+              icon="only"
+              glyph={<TbArrowLeft aria-hidden />}
+              aria-label="Previous post"
+              className="ads-hero-carousel-prev"
+              onClick={() => go(-1)}
+            />
+            <span className="ads-caption-2-mono" aria-live="polite">
+              {two(index + 1)} / {two(SLIDES.length)}
+            </span>
+            <Button
+              variant="tertiary"
+              size="small"
+              icon="only"
+              glyph={<TbArrowRight aria-hidden />}
+              aria-label="Next post"
+              className="ads-hero-carousel-next"
+              onClick={() => go(1)}
+            />
+          </div>
         </div>
       </div>
     </section>

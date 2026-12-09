@@ -456,7 +456,7 @@ function AudioDoc() {
         <Specimen figure>
           <DemoCursor
             steps={AUDIO_DEMO}
-            className="grid justify-center gap-6 px-6 py-10 md:grid-cols-[auto_auto] md:px-8"
+            className="audio-versions grid justify-center gap-6 px-6 py-10 md:grid-cols-[auto_auto] md:px-8"
           >
             {PLAYERS.map(([version, width], i) => (
               <div key={i} className="max-w-full" style={{ width }}>

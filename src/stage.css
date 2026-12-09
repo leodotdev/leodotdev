@@ -844,3 +844,10 @@ html:root:has(.stg) {
   background: linear-gradient(to bottom, var(--stg-ground) 10%, transparent);
   pointer-events: none;
 }
+
+/* The Audio Player's four versions are two across by the window's width in
+   the docs; the Stage's figure is narrower than the window says, so there
+   they are one column, each at its own width. */
+.stg-view .audio-versions {
+  grid-template-columns: minmax(0, auto);
+}

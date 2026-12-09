@@ -987,10 +987,16 @@
 /* Desktop: the post's panel at the left, its picture at the right. */
 .ads-hero-carousel {
   container: ads-carousel / inline-size;
-  display: flex;
-  flex-direction: row-reverse;
   background: var(--ads-bg);
   color: var(--ads-fg);
+}
+/* The row is a box inside the container, so the layouts below can turn it:
+   set on the container itself, their rule for it never applied, and a
+   carousel narrower than a desktop kept its picture squeezed out beside
+   the panel. */
+.ads-hero-carousel-row {
+  display: flex;
+  flex-direction: row-reverse;
 }
 .ads-hero-carousel-media {
   position: relative;
@@ -1068,7 +1074,7 @@
 /* Laptop and down: the picture on top, the panel under it, the arrows at
    its right. */
 @container ads-carousel (max-width: 1019px) {
-  .ads-hero-carousel {
+  .ads-hero-carousel-row {
     flex-direction: column;
   }
   .ads-hero-carousel-media {
