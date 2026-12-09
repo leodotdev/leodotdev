@@ -26,9 +26,10 @@
   gap: 24px;
   min-width: 0;
   grid-column: span 4;
-  /* What it says starts on the column's own edge: a row's fill and a
-     button's reach 16px past it, into the margin and the gutter. */
-  margin-inline: -16px;
+  /* Everything in it keeps inside the four columns, a row's fill and the
+     buttons included (Leo, 2026-12-09: "the left should fit within the
+     cols"; they reached 16px past them for a few minutes), so the words
+     start 16px in. */
 }
 .stg-side .bleed {
   margin: 0;
