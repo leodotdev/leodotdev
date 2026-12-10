@@ -1169,11 +1169,24 @@ html:not(.dark) .stg {
    "remove all gaps between listitmes on the left for now"): Recent Work's
    rows were 4px apart, and each row keeps its 1px edge, which overlaps
    the next row's. */
+/* Since later that day they are 8px apart with no dead strip between
+   (Leo: "lets have 8 gaps between listitems on the left but do that thing
+   where there arent any dead hovers"): each row reaches 4px into the gap
+   above and below it for the pointer, so the pointer is always on one row
+   or the next. */
 .stg-side .flex.flex-col.gap-1 {
   gap: 0;
 }
+.stg-side .flex.flex-col > [class~="group/item"] {
+  position: relative;
+}
 .stg-side .flex.flex-col > [class~="group/item"] + [class~="group/item"] {
-  margin-top: -1px;
+  margin-top: 8px;
+}
+.stg-side .flex.flex-col > [class~="group/item"]::before {
+  position: absolute;
+  inset: -5px 0;
+  content: "";
 }
 
 /* 24px over a Show more button in the column (Leo, 2026-12-10: "make this

@@ -1,13 +1,13 @@
 import type { StageProject } from "@/components/stage/types"
 import { AuditStrip } from "@/components/work/stickers/audit"
 import {
-  BulkStory,
-  CatalogStory,
-  DetailsStory,
-  PreviewStory,
-  RoundsDoc,
-  UploadStory,
+  BulkDoc,
+  CatalogDoc,
+  DetailsDoc,
+  PreviewDoc,
+  UploadDoc,
 } from "@/components/work/stickers/figures"
+import { BeforeBento, RoundsBento } from "@/components/stage/stickers-bento"
 
 // The Stories Sticker Tool as the Stage plays it (Leo, 2026-12-09: "make
 // stories sticker tool in this new stage format — keep annotations and
@@ -30,16 +30,14 @@ import {
 // from that team's research, which he was handed and did not write.
 
 const Deck = () => <AuditStrip bare />
-const Rounds = () => <RoundsDoc bare />
 
-/** A tool part is one preview (Leo, 2026-12-10: "what happened to the
-    previews? it's all before shots"; it was two parts, Before and After,
-    and the Stage opened on the first): the old tool's screens, each told
-    by a note, then the working tool and its demo, in the same window
-    (`story` on the figure's `Stage`, figures.tsx). */
+/** A tool part is one preview, the working tool and its demo. The old
+    tool's screens are a segment of their own now, Before, straight after
+    the research (Leo, 2026-12-10: "after the stickers tool overview, lets
+    have all the before shots with annotations"); for a few hours they lay
+    over each tool's preview first, as Before and After stops. */
 const one = (slug: string, name: string, view: React.ComponentType) => [
-  // (The two halves of its story, named at the Stage's top left.)
-  { slug, name, view, plain: true, stops: ["Before", "After"] },
+  { slug, name, view, plain: true },
 ]
 
 export const STICKERS: StageProject = {
@@ -68,6 +66,24 @@ export const STICKERS: StageProject = {
       ],
     },
     {
+      slug: "before",
+      title: "Before",
+      caption: "The old tool",
+      text: [
+        "The old tool, as the team’s research found it: the six steps it took to deploy one sticker, and four findings about the tool as a whole. The screens and the words beside them are the team’s.",
+        "Each part of my design answers some of these.",
+      ],
+      parts: [
+        {
+          slug: "screens",
+          name: "Before",
+          view: BeforeBento,
+          plain: true,
+          time: 24000,
+        },
+      ],
+    },
+    {
       slug: "explorations",
       title: "Explorations",
       caption: "Frames from my design file",
@@ -78,7 +94,7 @@ export const STICKERS: StageProject = {
         {
           slug: "rounds",
           name: "Explorations",
-          view: Rounds,
+          view: RoundsBento,
           plain: true,
           time: 20000,
         },
@@ -91,7 +107,7 @@ export const STICKERS: StageProject = {
         "Finding one sticker in the old tool meant scrolling, or pasting its ID into the browser’s find, and its filters found little.",
         "I designed one list of every sticker, with a search that takes filters, where a row opens to its assets.",
       ],
-      parts: one("catalog", "Catalog", CatalogStory),
+      parts: one("catalog", "Catalog", CatalogDoc),
     },
     {
       slug: "preview",
@@ -100,7 +116,7 @@ export const STICKERS: StageProject = {
         "The tray is what people see in the camera, and its order was kept by hand, one index at a time, with a refresh to see each change.",
         "I put the tray beside the list, so a sticker is dragged to its place and seen as it will be.",
       ],
-      parts: one("preview", "Tray Preview", PreviewStory),
+      parts: one("preview", "Tray Preview", PreviewDoc),
     },
     {
       slug: "details",
@@ -109,7 +125,7 @@ export const STICKERS: StageProject = {
         "A gatekeeper or a collection each took a form and a refresh.",
         "I designed one panel for one sticker: its assets, gatekeepers, collections, and activity, changed in place.",
       ],
-      parts: one("details", "Details", DetailsStory),
+      parts: one("details", "Details", DetailsDoc),
     },
     {
       slug: "bulk",
@@ -118,7 +134,7 @@ export const STICKERS: StageProject = {
         "Most fields in the old tool took one input at a time.",
         "I designed Bulk Edit: select any number of stickers and make one change to all of them.",
       ],
-      parts: one("bulk", "Bulk Edit", BulkStory),
+      parts: one("bulk", "Bulk Edit", BulkDoc),
     },
     {
       slug: "upload",
@@ -127,7 +143,7 @@ export const STICKERS: StageProject = {
         "Uploading was one sticker, then a refresh, then a search for it.",
         "I designed a dialog that takes several stickers at once, each named, labeled, grouped, and put in order before any is added.",
       ],
-      parts: one("upload", "Upload", UploadStory),
+      parts: one("upload", "Upload", UploadDoc),
     },
   ],
 }

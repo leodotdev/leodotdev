@@ -447,7 +447,7 @@ export const UploadStory = () => <Stage steps={UPLOAD_STEPS} story="upload" />
  * they can be read off it. The line over the design that follows is Leo's,
  * and says only what the design file shows.
  */
-type Pain = { slide: number; wide?: boolean; name: string; text: string }
+export type Pain = { slide: number; wide?: boolean; name: string; text: string }
 
 const BEFORE: Partial<Record<string, { pains: Array<Pain>; after: string }>> = {
   catalog: {
@@ -538,6 +538,24 @@ const BEFORE: Partial<Record<string, { pains: Array<Pain>; after: string }>> = {
   },
 }
 
+/** Every old screen with its finding, in the order of the team's audit:
+    its six steps, then its four findings (the Stage's Before bento). */
+export const PAINS: Array<Pain> = Object.values(BEFORE)
+  .flatMap((chapter) => chapter?.pains ?? [])
+  .sort(
+    (a, b) =>
+      Number(!a.name.startsWith("Step")) - Number(!b.name.startsWith("Step")) ||
+      a.slide - b.slide
+  )
+export const painShot = (pain: Pain): Shot => ({
+  src: `/work/stickers/before/before-${String(pain.slide).padStart(2, "0")}.webp`,
+  width: pain.wide ? 1508 : 1151,
+  height: pain.wide ? 796 : 569,
+  alt: `The old tool: ${pain.name}`,
+  label: pain.name,
+  text: pain.text,
+})
+
 /** The line over a tab's design, if it has a Before to answer. */
 export const afterOf = (slug: string) => BEFORE[slug]?.after
 
@@ -594,7 +612,7 @@ export function Before({ slug }: { slug: string }) {
 // The file's two earlier rounds, as frames exported from it (the photos of
 // people in them covered by a plain disc). What is said under each is what
 // the frame shows, and one of the notes written beside the last round.
-const ROUNDS: Array<{
+export const ROUNDS: Array<{
   src: string
   width: number
   height: number
