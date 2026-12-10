@@ -846,8 +846,13 @@ html:root:has(.stg) {
 .stg-view .stg-bento > [data-figure] > .stg-bento-tile {
   height: 100%;
 }
+/* A tile's contents keep 28px from its sides and 20px from its foot (Leo,
+   2026-12-09: "bentos should have their own content padding, tooltip text
+   and color swatches and layout are all too close to the edge (captions
+   are fine though)"; it was 14px and 10px). The caption stays where it
+   was. */
 .stg-view .stg-basics > [data-figure] > .stg-bento-tile {
-  padding: 30px 14px 10px;
+  padding: 30px 28px 20px;
 }
 .stg-view .stg-basics .stg-m-forms .gap-3 {
   gap: 8px;

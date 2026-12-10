@@ -26,12 +26,12 @@ export function ColorTile({ className }: { className: string }) {
           2026-12-09: "too much stretching and clays and switch should be
           centered on next line, more like the figma"). */}
       <div className="stg-bento-tile flex-col gap-2">
-        <div className="flex justify-center gap-[3px]">
+        <div className="flex w-full justify-center gap-[3px]">
           {GRAYS.map(([step, value], i) => (
             <div
               key={step}
               title={value}
-              className="h-12 w-[16px] rounded-[2px]"
+              className="h-12 max-w-[16px] min-w-0 flex-1 rounded-[2px]"
               style={{
                 background: value,
                 outline:
