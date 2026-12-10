@@ -233,6 +233,10 @@
   display: flex;
   flex: none;
   flex-direction: column;
+  /* What it shows is in the middle of the Stage's height, a preview and a
+     bento alike (Leo, 2026-12-10: "bento groups should be centered",
+     "like previews too"); something taller starts at the top. */
+  justify-content: safe center;
   min-height: 100cqh;
 }
 /* A preview is a laptop's screen, at a MacBook Air's ratio, 2560 to 1664
@@ -277,6 +281,11 @@
       height: calc(var(--scr-h) / 0.8 - 52px) !important;
     }
   }
+}
+/* (A docs chapter keeps 48px under it for the next one, which on the
+   Stage would set its preview that much off the middle.) */
+.stg-view .stg-part [class*="scroll-mt-"] {
+  padding-bottom: 0;
 }
 .stg-part[data-swap] {
   animation: stg-swap 200ms ease-out;
@@ -781,6 +790,10 @@ html.show-grid:has(.stg) body::after {
     --cds-hair: calc(1px / var(--stg-z));
     --cds-unscale: calc(1 / var(--stg-z));
     zoom: var(--stg-z);
+    /* In the middle of the Stage's height, as a preview is (Leo,
+       2026-12-10: "bento groups should be centered", "like previews
+       too"): it sat at the top once it was no longer the view's height. */
+    margin-block: auto;
   }
   .stg-view .stg-basics > [data-figure] {
     min-height: 0;
