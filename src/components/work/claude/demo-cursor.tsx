@@ -1290,8 +1290,11 @@ export function DemoCursor({
       )}
       {frame ? createPortal(tip, frame) : tip}
       {noted &&
-        !sink &&
-        createPortal(<FigureNotes noted={noted} />, noted.host)}
+        (!sink || sink.cards) &&
+        createPortal(
+          <FigureNotes noted={noted} inside={Boolean(sink?.cards)} />,
+          noted.host
+        )}
       {/* (Not for a figure with one note: there is nowhere to go. Leo,
           2026-12-04.) */}
       {pager &&

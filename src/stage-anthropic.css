@@ -1,0 +1,117 @@
+/* Anthropic.com's one-page segments on the Stage
+   (src/components/stage/anthropic-pages.tsx): Cards & Lists, Table, Form &
+   Accordion, and Quotes & Media, each a skeleton of its page in a
+   browser's window with only its components real. Unlayered, as stage.css
+   is, so it wins over the utilities and the docs' own rules. */
+
+/* The window, with the browser's bar over it, is as tall as the Stage's
+   view, and the page scrolls inside it, as A Post's Pieces does
+   (`.stg-post` in stage.css). The figure is drawn at 80% from 1024px. */
+.stg-view .stg-ap {
+  height: calc(100cqh - 52px);
+}
+@media (min-width: 1024px) {
+  .stg-view .stg-ap {
+    height: calc(100cqh / 0.8 - 52px);
+  }
+}
+
+/* What the window holds: the page, scrolling, and over it whatever opens
+   from the window's side (the fly-out, the form's panel), which so never
+   changes the page's height. */
+.stg-ap-stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--ads-bg);
+}
+.stg-ap-scroll {
+  --stg-ap-side: clamp(24px, 4cqw, 48px);
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  container-type: inline-size;
+  background: var(--ads-bg);
+}
+.stg-ap-scroll::-webkit-scrollbar {
+  display: none;
+}
+/* (The skeleton header's own margins, where a real page's would be.) */
+.stg-ap-scroll > .ads-demo-skel-nav {
+  --page-side: var(--stg-ap-side);
+}
+
+/* A page's opening, and a stretch of it: its side margins, and 56px
+   between one real thing and the next. */
+.stg-ap-opening {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px var(--stg-ap-side) 8px;
+}
+.stg-ap-side {
+  padding: 48px var(--stg-ap-side) 0;
+}
+.stg-ap-last {
+  padding-bottom: 72px;
+}
+.stg-ap-run,
+.stg-ap-group {
+  display: flex;
+  flex-direction: column;
+}
+.stg-ap-run {
+  gap: 56px;
+}
+.stg-ap-group {
+  gap: 32px;
+}
+/* The skeleton between two real things is short (Leo, 2026-12-09: "too
+   much skeleton btwn components"): a heading and two lines. */
+.stg-ap-between {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 640px;
+}
+.stg-ap-group.items-center > .stg-ap-between {
+  align-self: center;
+}
+
+/* A block that is a long read's column in the docs has none of the
+   height its own page gave it there, and only the room above it. */
+.stg-ap-block {
+  height: auto;
+}
+.stg-ap-block > .ads-lr-column {
+  padding-block: 48px 0;
+}
+
+/* The accordion's column sits in the middle of the page. */
+.stg-ap-research .ads-accordion-page {
+  padding-top: 0;
+}
+
+/* The article's head, over its column. */
+.stg-ap-head {
+  padding-top: 8px;
+}
+.stg-ap-article .ads-om-article {
+  padding-bottom: 72px;
+}
+
+/* The three case studies keep to one row where the page has nearly the
+   room: each is 286px in the file, a little more than a third of the
+   Stage's figure, so there they give up a few pixels each, not the
+   third card its place in the row. */
+@container (min-width: 700px) {
+  .stg-ap-stage .ads-cases {
+    flex-wrap: nowrap;
+  }
+  .stg-ap-stage .ads-case {
+    flex: 0 1 286px;
+    min-width: 0;
+  }
+}

@@ -20,6 +20,13 @@ export type NoteSink = {
    */
   quiet?: boolean
   /**
+   * The notes are still drawn as cards, as well as told here, but on the
+   * figure itself, each beside its part, never out in the window's
+   * gutters (a project on the Stage that keeps its annotations: what is
+   * beside the Stage is the lists' column, not a gutter).
+   */
+  cards?: boolean
+  /**
    * No demo cursor plays at all (a part of the Stage's preview that is
    * not the one being shown: its turn comes).
    */

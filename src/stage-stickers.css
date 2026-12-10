@@ -1,0 +1,105 @@
+/*
+ * The Stories Sticker Tool on the Stage (src/components/stage/stickers.tsx;
+ * the Stage's own rules are src/stage.css, which this follows).
+ *
+ * The project has no themes, so the Stage has no dots for it and is one
+ * plain light box whatever the page wears, as it is Ivory for the design
+ * systems until a theme is picked: the tool's own grays, a step under the
+ * tool's ground so the tool and the old tool's screens stand off it.
+ */
+.stg-box[data-system="stickers"] {
+  --stg-ground: #e9ebee;
+  --color-background: #f5f6f7;
+  --color-card: #fff;
+  --color-foreground: #1c1e21;
+  --color-secondary: #444950;
+  --color-muted-foreground: #606770;
+  --color-border: #ccd0d5;
+}
+/* Inside its figures the accent is the project's own, as on its docs. */
+.stg-box[data-system="stickers"] .stg-view {
+  --tint: var(--accent-stickers);
+  --color-tint: var(--accent-stickers);
+  --color-ring: var(--accent-stickers);
+  --demo-ring: var(--accent-stickers);
+}
+
+/* The tool's figure, and the Before figure, which is as wide: nearly the
+   Stage's whole width, not the six columns the systems' figures keep to,
+   since the tool is a 1366px app and is drawn small enough as it is. The
+   docs size it by the window; here it is the view's width less 32px a
+   side, the Stage's own inset (`.stg-top`), reaching out of the view's
+   padding as the clips' row does. */
+.stg-view .stkf {
+  /* (The view's side padding, from the view's own width: see
+     `.stg-strip`.) */
+  --side: calc((100cqw + var(--gut)) / 6);
+  --stkf-wide: calc(100cqw + 2 * var(--side) - 64px);
+  flex: none;
+  width: var(--stkf-wide);
+  margin-inline: calc(32px - var(--side));
+}
+.stg-view .stkf-box {
+  --stkf-w: 100cqw;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.03),
+    0 8px 24px -12px rgb(0 0 0 / 0.07);
+}
+@supports (width: round(down, 1px, 1px)) {
+  .stg-view .stkf {
+    --stkf-wide: round(down, calc(100cqw + 2 * var(--side) - 64px), 2px);
+  }
+  .stg-view .stkf-box {
+    --stkf-w: round(down, 100cqw, 2px);
+  }
+}
+/* (The shadow is the box's, above: the frame inside it is clipped.) */
+.stg-view .stkf-frame[data-figure] {
+  box-shadow: none;
+}
+/* On a phone's Stage the tool keeps the docs' least width and scrolls
+   sideways in its figure, as it does on the docs. */
+@container (max-width: 560px) {
+  .stg-view .stkf {
+    --side: 0px;
+    --stkf-wide: 100cqw;
+    margin-inline: 0;
+  }
+  .stg-view .stkf-box {
+    --stkf-w: 682px;
+  }
+}
+
+/* The notes' cards lie on the tool, which is light whatever the page
+   wears: so they are the dark card, the light page's, on both. */
+.stg-view .stkf .fig-notes {
+  --pl-card: var(--ads-gray-950);
+  --pl-card-fg: var(--ads-gray-050);
+  --pl-card-line: var(--ads-gray-700);
+  --pl-card-shadow:
+    0 0 0 0.5px rgb(255 255 255 / 0.22), 0 2px 6px -2px rgb(0 0 0 / 0.3),
+    0 12px 32px -10px rgb(0 0 0 / 0.5);
+  --pl-card-decision: #e86b6b;
+  --pl-card-concept: #90c3f6;
+  --pl-card-discovery: #8fc4b2;
+}
+
+/* The research deck's slides and the explorations' frames: each a row
+   that scrolls sideways and drifts, reaching the Stage's two edges, its
+   first picture starting on the figures' column (as `.stg-strip`). */
+.stg-view .stg-stk-row {
+  --side: calc((100cqw + var(--gut)) / 6);
+  flex: none;
+  margin-inline: calc(-1 * var(--side));
+  padding-inline: var(--side);
+  overscroll-behavior-x: contain;
+  user-select: none;
+}
+.stg-view .stg-stk-row img {
+  -webkit-user-drag: none;
+}
+/* A frame of the explorations is no taller than the Stage has, with its
+   lines under it. */
+.stg-view .stkr.stg-stk-row img {
+  height: min(384px, 100cqh - 120px);
+}

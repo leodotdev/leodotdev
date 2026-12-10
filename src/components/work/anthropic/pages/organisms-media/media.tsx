@@ -282,7 +282,7 @@ const tab = ".ads-media-tabs .ads-btn"
 const item = ".ads-playlist-item"
 const CAROUSEL = ".ads-media-carousel"
 const PLAYLIST = ".ads-playlist"
-const MEDIA_DEMO: Array<DemoStep> = [
+export const MEDIA_DEMO: Array<DemoStep> = [
   {
     on: tab,
     text: "Three",

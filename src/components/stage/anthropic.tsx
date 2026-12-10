@@ -1,10 +1,16 @@
 import {
   organismArticle,
-  organismContent,
-  organismMedia,
   organismSite,
   template,
 } from "@/components/stage/anthropic-live"
+import {
+  CARDS_STOPS,
+  CardsListsPage,
+  MEDIA_STOPS,
+  MediaPage,
+  TABLE_STOPS,
+  TablePage,
+} from "@/components/stage/anthropic-pages"
 import { AnthropicBasics } from "@/components/stage/anthropic-basics"
 import { POST_STOPS, PostPage } from "@/components/stage/anthropic-post"
 import { SITE_STOPS, SitePage } from "@/components/stage/anthropic-site"
@@ -138,13 +144,12 @@ export const ANTHROPIC: StageProject = {
         "Each is laid out on the page’s grid and holds up from a desktop down to a phone.",
       ],
       parts: [
-        { slug: "stats", name: "Stats", view: organismArticle("stats") },
-        { slug: "cards", name: "Cards", view: organismContent("cards") },
-        { slug: "lists", name: "Lists", view: organismContent("lists") },
         {
-          slug: "latest-updates",
-          name: "Latest Updates",
-          view: organismContent("latest-updates"),
+          slug: "cards",
+          name: "Cards & Lists",
+          view: CardsListsPage,
+          stops: CARDS_STOPS,
+          time: 80000,
         },
       ],
     },
@@ -156,14 +161,13 @@ export const ANTHROPIC: StageProject = {
         "Reveals, transitions, and motion like the panel’s are things I prototyped as options for the team to choose from.",
       ],
       parts: [
-        { slug: "table", name: "Table", view: organismContent("table") },
-        { slug: "form", name: "Form", view: organismArticle("form") },
         {
-          slug: "accordion",
-          name: "Accordion",
-          view: organismContent("accordion"),
+          slug: "table",
+          name: "Table, Form & Accordion",
+          view: TablePage,
+          stops: TABLE_STOPS,
+          time: 110000,
         },
-        { slug: "fly-out", name: "Fly-out", view: organismContent("fly-out") },
       ],
     },
     {
@@ -173,11 +177,12 @@ export const ANTHROPIC: StageProject = {
         "What people say, one at a time or in a row, then pictures and videos under tabs, and a playlist beside its video.",
       ],
       parts: [
-        { slug: "quotes", name: "Quotes", view: organismMedia("quotes") },
         {
-          slug: "media-carousel",
-          name: "Media",
-          view: organismMedia("media-carousel"),
+          slug: "media",
+          name: "Quotes & Media",
+          view: MediaPage,
+          stops: MEDIA_STOPS,
+          time: 35000,
         },
       ],
     },

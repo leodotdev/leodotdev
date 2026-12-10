@@ -88,7 +88,7 @@ export function LatestUpdates({ step = 2 }: { step?: number }) {
 // tablet and phone frames do, lets it out, and loads the rest. Its notes
 // are the "Latest Updates Module" component's parts, the "Updates Item"
 // component's one property, and the widths the section draws.
-const UPDATES_DEMO: Array<DemoStep> = [
+export const UPDATES_DEMO: Array<DemoStep> = [
   {
     on: ".ads-update .ads-btn",
     nth: 0,

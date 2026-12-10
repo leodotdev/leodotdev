@@ -139,7 +139,7 @@ export function FlyOutPage() {
 
 // It opens a case study, reads down it, and sends it back with the arrow.
 // Its notes are the "Fly-out" component's two parts and its sample words.
-const FLYOUT_DEMO: Array<DemoStep> = [
+export const FLYOUT_DEMO: Array<DemoStep> = [
   { on: ".ads-case .ads-btn", nth: 1, rest: 500 },
   {
     on: ".ads-case .ads-btn",

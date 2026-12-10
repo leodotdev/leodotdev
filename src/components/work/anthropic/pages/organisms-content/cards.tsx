@@ -177,7 +177,7 @@ const CASE_DEMO: Array<DemoStep> = [
   { on: ".ads-case .ads-btn", nth: 2, rest: 900 },
 ]
 
-const GRID = [
+export const GRID = [
   [
     "Economic Research",
     "Jan. 12, 2026",
@@ -208,7 +208,7 @@ const GRID = [
 // figure in place of four): the case studies under their heading, the
 // index's grid, two downloads, and a tout in a stretch of running text.
 // Then the page is narrowed until the tout turns to a column, and let out.
-const CARDS_DEMO: Array<DemoStep> = [
+export const CARDS_DEMO: Array<DemoStep> = [
   ...CASE_DEMO.map((step) => ({ ...step, spot: ".ads-cases" })),
   {
     on: ".ads-grid-item",

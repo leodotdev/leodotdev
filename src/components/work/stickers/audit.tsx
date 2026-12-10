@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { cn } from "@/lib/utils"
 import { Lightbox } from "@/components/work/stickers/lightbox"
 import type { Shot } from "@/components/work/stickers/lightbox"
 import { useDriftStrip, usePicture } from "@/components/work/claude/media"
@@ -244,28 +245,42 @@ const SHOTS: Array<Shot> = SLIDES.map((slide) => ({
  * before that a row of slides 450px tall, 12px apart. A press on one opens
  * it large (`Lightbox`).
  */
-export function AuditStrip() {
+export function AuditStrip({
+  bare = false,
+}: {
+  /**
+   * In a box of its own (the Stage): the row alone, reaching that box's
+   * edges and not the window's, with no line under it (the Stage's own
+   * caption says whose the slides are).
+   */
+  bare?: boolean
+}) {
   const { strip, items } = useDriftStrip(SLIDES)
   const [open, setOpen] = useState<number | null>(null)
   return (
     // (96px under it, before the overview's list of contents: the same on
     // every project. Leo, 2026-12-03: "bump up the gap above all overview
     // ToCs, and make them all the same across projects that have them".)
-    <figure className="mb-24 flex flex-col gap-3">
+    <figure className={bare ? "m-0" : "mb-24 flex flex-col gap-3"}>
       <ul
         ref={strip}
         aria-label="The team’s research"
         tabIndex={0}
-        className="amor-strip bleed scrollbar-hide flex cursor-grab gap-8 overflow-x-auto data-[dragging]:cursor-grabbing data-[dragging]:select-none"
+        className={cn(
+          bare ? "stg-stk-row" : "bleed",
+          "amor-strip scrollbar-hide flex cursor-grab gap-8 overflow-x-auto data-[dragging]:cursor-grabbing data-[dragging]:select-none"
+        )}
       >
         {items.map((slide) => (
           <Slide key={slide.id} {...slide} onOpen={() => setOpen(slide.n)} />
         ))}
       </ul>
-      <figcaption className="text-xs text-muted-foreground">
-        The Story Creation team’s UX research, as I received it: the old tool’s
-        audit, and what to build in its place
-      </figcaption>
+      {!bare && (
+        <figcaption className="text-xs text-muted-foreground">
+          The Story Creation team’s UX research, as I received it: the old
+          tool’s audit, and what to build in its place
+        </figcaption>
+      )}
       <Lightbox
         shots={SHOTS}
         at={open === null ? null : open - 1}

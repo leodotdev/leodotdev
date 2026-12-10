@@ -138,7 +138,7 @@ const CARD_DEMO: Array<DemoStep> = [
 // above it): it opens the first row (which closes the third), reads it,
 // and goes on to the second. Then it narrows the card to a phone's width,
 // where it opens the third, the long title, for its note, and lets it out.
-const RESIZE_DEMO: Array<DemoStep> = [
+export const RESIZE_DEMO: Array<DemoStep> = [
   { on: ".ads-accordion-row", nth: 0, click: "open", rest: 500 },
   { on: ".ads-accordion-item[data-open] p", rest: 1400 },
   {

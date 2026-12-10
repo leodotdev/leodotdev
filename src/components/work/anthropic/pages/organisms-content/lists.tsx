@@ -243,7 +243,7 @@ const ITEMS = [
  * grow as the demo cursor opens one, and with all three shut that room
  * stood empty under them.
  */
-function ListItems() {
+export function ListItems() {
   const [open, setOpen] = useState(0)
   return (
     <div className="ads-list-items">
@@ -330,7 +330,7 @@ const THUMB_DEMO: Array<DemoStep> = [
 
 // Its notes are the "Constellation Panel" component's parts and the boards
 // of the file's "Related List" section.
-const RELATED_DEMO: Array<DemoStep> = [
+export const RELATED_DEMO: Array<DemoStep> = [
   {
     on: ".ads-related .ads-list-item",
     at: [0.6, 0.6],
@@ -351,7 +351,7 @@ const RELATED_DEMO: Array<DemoStep> = [
 // items, where it opens one and another. Then the page is narrowed, where the
 // large items' picture and text take half each and then stack, as on a
 // phone, and the thumbnails go to one column, and let out again.
-const INDEX_DEMO: Array<DemoStep> = [
+export const INDEX_DEMO: Array<DemoStep> = [
   { ...NEWS_DEMO[0], spot: ".ads-news" },
   { ...THUMB_DEMO[0], spot: ".ads-thumbs" },
   ...LIST_DEMO.slice(1).map((step) => ({ ...step, spot: ".ads-list-items" })),

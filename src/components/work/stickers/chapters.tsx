@@ -23,7 +23,7 @@ const LIVE: Record<string, () => React.ReactNode> = {
   details: DetailsDoc,
   bulk: BulkDoc,
   upload: UploadDoc,
-  explorations: RoundsDoc,
+  explorations: () => <RoundsDoc />,
 }
 
 /**

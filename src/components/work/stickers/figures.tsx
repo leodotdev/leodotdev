@@ -523,7 +523,12 @@ const ROUNDS: Array<{
   },
 ]
 
-export function RoundsDoc() {
+export function RoundsDoc({
+  bare = false,
+}: {
+  /** In a box of its own (the Stage): the row does not reach the window. */
+  bare?: boolean
+}) {
   // A press on a frame opens it large, as a Before screen does.
   const [open, setOpen] = useState<number | null>(null)
   // (The row drifts, as every row of pictures does: `useDriftStrip`.)
@@ -545,7 +550,9 @@ export function RoundsDoc() {
         tabIndex={0}
         aria-label="Explorations"
         ref={strip}
-        className="stkr bleed scrollbar-hide"
+        className={
+          bare ? "stkr stg-stk-row scrollbar-hide" : "stkr bleed scrollbar-hide"
+        }
       >
         {ROUNDS.map((round, i) => (
           <li key={round.src}>

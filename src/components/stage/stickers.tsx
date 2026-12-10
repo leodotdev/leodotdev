@@ -1,0 +1,136 @@
+import type { StageProject } from "@/components/stage/types"
+import { AuditStrip } from "@/components/work/stickers/audit"
+import {
+  Before,
+  BulkDoc,
+  CatalogDoc,
+  DetailsDoc,
+  PreviewDoc,
+  RoundsDoc,
+  UploadDoc,
+} from "@/components/work/stickers/figures"
+
+// The Stories Sticker Tool as the Stage plays it (Leo, 2026-12-09: "make
+// stories sticker tool in this new stage format — keep annotations and
+// highlights within the stage for this one"), built while he was away and
+// not yet read by him. The docs' own pieces (src/components/work/stickers/):
+// the Story Creation team's research deck as one row, his early
+// explorations, then a segment to each part of the tool, told as the docs
+// tell it, Before (the old tool's screens over the team's findings) and
+// After (the working tool, tried by its demo cursor).
+//
+// Unlike the two design systems, this project keeps its notes (`notes`):
+// the cursor stops to tell each one, as a card on the figure inside the
+// Stage, and the rest of the tool is shaded round the part it is about.
+// It has no themes, so no dots: the Stage is a plain light box for it
+// (src/stage-stickers.css).
+//
+// The paragraphs are a draft, from the tabs' introductions
+// (src/components/work/tab-intro.tsx) and the docs' own lines. Of his part
+// they say only what those do: a rapid sprint for a team with no designer,
+// from that team's research, which he was handed and did not write.
+
+const Deck = () => <AuditStrip bare />
+const Rounds = () => <RoundsDoc bare />
+
+/** A tool part's two parts: what was, then what he designed. */
+const pair = (slug: string, After: React.ComponentType) => [
+  {
+    slug: `${slug}-before`,
+    name: "Before",
+    view: () => <Before slug={slug} />,
+    plain: true,
+    time: 14000,
+  },
+  { slug: `${slug}-after`, name: "After", view: After, plain: true },
+]
+
+export const STICKERS: StageProject = {
+  to: "/work/stickers",
+  accent: "stickers",
+  scope: "stickers",
+  themes: [],
+  notes: true,
+  segments: [
+    {
+      slug: "research",
+      title: "Stories Sticker Tool",
+      caption: "The Story Creation team’s UX research, as I received it",
+      text: [
+        "The internal tool Facebook’s teams used to manage every sticker available to people using Facebook and Instagram Stories. In 2019 I was briefly dispatched to the Story Creation team, which had no designer of its own, to redesign it in a rapid design sprint.",
+        "This is where the project started: the team’s own UX research into the old tool, which I was handed when I arrived. It audits the six steps it took to deploy one sticker, and says what to build in their place.",
+      ],
+      parts: [
+        {
+          slug: "deck",
+          name: "Research",
+          view: Deck,
+          plain: true,
+          time: 24000,
+        },
+      ],
+    },
+    {
+      slug: "explorations",
+      title: "Explorations",
+      caption: "Frames from my design file",
+      text: [
+        "My early explorations: three panes at once in the first round, then one wide table with a sticker’s details beside it. I gathered feedback on these before designing the rest.",
+      ],
+      parts: [
+        {
+          slug: "rounds",
+          name: "Explorations",
+          view: Rounds,
+          plain: true,
+          time: 20000,
+        },
+      ],
+    },
+    {
+      slug: "catalog",
+      title: "Catalog",
+      text: [
+        "Finding one sticker in the old tool meant scrolling, or pasting its ID into the browser’s find, and its filters found little.",
+        "I designed one list of every sticker, with a search that takes filters, where a row opens to its assets.",
+      ],
+      parts: pair("catalog", CatalogDoc),
+    },
+    {
+      slug: "preview",
+      title: "Tray Preview",
+      text: [
+        "The tray is what people see in the camera, and its order was kept by hand, one index at a time, with a refresh to see each change.",
+        "I put the tray beside the list, so a sticker is dragged to its place and seen as it will be.",
+      ],
+      parts: pair("preview", PreviewDoc),
+    },
+    {
+      slug: "details",
+      title: "Details",
+      text: [
+        "A gatekeeper or a collection each took a form and a refresh.",
+        "I designed one panel for one sticker: its assets, gatekeepers, collections, and activity, changed in place.",
+      ],
+      parts: pair("details", DetailsDoc),
+    },
+    {
+      slug: "bulk",
+      title: "Bulk Edit",
+      text: [
+        "Most fields in the old tool took one input at a time.",
+        "I designed Bulk Edit: select any number of stickers and make one change to all of them.",
+      ],
+      parts: pair("bulk", BulkDoc),
+    },
+    {
+      slug: "upload",
+      title: "Upload",
+      text: [
+        "Uploading was one sticker, then a refresh, then a search for it.",
+        "I designed a dialog that takes several stickers at once, each named, labeled, grouped, and put in order before any is added.",
+      ],
+      parts: pair("upload", UploadDoc),
+    },
+  ],
+}

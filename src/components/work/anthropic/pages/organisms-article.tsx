@@ -328,7 +328,7 @@ function ArticleTypographyDoc() {
 
 // Its notes are the "Stats" component's properties and the two boards of
 // the file's "Stats" section.
-const STATS_DEMO: Array<DemoStep> = [
+export const STATS_DEMO: Array<DemoStep> = [
   {
     on: ".ads-stats .ads-btn",
     nth: 1,
@@ -390,7 +390,7 @@ function StatsDoc() {
 // Its note is the names of the section's four boards.
 const DROP = ".ads-form-dropdown"
 const FLY = ".ads-form-flyout"
-const FORM_DEMO: Array<DemoStep> = [
+export const FORM_DEMO: Array<DemoStep> = [
   {
     on: ".ads-form-dropdown-button",
     click: "open",

@@ -557,7 +557,7 @@ const CONS = [
   "Requires ongoing maintenance as product and model evolves to avoid drift",
   "Can create false confidence if it doesn’t match real usage patterns",
 ]
-const METHODS: Array<Array<Cell>> = [
+export const METHODS: Array<Array<Cell>> = [
   [
     {
       lead: "Automated evals",
@@ -589,7 +589,7 @@ const METHODS: Array<Array<Cell>> = [
 // has: the "Table Row" and "_Filters" components' types and switches, and
 // the labels of the boards in its "Table" section.
 const ROW = ".ads-row:not(.ads-row-head) > .ads-row-top"
-const TABLE_DEMO: Array<DemoStep> = [
+export const TABLE_DEMO: Array<DemoStep> = [
   {
     on: ".ads-row-more .ads-tiny-more",
     nth: 1,
@@ -650,7 +650,7 @@ const TABLE_DEMO: Array<DemoStep> = [
 
 // Its notes are the "Table Card" component's layouts and switches, and
 // the label of its phone board.
-const CARD_DEMO: Array<DemoStep> = [
+export const CARD_DEMO: Array<DemoStep> = [
   {
     on: ".ads-table-card .ads-btn",
     rest: 800,

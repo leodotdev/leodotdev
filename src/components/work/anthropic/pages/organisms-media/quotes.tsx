@@ -128,7 +128,7 @@ export function QuoteCarousel({ quotes = QUOTES }: { quotes?: Array<Quote> }) {
 const next = '.ads-quote-pagination [aria-label="Next"]'
 // Its notes are the file's: the carousel's Pagination and its count, the
 // Quote Card's properties, and the carousel's one property, Device.
-const CAROUSEL_DEMO: Array<DemoStep> = [
+export const CAROUSEL_DEMO: Array<DemoStep> = [
   {
     on: next,
     click: true,

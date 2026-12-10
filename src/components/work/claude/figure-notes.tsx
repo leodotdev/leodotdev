@@ -106,6 +106,8 @@ function showing(
 
 /** A gutter this wide beside the figure takes the notes' cards. */
 const ROOM = 196
+/** The room a card needs beside its part (`NoteLayer`'s card and lead). */
+const BESIDE = 276
 /** How far under its figure a gutter's column of cards may run. */
 const SLACK = 480
 
@@ -128,7 +130,18 @@ type Geometry = {
  * its menus open, its page scrolls. A part that has left the figure's
  * sight takes its note with it.
  */
-export function FigureNotes({ noted }: { noted: Noted }) {
+export function FigureNotes({
+  noted,
+  inside = false,
+}: {
+  noted: Noted
+  /**
+   * The cards keep to the figure whatever room the window has beside it
+   * (`cards` on a note sink: a figure on the Stage, whose neighbor is the
+   * lists' column).
+   */
+  inside?: boolean
+}) {
   const { host, items } = noted
   const [geometry, setGeometry] = useState<Geometry | null>(null)
   useEffect(() => {
@@ -146,7 +159,7 @@ export function FigureNotes({ noted }: { noted: Noted }) {
       frame = requestAnimationFrame(measure)
       const h = host.getBoundingClientRect()
       const window_ = document.documentElement.clientWidth
-      const gutters = Math.max(h.left, window_ - h.right) >= ROOM
+      const gutters = !inside && Math.max(h.left, window_ - h.right) >= ROOM
       // The layer's own left edge and top, in the window.
       const x0 = gutters ? 0 : h.left
       const rects = items.map(
@@ -181,12 +194,23 @@ export function FigureNotes({ noted }: { noted: Noted }) {
     }
     frame = requestAnimationFrame(measure)
     return () => cancelAnimationFrame(frame)
-  }, [host, items, noted.still])
+  }, [host, items, noted.still, inside])
 
   if (!geometry) return null
   const notes = items.flatMap(({ note }, i) => {
     const rect = geometry.rects.at(i)
-    return rect ? [{ note: { ...note, on: rect }, rect }] : []
+    if (!rect) return []
+    // Kept to the figure, a card beside a part that leaves no room at
+    // either side (a row across the whole figure) would lie over the part
+    // itself: it goes under the part, or over it, whichever has more room.
+    const [x, y, w, h] = rect
+    const side =
+      inside && Math.max(x, geometry.width - x - w) < BESIDE
+        ? geometry.height - y - h >= y
+          ? ("bottom" as const)
+          : ("top" as const)
+        : undefined
+    return [{ note: { ...note, on: rect, ...(side && { side }) }, rect }]
   })
   return (
     <div

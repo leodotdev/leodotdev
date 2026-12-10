@@ -36,5 +36,13 @@ export type StageProject = {
   scope?: string
   /** Its system's themes, for the dots; Claude.com's by default. */
   themes?: ReadonlyArray<{ id: string; name: string }>
+  /**
+   * Its figures' annotations and highlights show in the Stage (Leo,
+   * 2026-12-09, of the Sticker Tool: "keep annotations and highlights
+   * within the stage for this one"): the demo cursor stops to tell its
+   * notes, as cards laid over the figure, inside the Stage's box, and the
+   * spotlight shades the rest. Without it the cursors play quiet.
+   */
+  notes?: boolean
   segments: Array<StageSegment>
 }

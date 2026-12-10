@@ -22,7 +22,11 @@ import { cn } from "@/lib/utils"
  * segment's title and its paragraphs, which is where the project is told.
  *
  * No notes, annotations, or highlights here: the demo cursors play quiet
- * (`quiet` on the note sink) and the paragraphs carry their story.
+ * (`quiet` on the note sink) and the paragraphs carry their story. Except
+ * in a project that keeps them (`notes` on a `StageProject`; Leo,
+ * 2026-12-09, of the Sticker Tool: "keep annotations and highlights
+ * within the stage for this one"): there the cursor stops for its notes,
+ * drawn as cards on the figure, inside the Stage (`cards` on the sink).
  *
  * A rough first pass, at /stage. Styled by `.stg-*` in src/stage.css.
  */
@@ -113,6 +117,8 @@ export function Stage({ project }: { project: StageProject }) {
       const by = Math.min(100, now - last)
       last = now
       if (calm.matches || over.current || !seen || document.hidden) return
+      // (Nor while a picture from the Stage is open large: a lightbox.)
+      if (document.querySelector(".stka-veil")) return
       spent.current += by
       const time = timeOf(segments[at].parts[pick])
       // A part with a demo cursor goes by the cursor (Leo, 2026-12-09:
@@ -186,6 +192,7 @@ export function Stage({ project }: { project: StageProject }) {
   const jumper = useRef<((name: string) => void) | null>(null)
   useEffect(() => setStop(null), [part.slug])
   const hand = useRef<HTMLImageElement>(null)
+  const notes = Boolean(project.notes)
   const where = useRef({ at, pick, parts: segment.parts.length })
   useEffect(() => {
     where.current = { at, pick, parts: segment.parts.length }
@@ -193,7 +200,8 @@ export function Stage({ project }: { project: StageProject }) {
   const sink = useMemo(
     () => ({
       tell: () => {},
-      quiet: true,
+      quiet: !notes,
+      cards: notes,
       // (No trips of the cursor's own to a theme dot any more: Leo,
       // 2026-12-09, "remove demo cursor randomly changing subthemes, its
       // too unexpected". `reach` is still here for an `out` step a figure
@@ -250,7 +258,7 @@ export function Stage({ project }: { project: StageProject }) {
         cursor.current = { at: end ? of : now, of, end }
       },
     }),
-    []
+    [notes]
   )
 
   // The parts not being shown: nothing plays in them until their turn.
@@ -397,8 +405,16 @@ export function Stage({ project }: { project: StageProject }) {
           // bento's tile stacked on a phone, or something further down a
           // part taller than the Stage.
           data-demo-scroll=""
-          onPointerEnter={() => (over.current = true)}
-          onPointerLeave={() => (over.current = false)}
+          // (The visitor's own pointer only: a demo cursor tells what it
+          // rests on with pointer events of its own, which arrive here as
+          // an enter with no leave until its round ends, and the timeline
+          // stood still under them.)
+          onPointerEnter={(e) => {
+            if (e.nativeEvent.isTrusted) over.current = true
+          }}
+          onPointerLeave={(e) => {
+            if (e.nativeEvent.isTrusted) over.current = false
+          }}
         >
           <FreeScroll value>
             <FlatProvider value>
@@ -542,6 +558,8 @@ function Box({
 
 function Themes() {
   const { theme, setTheme, themes, scope } = usePreviewTheme()
+  // (A project with no themes of its own has no dots.)
+  if (!themes.length) return null
   return (
     <div className="stg-themes" role="group" aria-label="Theme">
       {themes.map(({ id, name }) => (

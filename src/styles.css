@@ -27,6 +27,8 @@
 @import "./goldsky.css";
 @import "./imessage.css";
 @import "./stage.css";
+@import "./stage-anthropic.css";
+@import "./stage-stickers.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -164,8 +166,8 @@
   --font-playfair: "Playfair Display Variable", "Playfair Display", serif;
   --font-mono:
     "DM Mono", "DM Mono Fallback", "Paper Mono", "Paper Mono Fallback",
-    "Paper Mono Fallback Win",
-    "Paper Mono Fallback Else", ui-monospace, "SF Mono", Menlo, monospace;
+    "Paper Mono Fallback Win", "Paper Mono Fallback Else", ui-monospace,
+    "SF Mono", Menlo, monospace;
 
   /* The accent (links on hover, marks, the focus outline) is `tint`: blue on
      the site, Clay on /work/claude. The others color and label things: the
