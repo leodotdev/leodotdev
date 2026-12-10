@@ -21,6 +21,8 @@ import { Menu } from "@/components/work/anthropic/pages/molecules/menu"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { Specimen } from "@/components/work/claude/ui"
+import { THEMES } from "@/components/work/anthropic/docs"
+import { Reel, pop, useReel } from "@/components/stage/reel"
 
 // The Anthropic.com atoms and molecules on the Stage as one bento box of
 // eight tiles, on Claude.com's plan (./claude-basics.tsx; Leo, 2026-12-09:
@@ -35,13 +37,12 @@ import { Specimen } from "@/components/work/claude/ui"
 
 const VARIANTS = ["primary", "secondary", "tertiary"] as const
 
-const button = (name: string) =>
-  `.stg-m-buttons .ads-btn[data-variant="${name}"]`
-
+// A tile is a show reel (reel.tsx), so the cursor presses whatever its
+// scene is showing: a step whose thing is not on screen is passed over.
 const STEPS: Array<DemoStep> = [
-  { on: button("primary"), nth: 0, click: true },
-  { on: button("secondary"), nth: 1, click: true },
-  { on: button("tertiary"), nth: 2, click: true, rest: 600 },
+  { on: ".stg-m-buttons .ads-btn", nth: 0, click: true },
+  { on: ".stg-m-buttons .ads-btn", nth: 1, click: true },
+  { on: ".stg-m-buttons .ads-btn", nth: 2, click: true, rest: 600 },
   { on: ".stg-m-forms .ads-input", nth: 0, type: "Input value" },
   // (Each control is pressed twice, so it comes back to how it started.)
   { on: ".stg-m-forms .ads-checkbox input", nth: 0, click: true },
@@ -89,6 +90,13 @@ export function AnthropicBasics() {
   )
 }
 
+const swatch = (value: string, i: number, edge = false) => ({
+  ...pop(i),
+  background: value,
+  outline: edge ? "1px solid var(--ads-border-2)" : undefined,
+  outlineOffset: -1,
+})
+
 function ColorTile({ className }: { className: string }) {
   // The sixteen secondary colors, each darker one over its lighter partner.
   const deep = SECONDARY.filter((_, i) => i % 2 === 0)
@@ -96,74 +104,142 @@ function ColorTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Color</span>
-      <div className="stg-bento-tile flex-col gap-2">
-        <div className="flex w-full justify-center gap-[3px]">
-          {GRAYS.map(([step, value], i) => (
-            <div
-              key={step}
-              title={value}
-              className="h-6 w-3 flex-none rounded-[2px]"
-              style={{
-                background: value,
-                outline: i < 2 ? "1px solid var(--ads-border-2)" : undefined,
-                outlineOffset: -1,
-              }}
-            />
-          ))}
-        </div>
-        {[deep, pale].map((row, i) => (
-          <div key={i} className="flex justify-center gap-1">
-            {row.map(([name, value]) => (
-              <div
-                key={name}
-                title={`${name} ${value}`}
-                className="h-6 w-6 rounded-[2px]"
-                style={{ background: value }}
-              />
-            ))}
-          </div>
-        ))}
+      <div className="stg-bento-tile">
+        <Reel
+          scenes={[
+            {
+              name: "Grays",
+              view: (
+                <div className="flex w-full justify-center gap-[3px]">
+                  {GRAYS.map(([step, value], i) => (
+                    <div
+                      key={step}
+                      title={value}
+                      className="stg-pop h-12 max-w-4 flex-1 rounded-[3px]"
+                      style={swatch(value, i, i < 2)}
+                    />
+                  ))}
+                </div>
+              ),
+            },
+            {
+              name: "Secondary",
+              view: (
+                <div className="flex flex-col gap-1.5">
+                  {[deep, pale].map((row, r) => (
+                    <div key={r} className="flex justify-center gap-1.5">
+                      {row.map(([name, value], i) => (
+                        <div
+                          key={name}
+                          title={`${name} ${value}`}
+                          className="stg-pop h-7 w-7 rounded-[4px]"
+                          style={swatch(value, i + r * 4)}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ),
+            },
+            {
+              name: "Themes",
+              view: (
+                <div className="flex justify-center gap-2">
+                  {THEMES.map(({ id, name }, i) => (
+                    <div
+                      key={id}
+                      title={name}
+                      data-theme={id}
+                      className="ads stg-pop grid h-14 w-11 place-items-center rounded-[8px]"
+                      style={{
+                        ...pop(i * 2),
+                        background: "var(--ads-bg)",
+                        color: "var(--ads-fg)",
+                        outline: "1px solid var(--ads-border)",
+                        outlineOffset: -1,
+                        fontFamily: "var(--ads-serif)",
+                        fontSize: 18,
+                      }}
+                    >
+                      Aa
+                    </div>
+                  ))}
+                </div>
+              ),
+            },
+          ]}
+        />
       </div>
     </Specimen>
   )
 }
 
+// A family on its own: its letters and figures.
+const SAMPLE = "Aa Bb Cc 123"
+
 function TypeTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Typography</span>
-      <div className="stg-bento-tile flex-col !items-stretch gap-3">
-        <div className="grid flex-1 grid-cols-3 items-center">
-          {FAMILIES.map(([name, stack, weight]) => (
-            <div
-              key={name}
-              className="flex flex-col items-center gap-3 text-center"
-            >
-              {/* Set in the sans for all three, the sample adding no
-                  height, so the three baselines line up. */}
-              <div
-                style={{
-                  fontFamily: "var(--ads-sans)",
-                  fontSize: "var(--stg-aa, 56px)",
-                  lineHeight: "var(--stg-aa, 56px)",
-                }}
-              >
-                <span
+      <div className="stg-bento-tile">
+        <Reel
+          delay={700}
+          scenes={[
+            {
+              name: "Families",
+              view: (
+                <div className="grid w-full grid-cols-3 items-center">
+                  {FAMILIES.map(([name, stack, weight], i) => (
+                    <div
+                      key={name}
+                      className="stg-pop flex flex-col items-center gap-3 text-center"
+                      style={pop(i * 3)}
+                    >
+                      {/* Set in the sans for all three, the sample adding
+                          no height, so the three baselines line up. */}
+                      <div
+                        style={{
+                          fontFamily: "var(--ads-sans)",
+                          fontSize: "var(--stg-aa, 56px)",
+                          lineHeight: "var(--stg-aa, 56px)",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontFamily: stack,
+                            fontWeight: weight,
+                            lineHeight: 0,
+                          }}
+                        >
+                          Aa
+                        </span>
+                      </div>
+                      <div className="ads-caption-2">
+                        {name.replace("Anthropic ", "")}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ),
+            },
+            ...FAMILIES.map(([name, stack, weight]) => ({
+              name: name.replace("Anthropic ", ""),
+              view: (
+                <div
+                  className="stg-pop whitespace-nowrap"
                   style={{
                     fontFamily: stack,
                     fontWeight: weight,
-                    lineHeight: 0,
+                    fontSize: 28,
+                    lineHeight: "36px",
                   }}
                 >
-                  Aa
-                </span>
-              </div>
-              <div className="ads-caption-2">
-                {name.replace("Anthropic ", "")}
-              </div>
-            </div>
-          ))}
-        </div>
+                  {SAMPLE}
+                </div>
+              ),
+            })),
+          ]}
+        />
       </div>
     </Specimen>
   )
@@ -178,67 +254,124 @@ const FRAMES = [
   ["Desktop XXL", 1920, 12],
 ] as const
 
+const CORNERS = RADII.filter((_, i) => i % 2 && i < 10)
+
+/** One frame that becomes each breakpoint's in turn, under its name. */
+function Frames() {
+  const { at, ref } = useReel(FRAMES.length, 1000)
+  const [name, width, columns] = FRAMES[at]
+  return (
+    <div ref={ref} className="flex w-full flex-col items-center gap-3">
+      <div
+        className="stg-morph"
+        style={{
+          width: `${(width / 1920) * 100}%`,
+          minWidth: 40,
+          height: 44,
+          display: "grid",
+          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+          columnGap: "3%",
+          paddingInline: "4%",
+          background: "var(--ads-bg-2)",
+          borderRadius: 4,
+          outline: "1px solid var(--ads-border-2)",
+        }}
+      >
+        {Array.from({ length: columns }, (_, i) => (
+          <div key={i} style={{ background: "var(--ads-bg-4)" }} />
+        ))}
+      </div>
+      <div className="ads-caption-2 whitespace-nowrap">
+        {name} · {width} · {columns} columns
+      </div>
+    </div>
+  )
+}
+
+/** One box whose corners become each radius in turn, under its name. */
+function Corners() {
+  const { at, ref } = useReel(CORNERS.length, 920)
+  const [name, px] = CORNERS[at]
+  return (
+    <div ref={ref} className="flex flex-col items-center gap-3">
+      <div
+        className="stg-morph h-14 w-28"
+        style={{
+          borderRadius: Math.min(px, 28),
+          background: "var(--ads-bg-3)",
+          border: "1px solid var(--ads-border)",
+        }}
+      />
+      <div className="ads-caption-2 whitespace-nowrap">
+        {name} · {px}px
+      </div>
+    </div>
+  )
+}
+
 function LayoutTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Layout</span>
-      <div className="stg-bento-tile flex-col !items-stretch gap-3">
-        <div className="flex flex-1 flex-col items-center justify-center gap-1.5">
-          {FRAMES.map(([name, width, columns]) => (
-            // The frame, as a share of the widest.
-            <div
-              key={name}
-              title={name}
-              style={{
-                width: `${(width / 1920) * 100}%`,
-                minWidth: 48,
-                height: 16,
-                display: "grid",
-                gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-                columnGap: "3%",
-                paddingInline: "4%",
-                background: "var(--ads-bg-2)",
-                borderRadius: 4,
-                outline: "1px solid var(--ads-border-2)",
-              }}
-            >
-              {Array.from({ length: columns }, (_, i) => (
-                <div key={i} style={{ background: "var(--ads-bg-4)" }} />
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className="grid grid-cols-5 gap-2">
-          {RADII.filter((_, i) => i % 2 && i < 10).map(([name, px]) => (
-            <div
-              key={name}
-              title={`${name} ${px}px`}
-              className="aspect-[2/1]"
-              style={{
-                borderRadius: Math.min(px, 28),
-                background: "var(--ads-bg-3)",
-                border: "1px solid var(--ads-border)",
-              }}
-            />
-          ))}
-        </div>
+      <div className="stg-bento-tile">
+        <Reel
+          time={5000}
+          delay={1400}
+          scenes={[
+            { name: "Breakpoints", view: <Frames /> },
+            { name: "Radii", view: <Corners /> },
+          ]}
+        />
       </div>
     </Specimen>
   )
 }
+
+const title = (name: string) => name[0].toUpperCase() + name.slice(1)
+const row = (things: Array<React.ReactNode>, gap = "gap-3") => (
+  <div className={`flex items-center justify-center ${gap}`}>
+    {things.map((thing, i) => (
+      <span key={i} className="stg-pop" style={pop(i * 3)}>
+        {thing}
+      </span>
+    ))}
+  </div>
+)
 
 function ButtonsTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Buttons</span>
       <div className="stg-bento-tile">
-        <div className="stg-bento-btns grid grid-cols-[repeat(3,auto)] items-center justify-center gap-x-3 gap-y-2">
-          {VARIANTS.map((name) => [
-            <Button key="s" variant={name} size="small" icon="trailing" />,
-            <Button key="m" variant={name} corner="round" />,
-            <Button key="only" variant={name} icon="only" />,
-          ])}
-        </div>
+        <Reel
+          delay={350}
+          scenes={[
+            // A scene to each variant, then the sizes and the two corners.
+            ...VARIANTS.map((name) => ({
+              name: title(name),
+              view: row([
+                <Button key="s" variant={name} size="small" icon="trailing" />,
+                <Button key="m" variant={name} corner="round" />,
+                <Button key="only" variant={name} icon="only" />,
+              ]),
+            })),
+            {
+              name: "Sizes",
+              view: row([
+                <Button key="t" size="tiny" />,
+                <Button key="s" size="small" />,
+                <Button key="m" size="medium" />,
+              ]),
+            },
+            {
+              name: "Corners",
+              view: row([
+                <Button key="q" corner="squircle" />,
+                <Button key="r" corner="round" />,
+              ]),
+            },
+          ]}
+        />
       </div>
     </Specimen>
   )
@@ -249,21 +382,45 @@ function FormsTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Forms</span>
       <div className="stg-bento-tile">
-        {/* One column of one width in the middle of the tile, every row
-            as wide as it: the field, the three choices spread across, and
-            the slider (Leo, 2026-12-09: "can be nicer laid out"; the field
-            ran the tile's width over a short slider at the left). */}
-        <div className="stg-forms-col flex w-full max-w-[300px] flex-col">
-          <TextInput label={null} aria-label="Text input" />
-          <div className="flex items-center justify-between gap-3">
-            <Checkbox defaultChecked>On</Checkbox>
-            <Radio name="ads-bento-radio" defaultChecked>
-              One
-            </Radio>
-            <Radio name="ads-bento-radio">Two</Radio>
-          </div>
-          <Slider size="small" className="stg-forms-slider" />
-        </div>
+        <Reel
+          delay={1750}
+          time={3400}
+          scenes={[
+            {
+              name: "Text input",
+              view: (
+                <div className="stg-pop w-full max-w-[300px]">
+                  <TextInput label={null} aria-label="Text input" />
+                </div>
+              ),
+            },
+            {
+              name: "Checkbox & Radio",
+              view: row(
+                [
+                  <Checkbox key="c" defaultChecked>
+                    On
+                  </Checkbox>,
+                  <Radio key="1" name="ads-bento-radio" defaultChecked>
+                    One
+                  </Radio>,
+                  <Radio key="2" name="ads-bento-radio">
+                    Two
+                  </Radio>,
+                ],
+                "gap-6"
+              ),
+            },
+            {
+              name: "Slider",
+              view: (
+                <div className="stg-pop w-full max-w-[300px]">
+                  <Slider size="small" className="stg-forms-slider" />
+                </div>
+              ),
+            },
+          ]}
+        />
       </div>
     </Specimen>
   )
@@ -291,12 +448,32 @@ function TabsTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Tabs & Pagination</span>
-      <div className="stg-bento-tile flex-col gap-5">
-        <Tabs
-          labels={["Overview", "Research", "News"]}
-          idBase="ads-bento-tabs"
+      <div className="stg-bento-tile">
+        <Reel
+          delay={2450}
+          time={4200}
+          scenes={[
+            {
+              name: "Tabs",
+              view: (
+                <div className="stg-pop">
+                  <Tabs
+                    labels={["Overview", "Research", "News"]}
+                    idBase="ads-bento-tabs"
+                  />
+                </div>
+              ),
+            },
+            {
+              name: "Pagination",
+              view: (
+                <div className="stg-pop">
+                  <Pagination total={12} />
+                </div>
+              ),
+            },
+          ]}
         />
-        <Pagination total={12} />
       </div>
     </Specimen>
   )
@@ -306,9 +483,23 @@ function MarksTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Marks</span>
-      <div className="stg-bento-tile gap-8">
-        <PoweredByClaude />
-        <PlayButton size="small" />
+      <div className="stg-bento-tile">
+        <Reel
+          delay={2100}
+          scenes={[
+            {
+              name: "Powered by Claude",
+              view: row([<PoweredByClaude key="p" />]),
+            },
+            {
+              name: "Play button",
+              view: row(
+                [<PlayButton key="s" size="small" />, <PlayButton key="l" />],
+                "gap-6"
+              ),
+            },
+          ]}
+        />
       </div>
     </Specimen>
   )

@@ -8,6 +8,7 @@ import {
 } from "@/components/work/claude/specimens"
 import { Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
+import { Reel, pop } from "@/components/stage/reel"
 
 // The Claude.com molecules on the Stage, as tiles of a bento box (the box
 // itself, with the atoms' tiles in it too, is claude-basics.tsx)
@@ -18,14 +19,12 @@ import type { DemoStep } from "@/components/work/claude/demo-cursor"
 // (specimens.tsx, pages/overlays.tsx), a few of each, not the docs' full
 // figures. Laid out by `.stg-bento` in src/stage.css.
 
-const variant = (name: string) =>
-  `.stg-m-buttons .cds-btn[data-variant="${name}"]`
-
+// A tile is a show reel now (reel.tsx), so the cursor presses whatever its
+// scene is showing: a step whose thing is not on screen is passed over.
 const BUTTONS: Array<DemoStep> = [
-  { on: variant("primary"), nth: 0, click: true },
-  { on: variant("secondary"), nth: 1, click: true },
-  { on: variant("tertiary"), nth: 2, click: true },
-  { on: variant("clay"), nth: 1, click: true, rest: 700 },
+  { on: ".stg-m-buttons .cds-btn", nth: 0, click: true },
+  { on: ".stg-m-buttons .cds-btn", nth: 1, click: true },
+  { on: ".stg-m-buttons .cds-btn", nth: 2, click: true, rest: 700 },
 ]
 
 const checkbox = '.stg-m-forms .cds-check input[type="checkbox"]'
@@ -59,18 +58,47 @@ const TOOLTIP: Array<DemoStep> = [
 // other"; each tile had its own until then).
 export const MOLECULE_STEPS = [...BUTTONS, ...FORMS, ...MENU, ...TOOLTIP]
 
+const title = (name: string) => name[0].toUpperCase() + name.slice(1)
+
 export function ButtonsTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Buttons</span>
       <div className="stg-bento-tile">
-        <div className="stg-bento-btns grid grid-cols-[repeat(3,auto)] items-center justify-center gap-x-3 gap-y-2">
-          {VARIANTS.map((name) => [
-            <Button key="s" variant={name} size="small" />,
-            <Button key="m" variant={name} />,
-            <Button key="only" variant={name} icon="only" />,
-          ])}
-        </div>
+        <Reel
+          delay={350}
+          scenes={[
+            // A scene to each variant: its sizes, and the icon alone.
+            ...VARIANTS.map((name) => ({
+              name: title(name),
+              view: (
+                <div className="flex items-center justify-center gap-3">
+                  {[
+                    <Button key="s" variant={name} size="small" />,
+                    <Button key="m" variant={name} />,
+                    <Button key="only" variant={name} icon="only" />,
+                  ].map((button, i) => (
+                    <span key={i} className="stg-pop" style={pop(i * 3)}>
+                      {button}
+                    </span>
+                  ))}
+                </div>
+              ),
+            })),
+            {
+              name: "Icon",
+              view: (
+                <div className="flex items-center justify-center gap-3">
+                  {(["none", "leading", "trailing"] as const).map((icon, i) => (
+                    <span key={icon} className="stg-pop" style={pop(i * 3)}>
+                      <Button size="small" icon={icon} />
+                    </span>
+                  ))}
+                </div>
+              ),
+            },
+          ]}
+        />
       </div>
     </Specimen>
   )
@@ -81,19 +109,66 @@ export function FormsTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Forms</span>
       <div className="stg-bento-tile">
-        <div className="flex w-full flex-col gap-3">
-          <TextInput trailing="button" />
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
-            <Check defaultChecked>Selected</Check>
-            <Check type="radio" name="bento-radio" defaultChecked>
-              One
-            </Check>
-            <Check type="radio" name="bento-radio">
-              Two
-            </Check>
-            <Switch defaultChecked>On</Switch>
-          </div>
-        </div>
+        <Reel
+          delay={1750}
+          time={3400}
+          scenes={[
+            {
+              name: "Text input",
+              view: (
+                <div className="stg-pop flex w-full justify-center">
+                  <TextInput trailing="button" />
+                </div>
+              ),
+            },
+            {
+              name: "Checkbox & Radio",
+              view: (
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+                  {[
+                    <Check key="c" defaultChecked>
+                      Selected
+                    </Check>,
+                    <Check
+                      key="1"
+                      type="radio"
+                      name="bento-radio"
+                      defaultChecked
+                    >
+                      One
+                    </Check>,
+                    <Check key="2" type="radio" name="bento-radio">
+                      Two
+                    </Check>,
+                  ].map((control, i) => (
+                    <span key={i} className="stg-pop" style={pop(i * 3)}>
+                      {control}
+                    </span>
+                  ))}
+                </div>
+              ),
+            },
+            {
+              name: "Switch",
+              view: (
+                <div className="flex items-center justify-center gap-6">
+                  {[
+                    <Switch key="on" defaultChecked>
+                      On
+                    </Switch>,
+                    <Switch key="blue" tone="blue" defaultChecked>
+                      Blue
+                    </Switch>,
+                  ].map((control, i) => (
+                    <span key={i} className="stg-pop" style={pop(i * 3)}>
+                      {control}
+                    </span>
+                  ))}
+                </div>
+              ),
+            },
+          ]}
+        />
       </div>
     </Specimen>
   )

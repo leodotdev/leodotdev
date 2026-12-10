@@ -1,0 +1,83 @@
+import { useEffect, useRef, useState } from "react"
+import { cn } from "@/lib/utils"
+
+// A bento tile's show reel (Leo, 2026-12-10: "each bento should be a little
+// show reel of that component… smooth motion graphics, in our case showing
+// the different variants and properties. the democursor should still be
+// hopping by each and interacting"): a tile goes through a few scenes, one
+// at a time in the one place, each named at the tile's top right. Styles:
+// `.stg-reel*`, `.stg-scene`, and `.stg-pop` in src/stage.css.
+
+/**
+ * Which of `count` things is showing, moving on every `time` ms. It holds
+ * while the tile is in use, so nothing is taken from under a pointer: the
+ * visitor's on the tile, or the demo cursor's on something in it (which it
+ * marks `data-state`). It does not move under reduced motion or while the
+ * page is hidden.
+ */
+export function useReel(count: number, time = 2800, delay = 0) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [at, setAt] = useState(0)
+  useEffect(() => {
+    if (count < 2) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let timer = 0
+    const tick = () => {
+      const el = ref.current
+      const tile = el?.closest<HTMLElement>("[data-figure]") ?? el
+      const held =
+        document.hidden ||
+        !tile ||
+        tile.matches(":hover") ||
+        tile.querySelector('[data-state="hover"]')
+      if (!held) setAt((now) => (now + 1) % count)
+      timer = window.setTimeout(tick, time)
+    }
+    timer = window.setTimeout(tick, time + delay)
+    return () => window.clearTimeout(timer)
+  }, [count, time, delay])
+  return { at, ref }
+}
+
+export type Scene = { name: string; view: React.ReactNode }
+
+/**
+ * A tile's scenes, one showing. Every scene is laid out in the one grid
+ * cell, so the tile never changes size; the ones not showing are marked
+ * `data-sizer`, which the demo cursor passes over, and are inert.
+ */
+export function Reel({
+  scenes,
+  time,
+  delay,
+  className,
+}: {
+  scenes: Array<Scene>
+  time?: number
+  /** Added before its first change, so the tiles do not turn together. */
+  delay?: number
+  className?: string
+}) {
+  const { at, ref } = useReel(scenes.length, time, delay)
+  return (
+    <div ref={ref} className={cn("stg-reel", className)}>
+      {scenes.map((scene, i) => (
+        <div
+          key={scene.name}
+          className="stg-scene"
+          data-on={i === at ? "" : undefined}
+          data-sizer={i === at ? undefined : ""}
+          inert={i !== at}
+        >
+          {scene.view}
+        </div>
+      ))}
+      <span key={at} className="stg-reel-name" aria-hidden>
+        {scenes[at].name}
+      </span>
+    </div>
+  )
+}
+
+/** One of a scene's things, arriving a beat after the one before it. */
+export const pop = (i: number) => ({ "--i": i }) as React.CSSProperties

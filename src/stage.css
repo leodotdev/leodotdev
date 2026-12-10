@@ -985,6 +985,13 @@ html:root:has(.stg) {
    2px larger than the box and that much thicker, for the box to cut, and
    uncut it was a border three times as thick as the other tiles' (Leo,
    2026-12-09: "bentos still look like they have different borders"). */
+/* (Its paragraph is set small and as wide as the tile has: at its own
+   size it ran out of the tile's top and foot, over the tiles round it.) */
+.stg-view .stg-basics .stg-m-tooltip .cds-tip-text {
+  max-width: none;
+  font-size: 13px;
+  line-height: 18px;
+}
 .stg-view .stg-bento > .stg-m-tooltip {
   overflow: visible;
 }
@@ -1193,4 +1200,91 @@ html:not(.dark) .stg {
    padding 24"; it was the home page's 32px). */
 .stg-side [class~="pt-8"] {
   padding-top: 24px;
+}
+
+/* A bento tile's show reel (`Reel`, src/components/stage/reel.tsx; Leo,
+   2026-12-10): its scenes lie in one grid cell, one showing. A scene
+   arrives from just under its place, growing a hair, its things
+   (`.stg-pop`) a beat apart; the one before it only fades, quickly, so the
+   two are never both read. Only `opacity`, `translate`, and `scale` move. */
+.stg-reel {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.stg-scene {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease-out,
+    visibility 0s 0.2s;
+}
+.stg-scene[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+  animation: stg-scene-in 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.12s both;
+}
+.stg-scene[data-on] .stg-pop {
+  animation: stg-pop-in 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: calc(0.14s + var(--i, 0) * 0.035s);
+}
+@keyframes stg-scene-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.97;
+  }
+}
+@keyframes stg-pop-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.86;
+  }
+}
+/* The scene's name, at the tile's top right, in the caption's type. */
+.stg-reel-name {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: 14px;
+  font: 400 calc(12px * var(--cds-unscale, 1)) /
+    calc(17px * var(--cds-unscale, 1)) var(--font-mono);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--cds-fg-3);
+  pointer-events: none;
+  animation: stg-name-in 0.5s ease-out 0.1s both;
+}
+@keyframes stg-name-in {
+  from {
+    opacity: 0;
+    translate: 6px 0;
+  }
+}
+/* What one thing in a tile turns into the next: a frame's width, a box's
+   corners. */
+.stg-morph {
+  transition:
+    width 0.8s cubic-bezier(0.77, 0, 0.175, 1),
+    border-radius 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-scene[data-on],
+  .stg-scene[data-on] .stg-pop,
+  .stg-reel-name {
+    animation: none;
+  }
+  .stg-morph {
+    transition: none;
+  }
 }
