@@ -28,12 +28,11 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
 
       <div className="flex flex-col [&>*+*]:-mt-[0.5px]">
         {visible.map((reference) => (
-          <div
-            key={reference.id}
-            data-wave
-            className="group/item mx-3 cursor-pointer rounded-[20px] border border-transparent bg-background hover:bg-card md:mx-6"
-            onClick={() => window.open(reference.linkedinUrl, "_blank")}
-          >
+          // A reference is not a row like the others: it has no hover and
+          // no click of its own, and only the name is a link (Leo,
+          // 2026-12-10: "they shouldnt hover and click (except the name
+          // should still be a link to their linkedin)").
+          <div key={reference.id} className="mx-3 md:mx-6">
             <div className="p-6">
               {/* The title and company are the small line under the name,
                   as a row's company is under its title (Leo, 2026-12-10:
@@ -47,10 +46,10 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
                 </Avatar>
                 <div className="flex min-w-0 flex-col">
                   <a
-                    className="self-start group-hover/item:text-tint group-hover/item:underline"
+                    className="self-start hover:text-tint hover:underline"
                     href={reference.linkedinUrl}
                     target="_blank"
-                    onClick={(e) => e.stopPropagation()}
+                    rel="noreferrer"
                   >
                     {reference.name}
                   </a>
@@ -65,9 +64,8 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
                   eleventh's (Leo, 2026-12-02, of the grid view: "ref quote
                   should span this many columns"; it was inset by the
                   avatar's width on the right too, and ended in a gutter).
-                  A phone keeps that inset. Under the pointer the quote
-                  takes the text color (Leo, 2026-12-04). */}
-              <p className="mt-2 max-w-cols-10 pl-9 text-muted-foreground group-hover/item:text-foreground max-md:pr-11">
+                  A phone keeps that inset. */}
+              <p className="mt-2 max-w-cols-10 pl-9 text-muted-foreground max-md:pr-11">
                 &#34;{reference.quote}&#34;
               </p>
             </div>
