@@ -55,8 +55,10 @@
 .stg-side [class~="md:mx-6"] {
   margin-inline: 0;
 }
+/* (8px above and below: Leo, 2026-12-09, "make the t b paddings 8"; it
+   was 7px.) */
 .stg-side [class~="p-6"] {
-  padding: 7px 16px;
+  padding: 8px 16px;
 }
 .stg-rule {
   margin: 0 16px;
