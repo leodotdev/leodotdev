@@ -94,11 +94,11 @@ function Lines({
   ))
 }
 
-const ROW_BOX = "rounded-[20px] border border-transparent md:mx-6"
+const ROW_BOX = "rounded-[20px] border border-transparent mx-3 md:mx-6"
 
 function ShowMoreSkeleton() {
   return (
-    <div className="flex justify-center px-6 pt-8 md:px-12">
+    <div className="flex justify-center px-9 pt-8 md:px-12">
       <Skel className="h-9 w-[108px] rounded-full [corner-shape:round]" />
     </div>
   )
@@ -125,7 +125,7 @@ export function ProjectsSkeleton({
         )}
 
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pb-6 md:px-12">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-9 pb-6 md:px-12">
             <div className="font-semibold">Experience</div>
             <ResumeButtons />
           </div>
@@ -154,7 +154,7 @@ export function ProjectsSkeleton({
         <Separator bleed />
 
         <div>
-          <div className="px-6 pb-6 md:px-12">
+          <div className="px-9 pb-6 md:px-12">
             <div className="font-semibold">References</div>
           </div>
           <div className="flex flex-col [&>*+*]:-mt-[0.5px]">

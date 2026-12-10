@@ -290,7 +290,7 @@ function ClaudeDocs() {
             column. */}
         <main
           ref={content}
-          className="bleed bg-background pb-12 [--bleed-pad:24px] [--docs-bar:240px] md:[--bleed-pad:48px] md:[--docs-bar:196px]"
+          className="bleed bg-background pb-12 [--bleed-pad:36px] [--docs-bar:240px] md:[--bleed-pad:48px] md:[--docs-bar:196px]"
           style={
             barHeight === null
               ? undefined

@@ -500,7 +500,7 @@ export function useShowMore<T>(
 export function ShowMoreButton({ toggle }: { toggle: Toggle | null }) {
   if (!toggle) return null
   return (
-    <div className="flex justify-center px-6 pt-8 md:px-12">
+    <div className="flex justify-center px-9 pt-8 md:px-12">
       {/* `data-clear-pill`: the back-to-top pill, which sits in the middle
           of the window's bottom as this does of the page, keeps out of its
           way (BackToTop). */}

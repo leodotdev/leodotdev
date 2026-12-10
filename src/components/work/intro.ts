@@ -10,7 +10,7 @@
  * back to nine columns wide, as every paragraph block is.
  */
 export const INTRO = {
-  header: "flex flex-col gap-6 px-6 py-12 md:px-12",
+  header: "flex flex-col gap-6 px-9 py-12 md:px-12",
   /** The title and the paragraph. */
   lead: "flex flex-col gap-3",
   title: "text-headline font-semibold text-balance",

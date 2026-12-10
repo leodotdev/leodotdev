@@ -23,7 +23,7 @@ export function RecentWorkSection() {
 
   return (
     <div id="recent-work" ref={sectionRef} className={SHEET}>
-      <div className="px-6 pb-6 md:px-12">
+      <div className="px-9 pb-6 md:px-12">
         <div className="font-semibold">Recent work</div>
       </div>
 

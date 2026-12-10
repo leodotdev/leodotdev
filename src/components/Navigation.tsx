@@ -121,7 +121,7 @@ export function Navigation({ children, className }: NavigationProps) {
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-4 px-6 pt-12 md:px-12",
+        "flex items-center justify-between gap-4 px-9 pt-12 md:px-12",
         back && "max-md:gap-2",
         className
       )}

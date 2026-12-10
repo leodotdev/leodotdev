@@ -152,7 +152,7 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
         viewMode === "grid" ? "mx-[calc(50%_-_50vw)] overflow-x-hidden" : ""
       }`}
     >
-      <div className="px-6 pb-12 md:px-12">
+      <div className="px-9 pb-12 md:px-12">
         <div className="flex items-start justify-between">
           <div>
             <div className="font-semibold">Projects</div>
@@ -224,7 +224,7 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
                   <Link
                     to="/projects/$slug"
                     params={{ slug: project.slug }}
-                    className="group/item block px-6 py-6 md:px-12"
+                    className="group/item block px-9 py-6 md:px-12"
                   >
                     <div className="flex w-full items-center justify-between gap-6">
                       <div className="flex flex-row items-center gap-3">
@@ -283,14 +283,14 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
                   </Link>
                 </div>
                 {index < visibleProjects.length - 1 && (
-                  <Separator className="mx-6 w-auto md:mx-12" />
+                  <Separator className="mx-9 w-auto md:mx-12" />
                 )}
               </React.Fragment>
             )
           })}
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 px-6 md:grid-cols-3 md:px-12 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 [&:hover>*]:opacity-50">
+        <div className="grid grid-cols-2 gap-4 px-9 md:grid-cols-3 md:px-12 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 [&:hover>*]:opacity-50">
           {visibleProjects.map((project) => {
             const contentThumbs = getContentImageThumbs(project)
             const coverImage = project.image || contentThumbs[0] || null
@@ -339,7 +339,7 @@ export function ProjectsClient({ projects }: { projects: Project[] }) {
         </div>
       )}
 
-      <div className="flex justify-center px-6 py-8 md:px-12">
+      <div className="flex justify-center px-9 py-8 md:px-12">
         {hasMore ? (
           <Button
             variant="pill"

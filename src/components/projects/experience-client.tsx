@@ -176,7 +176,7 @@ export function ExperienceClient({
 
   return (
     <div id="experience" ref={sectionRef} className={SHEET}>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pb-6 md:px-12">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-9 pb-6 md:px-12">
         <div className="font-semibold">Experience</div>
         <ResumeButtons short={short} />
       </div>

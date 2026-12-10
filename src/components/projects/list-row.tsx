@@ -5,9 +5,12 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 // the two read as one kind of list: a mark, a title over a line of detail,
 // and on the right a name over a place and a date.
 
-/** The row's box: any element (a link, a plain div) that holds a `RowContent`. */
+/** The row's box: any element (a link, a plain div) that holds a `RowContent`.
+    It is 12px in from the window on a phone and 24px from a tablet up, so
+    with its own 24px its contents start on the page's padding, 36px and
+    48px. */
 export const ROW =
-  "group/item block rounded-[20px] border border-transparent bg-background hover:bg-card md:mx-6"
+  "group/item block rounded-[20px] border border-transparent bg-background hover:bg-card mx-3 md:mx-6"
 
 /** For the name on the right when the row goes somewhere: it reads as the link while the row is hovered. */
 export const ROW_LINK = "group-hover/item:text-tint group-hover/item:underline"

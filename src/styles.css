@@ -1369,10 +1369,11 @@ html.show-grid #app [data-wave] > :only-child {
   outline: none;
 }
 
-/* The columns sit inside the page's own side padding (px-6, md:px-12): a 24px
-   margin on a phone and 48px from 768px, with 24px gutters throughout. */
+/* The columns sit inside the page's own side padding (px-9, md:px-12): a 36px
+   margin on a phone (Leo, 2026-12-09: "site padding 36"; it was 24px) and
+   48px from 768px, with 24px gutters throughout. */
 html.show-grid body::after {
-  --margin: 24px;
+  --margin: 36px;
   --gap: 24px;
   --cols: 4;
   content: "";

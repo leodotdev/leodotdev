@@ -29,7 +29,7 @@ function ProjectPage() {
       </Navigation>
 
       {/* Project Content */}
-      <div className="mx-auto px-6 py-12 md:px-12">
+      <div className="mx-auto px-9 py-12 md:px-12">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-start justify-between gap-12">

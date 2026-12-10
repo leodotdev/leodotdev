@@ -22,7 +22,7 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
 
   return (
     <div id="references" ref={sectionRef} className={cn(SHEET, "pb-24")}>
-      <div className="px-6 pb-6 md:px-12">
+      <div className="px-9 pb-6 md:px-12">
         <div className="font-semibold">References</div>
       </div>
 
@@ -31,7 +31,7 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
           <div
             key={reference.id}
             data-wave
-            className="group/item cursor-pointer rounded-[20px] border border-transparent bg-background hover:bg-card md:mx-6"
+            className="group/item mx-3 cursor-pointer rounded-[20px] border border-transparent bg-background hover:bg-card md:mx-6"
             onClick={() => window.open(reference.linkedinUrl, "_blank")}
           >
             <div className="p-6">

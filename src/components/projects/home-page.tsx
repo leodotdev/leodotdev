@@ -47,14 +47,14 @@ export function HomePage({
           <Separator />
 
           <div id="books">
-            <div className="px-6 pb-12 md:px-12">
+            <div className="px-9 pb-12 md:px-12">
               <div className="font-semibold">Book Shelf</div>
               <div className="text-muted-foreground">
                 Books I keep coming back to.
               </div>
             </div>
             <ScrollArea className="w-full whitespace-nowrap">
-              <div className="flex gap-4 px-6 pb-4 md:px-12">
+              <div className="flex gap-4 px-9 pb-4 md:px-12">
                 {books.map((book) => (
                   <a
                     key={book.id}
