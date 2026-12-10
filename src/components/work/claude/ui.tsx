@@ -14,7 +14,7 @@ import { useNestedScroll } from "@/components/work/nested-scroll"
 import { useTheme } from "@/lib/theme"
 import { useHydrating } from "@/lib/hydrating"
 import { cn } from "@/lib/utils"
-import { wave } from "@/lib/wave"
+import { linger, wave } from "@/lib/wave"
 import type { ThemeId } from "@/components/work/claude/docs"
 
 // Shared pieces of the design system pages: the theme their figures wear, and
@@ -125,6 +125,8 @@ export function ThemeProvider({
       wave(figure, change, {
         source: from?.currentTarget,
         focus: from?.nativeEvent,
+        // On the Stage the wave's outline lingers, as a list row's does.
+        ...(whole && linger()),
       })
     )
     // The docs' tab row stays on top of the waves for as long as they play.

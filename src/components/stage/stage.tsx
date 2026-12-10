@@ -1,5 +1,5 @@
 import { flushSync } from "react-dom"
-import { wave } from "@/lib/wave"
+import { linger, wave } from "@/lib/wave"
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
@@ -73,8 +73,12 @@ export function Stage({ project }: { project: StageProject }) {
   // same pattern everywhere").
   const move = (next: { at: number; pick: number }) => {
     if (!box || next.at === at) return setPos(next)
+    // The wave leaves its outline on the Stage's edge, clearing slowly, as
+    // a list row's does (Leo, 2026-12-10: "the stage should have the
+    // lingering border wave effect just like list items").
     void wave(box, () => flushSync(() => setPos(next)), {
       source: line.current?.children[next.at] ?? box,
+      ...linger(),
     })
   }
   const mover = useRef(move)
