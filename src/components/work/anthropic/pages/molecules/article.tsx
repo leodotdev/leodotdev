@@ -312,6 +312,7 @@ export function SubnavArticle({
   top,
   inserts,
   blocks,
+  brief,
 }: {
   /** Something real over the piece, under the subnav (its metadata). */
   top?: React.ReactNode
@@ -323,6 +324,11 @@ export function SubnavArticle({
    * it.
    */
   blocks?: Record<number, React.ReactNode>
+  /**
+   * Short sections: a heading over two lines, with no card, for a page
+   * that is there to hold real things and only needs spacing between them.
+   */
+  brief?: boolean
 } = {}) {
   const win = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(0)
@@ -394,8 +400,8 @@ export function SubnavArticle({
                 <section key={i} className="ads-article-section">
                   <Bar w={`${36 + ((i * 17) % 30)}%`} h={22} r={4} />
                   {inserts?.[i]}
-                  {BODY[i].card && <Bar w="100%" h={220} r={16} />}
-                  {BODY[i].paragraphs.map((lines, p) => (
+                  {BODY[i].card && !brief && <Bar w="100%" h={220} r={16} />}
+                  {(brief ? [2] : BODY[i].paragraphs).map((lines, p) => (
                     <Lines
                       key={p}
                       count={lines}

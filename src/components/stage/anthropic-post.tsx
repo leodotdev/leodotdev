@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react"
 import {
   AudioPlayer,
   MetadataPage,
@@ -22,7 +23,6 @@ import {
 } from "@/components/work/anthropic/pages/organisms-site"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
-import { Lines } from "@/components/work/claude/skeleton"
 import { Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 
@@ -31,8 +31,7 @@ import type { DemoStep } from "@/components/work/claude/demo-cursor"
 // then "bring article into this Post pieces too and show the other audio
 // player variants in the preview too"): a skeleton of an analysis in a
 // browser's window, and real in it, down the page, the subnav under its
-// header, the metadata beside its opening, the audio player in its four
-// versions, the text's own parts (drop cap, citation, footnotes, links, a
+// header, the metadata beside its opening, the audio player that reads it aloud, the text's own parts (drop cap, citation, footnotes, links, a
 // list, the two quotes), the code block, snippet, and terminal, the
 // tooltips, and the video, with the narrator held in the window's corner.
 // The Stage names them at its top left (`stops` on the part), and the demo
@@ -84,37 +83,15 @@ const STEPS: Array<DemoStep> = [
   { on: ".ads-meta-icon", nth: 2, rest: 600, spot: ".ads-meta-page-info" },
   { on: ".ads-meta-link", rest: 900, spot: ".ads-meta-page-info" },
   ...stretch("Audio Player", ".stg-post-audio", [
+    { on: ".stg-post-audio .ads-audio-play", click: true, rest: 1600 },
     {
-      on: '.ads-audio[data-version="2"] .ads-audio-play',
-      click: true,
-      rest: 1600,
-    },
-    { on: '.ads-audio[data-version="2"] .ads-audio-play', click: true },
-    { on: ".ads-audio-voice", rest: 900 },
-    {
-      on: '.ads-audio[data-version="1"] .ads-audio-play',
-      click: true,
-      rest: 1400,
-      spot: '.ads-audio[data-version="1"]',
-    },
-    {
-      on: '.ads-audio[data-version="1"] .ads-audio-bar',
+      on: ".stg-post-audio .ads-audio-bar",
       at: [0.3, 0.5],
       click: true,
       rest: 800,
     },
-    {
-      on: '.ads-audio[data-version="1"] .ads-audio-play',
-      click: true,
-      rest: 500,
-    },
-    {
-      on: ".stg-post-narrow .ads-audio-play",
-      click: true,
-      rest: 1200,
-      spot: ".stg-post-narrow",
-    },
-    { on: ".stg-post-narrow .ads-audio-play", click: true, rest: 400 },
+    { on: ".stg-post-audio .ads-audio-play", click: true, rest: 400 },
+    { on: ".ads-audio-voice", rest: 900 },
   ]),
   ...stretch("Typography", ".ads-lr-drop", TYPOGRAPHY_DEMO),
   ...stretch("Code", "[data-part=block]", CODE_DEMO),
@@ -129,36 +106,82 @@ const STEPS: Array<DemoStep> = [
     { on: ".ads-video-player", idle: true, at: [0.5, 0.82], rest: 3000 },
     { on: ".ads-video-player", at: [0.5, 0.5], click: true, rest: 500 },
   ]),
-  // (The narrator stays in the window's corner: nothing to scroll to.)
+  // (The narrator is only there once the inline player has scrolled out
+  // of the window, so its stop begins well down the post.)
+  {
+    on: ".ads-article-window",
+    scroll: 86,
+    at: [0.5, 0.5],
+    rest: 700,
+    stop: "Narrator",
+  },
   {
     on: ".ads-narrator-play",
     click: true,
     rest: 2600,
-    stop: "Narrator",
   },
   ...NARRATOR_DEMO.slice(1, 3),
 ]
 
-/** The player's four versions as the file draws them: Wide and Narrow, a
-    podcast's and the Claude state's. */
-function Players() {
+/**
+ * The post's page. It has one player in its text, the one that reads the
+ * article aloud, and the narrator in the window's corner is what that
+ * player becomes once it has scrolled out of the window (Leo, 2026-12-09:
+ * "only show this audio player inline, and the sticky bottom right one it
+ * becomes when the inline one scrolls away"; the podcast's player and the
+ * two narrow versions were here for an hour, which he had not meant).
+ */
+function Post() {
+  const page = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = page.current
+    const inline = el?.querySelector(".stg-post-audio")
+    const root = el?.querySelector(".ads-article-window")
+    if (!el || !inline || !root) return
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        el.toggleAttribute("data-away", !entry.isIntersecting)
+      },
+      // (Less the subnav's bar, which lies over the window's top.)
+      { root, rootMargin: "-48px 0px 0px 0px" }
+    )
+    watcher.observe(inline)
+    return () => watcher.disconnect()
+  }, [])
   return (
-    <div className="stg-post-audio flex flex-col gap-5">
-      {/* The post's own player comes first: the Claude state, which reads
-          the article aloud (Leo, 2026-12-09, of the podcast's player at
-          the head of the post: "this should be the inline"). */}
-      <AudioPlayer version={2} />
-      <Lines count={3} last="58%" />
-      <AudioPlayer />
-      <Lines count={2} last="76%" />
-      <div className="stg-post-narrow flex flex-wrap gap-5">
-        <div className="w-[295px] max-w-full">
-          <AudioPlayer />
-        </div>
-        <div className="w-[295px] max-w-full">
-          <AudioPlayer version={2} />
-        </div>
-      </div>
+    <div ref={page} className="ads-om-page ads-narrator-page">
+      <SubnavArticle
+        brief
+        top={<MetadataPage />}
+        inserts={{
+          0: (
+            <div className="stg-post-audio">
+              <AudioPlayer version={2} />
+            </div>
+          ),
+          6: <Video />,
+        }}
+        blocks={{
+          1: (
+            <div className="ads-lr-page stg-post-block">
+              <div className="ads-lr-column">
+                <TypographyText />
+              </div>
+            </div>
+          ),
+          3: (
+            <div className="stg-post-block">
+              <CodeArticle />
+            </div>
+          ),
+          5: (
+            <div className="stg-post-block">
+              <TooltipArticle />
+            </div>
+          ),
+        }}
+      />
+      <ClaudeNarrator />
     </div>
   )
 }
@@ -174,32 +197,7 @@ export function PostPage() {
           sizes={[["Desktop"], ["Tablet", 1023], ["Mobile", 639]]}
           className="stg-post"
         >
-          <div className="ads-om-page ads-narrator-page">
-            <SubnavArticle
-              top={<MetadataPage />}
-              inserts={{ 0: <Players />, 6: <Video /> }}
-              blocks={{
-                1: (
-                  <div className="ads-lr-page stg-post-block">
-                    <div className="ads-lr-column">
-                      <TypographyText />
-                    </div>
-                  </div>
-                ),
-                3: (
-                  <div className="stg-post-block">
-                    <CodeArticle />
-                  </div>
-                ),
-                5: (
-                  <div className="stg-post-block">
-                    <TooltipArticle />
-                  </div>
-                ),
-              }}
-            />
-            <ClaudeNarrator />
-          </div>
+          <Post />
         </Resizable>
       </DemoCursor>
     </Specimen>

@@ -897,9 +897,61 @@ html:root:has(.stg) {
 .stg-post .ads-article-body:not(:last-child) {
   padding-bottom: 0;
 }
+/* The skeleton between the post's real things is short and even (Leo,
+   2026-12-09: "too much skeleton btwn components (and sometime not
+   enough)"; there was up to two windows of it): its sections are brief,
+   every run of them and every block has 32px above it and none of its own
+   page's room under it, and the metadata's page has no picture. */
+.stg-post .ads-article-body {
+  padding-top: 32px;
+}
+.stg-post .ads-article-body:last-child {
+  padding-bottom: 64px;
+}
+.stg-post .ads-meta-page {
+  padding-block: 32px 0;
+}
+.stg-post .ads-meta-page-figure,
+.stg-post .ads-meta-page-figure ~ * {
+  display: none;
+}
+/* (The code's own column opens and ends with a skeleton paragraph, which
+   the post's sections already are.) */
+.stg-post
+  .stg-post-block
+  .ads-om-article
+  > :is(:first-child, :last-child):not([data-part]) {
+  display: none;
+}
+.stg-post .stg-post-block .ads-lr-column,
+.stg-post .stg-post-block .ads-om-article,
+.stg-post .stg-post-block .ads-demo-tip-figure {
+  min-height: 0;
+  padding-block: 32px 0;
+}
 .stg-post .stg-post-block,
 .stg-post .stg-post-block > * {
   height: auto;
+}
+
+/* The post's narrator is what its inline player becomes once that has
+   scrolled out of the window: until then it is not there. */
+.stg-post .ads-narrator {
+  transition:
+    opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+    translate 0.2s cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0.2s;
+}
+.stg-post .ads-narrator-page:not([data-away]) .ads-narrator {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 12px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-post .ads-narrator {
+    transition: none;
+  }
 }
 
 /* The Stage's own demo cursor, for a trip out of a figure to a part's
