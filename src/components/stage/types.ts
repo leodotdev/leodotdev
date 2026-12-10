@@ -22,7 +22,7 @@ export type StageSegment = {
   slug: string
   title: string
   /** The line under the Stage; the part's name where there is none. */
-  caption?: string
+  caption?: React.ReactNode
   /** The paragraphs under the Stage. */
   text: Array<string>
   parts: Array<StagePart>

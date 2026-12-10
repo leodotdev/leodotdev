@@ -31,7 +31,19 @@ export const ANTHROPIC: StageProject = {
     {
       slug: "overview",
       title: "Anthropic.com",
-      caption: "Clips & stills by Design Business Company",
+      caption: (
+        <>
+          Clips & stills by{" "}
+          <a
+            className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+            href="https://dbco.online/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Design Business Company
+          </a>
+        </>
+      ),
       text: [
         "A redesign of Anthropic’s site, designed with Design Business Company in 2026. I was the third designer on the team, brought in to build and fine-tune the design system and to assemble its page templates.",
         "Like Claude.com’s, the system is atomic. It goes from color and type up through buttons and fields, whole sections of a page, and the pages themselves.",

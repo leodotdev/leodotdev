@@ -33,7 +33,19 @@ export const CLAUDE: StageProject = {
     {
       slug: "overview",
       title: "Claude.com",
-      caption: "Clips by Design Business Company",
+      caption: (
+        <>
+          Clips by{" "}
+          <a
+            className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+            href="https://dbco.online/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Design Business Company
+          </a>
+        </>
+      ),
       text: [
         "A new marketing site for Claude, designed with Design Business Company in 2025–'26. I joined as the third designer on the team, brought in to build and fine-tune the design system, assemble its page templates, and see the built pages through Quality Assurance.",
         "The system is atomic: atoms make molecules, molecules make organisms, and organisms make the templates every page is built from. The rest of this goes up through it a level at a time.",
