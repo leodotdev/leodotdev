@@ -42,7 +42,7 @@ export const ANTHROPIC: StageProject = {
         <>
           Clips & stills by{" "}
           <a
-            className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+            className="hover:text-tint hover:underline"
             href="https://dbco.online/"
             target="_blank"
             rel="noreferrer"

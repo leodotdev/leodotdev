@@ -46,7 +46,7 @@ function ProjectLinks({ exp }: { exp: Experience }) {
           {i > 0 && (i === names.length - 1 ? " & " : ", ")}
           {urls[i] ? (
             <a
-              className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+              className="hover:text-tint hover:underline"
               href={urls[i]}
               target="_blank"
               onClick={(e) => e.stopPropagation()}
@@ -158,7 +158,7 @@ const rest = (exp: Experience, bare?: boolean) => (
         Client:{" "}
         {exp.projectCompanyUrl ? (
           <a
-            className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+            className="hover:text-tint hover:underline"
             href={exp.projectCompanyUrl}
             target="_blank"
             onClick={(e) => e.stopPropagation()}

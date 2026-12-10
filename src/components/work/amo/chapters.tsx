@@ -86,7 +86,7 @@ export function Chapters() {
           <p className="max-w-cols-9 text-pretty text-muted-foreground">
             These screens attempt to follow{" "}
             <a
-              className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+              className="hover:text-tint hover:underline"
               href="https://developer.apple.com/design/human-interface-guidelines"
               target="_blank"
             >

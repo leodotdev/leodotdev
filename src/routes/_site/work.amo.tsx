@@ -54,7 +54,7 @@ const FACTS: Array<[label: string, value: React.ReactNode]> = [
     "Hiring team",
     <a
       key="amo"
-      className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+      className="hover:text-tint hover:underline"
       href="https://amo.co/"
       target="_blank"
     >

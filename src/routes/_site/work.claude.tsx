@@ -50,7 +50,7 @@ export const Route = createFileRoute("/_site/work/claude")({
 })
 
 const PERSON =
-  "underline decoration-dotted hover:text-tint hover:decoration-solid"
+  "hover:text-tint hover:underline"
 
 // Each fact's values, one per line.
 const FACTS: Array<[label: string, values: Array<React.ReactNode>]> = [

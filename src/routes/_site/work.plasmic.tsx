@@ -45,7 +45,7 @@ export const Route = createFileRoute("/_site/work/plasmic")({
 })
 
 const LINK =
-  "underline decoration-dotted hover:text-tint hover:decoration-solid"
+  "hover:text-tint hover:underline"
 
 const FACTS: Array<[label: string, values: Array<React.ReactNode>]> = [
   ["My Role", ["Founding Designer"]],

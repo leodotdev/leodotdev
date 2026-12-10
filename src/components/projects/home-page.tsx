@@ -106,7 +106,7 @@ export function HomePage({
             <div className=" text-muted-foreground">
               Built using{" "}
               <a
-                className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+                className="hover:text-tint hover:underline"
                 target="_blank"
                 href="https://tailwindcss.com/"
               >
@@ -114,7 +114,7 @@ export function HomePage({
               </a>
               ,{" "}
               <a
-                className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+                className="hover:text-tint hover:underline"
                 target="_blank"
                 href="https://ui.shadcn.com/"
               >
@@ -122,7 +122,7 @@ export function HomePage({
               </a>{" "}
               +{" "}
               <a
-                className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+                className="hover:text-tint hover:underline"
                 target="_blank"
                 href="https://base-ui.com/"
               >
@@ -130,7 +130,7 @@ export function HomePage({
               </a>
               , and{" "}
               <a
-                className="underline decoration-dotted hover:text-tint hover:decoration-solid"
+                className="hover:text-tint hover:underline"
                 target="_blank"
                 href="https://workers.cloudflare.com/"
               >

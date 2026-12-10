@@ -53,7 +53,7 @@ export function NextTab({ name, ...link }: Next) {
     <div className="rule-t flex justify-end pt-6">
       <Link {...link} className="group/item flex flex-col items-end gap-1">
         <span className="text-xs text-muted-foreground">Next</span>
-        <span className="underline decoration-dotted group-hover/item:text-tint group-hover/item:decoration-solid">
+        <span className="group-hover/item:text-tint group-hover/item:underline">
           {name}
         </span>
       </Link>
