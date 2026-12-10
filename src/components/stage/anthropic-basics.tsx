@@ -164,7 +164,6 @@ function TypeTile({ className }: { className: string }) {
             </div>
           ))}
         </div>
-        <div className="ads-heading-6-serif">AI that thinks with you</div>
       </div>
     </Specimen>
   )

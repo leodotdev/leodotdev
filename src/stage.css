@@ -305,7 +305,54 @@
   align-items: center;
   gap: 24px;
   padding: 24px 24px 24px 40px;
-  background: linear-gradient(to top, var(--stg-ground) 40%, transparent);
+  /* The fade over the preview's foot is progressive (Leo, 2026-12-09: "fix
+     stage's top and bottom blurs, more progressive i think"; it was one
+     straight ramp from 40%, which read as a band): the ground eases away
+     over many stops, and under it what scrolls past is blurred more the
+     nearer the foot it is (`::before`). */
+  background: var(--stg-fade-up);
+}
+.stg-box {
+  --stg-fade-up: linear-gradient(
+    to top,
+    var(--stg-ground) 0%,
+    color-mix(in srgb, var(--stg-ground) 92%, transparent) 22%,
+    color-mix(in srgb, var(--stg-ground) 74%, transparent) 40%,
+    color-mix(in srgb, var(--stg-ground) 50%, transparent) 56%,
+    color-mix(in srgb, var(--stg-ground) 28%, transparent) 70%,
+    color-mix(in srgb, var(--stg-ground) 12%, transparent) 82%,
+    color-mix(in srgb, var(--stg-ground) 3%, transparent) 92%,
+    transparent 100%
+  );
+  --stg-fade-down: linear-gradient(
+    to bottom,
+    var(--stg-ground) 0%,
+    color-mix(in srgb, var(--stg-ground) 92%, transparent) 22%,
+    color-mix(in srgb, var(--stg-ground) 74%, transparent) 40%,
+    color-mix(in srgb, var(--stg-ground) 50%, transparent) 56%,
+    color-mix(in srgb, var(--stg-ground) 28%, transparent) 70%,
+    color-mix(in srgb, var(--stg-ground) 12%, transparent) 82%,
+    color-mix(in srgb, var(--stg-ground) 3%, transparent) 92%,
+    transparent 100%
+  );
+}
+.stg-foot::before,
+.stg-foot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Two layers of blur, the stronger one only near the foot. */
+.stg-foot::before {
+  top: -24px;
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to top, #000 30%, transparent);
+}
+.stg-foot::after {
+  backdrop-filter: blur(10px);
+  mask-image: linear-gradient(to top, #000 20%, transparent 80%);
 }
 .stg-line {
   display: flex;
@@ -1024,8 +1071,12 @@ html:root:has(.stg) {
   inset: 100% 0 auto;
   /* (Under the dots, whose ring reaches a little below the row.) */
   z-index: -1;
-  height: 36px;
-  background: linear-gradient(to bottom, var(--stg-ground) 10%, transparent);
+  /* (Progressive, as the foot's is; short, so a figure at rest under the
+     row is clear of it.) */
+  height: 40px;
+  background: var(--stg-fade-down);
+  backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to bottom, #000 25%, transparent);
   pointer-events: none;
 }
 
