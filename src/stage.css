@@ -8,15 +8,28 @@
   margin-inline: calc(50% - 50vw);
   /* The page's grid (Leo, 2026-12-09: "lets actually get everything on
      grid. left can be 4 col, right can be the rest, 72 margins, 24
-     gutters"): twelve columns across the window, 72px in from its edges,
-     24px apart. The lists take four and the Stage the other eight. */
+     gutters"): twelve columns across the window, 24px apart, and 36px in from
+     its edges on every side (it was 72px until he said the same day
+     "site padding is still 72, should be 36"). The lists take four and
+     the Stage the other eight. */
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   --gut: 24px;
   column-gap: var(--gut);
   row-gap: 48px;
   align-items: start;
-  padding: 72px;
+  --pad: 36px;
+  padding: var(--pad);
+}
+/* An ultrawide window keeps the 72px ("only 72 on ultrawide screens"),
+   taken here as 1920px and wider. */
+@media (min-width: 1920px) {
+  .stg {
+    --pad: 72px;
+  }
+  html.show-grid:has(.stg) body::after {
+    --margin: 72px;
+  }
 }
 
 /* The left column. The home sections are sheets as wide as the window
@@ -71,7 +84,7 @@
      so at 16:9 nearly every one would scroll under half its height; at
      four to three the bentos and the clips fit whole and a page figure
      shows about two thirds, the rest a short scroll. */
-  height: min(75cqw, 100svh - 144px);
+  height: min(75cqw, 100svh - 2 * var(--pad));
   min-height: 420px;
   border-radius: 64px;
   background: var(--stg-ground);
@@ -492,7 +505,7 @@ html.show-grid:has(.stg) body::after {
 }
 @media (min-width: 1100px) {
   html.show-grid:has(.stg) body::after {
-    --margin: 72px;
+    --margin: 36px;
     --cols: 12;
   }
 }
