@@ -755,7 +755,7 @@ html.show-grid:has(.stg) body::after {
    rows, so the forms and the menu are tall and the swatches short. */
 @container (min-width: 561px) {
   .stg-part:has(.stg-basics) {
-    margin-inline: calc(20px - var(--col) - var(--gut));
+    margin-inline: calc(20px - (100cqw + var(--gut)) / 6);
   }
   .stg-view .stg-basics {
     grid-template-rows: repeat(12, minmax(0, 1fr));
@@ -1364,4 +1364,143 @@ html:not(.dark) .stg {
 /* The select shown open sits at the top of its tile, its list under it. */
 .stg-scene:has(> .stg-select-open) {
   align-self: start;
+}
+
+/* The Stage's annotations (`Annotated`, src/components/stage/notes.tsx;
+   Leo, 2026-12-10: "dont animate any annotations anymore just have them in
+   stage gutters with arrows… just 1 across the board, should feel like
+   figjam or tldraw"): a part with notes is laid out between two gutters of
+   sticky notes, reaching out over the view's side padding to 24px from the
+   Stage's edges, and each note has one arrow, an arc, to what it is about.
+   Nothing here moves but the arrows' ends, which follow their parts. */
+.stg-ann:not([data-has]),
+.stg-ann:not([data-has]) > .stg-ann-body {
+  display: contents;
+}
+.stg-ann[data-has] {
+  --note: clamp(120px, 21cqw, 172px);
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: var(--note) minmax(0, 1fr) var(--note);
+  align-items: center;
+  gap: 30px;
+  margin-block: auto;
+}
+@container (min-width: 561px) {
+  .stg-part:has(.stg-ann[data-has]) {
+    margin-inline: calc(24px - (100cqw + var(--gut)) / 6);
+  }
+}
+/* (The part's own widths go by the room between the gutters.) */
+.stg-ann[data-has] > .stg-ann-body {
+  min-width: 0;
+  container-type: inline-size;
+}
+.stg-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+/* A sticky note, as FigJam's: one yellow on every theme, dark words. */
+.stg-note {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px 12px;
+  border-radius: 2px;
+  background: #ffe9a6;
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.1),
+    0 10px 14px -10px rgb(0 0 0 / 0.35);
+  color: #26221a;
+  font-size: 11px;
+  line-height: 15px;
+  corner-shape: round;
+}
+.stg-note b {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-weight: 600;
+}
+.stg-note b > i {
+  flex: none;
+  font: 500 10px/15px var(--font-mono);
+  font-style: normal;
+  opacity: 0.6;
+}
+.stg-note span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+.stg-ink {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.stg-ink path {
+  fill: none;
+  stroke: var(--color-foreground);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Four or more in a gutter are each shorter, so the column fits the
+   Stage's height (a note's `title` has its words whole). */
+.stg-notes:has(> :nth-child(4)) {
+  gap: 8px;
+}
+.stg-notes:has(> :nth-child(4)) .stg-note {
+  padding: 7px 10px 9px;
+}
+.stg-notes:has(> :nth-child(4)) .stg-note span {
+  -webkit-line-clamp: 3;
+}
+/* On a phone's Stage there are no gutters: the part, then its notes as a
+   list under it, the Stage scrolling. */
+@container stg-view (max-width: 560px) {
+  .stg-ann[data-has] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-block: 0;
+  }
+  .stg-ann[data-has] > .stg-ann-body {
+    order: -1;
+  }
+  .stg-ink {
+    display: none;
+  }
+  .stg-note span {
+    -webkit-line-clamp: unset;
+  }
+}
+
+/* A picture brought up large in the Stage and put back (`useRaise`,
+   src/components/stage/raise.ts): up on the site's spring, back quickly. */
+[data-raise] {
+  position: relative;
+  z-index: 30;
+  transition: transform 0.26s cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-raise][data-up] {
+  cursor: zoom-out;
+  transition: transform 0.6s var(--ease-spring);
+}
+.stg-ann-body:has([data-raise]) {
+  position: relative;
+  z-index: 5;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-raise],
+  [data-raise][data-up] {
+    transition: none;
+  }
 }

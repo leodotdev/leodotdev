@@ -299,6 +299,24 @@ export function DemoCursor({
     if (sink && noted && !noted.leaving)
       sink.tell(noted.items.map((item) => item.note))
   }, [sink, noted])
+  // A holder that keeps every note beside the figure for good (the Stage)
+  // takes them as the figure mounts.
+  const pinsTo = sink?.pins
+  useEffect(() => {
+    pinsTo?.(
+      steps.flatMap((step) =>
+        step.note
+          ? [
+              {
+                title: step.note.title,
+                text: step.note.text,
+                on: step.note.on ?? step.on,
+              },
+            ]
+          : []
+      )
+    )
+  }, [pinsTo, steps])
   const [listed, setListed] = useState<Listed | null>(null)
 
   useEffect(() => {

@@ -41,10 +41,14 @@ export function AnthropicStrip() {
 // is up, which is what holds the row's drift (`useDriftStrip`). How large
 // it is is one number on the clip, `--grow`, from 0 to 1 and a little past
 // on the bounce; `.stg-clip` in src/stage.css turns it into a height.
-function useGrow(strip: React.RefObject<HTMLUListElement | null>) {
+export function useGrow(
+  strip: React.RefObject<HTMLUListElement | null>,
+  /** What in the row is brought up; nothing is where this is null. */
+  pick: string | null = ".stg-clip"
+) {
   useEffect(() => {
     const row = strip.current
-    if (!row) return
+    if (!row || !pick) return
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
@@ -54,8 +58,18 @@ function useGrow(strip: React.RefObject<HTMLUListElement | null>) {
     let anchor: number | null = null
     const set = (el: HTMLElement, grow: number) =>
       el.style.setProperty("--grow", grow.toFixed(4))
-    const middle = (el: HTMLElement) =>
-      el.offsetLeft + el.offsetWidth / 2 - row.clientWidth / 2
+    // (Measured on screen: a slide in a list item of its own is not laid
+    // out from the row.)
+    const middle = (el: HTMLElement) => {
+      const box = el.getBoundingClientRect()
+      const ground = row.getBoundingClientRect()
+      return (
+        row.scrollLeft +
+        box.left +
+        box.width / 2 -
+        (ground.left + ground.width / 2)
+      )
+    }
     const drop = (el: HTMLElement) => {
       el.style.removeProperty("--grow")
       el.style.removeProperty("--full")
@@ -97,8 +111,11 @@ function useGrow(strip: React.RefObject<HTMLUListElement | null>) {
       el.dataset.up = ""
       // As tall as the Stage has, and no wider than the row has room for.
       const ratio = el.offsetWidth / el.offsetHeight
+      // (Less whatever its list item has over it: a slide's name.)
+      const over =
+        (el.parentElement?.offsetHeight ?? el.offsetHeight) - el.offsetHeight
       const full = Math.min(
-        row.clientHeight - 24,
+        row.clientHeight - 24 - (el.parentElement === row ? 0 : over),
         (row.clientWidth - 64) / ratio
       )
       el.style.setProperty("--full", `${Math.max(full, el.offsetHeight)}px`)
@@ -112,7 +129,7 @@ function useGrow(strip: React.RefObject<HTMLUListElement | null>) {
       play(el, from, 0, () => drop(el))
     }
     const click = (e: MouseEvent) => {
-      const el = (e.target as Element).closest<HTMLElement>(".stg-clip")
+      const el = (e.target as Element).closest<HTMLElement>(pick)
       if (!el) return
       if (el === up) lower(el)
       else raise(el)
@@ -127,7 +144,7 @@ function useGrow(strip: React.RefObject<HTMLUListElement | null>) {
     }
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Enter" && e.key !== " ") return
-      const el = (e.target as Element).closest<HTMLElement>(".stg-clip")
+      const el = (e.target as Element).closest<HTMLElement>(pick)
       if (!el || e.target !== el) return
       e.preventDefault()
       if (el === up) lower(el)
@@ -142,7 +159,7 @@ function useGrow(strip: React.RefObject<HTMLUListElement | null>) {
       row.removeEventListener("keydown", key)
       row.removeEventListener("scroll", scrolled)
     }
-  }, [strip])
+  }, [strip, pick])
 }
 
 function Strip({ all }: { all: Array<StripItem> }) {

@@ -5,6 +5,7 @@ import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
 import { FreeScroll } from "@/components/work/nested-scroll"
 import { NoteSinkProvider } from "@/components/work/claude/note-sink"
+import { Annotated } from "@/components/stage/notes"
 import { FlatProvider } from "@/components/work/claude/parts"
 import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
 import { notify } from "@/components/ui/toast"
@@ -197,7 +198,6 @@ export function Stage({ project }: { project: StageProject }) {
   const jumper = useRef<((name: string) => void) | null>(null)
   useEffect(() => setStop(null), [part.slug])
   const hand = useRef<HTMLImageElement>(null)
-  const notes = Boolean(project.notes)
   const where = useRef({ at, pick, parts: segment.parts.length })
   useEffect(() => {
     where.current = { at, pick, parts: segment.parts.length }
@@ -205,8 +205,9 @@ export function Stage({ project }: { project: StageProject }) {
   const sink = useMemo(
     () => ({
       tell: () => {},
-      quiet: !notes,
-      cards: notes,
+      // Every demo cursor plays quiet: a part's notes are all there, still,
+      // in the Stage's gutters (`Annotated`), not told as the cursor goes.
+      quiet: true,
       // (No trips of the cursor's own to a theme dot any more: Leo,
       // 2026-12-09, "remove demo cursor randomly changing subthemes, its
       // too unexpected". `reach` is still here for an `out` step a figure
@@ -263,7 +264,7 @@ export function Stage({ project }: { project: StageProject }) {
         cursor.current = { at: end ? of : now, of, end }
       },
     }),
-    [notes]
+    []
   )
 
   // Whether this part took another's place in the same segment (it fades
@@ -445,7 +446,9 @@ export function Stage({ project }: { project: StageProject }) {
               >
                 <NoteSinkProvider value={sink}>
                   <Suspense fallback={null}>
-                    <Shown part={part} />
+                    <Annotated on={Boolean(part.noted)}>
+                      <Shown part={part} />
+                    </Annotated>
                   </Suspense>
                 </NoteSinkProvider>
               </div>

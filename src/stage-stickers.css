@@ -65,20 +65,6 @@
 /* (On a phone's Stage too: it kept the docs' least width, 682px, and
    scrolled sideways, twice the other projects' previews there.) */
 
-/* The notes' cards lie on the tool, which is light whatever the page
-   wears: so they are the dark card, the light page's, on both. */
-.stg-view .stkf .fig-notes {
-  --pl-card: var(--ads-gray-950);
-  --pl-card-fg: var(--ads-gray-050);
-  --pl-card-line: var(--ads-gray-700);
-  --pl-card-shadow:
-    0 0 0 0.5px rgb(255 255 255 / 0.22), 0 2px 6px -2px rgb(0 0 0 / 0.3),
-    0 12px 32px -10px rgb(0 0 0 / 0.5);
-  --pl-card-decision: #e86b6b;
-  --pl-card-concept: #90c3f6;
-  --pl-card-discovery: #8fc4b2;
-}
-
 /* The research deck's slides and the explorations' frames: each a row
    that scrolls sideways and drifts, reaching the Stage's two edges, its
    first picture starting on the figures' column (as `.stg-strip`). */
@@ -109,8 +95,22 @@
   gap: 12px;
 }
 .stg-view .stg-stk-row .amor-tile.stka-slide {
-  height: min(384px, 100cqh - 25px);
+  --clip-h: min(384px, 100cqh - 25px);
+  /* Its own height, and up to `--full` as it is brought up (`useGrow` in
+     src/components/stage/clips.tsx, as the design systems' clips are: no
+     lightbox on the Stage). */
+  height: calc(
+    var(--clip-h) + (var(--full, var(--clip-h)) - var(--clip-h)) *
+      var(--grow, 0)
+  );
   border-radius: 20px;
+  cursor: pointer;
+}
+/* The row is as tall as the view, its slides in the middle of that, so one
+   brought up has the room. */
+.stg-view .stg-stk-row.amor-strip {
+  align-items: center;
+  height: 100cqh;
 }
 /* The explorations' frames have the clips' corners too. */
 .stg-view .stkr.stg-stk-row :is(img, button) {
@@ -118,24 +118,9 @@
 }
 
 /* Before, as a bento (`BeforeBento`, src/components/stage/stickers-bento.tsx;
-   Leo, 2026-12-10): the old tool's ten screens in the middle, the audit's
-   six steps three to a row over its four findings two to a row, and the
-   team's finding for each as a card in the Stage's gutters, five a side,
-   with an arrow to its screen. It reaches out of the figures' columns to
-   the Stage's own inset, as the clips' row does, so the gutters have room.
-   Nothing here moves. */
-.stg-view .stkbb {
-  --side: calc((100cqw + var(--gut)) / 6);
-  --note: clamp(132px, 19cqw, 190px);
-  position: relative;
-  display: grid;
-  flex: none;
-  grid-template-columns: var(--note) minmax(0, 1fr) var(--note);
-  align-items: center;
-  gap: 28px;
-  width: calc(100cqw + 2 * var(--side) - 64px);
-  margin-inline: calc(32px - var(--side));
-}
+   Leo, 2026-12-10): the old tool's ten screens, the audit's six steps
+   three to a row over its four findings two to a row. The team's finding
+   for each is a note in the Stage's gutters (`.stg-ann` in src/stage.css). */
 .stkbb-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -150,7 +135,6 @@
   overflow: hidden;
   border-radius: 10px;
   background: #fff;
-  box-shadow: inset 0 0 0 1px var(--color-border);
   cursor: zoom-in;
 }
 .stkbb-grid > button[data-step] {
@@ -169,11 +153,6 @@
   box-shadow: inset 0 0 0 1px var(--color-border);
   content: "";
 }
-.stkbb-grid > button > i,
-.stkbb-notes b > i {
-  font: 500 10px/14px var(--font-mono);
-  font-style: normal;
-}
 .stkbb-grid > button > i {
   position: absolute;
   top: 5px;
@@ -183,81 +162,9 @@
   border-radius: 96px;
   background: #1c1e21;
   color: #fff;
+  font: 500 10px/14px var(--font-mono);
+  font-style: normal;
   corner-shape: round;
-}
-.stkbb-notes {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-.stkbb-notes > li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: var(--color-card);
-  box-shadow:
-    0 0 0 1px var(--color-border),
-    0 4px 12px -8px rgb(0 0 0 / 0.2);
-  color: var(--color-foreground);
-  font-size: 11px;
-  line-height: 15px;
-}
-.stkbb-notes b {
-  display: flex;
-  gap: 6px;
-  align-items: baseline;
-  font-weight: 600;
-}
-.stkbb-notes b > i {
-  flex: none;
-  color: var(--color-muted-foreground);
-}
-/* A card shows its finding's first lines; the screen opens it whole. */
-.stkbb-notes span {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--color-secondary);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-}
-.stkbb-ink {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.stkbb-ink path {
-  fill: none;
-  stroke: var(--color-foreground);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* On a phone's Stage there are no gutters: the screens, then the findings
-   as one numbered list under them, the Stage scrolling. */
-@container stg-view (max-width: 560px) {
-  .stg-view .stkbb {
-    --side: 0px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    width: 100cqw;
-    margin-inline: 0;
-  }
-  .stkbb-grid {
-    order: -1;
-    max-height: none;
-  }
-  .stkbb-ink {
-    display: none;
-  }
-  .stkbb-notes span {
-    -webkit-line-clamp: unset;
-  }
 }
 
 /* Explorations, as a bento (`RoundsBento`): the four frames two by two at

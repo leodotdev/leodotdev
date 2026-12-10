@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { Lightbox } from "@/components/work/stickers/lightbox"
+import { useGrow } from "@/components/stage/clips"
 import type { Shot } from "@/components/work/stickers/lightbox"
 import { useDriftStrip, usePicture } from "@/components/work/claude/media"
 
@@ -267,6 +268,9 @@ export function AuditStrip({
 }) {
   const { strip, items } = useDriftStrip(SLIDES)
   const [open, setOpen] = useState<number | null>(null)
+  // On the Stage a press brings a slide up large in its row and another
+  // puts it back, as the design systems' clips are: no lightbox there.
+  useGrow(strip, bare ? ".stka-slide" : null)
   return (
     // (96px under it, before the overview's list of contents: the same on
     // every project. Leo, 2026-12-03: "bump up the gap above all overview
@@ -286,7 +290,9 @@ export function AuditStrip({
             key={slide.id}
             {...slide}
             big={bare}
-            onOpen={() => setOpen(slide.n)}
+            onOpen={() => {
+              if (!bare) setOpen(slide.n)
+            }}
           />
         ))}
       </ul>
@@ -296,11 +302,13 @@ export function AuditStrip({
           tool’s audit, and what to build in its place
         </figcaption>
       )}
-      <Lightbox
-        shots={SHOTS}
-        at={open === null ? null : open - 1}
-        go={(index) => setOpen(index === null ? null : index + 1)}
-      />
+      {!bare && (
+        <Lightbox
+          shots={SHOTS}
+          at={open === null ? null : open - 1}
+          go={(index) => setOpen(index === null ? null : index + 1)}
+        />
+      )}
     </figure>
   )
 }

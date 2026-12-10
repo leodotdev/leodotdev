@@ -10,6 +10,18 @@ import type { FigureNote } from "@/components/work/claude/figure-notes"
  * the guided tour and the annotations are on whatever the visitor's own
  * settings say, since the notes there are the point.
  */
+/** A note to keep beside a part for as long as it shows, and what it is
+    about, as a selector inside the part. */
+export type Pin = {
+  title: string
+  text: string
+  on: string
+  /** A number or the like before the title. */
+  mark?: string
+  /** The gutter it goes in, where the part says. */
+  side?: "left" | "right"
+}
+
 export type NoteSink = {
   /** The notes just come up: one as the cursor tells it, or all at once. */
   tell: (notes: Array<FigureNote>) => void
@@ -48,6 +60,11 @@ export type NoteSink = {
    * Resolves when the figure's cursor may carry on.
    */
   reach?: (what: string, from: { x: number; y: number }) => Promise<void>
+  /**
+   * Takes a part's notes all at once, to keep beside it for as long as it
+   * shows (the Stage: still notes in its gutters, each with an arrow).
+   */
+  pins?: (pins: Array<Pin>) => void
   /** The stop the cursor is on (`stop` on a `DemoStep`), as it gets there. */
   stop?: (name: string) => void
   /**

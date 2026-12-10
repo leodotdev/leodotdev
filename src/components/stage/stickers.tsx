@@ -37,7 +37,7 @@ const Deck = () => <AuditStrip bare />
     have all the before shots with annotations"); for a few hours they lay
     over each tool's preview first, as Before and After stops. */
 const one = (slug: string, name: string, view: React.ComponentType) => [
-  { slug, name, view, plain: true },
+  { slug, name, view, plain: true, noted: true },
 ]
 
 export const STICKERS: StageProject = {
@@ -78,6 +78,7 @@ export const STICKERS: StageProject = {
           slug: "screens",
           name: "Before",
           view: BeforeBento,
+          noted: true,
           plain: true,
           time: 24000,
         },

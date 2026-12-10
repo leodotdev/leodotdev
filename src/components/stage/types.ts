@@ -13,6 +13,12 @@ export type StagePart = {
    * of the figure's demo cursor, which a press on the name sends there.
    */
   stops?: Array<string>
+  /**
+   * It has notes: they are kept in the Stage's gutters, each with an arrow
+   * to what it is about (`Annotated` in notes.tsx), and the part is laid
+   * out between them from its first frame.
+   */
+  noted?: boolean
   /** How long it shows as the presentation plays, in ms. */
   time?: number
 }
@@ -39,11 +45,10 @@ export type StageProject = {
   /** Its dark theme, worn while the site is dark and nothing is picked. */
   night?: string
   /**
-   * Its figures' annotations and highlights show in the Stage (Leo,
-   * 2026-12-09, of the Sticker Tool: "keep annotations and highlights
-   * within the stage for this one"): the demo cursor stops to tell its
-   * notes, as cards laid over the figure, inside the Stage's box, and the
-   * spotlight shades the rest. Without it the cursors play quiet.
+   * It keeps its annotations (the Sticker Tool). Since 2026-12-10 that
+   * only names the project: the notes are a part's own (`noted` on a
+   * `StagePart`), still, in the Stage's gutters, and every demo cursor on
+   * the Stage plays quiet.
    */
   notes?: boolean
   segments: Array<StageSegment>
