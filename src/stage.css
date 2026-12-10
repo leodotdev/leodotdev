@@ -616,6 +616,15 @@ html.show-grid:has(.stg) body::after {
     min-height: 0;
     max-height: calc(100cqh / 0.8);
   }
+  /* The box is as tall as the view (the bentos' `min-height`, below), so
+     at four to three it can be wider than the figures' six columns. It
+     then reaches out of them by as much on each side, so it stays in the
+     middle of the Stage (Leo, 2026-12-09: "the bentoboxes should be
+     centered on the stage, theres a bigger gutter gap on the left than
+     right": it ran out to the right alone). */
+  .stg-basics {
+    margin-inline: min(0px, (100% - 100cqh / var(--stg-z, 1) * 4 / 3) / 2);
+  }
   .stg-basics > [data-figure] {
     min-height: 0;
     overflow: hidden;
@@ -669,6 +678,7 @@ html.show-grid:has(.stg) body::after {
 @media (min-width: 1024px) {
   .stg-zoom {
     zoom: 0.8;
+    --stg-z: 0.8;
     --cds-hair: 1.25px;
     --cds-unscale: 1.25;
   }
