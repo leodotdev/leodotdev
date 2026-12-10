@@ -142,8 +142,11 @@ const company = (exp: Experience) =>
     <CompanyLink exp={exp} />
   )
 
-/** A row's team, client, and projects, as one run of small text. */
-const rest = (exp: Experience) => (
+/** A row's team, client, and projects, as one run of small text. The
+    Stage's column leaves the projects out (`bare`; Leo, 2026-12-09:
+    "remove Projects: Claude.ai & Anthropic.com and Project:
+    Earn.sapien.io"). */
+const rest = (exp: Experience, bare?: boolean) => (
   <>
     {exp.team}
     {exp.projectCompany && (
@@ -161,10 +164,10 @@ const rest = (exp: Experience) => (
         ) : (
           <span>{exp.projectCompany}</span>
         )}
-        {exp.project && ", "}
+        {exp.project && !bare && ", "}
       </>
     )}
-    {exp.project && <ProjectLinks exp={exp} />}
+    {exp.project && !bare && <ProjectLinks exp={exp} />}
   </>
 )
 
@@ -198,7 +201,7 @@ export function ExperienceClient({
               fallback={exp.company.charAt(0)}
               title={exp.position}
               // On the Stage's column the company is the small line under
-              // the title, over the team, client, and projects, and
+              // the title, over the team and client, and
               // "Contract" goes to the right with the place and the dates
               // (Leo, 2026-12-09: "also move co name under title, move
               // contract to be alongside date and place").
@@ -206,8 +209,8 @@ export function ExperienceClient({
                 short ? (
                   <>
                     <span className="block">{company(exp)}</span>
-                    {(exp.team || exp.projectCompany || exp.project) && (
-                      <span className="block">{rest(exp)}</span>
+                    {(exp.team || exp.projectCompany) && (
+                      <span className="block">{rest(exp, true)}</span>
                     )}
                   </>
                 ) : (
