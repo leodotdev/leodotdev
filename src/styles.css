@@ -1096,8 +1096,8 @@ html.arriving #app :is(img, video, canvas),
 html.arriving #app [data-small-logo],
 [data-skel] [data-small-logo] {
   margin: 0;
-  width: 36px;
-  height: 36px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--radius-md);
 }
 html.arriving #app svg,

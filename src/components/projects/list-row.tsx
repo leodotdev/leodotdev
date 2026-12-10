@@ -63,8 +63,8 @@ export function RowContent({
             <img
               src={logo}
               alt=""
-              width={36}
-              height={36}
+              width={24}
+              height={24}
               decoding="async"
               className="aspect-square h-full w-full"
             />

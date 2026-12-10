@@ -134,7 +134,7 @@ export function ProjectsSkeleton({
               <div key={n} className={ROW_BOX}>
                 <div className="flex w-full items-center justify-between gap-4 p-6">
                   <div className="flex min-w-0 flex-row items-center gap-3">
-                    <Skel className="h-9 w-9 shrink-0 rounded-md" />
+                    <Skel className="h-6 w-6 shrink-0 rounded-md" />
                     <div className="flex min-w-0 flex-col gap-1">
                       <Lines cell={row.title} />
                       <Lines small cell={row.detail} />
@@ -163,7 +163,7 @@ export function ProjectsSkeleton({
                 <div className="p-6">
                   <div className="flex w-full items-center justify-between gap-6">
                     <div className="flex shrink-0 flex-row items-center gap-3">
-                      <Skel className="h-9 w-9 shrink-0 rounded-full [corner-shape:round]" />
+                      <Skel className="h-6 w-6 shrink-0 rounded-full [corner-shape:round]" />
                       <Lines cell={row.name} />
                     </div>
                     <Lines end cell={row.who} />
