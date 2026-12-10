@@ -564,9 +564,29 @@
     top: 0;
     z-index: 30;
     order: -2;
-    margin: -24px calc(-1 * var(--edge)) 0;
-    padding: 16px var(--edge);
-    background: var(--color-background);
+    /* Liquid glass (Leo, 2026-12-10: "make the sites sticky header
+       liquid glass"; it was a bar of the page's ground, edge to edge): a
+       capsule floating 8px under the window's top, inside the page's
+       edges, the page blurred and more vivid behind a thin tint of its
+       ground, a bright rim strongest along the top, and a soft shadow,
+       after the glass of /work/claude-thread (`.im-glass`). */
+    top: 8px;
+    margin: -16px 0 0;
+    padding: 10px 16px;
+    border-radius: 28px;
+    background: color-mix(in srgb, var(--color-background) 58%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(190%);
+    backdrop-filter: blur(18px) saturate(190%);
+    box-shadow:
+      inset 0 0 0 0.5px var(--stg-glass-rim, rgb(255 255 255 / 0.7)),
+      inset 0 1px 0.5px var(--stg-glass-top, rgb(255 255 255 / 0.9)),
+      0 8px 24px rgb(0 0 0 / 0.1),
+      0 1px 3px rgb(0 0 0 / 0.06);
+    corner-shape: round;
+  }
+  html.dark .stg-side > :first-child {
+    --stg-glass-rim: rgb(255 255 255 / 0.12);
+    --stg-glass-top: rgb(255 255 255 / 0.26);
   }
   .stg-view {
     padding-inline: 16px;

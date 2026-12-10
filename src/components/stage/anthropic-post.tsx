@@ -13,10 +13,7 @@ import {
   CODE_DEMO,
   CodeArticle,
 } from "@/components/work/anthropic/pages/organisms-media/code"
-import {
-  ClaudeNarrator,
-  NARRATOR_DEMO,
-} from "@/components/work/anthropic/pages/organisms-media/narrator"
+import { ClaudeNarrator } from "@/components/work/anthropic/pages/organisms-media/narrator"
 import {
   TOOLTIP_DEMO,
   TooltipArticle,
@@ -46,7 +43,6 @@ export const POST_STOPS = [
   "Code",
   "Tooltip",
   "Video",
-  "Narrator",
 ]
 
 /** The docs' steps for a thing, without the grips (the window keeps its
@@ -59,6 +55,10 @@ const stretch = (
   { on: whole, idle: true, at: [0.5, 0.3], rest: 300, spot: whole, stop },
   ...steps.filter((step) => !step.on.includes("cds-resize-grip")),
 ]
+
+/** How far down the narrowed post (of 100) its inline player has left
+    the window, with skeleton paragraphs in sight. */
+const AWAY = 14
 
 const STEPS: Array<DemoStep> = [
   {
@@ -82,17 +82,48 @@ const STEPS: Array<DemoStep> = [
   { on: ".ads-meta-icon", nth: 0, rest: 600, spot: ".ads-meta-page-info" },
   { on: ".ads-meta-icon", nth: 2, rest: 600, spot: ".ads-meta-page-info" },
   { on: ".ads-meta-link", rest: 900, spot: ".ads-meta-page-info" },
-  ...stretch("Audio Player", ".stg-post-audio", [
-    { on: ".stg-post-audio .ads-audio-play", click: true, rest: 1600 },
-    {
-      on: ".stg-post-audio .ads-audio-bar",
-      at: [0.3, 0.5],
-      click: true,
-      rest: 800,
-    },
-    { on: ".stg-post-audio .ads-audio-play", click: true, rest: 400 },
-    { on: ".ads-audio-voice", rest: 900 },
-  ]),
+  // The player's whole story at this stop (Leo, 2026-12-10: "demo the
+  // inline one… then resize device to show mobile inline version then
+  // scroll through some skeleton until inline is out of view then sticky
+  // player arrives and that gets demoed, then resize back and continue on
+  // to typohraphy"): the inline player tried wide; the window narrowed to
+  // a phone, where it is tried again; the post scrolled on until it has
+  // left the window, which is when the narrator comes up in the corner
+  // (`Post`, below); the narrator tried; and the window let out again.
+  // (These keep their grip steps, so they are not through `stretch`.)
+  {
+    on: ".stg-post-audio",
+    idle: true,
+    at: [0.5, 0.3],
+    rest: 300,
+    spot: ".stg-post-audio",
+    stop: "Audio Player",
+  },
+  { on: ".stg-post-audio .ads-audio-play", click: true, rest: 1600 },
+  {
+    on: ".stg-post-audio .ads-audio-bar",
+    at: [0.3, 0.5],
+    click: true,
+    rest: 800,
+  },
+  { on: ".stg-post-audio .ads-audio-play", click: true, rest: 400 },
+  { on: ".ads-audio-voice", rest: 900 },
+  { on: ".cds-resize-grip", nth: 1, drag: 390, rest: 500 },
+  {
+    on: ".stg-post-audio",
+    idle: true,
+    at: [0.5, 0.5],
+    rest: 500,
+    spot: ".stg-post-audio",
+  },
+  { on: ".stg-post-audio .ads-audio-play", click: true, rest: 1600 },
+  { on: ".stg-post-audio .ads-audio-play", click: true, rest: 400 },
+  { on: ".ads-article-window", scroll: AWAY, at: [0.5, 0.6], rest: 900 },
+  { on: ".ads-narrator-play", click: true, rest: 2600, spot: ".ads-narrator" },
+  { on: ".ads-narrator-thumb", drag: 200, rest: 1400 },
+  { on: ".ads-narrator-play", click: true, rest: 700 },
+  { on: ".ads-narrator-thumb", drag: 0, rest: 400 },
+  { on: ".cds-resize-grip", nth: 1, drag: 4000, rest: 500 },
   ...stretch("Typography", ".ads-lr-drop", TYPOGRAPHY_DEMO),
   ...stretch("Code", "[data-part=block]", CODE_DEMO),
   ...stretch(
@@ -106,21 +137,6 @@ const STEPS: Array<DemoStep> = [
     { on: ".ads-video-player", idle: true, at: [0.5, 0.82], rest: 3000 },
     { on: ".ads-video-player", at: [0.5, 0.5], click: true, rest: 500 },
   ]),
-  // (The narrator is only there once the inline player has scrolled out
-  // of the window, so its stop begins well down the post.)
-  {
-    on: ".ads-article-window",
-    scroll: 86,
-    at: [0.5, 0.5],
-    rest: 700,
-    stop: "Narrator",
-  },
-  {
-    on: ".ads-narrator-play",
-    click: true,
-    rest: 2600,
-  },
-  ...NARRATOR_DEMO.slice(1, 3),
 ]
 
 /**
