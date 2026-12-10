@@ -97,12 +97,12 @@ function ColorTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Color</span>
       <div className="stg-bento-tile flex-col gap-2">
-        <div className="flex justify-center gap-[3px]">
+        <div className="flex w-full justify-center gap-[3px]">
           {GRAYS.map(([step, value], i) => (
             <div
               key={step}
               title={value}
-              className="h-12 w-[11px] rounded-[2px]"
+              className="h-6 w-3 flex-none rounded-[2px]"
               style={{
                 background: value,
                 outline: i < 2 ? "1px solid var(--ads-border-2)" : undefined,
@@ -117,7 +117,7 @@ function ColorTile({ className }: { className: string }) {
               <div
                 key={name}
                 title={`${name} ${value}`}
-                className="h-8 w-8 rounded-[2px]"
+                className="h-6 w-6 rounded-[2px]"
                 style={{ background: value }}
               />
             ))}

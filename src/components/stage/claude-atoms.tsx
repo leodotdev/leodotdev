@@ -31,7 +31,7 @@ export function ColorTile({ className }: { className: string }) {
             <div
               key={step}
               title={value}
-              className="h-12 max-w-[16px] min-w-0 flex-1 rounded-[2px]"
+              className="h-6 w-3 flex-none rounded-[2px]"
               style={{
                 background: value,
                 outline:
@@ -49,7 +49,7 @@ export function ColorTile({ className }: { className: string }) {
               <div
                 key={name}
                 title={`${name} ${value}`}
-                className="h-8 w-8 rounded-[2px]"
+                className="h-6 w-6 rounded-[2px]"
                 style={{ background: value }}
               />
             ))}

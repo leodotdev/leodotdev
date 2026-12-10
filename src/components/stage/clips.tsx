@@ -36,8 +36,7 @@ export function AnthropicStrip() {
 // line"): it springs up to the Stage's height, or as wide as the row has
 // room for, as the row brings it to its middle, the clips after it moving
 // over; from there its size follows the row's scroll, so scrolling it away
-// shrinks it back into line by how far it has gone, and scrolling back
-// before it is all the way down brings it up again. One clip is up at a
+// sends it back into line. One clip is up at a
 // time; a press on it sends it back. It has the keyboard's focus while it
 // is up, which is what holds the row's drift (`useDriftStrip`). How large
 // it is is one number on the clip, `--grow`, from 0 to 1 and a little past
@@ -118,14 +117,13 @@ function useGrow(strip: React.RefObject<HTMLUListElement | null>) {
       if (el === up) lower(el)
       else raise(el)
     }
-    // Scrolled away, it is smaller by how far it has gone, and back in
-    // line by seven tenths of the row's width.
+    // Scrolled away, it goes back in line, on its own quick way down and
+    // not by how far the row has gone (Leo, 2026-12-10: "scrolling away
+    // should just put the hscroll item pack in line, not scroll based
+    // scale back down, too distracting").
     const scrolled = () => {
       if (!up || anchor === null) return
-      const far = Math.abs(row.scrollLeft - anchor) / (row.clientWidth * 0.7)
-      if (far >= 1) return drop(up)
-      const near = 1 - far
-      set(up, near * near * (3 - 2 * near))
+      if (Math.abs(row.scrollLeft - anchor) > 48) lower(up)
     }
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Enter" && e.key !== " ") return
