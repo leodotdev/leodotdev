@@ -116,43 +116,65 @@
   }
 }
 
-/* Cards & Lists is a small site of four pages (anthropic-pages.tsx). Its
-   header stays at the top of the window while a page scrolls, as the
-   site's does, and two of its pills and its wordmark are real: they go to
-   a page. The pills show at every width, so the round can be made on a
-   phone too; narrow, the bars beside them give way. */
-.stg-ap-scroll > .stg-ap-nav {
+/* Cards & Lists is a small site of five pages (anthropic-pages.tsx), each
+   laid out as anthropic.com lays that page out. Its header is the site's:
+   the wordmark at the left, which is home, and the pills at the right, two
+   of them real. It stays at the top of the window while a page scrolls.
+   The real pills show at every width, so the round can be made on a phone
+   too; narrow, the bars beside them give way. */
+.stg-ap-nav {
   position: sticky;
   top: 0;
   z-index: 5;
-}
-.stg-ap-nav > span:first-child {
-  display: flex !important;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px var(--stg-ap-side);
+  background: var(--ads-bg);
+}
+.stg-ap-nav > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stg-ap-mark {
+  display: flex;
+  color: var(--ads-fg);
+  cursor: pointer;
+}
+.stg-ap-mark .ads-logo-word {
+  width: 142px;
+  height: 20px;
 }
 .stg-ap-pill {
   height: 28px;
-  padding: 0 12px;
-  border-radius: 8px;
+  padding: 0 14px;
+  border-radius: 14px;
   corner-shape: round;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ads-fg) 18%, transparent);
-  font-size: 13px;
-  line-height: 28px;
+  background: color-mix(in srgb, var(--ads-fg) 5%, transparent);
+  font: 400 13px/28px var(--ads-sans);
   color: var(--ads-fg);
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 .stg-ap-pill:hover,
 .stg-ap-pill[data-state="hover"],
 .stg-ap-pill[aria-current="page"] {
-  background: color-mix(in srgb, var(--ads-fg) 8%, transparent);
+  background: color-mix(in srgb, var(--ads-fg) 12%, transparent);
 }
-.stg-ap-mark {
-  display: flex;
-  cursor: pointer;
-}
-@container (max-width: 1019px) {
-  .stg-ap-nav > span:first-child > .cds-skel {
+@container (max-width: 899px) {
+  .stg-ap-nav > span > .cds-skel:not(:nth-last-child(-n + 2)) {
     display: none;
+  }
+}
+@container (max-width: 479px) {
+  .stg-ap-nav > span > .cds-skel {
+    display: none;
+  }
+  .stg-ap-mark .ads-logo-word {
+    width: 114px;
+    height: 16px;
   }
 }
 /* A page gone to fades in, quickly; nothing moves. */
@@ -169,20 +191,163 @@
     animation: none;
   }
 }
-/* The home page's hero, and an article's head. */
-.stg-ap-hero {
+
+/* A section's bar: a label and something at the right, over a rule. */
+.stg-ap-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--ads-fg) 14%, transparent);
+}
+.stg-ap-tight {
+  padding-top: 24px;
+}
+
+/* Home: the site's headline, one dark line and three paler ones, set
+   large across the page; a wide picture; three posts in a row; and a row
+   of cards. */
+.stg-ap-headline {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 56px var(--stg-ap-side) 16px;
+  gap: 12px;
+  padding: 40px var(--stg-ap-side) 8px;
+}
+.stg-ap-headline > span {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0.5;
+}
+.stg-ap-film {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+}
+.stg-ap-stage .stg-ap-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.stg-ap-posts .ads-grid-item,
+.stg-ap-posts .ads-list-item {
+  cursor: pointer;
+}
+.stg-ap-learn {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 24px;
+}
+.stg-ap-learn > span {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  min-height: 200px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ads-fg) 4%, transparent);
+}
+
+/* The model's page: its hero, in the middle. */
+.stg-ap-modelhero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 72px var(--stg-ap-side) 24px;
+  text-align: center;
+}
+.stg-ap-modelhero > .cds-skel-lines {
+  width: min(520px, 100%);
+  align-items: center;
+}
+
+/* News: the four posts under the feature, two across; then all the news,
+   its filters at the left and the list beside them. */
+.stg-ap-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  padding-top: 8px;
+}
+.stg-ap-thumbs > .ads-thumb {
+  padding-inline: 0;
+}
+.stg-ap-all {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 32px;
+  align-items: start;
+}
+.stg-ap-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.stg-ap-all .ads-list-items {
+  width: 100%;
+}
+
+/* Research: the introduction, set large, over the four teams; and the
+   index's controls. */
+.stg-ap-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px var(--stg-ap-side) 8px;
+}
+.stg-ap-intro > span {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   max-width: 760px;
 }
-.stg-ap-hero > span {
-  margin-top: 8px;
+.stg-ap-teams {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
+.stg-ap-teams > span {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 12px;
+}
+.stg-ap-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.stg-ap-controls > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stg-ap-controls i {
+  flex: 1;
+}
+
+/* An article's head. */
 .stg-ap-arthead {
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding-bottom: 8px;
+}
+
+@container (max-width: 699px) {
+  .stg-ap-stage .stg-ap-three,
+  .stg-ap-learn,
+  .stg-ap-thumbs,
+  .stg-ap-all {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stg-ap-teams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stg-ap-filters,
+  .stg-ap-controls > span > .cds-skel:nth-child(n + 4) {
+    display: none;
+  }
 }

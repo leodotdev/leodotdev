@@ -8,10 +8,7 @@ import {
   FormDropdown,
   FormLink,
 } from "@/components/work/anthropic/pages/organisms-article/form"
-import {
-  StatItem,
-  Stats,
-} from "@/components/work/anthropic/pages/organisms-article/stats"
+import { Stats } from "@/components/work/anthropic/pages/organisms-article/stats"
 import {
   AccordionCard,
   RESIZE_DEMO,
@@ -61,6 +58,7 @@ import {
   CAROUSEL_DEMO,
   QuoteCarousel,
 } from "@/components/work/anthropic/pages/organisms-media/quotes"
+import { Wordmark } from "@/components/work/anthropic/pages/organisms-site/logo"
 import { SkeletonSiteNav } from "@/components/work/anthropic/pages/organisms-site/skeleton"
 import { Button } from "@/components/work/anthropic/specimens"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
@@ -186,30 +184,46 @@ function Window({
 
 // ── Cards & Lists ────────────────────────────────────────────────────────
 
-// Each card and list on the kind of page it is used on, not one after
-// another down one long page (Leo, 2026-12-10: "cards and list previews
-// should be how they're actually used on the site, not just in a long
-// scroll in sections. one idea is the demo cursor clicks a link or uses the
-// nav to go to another realistic skeleton page"). The window is a small
-// site of four skeleton pages, and the demo cursor goes round it as a
-// visitor would: the home page, with the latest updates under its hero; by
-// the header's News, the newsroom, with its news items, thumbnails, grid of
-// posts, and list items; by a press on a post there, an article, with the
-// related list beside its text; and by the header's Research, a research
-// page, with its figures, case studies, downloads, and a tout. The round
-// starts over from the wordmark, which is home. The Stage names the four
-// pages at its top left. Which page each thing is on is my choice: the
-// file draws them apart from any page.
+// Each card and list on the page it is used on, laid out as anthropic.com
+// lays that page out, with everything that is not one of them a skeleton
+// (Leo, 2026-12-10: "cards and list previews should be how they're actually
+// used on the site, not just in a long scroll in sections. one idea is the
+// demo cursor clicks a link or uses the nav to go to another realistic
+// skeleton page", then, of a first pass that set them on four plain pages:
+// "we're still just dropping the components in, it should look like the
+// actual website"). The window is a small site of five pages, their
+// layouts read from the live site that day (its home page, News, and
+// Research) and from the docs' Model template, and the demo cursor goes
+// round it as a visitor would:
 //
-// The window keeps its height, so a change of page moves nothing round it;
-// the new page starts from its top.
+//   Home      a headline, a wide picture, three posts in a row (grid
+//             items), and a row of cards to learn more from.
+//   Model     by a press on one of those posts: the model's page, with the
+//             latest updates in its column, its figures (stats), customers'
+//             case studies, its downloads (assets), and a tout.
+//   News      by the header's News: "Latest news" as a feature (a news
+//             item) over four more posts (thumbnails), then all the news as
+//             list items beside its filters.
+//   Article   by a press on a post in that list: a post, with the related
+//             list beside its text.
+//   Research  by the header's Research: an introduction over the teams, a
+//             feature (a news item, its picture at the right), and the
+//             index of posts in its gallery view (grid items) under its
+//             controls.
+//
+// The round starts over from the wordmark, which is home. The Stage names
+// the five pages at its top left. Where the site has no page that shows a
+// thing (the stats, case studies, downloads, and tout on the model's page),
+// its place is my choice. The window keeps its height, so a change of page
+// moves nothing round it; the new page starts from its top.
 
-type SitePageKey = "home" | "news" | "article" | "research"
+type SitePageKey = "home" | "model" | "news" | "article" | "research"
 
-export const CARDS_STOPS = ["Home", "News", "Article", "Research"]
+export const CARDS_STOPS = ["Home", "Model", "News", "Article", "Research"]
 
 const PATHS: Record<SitePageKey, string> = {
   home: "anthropic.com",
+  model: "anthropic.com/claude",
   news: "anthropic.com/news",
   article: "anthropic.com/news",
   research: "anthropic.com/research",
@@ -218,16 +232,19 @@ const PATHS: Record<SitePageKey, string> = {
 const index = INDEX_DEMO.filter(noGrip)
 
 /** A press that goes to another page: the cursor rests there a moment. */
-const visit = (on: string, stop: string): DemoStep => ({
+const visit = (on: string, stop: string, spot = on): DemoStep => ({
   on,
   click: true,
   rest: 700,
-  spot: on,
+  spot,
   stop,
 })
 
 const CARDS_STEPS: Array<DemoStep> = [
   visit(".stg-ap-mark", "Home"),
+  ...stretch(undefined, ".ads-post-grid", starts(CARDS_DEMO, ".ads-grid")),
+  // A post pressed on the home page is the model's page.
+  visit(".stg-ap-posts .ads-grid-item-title", "Model", ".ads-post-grid"),
   ...stretch(
     undefined,
     ".ads-updates",
@@ -235,38 +252,33 @@ const CARDS_STEPS: Array<DemoStep> = [
     // page that does.)
     UPDATES_DEMO.filter((step) => step.scroll === undefined)
   ),
-  visit('.stg-ap-pill[data-page="news"]', "News"),
-  ...stretch(undefined, ".ads-news", starts(index, ".ads-news")),
-  ...stretch(undefined, ".ads-thumbs", starts(index, ".ads-thumb")),
-  ...stretch(undefined, ".ads-post-grid", starts(CARDS_DEMO, ".ads-grid")),
-  ...stretch(
-    undefined,
-    ".ads-list-items",
-    starts(index, ".ads-list-item").filter((step) => !step.idle)
-  ),
-  // A post pressed is its article.
-  {
-    on: ".stg-ap-posts .ads-list-item",
-    click: true,
-    rest: 700,
-    spot: ".ads-list-items",
-    stop: "Article",
-  },
-  ...stretch(undefined, ".ads-related", RELATED_DEMO.slice(0, 2)),
-  visit('.stg-ap-pill[data-page="research"]', "Research"),
   ...stretch(undefined, ".ads-stats", STATS_DEMO),
   ...stretch(undefined, ".ads-cases", starts(CARDS_DEMO, ".ads-case")),
   ...stretch(undefined, ".stg-ap-assets", starts(CARDS_DEMO, ".ads-asset")),
   ...stretch(undefined, ".ads-tout", [
     { on: ".ads-tout .ads-oc-text-link", rest: 800 },
   ]),
+  visit('.stg-ap-pill[data-page="news"]', "News"),
+  ...stretch(undefined, ".ads-news", starts(index, ".ads-news")),
+  ...stretch(undefined, ".stg-ap-thumbs", starts(index, ".ads-thumb")),
+  ...stretch(
+    undefined,
+    ".ads-list-items",
+    starts(index, ".ads-list-item").filter((step) => !step.idle)
+  ),
+  // A post pressed in the list is its article.
+  visit(".stg-ap-posts .ads-list-item", "Article", ".ads-list-items"),
+  ...stretch(undefined, ".ads-related", RELATED_DEMO.slice(0, 2)),
+  visit('.stg-ap-pill[data-page="research"]', "Research"),
+  ...stretch(undefined, ".ads-news", starts(index, ".ads-news").slice(0, 1)),
+  ...stretch(undefined, ".ads-post-grid", starts(CARDS_DEMO, ".ads-grid")),
 ]
 
 /**
- * The small site's header: the skeleton header's bars, with the two pages
- * the round goes to as real, named pills, and the wordmark, which is home.
- * It stays at the top of the window while the page scrolls, as the site's
- * does, so the cursor can always reach it.
+ * The small site's header, laid out as the site's is: the wordmark at the
+ * left, which is home, and its pills at the right, News and Research real
+ * and the rest bars. It stays at the top of the window while the page
+ * scrolls, as the site's does, so the cursor can always reach it.
  */
 function SiteNav({
   page,
@@ -291,97 +303,159 @@ function SiteNav({
     </button>
   )
   return (
-    <div className="ads-demo-skel-nav stg-ap-nav">
-      <span>
-        {pill("research", "Research")}
-        <Bar w={76} h={28} className="cds-skel-outline" />
-        <Bar w={96} h={28} className="cds-skel-outline" />
-        {pill("news", "News")}
-      </span>
+    <div className="stg-ap-nav">
       <button
         type="button"
         className="stg-ap-mark"
         aria-label="Home"
         onClick={() => go("home")}
       >
-        <Bar w={166} h={19} r={2} />
+        <Wordmark />
       </button>
-      <span aria-hidden>
-        <Bar w={84} h={28} className="cds-skel-outline" />
-        <Bar w={92} h={28} className="cds-skel-outline" />
-        {[0, 1, 2].map((i) => (
-          <Bar key={i} w={28} h={28} r={8} className="cds-skel-outline" />
+      <span>
+        {pill("news", "News")}
+        {pill("research", "Research")}
+        {[64, 104, 84, 92].map((w) => (
+          <Bar key={w} w={w} h={28} r={14} className="cds-skel-outline" />
         ))}
+        <Bar w={28} h={28} r={8} className="cds-skel-outline" />
+        <Bar w={28} h={28} r={8} className="cds-skel-outline" />
       </span>
     </div>
   )
 }
 
-/** The home page: a hero, then the latest updates. */
-function HomeSite() {
+/** A section's bar, as the site's sections open: a label and, at the
+ *  right, a date or a link, over a rule. */
+function Banner({ right = 96 }: { right?: number }) {
+  return (
+    <div className="stg-ap-banner" aria-hidden>
+      <Bar w={88} h={12} />
+      <Bar w={right} h={12} />
+    </div>
+  )
+}
+
+/** The pressed-post wrapper: a press on a post's title, picture, or row
+ *  inside it goes to that post's page. */
+function Posts({
+  on,
+  to,
+  className,
+  children,
+}: {
+  on: string
+  to: () => void
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <div
+      className={`stg-ap-posts ${className ?? ""}`}
+      onClick={(e) => {
+        if (!(e.target as Element).closest(on)) return
+        e.preventDefault()
+        to()
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
+/** The home page: the headline, a wide picture, three posts, more cards. */
+function HomeSite({ open }: { open: () => void }) {
   return (
     <>
-      <div className="stg-ap-hero" aria-hidden>
-        <Bar w="min(640px, 88%)" h={44} r={8} />
-        <Bar w="min(480px, 64%)" h={44} r={8} />
-        <Lines count={2} last="58%" />
-        <span className="flex gap-2">
-          <Bar w={112} h={36} r={8} />
-          <Bar w={96} h={36} r={8} className="cds-skel-outline" />
+      <div className="stg-ap-headline" aria-hidden>
+        <Bar w="82%" h={40} r={8} />
+        <span>
+          <Bar w="92%" h={40} r={8} />
+          <Bar w="88%" h={40} r={8} />
+          <Bar w="46%" h={40} r={8} />
         </span>
       </div>
-      <div className="stg-ap-side stg-ap-last">
-        <div className="mx-auto w-[600px] max-w-full">
-          <LatestUpdates />
+      <div className="stg-ap-side">
+        <div className="cds-skel stg-ap-film" aria-hidden />
+      </div>
+      <div className="stg-ap-side">
+        <Posts on=".ads-grid-item" to={open} className="ads-oc-c">
+          <div className="ads-post-grid stg-ap-three">
+            {GRID.slice(0, 3).map(([tag, date, title, image], i) => (
+              <TableGridItem
+                key={i}
+                tag={tag}
+                date={date}
+                title={title}
+                image={image}
+              />
+            ))}
+          </div>
+        </Posts>
+      </div>
+      <div className="stg-ap-side stg-ap-last" aria-hidden>
+        <Banner right={64} />
+        <div className="stg-ap-learn">
+          {[0, 1, 2].map((i) => (
+            <span key={i}>
+              <Bar w={72} h={10} />
+              <Bar w="80%" h={22} />
+              <Lines count={2} last="60%" />
+            </span>
+          ))}
         </div>
       </div>
     </>
   )
 }
 
-/** The newsroom: featured posts, more of them smaller, a grid, and a list. */
-function NewsSite({ read }: { read: () => void }) {
+/** The model's page: its hero, then a column with the latest updates, its
+ *  figures, the case studies, its downloads, and a tout. */
+function ModelSite() {
   return (
     <>
-      <Opening />
+      <div className="stg-ap-modelhero" aria-hidden>
+        <Bar w="min(420px, 70%)" h={56} r={10} />
+        <Lines count={2} last="72%" />
+        <span className="flex gap-2">
+          <Bar w={112} h={36} r={8} />
+          <Bar w={128} h={36} r={8} className="cds-skel-outline" />
+        </span>
+      </div>
+      <div className="stg-ap-side">
+        <div className="mx-auto flex w-[600px] max-w-full flex-col gap-10">
+          <LatestUpdates />
+          <span aria-hidden className="flex flex-col gap-4">
+            <Bar w={220} h={20} />
+            <Lines count={3} last="64%" />
+          </span>
+        </div>
+      </div>
+      <div className="ads-lr-page stg-ap-block">
+        <div className="ads-lr-column">
+          <Stats />
+          <Lines count={2} last="58%" />
+        </div>
+      </div>
       <div className="stg-ap-side stg-ap-last">
         <div className="ads-oc-c stg-ap-run">
-          <NewsItem />
-          <NewsItem flip />
           <div className="stg-ap-group">
-            <SkelHeading />
-            <div className="ads-oc-c ads-thumbs">
-              <NewsThumb />
-              <NewsThumb style="smaller" />
-              <NewsThumb style="right" />
-              <NewsThumb style="text" />
+            <SkelHeading center />
+            <div className="ads-cases">
+              <CaseStudyCard />
+              <CaseStudyCard />
+              <CaseStudyCard />
             </div>
           </div>
           <div className="stg-ap-group">
             <SkelHeading />
-            <div className="ads-post-grid">
-              {GRID.map(([tag, date, title, image], i) => (
-                <TableGridItem
-                  key={i}
-                  tag={tag}
-                  date={date}
-                  title={title}
-                  image={image}
-                />
-              ))}
+            <div className="stg-ap-assets flex flex-wrap items-start justify-center gap-6">
+              <AssetItem />
+              <AssetItem image={false} />
             </div>
           </div>
-          {/* A press on a post in the list goes to its article. */}
-          <div
-            className="stg-ap-group stg-ap-posts items-center"
-            onClick={(e) => {
-              if (!(e.target as Element).closest(".ads-list-item")) return
-              e.preventDefault()
-              read()
-            }}
-          >
-            <SkelHeading />
-            <ListItems />
+          <div className="stg-ap-group items-center">
+            <ToutCard />
           </div>
         </div>
       </div>
@@ -389,7 +463,42 @@ function NewsSite({ read }: { read: () => void }) {
   )
 }
 
-/** An article: its head, and the related list beside a stretch of text. */
+/** The newsroom: "Latest news", a feature over four more posts; then all
+ *  the news, a list beside its filters. */
+function NewsSite({ read }: { read: () => void }) {
+  return (
+    <div className="stg-ap-side stg-ap-last stg-ap-tight">
+      <div className="ads-oc-c stg-ap-run">
+        <div className="stg-ap-group">
+          <Banner />
+          <NewsItem />
+          <div className="stg-ap-thumbs">
+            <NewsThumb />
+            <NewsThumb style="right" />
+            <NewsThumb style="smaller" />
+            <NewsThumb style="text" />
+          </div>
+        </div>
+        <div className="stg-ap-group">
+          <Banner right={56} />
+          <div className="stg-ap-all">
+            <div className="stg-ap-filters" aria-hidden>
+              <Bar w={120} h={28} r={8} />
+              {[88, 116, 72, 104, 96].map((w) => (
+                <Bar key={w} w={w} h={12} />
+              ))}
+            </div>
+            <Posts on=".ads-list-item" to={read}>
+              <ListItems />
+            </Posts>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** An article: its head and picture, and the related list beside its text. */
 function ArticleSite() {
   return (
     <div className="stg-ap-side stg-ap-last">
@@ -413,40 +522,57 @@ function ArticleSite() {
   )
 }
 
-/** A research page: its figures, case studies, downloads, and a tout. */
-function ResearchSite() {
+/** Research: an introduction over the teams, a feature, and the index of
+ *  posts in its gallery view, under its controls. */
+function ResearchSite({ read }: { read: () => void }) {
   return (
     <>
-      <Opening />
-      <div className="ads-lr-page stg-ap-block">
-        <div className="ads-lr-column">
-          <Stats />
-          <Lines count={2} last="58%" />
-          <div className="ads-stats-single">
-            <StatItem type="single" />
-          </div>
+      <div className="stg-ap-intro" aria-hidden>
+        <span>
+          <Bar w="96%" h={22} />
+          <Bar w="90%" h={22} />
+          <Bar w="52%" h={22} />
+        </span>
+        <div className="stg-ap-teams">
+          {[0, 1, 2, 3].map((i) => (
+            <span key={i} className="cds-skel-outline">
+              <Bar w="56%" h={14} />
+              <Bar w={56} h={10} />
+              <Lines count={2} last="70%" />
+            </span>
+          ))}
         </div>
       </div>
       <div className="stg-ap-side stg-ap-last">
         <div className="ads-oc-c stg-ap-run">
+          <NewsItem flip />
           <div className="stg-ap-group">
-            <SkelHeading center />
-            <div className="ads-cases">
-              <CaseStudyCard />
-              <CaseStudyCard />
-              <CaseStudyCard />
+            <div className="stg-ap-controls" aria-hidden>
+              <Bar w={96} h={12} />
+              <span>
+                <Bar w={84} h={28} r={8} className="cds-skel-outline" />
+                <i />
+                <Bar w={116} h={28} r={8} className="cds-skel-outline" />
+                <Bar w={116} h={28} r={8} className="cds-skel-outline" />
+                <Bar w={168} h={28} r={8} className="cds-skel-outline" />
+              </span>
             </div>
-          </div>
-          <div className="stg-ap-group">
-            <SkelHeading />
-            <div className="stg-ap-assets flex flex-wrap items-start justify-center gap-6">
-              <AssetItem />
-              <AssetItem image={false} />
-            </div>
-          </div>
-          <div className="stg-ap-group items-center">
-            <SkelText count={2} />
-            <ToutCard />
+            <Posts on=".ads-grid-item" to={read}>
+              <div className="ads-post-grid" data-view="Gallery">
+                {GRID.map(([tag, date, title, image], i) => (
+                  <TableGridItem
+                    key={i}
+                    tag={tag}
+                    date={date}
+                    title={title}
+                    image={image}
+                  />
+                ))}
+              </div>
+            </Posts>
+            <span className="flex justify-center" aria-hidden>
+              <Bar w={104} h={36} r={8} className="cds-skel-outline" />
+            </span>
           </div>
         </div>
       </div>
@@ -461,6 +587,7 @@ export function CardsListsPage() {
   useLayoutEffect(() => {
     body.current?.closest(".stg-ap-scroll")?.scrollTo(0, 0)
   }, [page])
+  const read = () => setPage("article")
   return (
     <Window
       name="stg-ap-index"
@@ -469,10 +596,11 @@ export function CardsListsPage() {
       nav={<SiteNav page={page} go={setPage} />}
     >
       <div ref={body} key={page} className="stg-ap-page" data-site-page={page}>
-        {page === "home" && <HomeSite />}
-        {page === "news" && <NewsSite read={() => setPage("article")} />}
+        {page === "home" && <HomeSite open={() => setPage("model")} />}
+        {page === "model" && <ModelSite />}
+        {page === "news" && <NewsSite read={read} />}
         {page === "article" && <ArticleSite />}
-        {page === "research" && <ResearchSite />}
+        {page === "research" && <ResearchSite read={read} />}
       </div>
     </Window>
   )

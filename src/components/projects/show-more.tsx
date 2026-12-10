@@ -277,23 +277,30 @@ export function useShowMore<T>(
         keep.getBoundingClientRect().bottom
     )
     if (lost <= 0) return void end()
-    // The rows that go fade out first, the last one first, 30ms apart.
-    ;[...keep.parentElement!.children]
-      .slice(next)
-      .reverse()
-      .forEach((el, n) =>
-        anims.push(
-          el.animate([{ opacity: 1 }, { opacity: 0 }], {
-            duration: 120,
-            delay: Math.min(n * 30, 90),
-            easing: "cubic-bezier(0.23, 1, 0.32, 1)",
-            fill: "forwards",
-          })
-        )
+    // Quicker than opening, but still a glide (Leo, 2026-12-10: "closing
+    // feels jerky. i like closing being faster, but it should still feel
+    // smooth"): the edge rises on a curve that sets off gently and settles
+    // long, for a time that grows with how far it has to go, 260ms for a
+    // few rows to 420ms for a long list. It was 240ms whatever the
+    // distance on a curve that covered most of it in its first frames,
+    // which over the references' several hundred pixels was a snap. The
+    // rows that go fade as the edge comes up over them, the last first.
+    const time = Math.round(Math.max(260, Math.min(420, 200 + lost * 0.3)))
+    const glide = "cubic-bezier(0.32, 0.72, 0, 1)"
+    const going = [...keep.parentElement!.children].slice(next).reverse()
+    going.forEach((el, n) =>
+      anims.push(
+        el.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: time * 0.6,
+          delay: Math.min((n * time * 0.3) / going.length, time * 0.3),
+          easing: "ease-out",
+          fill: "forwards",
+        })
       )
+    )
     const timing = {
-      duration: 240,
-      easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+      duration: time,
+      easing: glide,
       fill: "forwards" as const,
     }
     for (const el of [...following(lastRow, section), ...after])
@@ -306,7 +313,7 @@ export function useShowMore<T>(
     anims.push(
       section.animate([{ clipPath: clip(0) }, { clipPath: clip(lost) }], timing)
     )
-    timers.push(window.setTimeout(end, 240))
+    timers.push(window.setTimeout(end, time))
   }
 
   const show = (next: number, e: React.MouseEvent<HTMLElement>) => {
