@@ -35,27 +35,31 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
             onClick={() => window.open(reference.linkedinUrl, "_blank")}
           >
             <div className="p-6">
-              <div className="flex w-full items-center justify-between gap-6">
-                <div className="flex shrink-0 flex-row items-center gap-3">
-                  <Avatar>
-                    <AvatarFallback className="text-muted-foreground">
-                      {reference.initials}
-                    </AvatarFallback>
-                  </Avatar>
+              {/* The title and company are the small line under the name,
+                  as a row's company is under its title (Leo, 2026-12-10:
+                  "put this under the name"; they were at the name's
+                  right). */}
+              <div className="flex w-full flex-row items-center gap-3">
+                <Avatar>
+                  <AvatarFallback className="text-muted-foreground">
+                    {reference.initials}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="flex min-w-0 flex-col">
                   <a
-                    className="group-hover/item:text-tint group-hover/item:underline"
+                    className="self-start group-hover/item:text-tint group-hover/item:underline"
                     href={reference.linkedinUrl}
                     target="_blank"
                     onClick={(e) => e.stopPropagation()}
                   >
                     {reference.name}
                   </a>
+                  <p className="ref-role text-xs text-pretty text-muted-foreground">
+                    {[reference.title, reference.company]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
                 </div>
-                <p className="ref-role min-w-0 text-end text-muted-foreground">
-                  {[reference.title, reference.company]
-                    .filter(Boolean)
-                    .join(", ")}
-                </p>
               </div>
               {/* It starts under the name and ends on a column's edge, the
                   eleventh's (Leo, 2026-12-02, of the grid view: "ref quote
@@ -63,7 +67,7 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
                   avatar's width on the right too, and ended in a gutter).
                   A phone keeps that inset. Under the pointer the quote
                   takes the text color (Leo, 2026-12-04). */}
-              <p className="mt-2 max-w-cols-10 pl-11 text-muted-foreground group-hover/item:text-foreground max-md:pr-11">
+              <p className="mt-2 max-w-cols-10 pl-9 text-muted-foreground group-hover/item:text-foreground max-md:pr-11">
                 &#34;{reference.quote}&#34;
               </p>
             </div>

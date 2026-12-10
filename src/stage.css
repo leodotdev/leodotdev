@@ -957,15 +957,6 @@ html:root:has(.stg) {
   gap: 0;
 }
 
-/* A reference's title and company, at the right of its name, are the small
-   mono line in the column (Leo, 2026-12-09: "this from the ref can be
-   mono"), as a row's company and dates are. */
-.stg-side .ref-role {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 17px;
-}
-
 /* The header's three round switches are 12px apart in the column, as the
    Stage's theme dots are (Leo, 2026-12-09: "make smallr the gap btwn
    these", when they went from the other pages' 16px to 8px, then "lets
