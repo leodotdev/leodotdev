@@ -3,6 +3,7 @@ import {
   Checkbox,
   PlayButton,
   Radio,
+  Select,
   Slider,
   TextInput,
 } from "@/components/work/anthropic/specimens"
@@ -14,6 +15,7 @@ import {
 import { RADII } from "@/components/work/anthropic/pages/foundations/effects"
 import { FAMILIES } from "@/components/work/anthropic/pages/foundations/typography"
 import {
+  ButtonGroup,
   Pagination,
   Tabs,
 } from "@/components/work/anthropic/pages/molecules/controls"
@@ -22,7 +24,7 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { Specimen } from "@/components/work/claude/ui"
 import { THEMES } from "@/components/work/anthropic/docs"
-import { Reel, pop, useReel } from "@/components/stage/reel"
+import { Reel, States, pop, useReel } from "@/components/stage/reel"
 
 // The Anthropic.com atoms and molecules on the Stage as one bento box of
 // eight tiles, on Claude.com's plan (./claude-basics.tsx; Leo, 2026-12-09:
@@ -77,14 +79,14 @@ export function AnthropicBasics() {
   return (
     <div className="stg-zoom">
       <DemoCursor steps={STEPS} className="stg-bento stg-basics">
-        <ColorTile className="stg-span-5" />
-        <TypeTile className="stg-span-4" />
-        <LayoutTile className="stg-span-3" />
+        <ColorTile className="stg-span-5 stg-a-color" />
+        <TypeTile className="stg-span-4 stg-a-type" />
+        <LayoutTile className="stg-span-3 stg-a-layout" />
         <ButtonsTile className="stg-span-5 stg-m-buttons" />
         <FormsTile className="stg-span-4 stg-m-forms" />
         <MenuTile className="stg-span-3 stg-rows-2 stg-m-menu" />
         <TabsTile className="stg-span-5 stg-m-tabs" />
-        <MarksTile className="stg-span-4" />
+        <MarksTile className="stg-span-4 stg-a-art" />
       </DemoCursor>
     </div>
   )
@@ -173,6 +175,8 @@ function ColorTile({ className }: { className: string }) {
     </Specimen>
   )
 }
+
+const OPTIONS = ["Research", "Company", "News"] as const
 
 // A family on its own: its letters and figures.
 const SAMPLE = "Aa Bb Cc 123"
@@ -355,6 +359,40 @@ function ButtonsTile({ className }: { className: string }) {
                 <Button key="only" variant={name} icon="only" />,
               ]),
             })),
+            // Then the states, as the file sets them out.
+            ...VARIANTS.map((name) => ({
+              name: `${title(name)} states`,
+              view: (
+                <States
+                  zoom={0.9}
+                  items={[
+                    ["Default", <Button key="d" variant={name} size="small" />],
+                    [
+                      "Hover",
+                      <Button
+                        key="h"
+                        variant={name}
+                        size="small"
+                        state="hover"
+                      />,
+                    ],
+                    [
+                      "Focus",
+                      <Button
+                        key="f"
+                        variant={name}
+                        size="small"
+                        state="focus"
+                      />,
+                    ],
+                    [
+                      "Disabled",
+                      <Button key="x" variant={name} size="small" disabled />,
+                    ],
+                  ]}
+                />
+              ),
+            })),
             {
               name: "Sizes",
               view: row([
@@ -394,6 +432,237 @@ function FormsTile({ className }: { className: string }) {
                 </div>
               ),
             },
+            // The field's six states, as the file sets them out, in one scene.
+            {
+              name: "Input states",
+              view: (
+                <States
+                  rows
+                  zoom={0.62}
+                  items={[
+                    [
+                      "Default",
+                      <TextInput
+                        key="d"
+                        label={null}
+                        aria-label="Default"
+                        size="small"
+                      />,
+                    ],
+                    [
+                      "Hover",
+                      <TextInput
+                        key="h"
+                        label={null}
+                        aria-label="Hover"
+                        size="small"
+                        state="hover"
+                      />,
+                    ],
+                    [
+                      "Focus",
+                      <TextInput
+                        key="f"
+                        label={null}
+                        aria-label="Focus"
+                        size="small"
+                        state="focus"
+                      />,
+                    ],
+
+                    [
+                      "Value",
+                      <TextInput
+                        key="v"
+                        label={null}
+                        aria-label="Value"
+                        size="small"
+                        defaultValue="Input value"
+                      />,
+                    ],
+                    [
+                      "Error",
+                      <TextInput
+                        key="e"
+                        label={null}
+                        aria-label="Error"
+                        size="small"
+                        error
+                        defaultValue="Input value"
+                      />,
+                    ],
+                    [
+                      "Disabled",
+                      <TextInput
+                        key="x"
+                        label={null}
+                        aria-label="Disabled"
+                        size="small"
+                        disabled
+                      />,
+                    ],
+                  ]}
+                />
+              ),
+            },
+            {
+              name: "Input sizes",
+              view: (
+                <States
+                  rows
+                  zoom={0.6}
+                  items={[
+                    [
+                      "Small",
+                      <TextInput
+                        key="s"
+                        label={null}
+                        aria-label="Small"
+                        size="small"
+                      />,
+                    ],
+                    [
+                      "Medium",
+                      <TextInput
+                        key="m"
+                        label={null}
+                        aria-label="Medium"
+                        size="medium"
+                      />,
+                    ],
+                    [
+                      "Large",
+                      <TextInput
+                        key="l"
+                        label={null}
+                        aria-label="Large"
+                        size="large"
+                      />,
+                    ],
+                    [
+                      "Larger",
+                      <TextInput
+                        key="xl"
+                        label={null}
+                        aria-label="Larger"
+                        size="larger"
+                      />,
+                    ],
+                  ]}
+                />
+              ),
+            },
+            {
+              name: "Field",
+              view: (
+                <div className="stg-pop w-full" style={{ zoom: 0.62 }}>
+                  <TextInput
+                    label="Label"
+                    help="Help text"
+                    message="Error message"
+                    error
+                    required
+                    defaultValue="Input value"
+                  />
+                </div>
+              ),
+            },
+            // The select ("Dropdown" in the file), and its states.
+            {
+              name: "Select",
+              view: (
+                <div
+                  className="stg-pop w-full max-w-[300px]"
+                  style={{ zoom: 0.8 }}
+                >
+                  <Select label={null} options={OPTIONS} />
+                </div>
+              ),
+            },
+            {
+              name: "Select states",
+              view: (
+                <States
+                  rows
+                  zoom={0.62}
+                  items={[
+                    [
+                      "Default",
+                      <Select
+                        key="d"
+                        label={null}
+                        size="small"
+                        options={OPTIONS}
+                      />,
+                    ],
+                    [
+                      "Hover",
+                      <Select
+                        key="h"
+                        label={null}
+                        size="small"
+                        options={OPTIONS}
+                        state="hover"
+                      />,
+                    ],
+                    [
+                      "Focus",
+                      <Select
+                        key="f"
+                        label={null}
+                        size="small"
+                        options={OPTIONS}
+                        state="focus"
+                      />,
+                    ],
+
+                    [
+                      "Filled",
+                      <Select
+                        key="v"
+                        label={null}
+                        size="small"
+                        options={OPTIONS}
+                        defaultValue="Research"
+                      />,
+                    ],
+                    [
+                      "Error",
+                      <Select
+                        key="e"
+                        label={null}
+                        size="small"
+                        options={OPTIONS}
+                        error
+                        defaultValue="Research"
+                      />,
+                    ],
+                    [
+                      "Disabled",
+                      <Select
+                        key="x"
+                        label={null}
+                        size="small"
+                        options={OPTIONS}
+                        disabled
+                      />,
+                    ],
+                  ]}
+                />
+              ),
+            },
+            {
+              name: "Select, open",
+              view: (
+                <div
+                  className="stg-select-open w-full"
+                  data-fixed
+                  style={{ zoom: 0.5 }}
+                >
+                  <Select label={null} size="small" options={OPTIONS} open />
+                </div>
+              ),
+            },
             {
               name: "Checkbox & Radio",
               view: row(
@@ -412,10 +681,143 @@ function FormsTile({ className }: { className: string }) {
               ),
             },
             {
+              name: "Checkbox states",
+              view: (
+                <States
+                  items={[
+                    [
+                      "Default",
+                      <Checkbox key="d" aria-label="Default">
+                        {""}
+                      </Checkbox>,
+                    ],
+                    [
+                      "Hover",
+                      <Checkbox key="h" aria-label="Hover" state="hover">
+                        {""}
+                      </Checkbox>,
+                    ],
+                    [
+                      "Focus",
+                      <Checkbox key="f" aria-label="Focus" state="focus">
+                        {""}
+                      </Checkbox>,
+                    ],
+                    [
+                      "Checked",
+                      <Checkbox key="c" aria-label="Checked" defaultChecked>
+                        {""}
+                      </Checkbox>,
+                    ],
+                    [
+                      "Mixed",
+                      <Checkbox key="m" aria-label="Mixed" indeterminate>
+                        {""}
+                      </Checkbox>,
+                    ],
+                    [
+                      "Disabled",
+                      <Checkbox key="x" aria-label="Disabled" disabled>
+                        {""}
+                      </Checkbox>,
+                    ],
+                  ]}
+                />
+              ),
+            },
+            {
+              name: "Radio states",
+              view: (
+                <States
+                  items={[
+                    [
+                      "Default",
+                      <Radio key="d" name="ads-bento-r-d" aria-label="Default">
+                        {""}
+                      </Radio>,
+                    ],
+                    [
+                      "Hover",
+                      <Radio
+                        key="h"
+                        name="ads-bento-r-h"
+                        aria-label="Hover"
+                        state="hover"
+                      >
+                        {""}
+                      </Radio>,
+                    ],
+                    [
+                      "Focus",
+                      <Radio
+                        key="f"
+                        name="ads-bento-r-f"
+                        aria-label="Focus"
+                        state="focus"
+                      >
+                        {""}
+                      </Radio>,
+                    ],
+                    [
+                      "Selected",
+                      <Radio
+                        key="c"
+                        name="ads-bento-r-c"
+                        aria-label="Selected"
+                        defaultChecked
+                      >
+                        {""}
+                      </Radio>,
+                    ],
+                    [
+                      "Disabled",
+                      <Radio
+                        key="x"
+                        name="ads-bento-r-x"
+                        aria-label="Disabled"
+                        disabled
+                      >
+                        {""}
+                      </Radio>,
+                    ],
+                  ]}
+                />
+              ),
+            },
+            {
+              name: "Choice sizes",
+              view: row(
+                [
+                  <Checkbox key="s" size="small" defaultChecked>
+                    Small
+                  </Checkbox>,
+                  <Checkbox key="m" size="medium" defaultChecked>
+                    Medium
+                  </Checkbox>,
+                  <Checkbox key="l" size="large" defaultChecked>
+                    Large
+                  </Checkbox>,
+                ],
+                "gap-4"
+              ),
+            },
+            {
               name: "Slider",
               view: (
                 <div className="stg-pop w-full max-w-[300px]">
                   <Slider size="small" className="stg-forms-slider" />
+                </div>
+              ),
+            },
+            {
+              name: "Range",
+              view: (
+                <div className="stg-pop w-full max-w-[300px]">
+                  <Slider
+                    size="small"
+                    defaultValue={[25, 70]}
+                    className="stg-forms-slider"
+                  />
                 </div>
               ),
             },
@@ -447,12 +849,112 @@ function MenuTile({ className }: { className: string }) {
 function TabsTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
-      <span className="stg-tile-cap">Tabs & Pagination</span>
+      <span className="stg-tile-cap">Groups, Tabs & Pagination</span>
       <div className="stg-bento-tile">
         <Reel
           delay={2450}
-          time={4200}
+          time={3600}
           scenes={[
+            // Button Group: its two variants, with labels and with icons,
+            // then its states, as the file sets them out.
+            {
+              name: "Button Group",
+              view: (
+                <div className="flex flex-col items-center gap-3">
+                  {(["secondary", "tertiary"] as const).map((variant, i) => (
+                    <span key={variant} className="stg-pop" style={pop(i * 3)}>
+                      <ButtonGroup variant={variant} count={4} />
+                    </span>
+                  ))}
+                </div>
+              ),
+            },
+            {
+              name: "Icons",
+              view: (
+                <div className="flex flex-col items-center gap-3">
+                  {(["secondary", "tertiary"] as const).map((variant, i) => (
+                    <span key={variant} className="stg-pop" style={pop(i * 3)}>
+                      <ButtonGroup variant={variant} type="icons" />
+                    </span>
+                  ))}
+                </div>
+              ),
+            },
+            {
+              name: "Secondary states",
+              view: (
+                <States
+                  rows
+                  zoom={0.8}
+                  items={[
+                    [
+                      "Default",
+                      <ButtonGroup
+                        key="Default"
+                        variant="secondary"
+                        count={3}
+                      />,
+                    ],
+                    [
+                      "Hover",
+                      <ButtonGroup
+                        key="Hover"
+                        variant="secondary"
+                        count={3}
+                        state="hover"
+                      />,
+                    ],
+                    [
+                      "Focus",
+                      <ButtonGroup
+                        key="Focus"
+                        variant="secondary"
+                        count={3}
+                        state="focus"
+                      />,
+                    ],
+                  ]}
+                />
+              ),
+            },
+            {
+              name: "Tertiary states",
+              view: (
+                <States
+                  rows
+                  zoom={0.8}
+                  items={[
+                    [
+                      "Default",
+                      <ButtonGroup
+                        key="Default"
+                        variant="tertiary"
+                        count={3}
+                      />,
+                    ],
+                    [
+                      "Hover",
+                      <ButtonGroup
+                        key="Hover"
+                        variant="tertiary"
+                        count={3}
+                        state="hover"
+                      />,
+                    ],
+                    [
+                      "Focus",
+                      <ButtonGroup
+                        key="Focus"
+                        variant="tertiary"
+                        count={3}
+                        state="focus"
+                      />,
+                    ],
+                  ]}
+                />
+              ),
+            },
             {
               name: "Tabs",
               view: (
@@ -470,6 +972,20 @@ function TabsTile({ className }: { className: string }) {
                 <div className="stg-pop">
                   <Pagination total={12} />
                 </div>
+              ),
+            },
+            // The two ends, where an arrow has nowhere to go.
+            {
+              name: "Pagination ends",
+              view: (
+                <States
+                  items={[
+                    ["First", <Pagination key="a" total={12} page={1} />],
+                    ["Middle", <Pagination key="b" total={12} page={6} />],
+                    ["Last", <Pagination key="c" total={12} page={12} />],
+                  ]}
+                  zoom={0.8}
+                />
               ),
             },
           ]}
@@ -496,6 +1012,25 @@ function MarksTile({ className }: { className: string }) {
               view: row(
                 [<PlayButton key="s" size="small" />, <PlayButton key="l" />],
                 "gap-6"
+              ),
+            },
+            {
+              name: "Play states",
+              view: (
+                <States
+                  zoom={0.8}
+                  items={[
+                    ["Default", <PlayButton key="d" size="small" />],
+                    [
+                      "Hover",
+                      <PlayButton key="h" size="small" state="hover" />,
+                    ],
+                    [
+                      "Focus",
+                      <PlayButton key="f" size="small" state="focus" />,
+                    ],
+                  ]}
+                />
               ),
             },
           ]}

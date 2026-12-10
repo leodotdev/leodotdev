@@ -24,13 +24,13 @@ export function BasicsBento() {
   return (
     <div className="stg-zoom">
       <DemoCursor steps={MOLECULE_STEPS} className="stg-bento stg-basics">
-        <ColorTile className="stg-span-5" />
-        <TypeTile className="stg-span-4" />
-        <LayoutTile className="stg-span-3" />
+        <ColorTile className="stg-span-5 stg-a-color" />
+        <TypeTile className="stg-span-4 stg-a-type" />
+        <LayoutTile className="stg-span-3 stg-a-layout" />
         <ButtonsTile className="stg-span-5 stg-m-buttons" />
         <FormsTile className="stg-span-4 stg-m-forms" />
         <MenuTile className="stg-span-3 stg-rows-2 stg-m-menu" />
-        <ArtTile className="stg-span-4" />
+        <ArtTile className="stg-span-4 stg-a-art" />
         <TooltipTile className="stg-span-5 stg-m-tooltip" />
       </DemoCursor>
     </div>

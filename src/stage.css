@@ -745,19 +745,50 @@ html.show-grid:has(.stg) body::after {
 .stg-basics > * > .stg-bento-tile {
   padding: 16px;
 }
-/* Three rows of one height, whatever is in them. The box is the
-   previews' screen (four to three until 2026-12-10), as wide as its
-   part. */
+/* The box is wider than the previews' screen and laid out like masonry
+   (Leo, 2026-12-10: "no need to squeeze everything into current bento
+   layout, i think we can be wider if needed and more masonry like"; until
+   then it was the screen's six columns at its ratio, in three rows of one
+   height): it reaches out over the view's side padding to 20px from the
+   Stage's edges and fills the view's height, three columns of tiles (four,
+   five, and three of twelve), each column cut at its own heights on twelve
+   rows, so the forms and the menu are tall and the swatches short. */
 @container (min-width: 561px) {
+  .stg-part:has(.stg-basics) {
+    margin-inline: calc(20px - var(--col) - var(--gut));
+  }
   .stg-view .stg-basics {
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-    aspect-ratio: 2560 / 1664;
+    grid-template-rows: repeat(12, minmax(0, 1fr));
+    height: calc(100cqh / var(--stg-z, 1));
     min-height: 0;
-    max-height: calc(var(--scr-h) / var(--stg-z, 1));
   }
   .stg-view .stg-basics > [data-figure] {
     min-height: 0;
     overflow: hidden;
+  }
+  .stg-basics > .stg-a-color {
+    grid-area: 1 / 1 / span 3 / span 4;
+  }
+  .stg-basics > .stg-m-forms {
+    grid-area: 4 / 1 / span 6 / span 4;
+  }
+  .stg-basics > .stg-a-art {
+    grid-area: 10 / 1 / span 3 / span 4;
+  }
+  .stg-basics > .stg-m-buttons {
+    grid-area: 1 / 5 / span 4 / span 5;
+  }
+  .stg-basics > :is(.stg-m-tabs, .stg-m-tooltip) {
+    grid-area: 5 / 5 / span 4 / span 5;
+  }
+  .stg-basics > .stg-a-type {
+    grid-area: 9 / 5 / span 4 / span 5;
+  }
+  .stg-basics > .stg-a-layout {
+    grid-area: 1 / 10 / span 4 / span 3;
+  }
+  .stg-basics > .stg-m-menu {
+    grid-area: 5 / 10 / span 8 / span 3;
   }
 }
 /* At the screen's ratio a row is shorter than it was at four to three, so
@@ -1271,6 +1302,47 @@ html:not(.dark) .stg {
     translate: 6px 0;
   }
 }
+/* A component's states, each under its name (`States` in reel.tsx), or in
+   rows with the name before it. */
+.stg-states {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  width: 100%;
+}
+.stg-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.stg-state-name {
+  font: 400 11px / 14px var(--font-mono);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--cds-fg-3);
+}
+.stg-states[data-rows] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-flow: row dense;
+  align-items: center;
+  gap: 7px 12px;
+}
+.stg-states[data-rows] .stg-state {
+  display: contents;
+}
+.stg-states[data-rows] .stg-state-name {
+  grid-column: 1;
+  order: -1;
+}
+.stg-states[data-rows] .stg-state-thing {
+  grid-column: 2;
+  min-width: 0;
+}
 /* What one thing in a tile turns into the next: a frame's width, a box's
    corners. */
 .stg-morph {
@@ -1287,4 +1359,9 @@ html:not(.dark) .stg {
   .stg-morph {
     transition: none;
   }
+}
+
+/* The select shown open sits at the top of its tile, its list under it. */
+.stg-scene:has(> .stg-select-open) {
+  align-self: start;
 }

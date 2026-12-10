@@ -8,7 +8,7 @@ import {
 } from "@/components/work/claude/specimens"
 import { Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
-import { Reel, pop } from "@/components/stage/reel"
+import { Reel, States, pop } from "@/components/stage/reel"
 
 // The Claude.com molecules on the Stage, as tiles of a bento box (the box
 // itself, with the atoms' tiles in it too, is claude-basics.tsx)
@@ -85,6 +85,47 @@ export function ButtonsTile({ className }: { className: string }) {
                 </div>
               ),
             })),
+            // Then the states, as the file sets them out.
+            ...VARIANTS.map((name) => ({
+              name: `${title(name)} states`,
+              view: (
+                <States
+                  items={[
+                    ["Default", <Button key="d" variant={name} size="small" />],
+                    [
+                      "Hover",
+                      <Button
+                        key="h"
+                        variant={name}
+                        size="small"
+                        state="hover"
+                      />,
+                    ],
+                    [
+                      "Focus",
+                      <Button
+                        key="f"
+                        variant={name}
+                        size="small"
+                        state="focus"
+                      />,
+                    ],
+                  ]}
+                />
+              ),
+            })),
+            {
+              name: "Sizes",
+              view: (
+                <States
+                  items={[
+                    ["Small", <Button key="s" size="small" />],
+                    ["Medium", <Button key="m" size="medium" />],
+                    ["Large", <Button key="l" size="large" />],
+                  ]}
+                />
+              ),
+            },
             {
               name: "Icon",
               view: (
@@ -122,6 +163,54 @@ export function FormsTile({ className }: { className: string }) {
               ),
             },
             {
+              name: "Input states",
+              view: (
+                <States
+                  rows
+                  zoom={0.7}
+                  items={[
+                    ["Default", <TextInput key="d" />],
+                    ["Focus", <TextInput key="f" state="focus" />],
+                    [
+                      "Value",
+                      <TextInput
+                        key="v"
+                        trailing="icon"
+                        defaultValue="Thank-you note"
+                      />,
+                    ],
+                  ]}
+                />
+              ),
+            },
+            {
+              name: "Input variants",
+              view: (
+                <States
+                  rows
+                  zoom={0.7}
+                  items={[
+                    ["Leading", <TextInput key="l" leading />],
+                    ["Trailing", <TextInput key="t" trailing="icon" />],
+                    ["Action", <TextInput key="b" trailing="button" />],
+                  ]}
+                />
+              ),
+            },
+            {
+              name: "Input sizes",
+              view: (
+                <States
+                  rows
+                  zoom={0.7}
+                  items={[
+                    ["Medium", <TextInput key="m" />],
+                    ["Larger", <TextInput key="l" size="larger" />],
+                  ]}
+                />
+              ),
+            },
+            {
               name: "Checkbox & Radio",
               view: (
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
@@ -149,6 +238,88 @@ export function FormsTile({ className }: { className: string }) {
               ),
             },
             {
+              name: "Checkbox states",
+              view: (
+                <States
+                  items={[
+                    ["Default", <Check key="d">{""}</Check>],
+                    [
+                      "Hover",
+                      <Check key="h" state="hover">
+                        {""}
+                      </Check>,
+                    ],
+                    [
+                      "Focus",
+                      <Check key="f" state="focus">
+                        {""}
+                      </Check>,
+                    ],
+                    [
+                      "Checked",
+                      <Check key="c" defaultChecked>
+                        {""}
+                      </Check>,
+                    ],
+                    [
+                      "Mixed",
+                      <Check key="m" indeterminate>
+                        {""}
+                      </Check>,
+                    ],
+                  ]}
+                />
+              ),
+            },
+            {
+              name: "Radio states",
+              view: (
+                <States
+                  items={[
+                    [
+                      "Default",
+                      <Check key="d" type="radio" name="bento-r-d">
+                        {""}
+                      </Check>,
+                    ],
+                    [
+                      "Hover",
+                      <Check
+                        key="h"
+                        type="radio"
+                        name="bento-r-h"
+                        state="hover"
+                      >
+                        {""}
+                      </Check>,
+                    ],
+                    [
+                      "Focus",
+                      <Check
+                        key="f"
+                        type="radio"
+                        name="bento-r-f"
+                        state="focus"
+                      >
+                        {""}
+                      </Check>,
+                    ],
+                    [
+                      "Selected",
+                      <Check
+                        key="c"
+                        type="radio"
+                        name="bento-r-c"
+                        defaultChecked
+                      >
+                        {""}
+                      </Check>,
+                    ],
+                  ]}
+                />
+              ),
+            },
+            {
               name: "Switch",
               view: (
                 <div className="flex items-center justify-center gap-6">
@@ -165,6 +336,35 @@ export function FormsTile({ className }: { className: string }) {
                     </span>
                   ))}
                 </div>
+              ),
+            },
+            {
+              name: "Switch states",
+              view: (
+                <States
+                  zoom={0.8}
+                  items={[
+                    ["Off", <Switch key="o">{""}</Switch>],
+                    [
+                      "Hover",
+                      <Switch key="h" state="hover">
+                        {""}
+                      </Switch>,
+                    ],
+                    [
+                      "Focus",
+                      <Switch key="f" state="focus">
+                        {""}
+                      </Switch>,
+                    ],
+                    [
+                      "On",
+                      <Switch key="n" defaultChecked>
+                        {""}
+                      </Switch>,
+                    ],
+                  ]}
+                />
               ),
             },
           ]}

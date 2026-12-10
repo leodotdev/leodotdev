@@ -29,7 +29,9 @@ export function useReel(count: number, time = 2800, delay = 0) {
         document.hidden ||
         !tile ||
         tile.matches(":hover") ||
-        tile.querySelector('[data-state="hover"]')
+        [...tile.querySelectorAll('[data-state="hover"]')].some(
+          (on) => !on.closest("[data-fixed]")
+        )
       if (!held) setAt((now) => (now + 1) % count)
       timer = window.setTimeout(tick, time)
     }
@@ -63,7 +65,7 @@ export function Reel({
     <div ref={ref} className={cn("stg-reel", className)}>
       {scenes.map((scene, i) => (
         <div
-          key={scene.name}
+          key={i}
           className="stg-scene"
           data-on={i === at ? "" : undefined}
           data-sizer={i === at ? undefined : ""}
@@ -81,3 +83,35 @@ export function Reel({
 
 /** One of a scene's things, arriving a beat after the one before it. */
 export const pop = (i: number) => ({ "--i": i }) as React.CSSProperties
+
+/**
+ * A component's states side by side, each under its name, as the systems'
+ * Figma files set them out (Leo, 2026-12-10: "show more states, like how
+ * figma has"). `rows` sets them one under another, the name before each,
+ * for fields too wide to sit side by side in a tile. A state shown here is
+ * drawn that way for good (`data-fixed`), so it does not hold the reel as a
+ * thing the demo cursor is on does.
+ */
+export function States({
+  items,
+  zoom,
+  rows,
+}: {
+  items: Array<[name: string, thing: React.ReactNode]>
+  /** Draws the things smaller, where the tile has no room for them. */
+  zoom?: number
+  rows?: boolean
+}) {
+  return (
+    <div className="stg-states" data-rows={rows ? "" : undefined}>
+      {items.map(([name, thing], i) => (
+        <div key={i} className="stg-state stg-pop" style={pop(i * 3)}>
+          <div className="stg-state-thing" data-fixed style={{ zoom }}>
+            {thing}
+          </div>
+          <span className="stg-state-name">{name}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
