@@ -75,7 +75,7 @@ export function FigureSettings({
             // add a down chevron for affordance"; it was a gear alone). The
             // same 20px mark as the dots beside it, with room round it to
             // press.
-            className="relative flex h-5 shrink-0 cursor-pointer items-center gap-0.5 text-muted-foreground before:absolute before:-inset-2.5 before:content-[''] hover:text-foreground data-[popup-open]:text-foreground"
+            className="relative flex h-5 shrink-0 cursor-pointer items-center gap-0.5 text-muted-foreground before:absolute before:-inset-2 before:content-[''] hover:text-foreground data-[popup-open]:text-foreground"
           />
         }
       >

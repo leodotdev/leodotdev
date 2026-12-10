@@ -21,7 +21,7 @@ export function WaveSwitcher({ className }: { className?: string }) {
   const hydrated = useHydrated()
   const on = useSyncExternalStore(subscribeWaves, wavesOn, () => true)
   const classes = cn(
-    "relative grid h-5 w-5 shrink-0 place-items-center rounded-full [corner-shape:round] before:absolute before:-inset-2.5 before:content-['']",
+    "relative grid h-5 w-5 shrink-0 place-items-center rounded-full [corner-shape:round] before:absolute before:-inset-2 before:content-['']",
     className
   )
 
