@@ -24,20 +24,28 @@
   --demo-ring: var(--accent-stickers);
 }
 
-/* The tool's figure, and the Before figure, which is as wide: nearly the
-   Stage's whole width, not the six columns the systems' figures keep to,
-   since the tool is a 1366px app and is drawn small enough as it is. The
-   docs size it by the window; here it is the view's width less 32px a
-   side, the Stage's own inset (`.stg-top`), reaching out of the view's
-   padding as the clips' row does. */
-.stg-view .stkf {
-  /* (The view's side padding, from the view's own width: see
-     `.stg-strip`.) */
-  --side: calc((100cqw + var(--gut)) / 6);
-  --stkf-wide: calc(100cqw + 2 * var(--side) - 64px);
+/* The tool's figure is the size every project's preview is on the Stage
+   (Leo, 2026-12-10: "stories stickers tool previews should be the same
+   size as other work projects"): the figures' six columns wide at the
+   previews' screen shape, `--scr-w` by `--scr-h` (src/stage.css), which
+   the part it is in already is. The tool is laid out at its own 1366px
+   and as tall as that shape makes it, 888px with the browser's bar where
+   the file's frame is 820px, so its lists show a few more rows and
+   nothing is stretched. It was nearly the Stage's whole width, at the
+   file's shape. */
+.stg-view .stkf,
+.stg-view .stkf[data-chrome] {
+  --stkf-high: 888;
+  --stkf-wide: 100%;
   flex: none;
-  width: var(--stkf-wide);
-  margin-inline: calc(32px - var(--side));
+  width: 100%;
+  margin-inline: 0;
+}
+.stg-view .stkf .stk {
+  height: 888px;
+}
+.stg-view .stkf[data-chrome] .stk {
+  height: 836px;
 }
 .stg-view .stkf-box {
   --stkf-w: 100cqw;
@@ -46,9 +54,6 @@
     0 8px 24px -12px rgb(0 0 0 / 0.07);
 }
 @supports (width: round(down, 1px, 1px)) {
-  .stg-view .stkf {
-    --stkf-wide: round(down, calc(100cqw + 2 * var(--side) - 64px), 2px);
-  }
   .stg-view .stkf-box {
     --stkf-w: round(down, 100cqw, 2px);
   }
@@ -61,9 +66,7 @@
    sideways in its figure, as it does on the docs. */
 @container (max-width: 560px) {
   .stg-view .stkf {
-    --side: 0px;
-    --stkf-wide: 100cqw;
-    margin-inline: 0;
+    width: 100cqw;
   }
   .stg-view .stkf-box {
     --stkf-w: 682px;

@@ -90,12 +90,17 @@ function Stage({
   useLayoutEffect(() => {
     const el = box.current
     if (!el) return
-    const measure = () =>
+    const measure = () => {
+      // (The height it is laid out at is the stylesheet's to say: the
+      // Stage lays the tool out taller, at its previews' shape.)
+      const tall =
+        Number(getComputedStyle(el).getPropertyValue("--stkf-high")) || high
       setK(
         el.clientWidth
-          ? [el.clientWidth / W, el.clientHeight / high || el.clientWidth / W]
+          ? [el.clientWidth / W, el.clientHeight / tall || el.clientWidth / W]
           : null
       )
+    }
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
