@@ -229,6 +229,49 @@
   flex-direction: column;
   min-height: 100cqh;
 }
+/* A preview is a laptop's screen, at a MacBook Air's ratio, 2560 to 1664
+   (Leo, 2026-12-10: "make all the previews and bento groups laptop/desktop
+   aspect ratio", then, of a first pass that let them out past the six
+   columns to the view's height, "too big… more like a macbook air aspect
+   ratio"; a window was as tall as the view, nearly square, and a bento
+   four to three). The screen is the figures' six columns wide and as tall
+   as that makes it, smaller where the view is shorter. The two lengths
+   are registered, so they are worked out here, against the view, and not
+   against whatever container a figure deeper in has of its own. */
+@property --scr-w {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --scr-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@container (min-width: 561px) {
+  .stg-part {
+    --scr-w: min(100cqw, 100cqh * 2560 / 1664);
+    --scr-h: calc(var(--scr-w) * 1664 / 2560);
+  }
+  .stg-part:not(:has(.stg-strip)) {
+    margin-inline: calc((100cqw - var(--scr-w)) / 2);
+  }
+  /* A browser's window: the bar and the page under it are the screen, and
+     a page longer than that scrolls inside it. */
+  .stg-view .pl-safari-box + .cds-resize-box {
+    height: calc(var(--scr-h) - 52px) !important;
+    min-height: 0 !important;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+}
+@media (min-width: 1024px) {
+  @container (min-width: 561px) {
+    .stg-view .pl-safari-box + .cds-resize-box {
+      height: calc(var(--scr-h) / 0.8 - 52px) !important;
+    }
+  }
+}
 .stg-part > :first-child {
   margin-top: auto;
 }
@@ -637,66 +680,39 @@ html.show-grid:has(.stg) body::after {
 .stg-basics > * > .stg-bento-tile {
   padding: 16px;
 }
-/* Three rows of one height, whatever is in them. The box is four to
-   three, as the Stage is (Leo, 2026-12-09: "can bento boxes also result
-   in 4:3"; it was as tall as the Stage's view, which on a large screen
-   made it nearly square), and never taller than the view. */
+/* Three rows of one height, whatever is in them. The box is the
+   previews' screen (four to three until 2026-12-10), as wide as its
+   part. */
 @container (min-width: 561px) {
-  .stg-basics {
+  .stg-view .stg-basics {
     grid-template-rows: repeat(3, minmax(0, 1fr));
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 2560 / 1664;
     min-height: 0;
-    max-height: calc(100cqh / 0.8);
+    max-height: calc(var(--scr-h) / var(--stg-z, 1));
   }
-  /* The box is as tall as the view (the bentos' `min-height`, below), so
-     at four to three it can be wider than the figures' six columns. It
-     then reaches out of them by as much on each side, so it stays in the
-     middle of the Stage (Leo, 2026-12-09: "the bentoboxes should be
-     centered on the stage, theres a bigger gutter gap on the left than
-     right": it ran out to the right alone). */
-  .stg-basics {
-    margin-inline: min(0px, (100% - 100cqh / var(--stg-z, 1) * 4 / 3) / 2);
-  }
-  .stg-basics > [data-figure] {
+  .stg-view .stg-basics > [data-figure] {
     min-height: 0;
     overflow: hidden;
   }
 }
-.stg-basics .stg-bento-art {
-  zoom: 0.5;
-  align-content: center;
+/* At the screen's ratio a row is shorter than it was at four to three, so
+   Claude.com's taller tiles give a little: the four rows of buttons and
+   the art are drawn smaller, and the typography's headline is left out,
+   as on Anthropic.com's tile. */
+@container stg-view (min-width: 561px) {
+  .stg-view .stg-basics .stg-bento-btns {
+    zoom: 0.72;
+  }
+  .stg-view .stg-basics .stg-bento-art {
+    zoom: 0.4;
+  }
+  .stg-view .stg-basics {
+    --stg-bp: 14px;
+  }
+  .stg-view .stg-basics .cds-headline-5 {
+    display: none;
+  }
 }
-.stg-basics .cds-menu,
-.stg-basics .ads-menu {
-  width: 100%;
-  min-width: 0;
-}
-.stg-basics .ads-menu .ads-menu-group {
-  width: 100%;
-}
-/* The tooltip's paragraph a size down, so all of it fits its tile. */
-.stg-basics .cds-tip-text {
-  font-size: 14px;
-  line-height: 20px;
-}
-
-/* The tooltip opens over the tiles round its own, as it does over a page
-   (Leo, 2026-12-09: "bentobox cuting off tooltip"). */
-.stg-bento.stg-basics > .stg-m-tooltip {
-  z-index: 2;
-}
-
-/* The site's header in the Stage's figure, which is a little narrower
-   than the header's wide layout needs: its links sit closer, so its last
-   button is not cut off at the window's edge. */
-.stg-view .cds-nav-bar {
-  gap: 8px;
-}
-.stg-view .cds-nav-link {
-  padding: 0 4px 0 8px;
-}
-
-/* The steps counter under a figure is not for the Stage either. */
 .stg-view .fig-pager {
   display: none;
 }
@@ -721,6 +737,7 @@ html.show-grid:has(.stg) body::after {
    more as laid out). */
 .stg-view {
   container-type: size;
+  container-name: stg-view;
 }
 .stg-bento {
   min-height: 100cqh;
@@ -932,16 +949,11 @@ html:root:has(.stg) {
   margin-left: -4px;
 }
 
-/* A post's pieces (anthropic-post.tsx): the post's window, with the
-   browser's bar over it, is as tall as the Stage's view, and the post
-   scrolls inside it. The figure is drawn at 80% from 1024px. */
+/* A post's pieces (anthropic-post.tsx): on a phone the post's window, with
+   the browser's bar over it, is as tall as the Stage's view, and the post
+   scrolls inside it; wider, it is the previews' screen, above. */
 .stg-view .stg-post {
   height: calc(100cqh - 52px);
-}
-@media (min-width: 1024px) {
-  .stg-view .stg-post {
-    height: calc(100cqh / 0.8 - 52px);
-  }
 }
 
 /* In the post, a run of sections that a wide block follows ends without

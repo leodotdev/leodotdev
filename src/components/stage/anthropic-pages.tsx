@@ -58,6 +58,11 @@ import {
   CAROUSEL_DEMO,
   QuoteCarousel,
 } from "@/components/work/anthropic/pages/organisms-media/quotes"
+import {
+  ChevronIcon,
+  MenuIcon,
+  SearchIcon,
+} from "@/components/work/anthropic/pages/organisms-site/icons"
 import { Wordmark } from "@/components/work/anthropic/pages/organisms-site/logo"
 import { SkeletonSiteNav } from "@/components/work/anthropic/pages/organisms-site/skeleton"
 import { Button } from "@/components/work/anthropic/specimens"
@@ -274,12 +279,15 @@ const CARDS_STEPS: Array<DemoStep> = [
   ...stretch(undefined, ".ads-post-grid", starts(CARDS_DEMO, ".ads-grid")),
 ]
 
-/**
- * The small site's header, laid out as the site's is: the wordmark at the
- * left, which is home, and its pills at the right, News and Research real
- * and the rest bars. It stays at the top of the window while the page
- * scrolls, as the site's does, so the cursor can always reach it.
- */
+/** The site's header as it is at this window's width (the file's Tablet
+ *  frame of 1121:8796, and the site below 1100px): the wordmark at the
+ *  left, which is home, and at the right Try Claude, search, and the menu,
+ *  all the system's own small tertiary buttons. Before Try Claude it keeps
+ *  the two section pills the pages here are reached by, News and Research,
+ *  which the site shows from 1100px; the page being shown has its pill
+ *  filled, as on the site. (Leo, 2026-12-10: "our header navigation doesnt
+ *  quite match the figma or the site"; it was the wordmark drawn small,
+ *  two flat pills, and outlines standing in for the rest.) */
 function SiteNav({
   page,
   go,
@@ -287,9 +295,13 @@ function SiteNav({
   page: SitePageKey
   go: (to: SitePageKey) => void
 }) {
-  const pill = (to: SitePageKey, label: string) => (
-    <button
-      type="button"
+  const pill = (to: SitePageKey, label: string, menu = false) => (
+    <Button
+      variant="tertiary"
+      size="small"
+      corner="round"
+      icon={menu ? "trailing" : "none"}
+      glyph={menu ? <ChevronIcon /> : undefined}
       className="stg-ap-pill"
       data-page={to}
       aria-current={
@@ -300,7 +312,7 @@ function SiteNav({
       onClick={() => go(to)}
     >
       {label}
-    </button>
+    </Button>
   )
   return (
     <div className="stg-ap-nav">
@@ -314,12 +326,36 @@ function SiteNav({
       </button>
       <span>
         {pill("news", "News")}
-        {pill("research", "Research")}
-        {[64, 104, 84, 92].map((w) => (
-          <Bar key={w} w={w} h={28} r={14} className="cds-skel-outline" />
-        ))}
-        <Bar w={28} h={28} r={8} className="cds-skel-outline" />
-        <Bar w={28} h={28} r={8} className="cds-skel-outline" />
+        {pill("research", "Research", true)}
+        <Button
+          variant="tertiary"
+          size="small"
+          corner="round"
+          icon="trailing"
+          glyph={<ChevronIcon />}
+          className="stg-ap-try"
+          tabIndex={-1}
+        >
+          Try Claude
+        </Button>
+        <Button
+          variant="tertiary"
+          size="small"
+          icon="only"
+          glyph={<SearchIcon />}
+          aria-label="Search"
+          className="stg-ap-icon"
+          tabIndex={-1}
+        />
+        <Button
+          variant="tertiary"
+          size="small"
+          icon="only"
+          glyph={<MenuIcon />}
+          aria-label="Menu"
+          className="stg-ap-icon"
+          tabIndex={-1}
+        />
       </span>
     </div>
   )

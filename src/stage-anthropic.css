@@ -130,7 +130,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px var(--stg-ap-side);
+  height: 84px;
+  padding-inline: var(--stg-ap-side);
   background: var(--ads-bg);
 }
 .stg-ap-nav > span {
@@ -144,32 +145,40 @@
   cursor: pointer;
 }
 .stg-ap-mark .ads-logo-word {
-  width: 142px;
+  width: 170px;
+  height: 24px;
+}
+/* Its buttons, as the header's own are (`.ads-nav .ads-btn` in
+   src/anthropic/organisms-site.css): regular weight, the theme's darker
+   label, 4px before a chevron, plain 8px corners and a 20px icon on the
+   square ones. The page being shown has its pill a step darker. */
+.stg-ap-nav .ads-btn {
+  font-weight: 400;
+  color: var(--ads-nav-fg);
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+.stg-ap-nav .ads-btn:is(:hover, [data-state="hover"]) {
+  color: var(--ads-fg);
+}
+.stg-ap-nav .ads-btn[data-icon="trailing"] {
+  gap: 4px;
+}
+.stg-ap-nav .ads-btn.stg-ap-icon {
+  border-radius: 8px;
+  corner-shape: round;
+}
+.stg-ap-nav .ads-btn.stg-ap-icon svg {
+  width: 20px;
   height: 20px;
 }
-.stg-ap-pill {
-  height: 28px;
-  padding: 0 14px;
-  border-radius: 14px;
-  corner-shape: round;
-  background: color-mix(in srgb, var(--ads-fg) 5%, transparent);
-  font: 400 13px/28px var(--ads-sans);
+.stg-ap-nav .ads-btn[aria-current="page"] {
+  border-color: var(--ads-border-2);
+  background: var(--ads-tertiary-border);
   color: var(--ads-fg);
-  cursor: pointer;
-  transition: background-color 0.2s;
 }
-.stg-ap-pill:hover,
-.stg-ap-pill[data-state="hover"],
-.stg-ap-pill[aria-current="page"] {
-  background: color-mix(in srgb, var(--ads-fg) 12%, transparent);
-}
-@container (max-width: 899px) {
-  .stg-ap-nav > span > .cds-skel:not(:nth-last-child(-n + 2)) {
-    display: none;
-  }
-}
-@container (max-width: 479px) {
-  .stg-ap-nav > span > .cds-skel {
+@container (max-width: 639px) {
+  .stg-ap-nav .stg-ap-try {
     display: none;
   }
   .stg-ap-mark .ads-logo-word {

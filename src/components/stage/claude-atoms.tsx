@@ -117,7 +117,7 @@ export function LayoutTile({ className }: { className: string }) {
               style={{
                 width: `${(b.width / 1920) * 100}%`,
                 minWidth: 48,
-                height: 24,
+                height: "var(--stg-bp, 24px)",
                 display: "grid",
                 gridTemplateColumns: `repeat(${b.columns}, minmax(0, 1fr))`,
                 columnGap: `${(b.gutter / (b.width - 2 * b.margin)) * 100}%`,

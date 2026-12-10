@@ -7,6 +7,7 @@ import { FreeScroll } from "@/components/work/nested-scroll"
 import { NoteSinkProvider } from "@/components/work/claude/note-sink"
 import { FlatProvider } from "@/components/work/claude/parts"
 import { ThemeProvider, usePreviewTheme } from "@/components/work/claude/ui"
+import { notify } from "@/components/ui/toast"
 import { LIVE } from "@/components/work/thread/demo"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -574,7 +575,10 @@ function Themes() {
           aria-label={`${name} theme`}
           aria-pressed={theme === id}
           title={name}
-          onClick={(e) => setTheme(id, e)}
+          onClick={(e) => {
+            if (theme !== id && e.isTrusted) notify(`Stage switched to ${name}`)
+            setTheme(id, e)
+          }}
           className={cn(
             scope,
             "h-5 w-5 rounded-full outline outline-1 -outline-offset-1 outline-[color:var(--cds-border-2)] [corner-shape:round]",

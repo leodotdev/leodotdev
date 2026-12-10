@@ -6,6 +6,7 @@ import { GridSwitcher } from "@/components/GridSwitcher"
 import { ThemeSwitcher } from "@/components/ThemeSwitcher"
 import { WaveSwitcher } from "@/components/WaveSwitcher"
 import { Button } from "@/components/ui/button"
+import { notify } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import { wave } from "@/lib/wave"
 import {
@@ -38,6 +39,7 @@ export function ContactMenu() {
   const [copied, setCopied] = useState(false)
   const copyEmail = (e: React.MouseEvent<HTMLElement>) => {
     void navigator.clipboard.writeText("leo@leo.dev")
+    notify("Email copied to clipboard")
     void wave(e.currentTarget, () => flushSync(() => setCopied(true)), {
       focus: e.nativeEvent,
       speed: 2,
