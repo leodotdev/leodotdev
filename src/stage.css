@@ -564,29 +564,32 @@
     top: 0;
     z-index: 30;
     order: -2;
-    /* Liquid glass (Leo, 2026-12-10: "make the sites sticky header
-       liquid glass"; it was a bar of the page's ground, edge to edge): a
-       capsule floating 8px under the window's top, inside the page's
-       edges, the page blurred and more vivid behind a thin tint of its
-       ground, a bright rim strongest along the top, and a soft shadow,
-       after the glass of /work/claude-thread (`.im-glass`). */
-    top: 8px;
-    margin: -16px 0 0;
-    padding: 10px 16px;
-    border-radius: 28px;
+    /* Liquid glass, edge to edge at the window's top and sides (Leo,
+       2026-12-10: "i mean liquid glass like this", a WebGL library's
+       page, "also make it back full bleed left right top"; for an hour
+       it was a floating capsule of frosted glass). Everywhere: the page
+       blurred and more vivid behind a thin tint of its ground, with a
+       bright line along the foot. Where the browser can filter the
+       backdrop with SVG (`html[data-refract]`, set by `StagePage`, which
+       also holds the filter), the page is bent and split into colors as
+       it goes under the bar's foot, and the blur is much lighter. */
+    margin: -24px calc(-1 * var(--edge)) 0;
+    padding: 16px var(--edge);
     background: color-mix(in srgb, var(--color-background) 58%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(190%);
     backdrop-filter: blur(18px) saturate(190%);
     box-shadow:
-      inset 0 0 0 0.5px var(--stg-glass-rim, rgb(255 255 255 / 0.7)),
-      inset 0 1px 0.5px var(--stg-glass-top, rgb(255 255 255 / 0.9)),
-      0 8px 24px rgb(0 0 0 / 0.1),
-      0 1px 3px rgb(0 0 0 / 0.06);
-    corner-shape: round;
+      inset 0 -1px 0.5px var(--stg-glass-top, rgb(255 255 255 / 0.9)),
+      inset 0 -0.5px 0 var(--stg-glass-rim, rgb(0 0 0 / 0.08)),
+      0 8px 24px rgb(0 0 0 / 0.08);
+  }
+  html[data-refract] .stg-side > :first-child {
+    background: color-mix(in srgb, var(--color-background) 34%, transparent);
+    backdrop-filter: url(#stg-glass) saturate(170%) brightness(1.04);
   }
   html.dark .stg-side > :first-child {
-    --stg-glass-rim: rgb(255 255 255 / 0.12);
-    --stg-glass-top: rgb(255 255 255 / 0.26);
+    --stg-glass-rim: rgb(255 255 255 / 0.1);
+    --stg-glass-top: rgb(255 255 255 / 0.22);
   }
   .stg-view {
     padding-inline: 16px;
@@ -1171,4 +1174,10 @@ html:not(.dark) .stg {
 }
 .stg-side .flex.flex-col > [class~="group/item"] + [class~="group/item"] {
   margin-top: -1px;
+}
+
+/* 24px over a Show more button in the column (Leo, 2026-12-10: "make this
+   padding 24"; it was the home page's 32px). */
+.stg-side [class~="pt-8"] {
+  padding-top: 24px;
 }
