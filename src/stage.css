@@ -312,7 +312,12 @@
   display: flex;
   flex: none;
   gap: 12px;
-  height: min(384px, 100cqh);
+  /* The row is as tall as the view, its clips in the middle of that at
+     their own height, so one brought up (`useGrow` in clips.tsx) has the
+     room. */
+  align-items: center;
+  height: 100cqh;
+  --clip-h: min(384px, 100cqh);
   /* The view's side padding, worked out from the view's own width: inside
      the view, a size container, `--col`'s `cqw` is the view's and not the
      Stage's. */
@@ -328,13 +333,20 @@
 .stg-strip::-webkit-scrollbar {
   display: none;
 }
-.stg-strip[data-dragging] {
+.stg-strip[data-dragging],
+.stg-strip[data-dragging] .stg-clip {
   cursor: grabbing;
 }
 .stg-clip {
   position: relative;
   flex: none;
-  height: 100%;
+  /* Its own height, and up to `--full` as it is brought up. */
+  height: calc(
+    var(--clip-h) + (var(--full, var(--clip-h)) - var(--clip-h)) *
+      var(--grow, 0)
+  );
+  cursor: pointer;
+  outline-offset: -2px;
   overflow: hidden;
   border-radius: 20px;
 }
