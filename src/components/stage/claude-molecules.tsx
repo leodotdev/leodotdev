@@ -8,7 +8,7 @@ import {
 } from "@/components/work/claude/specimens"
 import { Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
-import { Reel, States, pop } from "@/components/stage/reel"
+import { Matrix, Reel, States, pop } from "@/components/stage/reel"
 
 // The Claude.com molecules on the Stage, as tiles of a bento box (the box
 // itself, with the atoms' tiles in it too, is claude-basics.tsx)
@@ -85,35 +85,32 @@ export function ButtonsTile({ className }: { className: string }) {
                 </div>
               ),
             })),
-            // Then the states, as the file sets them out.
-            ...VARIANTS.map((name) => ({
-              name: `${title(name)} states`,
+            // Then every variant at rest, hovered, and focused, with its
+            // label and as the icon alone, set out as Anthropic.com's
+            // "Button Interactive States" board is.
+            {
+              name: "Interactive states",
               view: (
-                <States
-                  items={[
-                    ["Default", <Button key="d" variant={name} size="small" />],
-                    [
-                      "Hover",
-                      <Button
-                        key="h"
-                        variant={name}
-                        size="small"
-                        state="hover"
-                      />,
-                    ],
-                    [
-                      "Focus",
-                      <Button
-                        key="f"
-                        variant={name}
-                        size="small"
-                        state="focus"
-                      />,
-                    ],
-                  ]}
+                <Matrix
+                  zoom={0.62}
+                  cols={["Default", "Hover", "Focus"]}
+                  rows={VARIANTS.map((name) => [
+                    title(name),
+                    ([undefined, "hover", "focus"] as const).map((state) => (
+                      <>
+                        <Button variant={name} size="small" state={state} />
+                        <Button
+                          variant={name}
+                          size="small"
+                          icon="only"
+                          state={state}
+                        />
+                      </>
+                    )),
+                  ])}
                 />
               ),
-            })),
+            },
             {
               name: "Sizes",
               view: (

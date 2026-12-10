@@ -1343,6 +1343,26 @@ html:not(.dark) .stg {
   grid-column: 2;
   min-width: 0;
 }
+/* Variants down the side, states across the top (`Matrix` in reel.tsx). */
+.stg-matrix {
+  display: grid;
+  grid-template-columns: auto repeat(var(--n), auto);
+  align-items: center;
+  justify-content: center;
+  gap: 9px 22px;
+}
+.stg-matrix-row {
+  display: contents;
+}
+.stg-matrix-row > .stg-state-name {
+  text-align: right;
+}
+.stg-matrix-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 /* What one thing in a tile turns into the next: a frame's width, a box's
    corners. */
 .stg-morph {

@@ -24,7 +24,7 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { Specimen } from "@/components/work/claude/ui"
 import { THEMES } from "@/components/work/anthropic/docs"
-import { Reel, States, pop, useReel } from "@/components/stage/reel"
+import { Matrix, Reel, States, pop, useReel } from "@/components/stage/reel"
 
 // The Anthropic.com atoms and molecules on the Stage as one bento box of
 // eight tiles, on Claude.com's plan (./claude-basics.tsx; Leo, 2026-12-09:
@@ -359,40 +359,40 @@ function ButtonsTile({ className }: { className: string }) {
                 <Button key="only" variant={name} icon="only" />,
               ]),
             })),
-            // Then the states, as the file sets them out.
-            ...VARIANTS.map((name) => ({
-              name: `${title(name)} states`,
+            // Then the file's "Button Interactive States" board: each
+            // variant, with its label and as the icon alone, at rest,
+            // hovered, and focused.
+            {
+              name: "Interactive states",
               view: (
-                <States
-                  zoom={0.9}
-                  items={[
-                    ["Default", <Button key="d" variant={name} size="small" />],
-                    [
-                      "Hover",
-                      <Button
-                        key="h"
-                        variant={name}
-                        size="small"
-                        state="hover"
-                      />,
-                    ],
-                    [
-                      "Focus",
-                      <Button
-                        key="f"
-                        variant={name}
-                        size="small"
-                        state="focus"
-                      />,
-                    ],
-                    [
-                      "Disabled",
-                      <Button key="x" variant={name} size="small" disabled />,
-                    ],
-                  ]}
+                <Matrix
+                  zoom={0.8}
+                  cols={["Default", "Hover", "Focus"]}
+                  rows={VARIANTS.map((name) => [
+                    title(name),
+                    ([undefined, "hover", "focus"] as const).map((state) => (
+                      <>
+                        <Button variant={name} size="small" state={state} />
+                        <Button
+                          variant={name}
+                          size="small"
+                          icon="only"
+                          state={state}
+                        />
+                      </>
+                    )),
+                  ])}
                 />
               ),
-            })),
+            },
+            {
+              name: "Disabled",
+              view: row(
+                VARIANTS.map((name) => (
+                  <Button key={name} variant={name} size="small" disabled />
+                ))
+              ),
+            },
             {
               name: "Sizes",
               view: row([

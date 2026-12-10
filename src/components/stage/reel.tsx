@@ -115,3 +115,50 @@ export function States({
     </div>
   )
 }
+
+/**
+ * A component's variants down the side and its states across the top, as
+ * the Anthropic.com file's "Button Interactive States" board sets them out
+ * (Leo, 2026-12-10, with a link to that board). Every cell is drawn in its
+ * state for good, as `States`' are.
+ */
+export function Matrix({
+  cols,
+  rows,
+  zoom,
+}: {
+  cols: Array<string>
+  rows: Array<[name: string, cells: Array<React.ReactNode>]>
+  zoom?: number
+}) {
+  return (
+    <div
+      className="stg-matrix"
+      style={{ "--n": cols.length } as React.CSSProperties}
+    >
+      <span />
+      {cols.map((name, i) => (
+        <span key={name} className="stg-state-name stg-pop" style={pop(i * 2)}>
+          {name}
+        </span>
+      ))}
+      {rows.map(([name, cells], r) => (
+        <div key={name} className="stg-matrix-row">
+          <span className="stg-state-name stg-pop" style={pop(r * 3)}>
+            {name}
+          </span>
+          {cells.map((cell, c) => (
+            <div
+              key={c}
+              className="stg-matrix-cell stg-pop"
+              data-fixed
+              style={{ ...pop(r * 3 + c + 1), zoom }}
+            >
+              {cell}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
