@@ -170,7 +170,17 @@ export function warmSlides() {
   for (let n = 1; n <= FIRST; n++) new Image().src = small(n)
 }
 
-function Slide({ n, name, alt, onOpen }: Slide & { onOpen: () => void }) {
+function Slide({
+  n,
+  name,
+  alt,
+  big,
+  onOpen,
+}: Slide & {
+  /** On the Stage, where a slide is as large as the other projects' clips. */
+  big: boolean
+  onOpen: () => void
+}) {
   const file = fileOf(n)
   // The picture has no address until the page has landed: on a page
   // arriving in a wave (the project's row, pressed) the wave's picture of
@@ -212,7 +222,7 @@ function Slide({ n, name, alt, onOpen }: Slide & { onOpen: () => void }) {
           src={landed ? `${file}.webp` : undefined}
           srcSet={landed ? `${small(n)} 1024w, ${file}.webp 2048w` : undefined}
           data-arrived={arrived || undefined}
-          sizes="356px"
+          sizes={big ? "683px" : "356px"}
           width={2048}
           height={1152}
           alt={alt}
@@ -272,7 +282,12 @@ export function AuditStrip({
         )}
       >
         {items.map((slide) => (
-          <Slide key={slide.id} {...slide} onOpen={() => setOpen(slide.n)} />
+          <Slide
+            key={slide.id}
+            {...slide}
+            big={bare}
+            onOpen={() => setOpen(slide.n)}
+          />
         ))}
       </ul>
       {!bare && (

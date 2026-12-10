@@ -103,3 +103,21 @@
 .stg-view .stkr.stg-stk-row img {
   height: min(384px, 100cqh - 120px);
 }
+/* The deck's slides are the size the other projects' clips are in their
+   rows, 384px tall, 12px apart, with the clips' corners (Leo, 2026-12-10:
+   "sticker stories overview hscroll items should be larger if the quality
+   allows for it… overview hscroll items should all be the same size across
+   projects"; they were the docs' 200px, 32px apart). The pictures are
+   2048px wide, three times a slide's width here. A slide's number and
+   name stay on the line over it. */
+.stg-view .stg-stk-row.amor-strip {
+  gap: 12px;
+}
+.stg-view .stg-stk-row .amor-tile.stka-slide {
+  height: min(384px, 100cqh - 25px);
+  border-radius: 20px;
+}
+/* The explorations' frames have the clips' corners too. */
+.stg-view .stkr.stg-stk-row :is(img, button) {
+  border-radius: 20px;
+}
