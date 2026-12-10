@@ -69,7 +69,7 @@ function ProjectLinks({ exp }: { exp: Experience }) {
  */
 // One grouped button (Leo, 2026-11-30): the two pills 2px apart,
 // each keeping its round outer end and meeting the other with a
-// slightly rounded one. The round end is half the pill's 38px
+// slightly rounded one. The round end is half the pill's 36px
 // height, written out: beside the pill's own endless radius the
 // browser scales every corner down together, and the 6px one came
 // out square. The sides are padded by eye (Leo, 2026-11-30: "fix
@@ -103,7 +103,7 @@ export function ResumeButtons({
         className={cn(
           short
             ? "font-normal"
-            : "rounded-l-[19px] rounded-r-[6px] pr-3 [corner-shape:round_squircle_squircle_round] supports-[corner-shape:squircle]:rounded-r-[10px]"
+            : "rounded-l-[18px] rounded-r-[6px] pr-3 [corner-shape:round_squircle_squircle_round] supports-[corner-shape:squircle]:rounded-r-[10px]"
         )}
         render={<a href="/resume" target="_blank" />}
       >
@@ -115,7 +115,7 @@ export function ResumeButtons({
         className={cn(
           short
             ? "font-normal"
-            : "rounded-l-[6px] rounded-r-[19px] pr-[19px] pl-3 [corner-shape:squircle_round_round_squircle] supports-[corner-shape:squircle]:rounded-l-[10px]"
+            : "rounded-l-[6px] rounded-r-[18px] pr-[18px] pl-3 [corner-shape:squircle_round_round_squircle] supports-[corner-shape:squircle]:rounded-l-[10px]"
         )}
         data-wave-click
         render={

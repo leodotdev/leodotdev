@@ -477,7 +477,7 @@ html:has([data-accent="goldsky"]) {
 /*
  * The docs' navigation (NavList): the tabs across the top of a work
  * project's page. They are a plain button group, the site's pills joined
- * as the résumé buttons are (38px tall, 2px apart, the group's two ends
+ * as the résumé buttons are (36px tall, 2px apart, the group's two ends
  * round, the corners between them slight squircles, 18px of padding to a
  * round end and 14px to a join), every one filled (Leo, 2026-12-01: "lets
  * go back to regular button group, no ghosting, for tabs", after an hour
@@ -528,7 +528,7 @@ html:has([data-accent="goldsky"]) {
 .nav-list[data-orientation="horizontal"] .nav-link {
   display: inline-flex;
   align-items: center;
-  height: 38px;
+  height: 36px;
   padding: 0 14px;
   /* Where there is no `corner-shape` (Safari, Firefox), a plain round 6px
      reads as the squircle's 10px does. */
@@ -544,15 +544,15 @@ html:has([data-accent="goldsky"]) {
 }
 .nav-list[data-orientation="horizontal"] .nav-link:first-child {
   padding-left: 18px;
-  border-top-left-radius: 19px;
-  border-bottom-left-radius: 19px;
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
   corner-top-left-shape: round;
   corner-bottom-left-shape: round;
 }
 .nav-list[data-orientation="horizontal"] .nav-link:last-child {
   padding-right: 18px;
-  border-top-right-radius: 19px;
-  border-bottom-right-radius: 19px;
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
   corner-top-right-shape: round;
   corner-bottom-right-shape: round;
 }
@@ -811,7 +811,7 @@ html:has([data-accent="goldsky"]) {
  * tenths of its size and fading in as it comes, and drops back out. It is
  * out of sight while a toast is starting or ending (Base UI's
  * `data-starting-style` and `data-ending-style`) or while the button is
- * marked `data-away`; `data-raised` lifts the button 46px, out of a
+ * marked `data-away`; `data-raised` lifts the button 44px, out of a
  * toast's way, on the same spring. A toast swiped down follows the finger.
  */
 .pop {
@@ -837,7 +837,7 @@ html:has([data-accent="goldsky"]) {
     scale 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .pop[data-raised]:not([data-away]) {
-  translate: 0 -46px;
+  translate: 0 -44px;
 }
 /* A standing note comes up as a toast does when its page arrives. */
 @starting-style {
@@ -1096,8 +1096,8 @@ html.arriving #app :is(img, video, canvas),
 html.arriving #app [data-small-logo],
 [data-skel] [data-small-logo] {
   margin: 0;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-md);
 }
 html.arriving #app svg,

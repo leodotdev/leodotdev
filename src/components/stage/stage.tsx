@@ -456,7 +456,7 @@ export function Stage({ project }: { project: StageProject }) {
           <div className="stg-steps">
             <Button
               variant="pill"
-              className="w-[38px] px-0"
+              className="w-9 px-0"
               aria-label="Previous"
               disabled={at === 0}
               data-wave
@@ -467,7 +467,7 @@ export function Stage({ project }: { project: StageProject }) {
             </Button>
             <Button
               variant="pill"
-              className="w-[38px] px-0"
+              className="w-9 px-0"
               aria-label="Next"
               disabled={at === segments.length - 1}
               data-wave

@@ -8,6 +8,6 @@
 export const POP_PLACE =
   "pointer-events-none fixed inset-x-0 bottom-[max(24px,env(safe-area-inset-bottom))] flex justify-center"
 
-/** The pill itself: 38px tall, round, its words semibold on one line. */
+/** The pill itself: 36px tall, round, its words semibold on one line. */
 export const POP_PILL =
-  "pop pointer-events-auto flex h-[38px] items-center rounded-full px-4 text-base font-semibold whitespace-nowrap [corner-shape:round]"
+  "pop pointer-events-auto flex h-9 items-center rounded-full px-4 text-base font-semibold whitespace-nowrap [corner-shape:round]"

@@ -308,8 +308,8 @@
   display: grid;
   align-items: center;
   width: 100%;
-  /* A bar 12px tall in a place 38px tall to press. */
-  height: 38px;
+  /* A bar 12px tall in a place 36px tall to press. */
+  height: 36px;
 }
 /* A bar names its segment over itself under the pointer or the keyboard's
    focus (Leo, 2026-12-09: "hovering throws a tooltip"). */
