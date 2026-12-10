@@ -100,7 +100,7 @@ export const ANTHROPIC: StageProject = {
     },
     {
       slug: "site",
-      title: "Header & Footer",
+      title: "Organisms: Header & Footer",
       text: [
         "What begins and ends every page: the header with its menus, the menu opened wide, and two calls over the site’s directory.",
         "I improved and standardized layouts like these across device sizes. The header changes its layout as the window narrows, down to the mark alone on a phone.",
@@ -119,7 +119,7 @@ export const ANTHROPIC: StageProject = {
     },
     {
       slug: "heroes",
-      title: "Heroes",
+      title: "Organisms: Heroes",
       text: [
         "What opens the home page, posts one at a time, and what opens a long piece, with its contents and metadata beside it.",
       ],
@@ -138,7 +138,7 @@ export const ANTHROPIC: StageProject = {
     },
     {
       slug: "cards",
-      title: "Cards & Lists",
+      title: "Organisms: Cards & Lists",
       text: [
         "Figures that make a point, cards for posts, downloads, and customers, and the lists a page gathers its posts in.",
         "Each is laid out on the page’s grid and holds up from a desktop down to a phone.",
@@ -155,7 +155,7 @@ export const ANTHROPIC: StageProject = {
     },
     {
       slug: "table",
-      title: "Table, Form & Accordion",
+      title: "Organisms: Table, Form & Accordion",
       text: [
         "The research table, an index of posts to filter, sort, and open, then the form, the accordion, and a case study in a panel that slides in from the side.",
         "Reveals, transitions, and motion like the panel’s are things I prototyped as options for the team to choose from.",
@@ -172,7 +172,7 @@ export const ANTHROPIC: StageProject = {
     },
     {
       slug: "media",
-      title: "Quotes & Media",
+      title: "Organisms: Quotes & Media",
       text: [
         "What people say, one at a time or in a row, then pictures and videos under tabs, and a playlist beside its video.",
       ],

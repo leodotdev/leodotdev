@@ -74,7 +74,7 @@ export const CLAUDE: StageProject = {
     },
     {
       slug: "navigation",
-      title: "Navigation & Footer",
+      title: "Organisms: Navigation & Footer",
       text: [
         "The site header and the footer that ends every page. The header’s menus are all built one way, which I standardized, and each is laid out on the page’s grid. Narrow the window and it folds into a mobile menu with variants of its own. Some templates take a second bar under it and some don’t, and I assembled both kinds.",
         "The prompt input in the footer is my own design: a field over a few chips, each opening example prompts that write themselves into the field. I made it in two sizes and refined it with the team’s feedback.",
@@ -84,7 +84,7 @@ export const CLAUDE: StageProject = {
     },
     {
       slug: "heroes",
-      title: "Heroes & Headers",
+      title: "Organisms: Heroes & Headers",
       text: [
         "What opens a page, and what opens each of its sections. I improved and standardized these layouts so that a section holds up from a desktop down to a phone.",
       ],
@@ -97,7 +97,7 @@ export const CLAUDE: StageProject = {
     },
     {
       slug: "cards",
-      title: "Cards & Prompts",
+      title: "Organisms: Cards & Prompts",
       text: [
         "Link and video cards, the prompt box, the artifact viewer, and the cards that sit in a long page’s margins. A card has a least and a most width, and limits like those are among the heuristics I standardized. The video card is nothing new: I assembled it from atoms the system already had. The artifact viewer has five device sizes, each laid out on its own and not shrunk from the largest.",
         "The margin cards live in the page’s gutters, so I gridded the page to leave room for them, and where several share a gutter they reuse the carousel instead of adding a new pattern.",
@@ -107,7 +107,7 @@ export const CLAUDE: StageProject = {
     },
     {
       slug: "controls",
-      title: "Controls, Proof & Media",
+      title: "Organisms: Controls, Proof & Media",
       text: [
         "Controls that show one thing at a time, then customers’ words and logos, and video. The tabs fold their extras into a menu as they narrow. The space between the accordion’s rows comes off the spacing scale. The testimonial holds up with a logo or without one.",
         "The video lightbox darkens the page behind it, so I checked the controls’ contrast against that too, and how the reel’s playhead follows the pointer is something I prototyped for the team.",

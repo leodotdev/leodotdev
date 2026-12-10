@@ -1191,6 +1191,70 @@ img.stk-person {
   isolation: isolate;
   overflow: hidden;
 }
+/* The old tool's screens over the tool, on the Stage (`story` on the
+   figure's `Stage`): one at a time, each fading in over the last, and the
+   last drawing back and fading to show the tool under it. */
+.stkf-before {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #e9ebee;
+}
+.stkf-before > button {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.stkf-before > button[data-on] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.stkf-before img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 12px 32px rgb(0 0 0 / 0.12);
+  corner-shape: round;
+}
+.stkf-before-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 10px;
+  border-radius: 96px;
+  background: #1c1e21;
+  color: #fff;
+  font: 500 13px/20px var(--font-mono);
+  corner-shape: round;
+}
+.stkf-before[data-out] {
+  pointer-events: none;
+  animation: stkf-before-out 420ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+@keyframes stkf-before-out {
+  to {
+    opacity: 0;
+    scale: 1.04;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stkf-before > button {
+    transition: none;
+  }
+  .stkf-before[data-out] {
+    animation-duration: 1ms;
+  }
+}
 
 /* The earlier rounds: the file's frames in a row that scrolls sideways,
    as wide as the window. */

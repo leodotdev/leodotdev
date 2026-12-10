@@ -3,7 +3,7 @@ import { Lightbox } from "@/components/work/stickers/lightbox"
 import type { Shot } from "@/components/work/stickers/lightbox"
 import { BROWSER_BAR, BrowserBar } from "@/components/work/browser-bar"
 import { useFigurePrefs } from "@/components/work/claude/figure-prefs"
-import { useLayoutEffect, useRef, useState } from "react"
+import { useLayoutEffect, useRef, useState, useMemo } from "react"
 import { StickerTool } from "@/components/work/stickers/tool"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { useDriftStrip } from "@/components/work/claude/media"
@@ -22,6 +22,7 @@ import type { DemoStep } from "@/components/work/claude/demo-cursor"
 // deck in blue); those are gone.
 
 const W = 1366
+const NO_PAINS: Array<Pain> = []
 const H = 768
 
 /**
@@ -35,7 +36,45 @@ const H = 768
  * measured here is only how far the tool is scaled, for the things drawn
  * at their true size inside it (the demo cursor, a hairline).
  */
-function Stage({ steps, start }: { steps: Array<DemoStep>; start?: Start }) {
+function Stage({
+  steps,
+  start,
+  story,
+}: {
+  steps: Array<DemoStep>
+  start?: Start
+  /**
+   * A tab's slug: the preview opens on the old tool's screens for that
+   * part, one at a time over the tool, the demo cursor telling the team's
+   * finding of each as a note and pressing on to the next, and the last
+   * gives way to the working tool, which the cursor then tries (the
+   * Stage; Leo, 2026-12-10: "show the before shots in the preview, explain
+   * them with notes/annotations, then move on in the a same preview,
+   * transistion some way to new design actual preview and run the demo").
+   * A visitor's press on a screen moves on too.
+   */
+  story?: string
+}) {
+  const pains = (story && BEFORE[story]?.pains) || NO_PAINS
+  // Which old screen shows; past the last, the tool.
+  const [shot, setShot] = useState(0)
+  // The last screen, kept for the length of its way out.
+  const [leaving, setLeaving] = useState(false)
+  const told = useMemo(
+    () => [
+      ...pains.flatMap((pain, i): Array<DemoStep> => [
+        {
+          on: `[data-before="${i}"]`,
+          at: [0.5, 0.5],
+          idle: true,
+          note: { kind: "discovery", title: pain.name, text: pain.text },
+        },
+        { on: `[data-before="${i}"]`, at: [0.5, 0.5], click: true },
+      ]),
+      ...steps,
+    ],
+    [pains, steps]
+  )
   // Its lists only scroll for a visitor who has clicked in.
   const [nest, setNest] = useState<HTMLElement | null>(null)
   useNestedScroll(nest)
@@ -88,8 +127,46 @@ function Stage({ steps, start }: { steps: Array<DemoStep>; start?: Start }) {
             {/* (The back-to-top pill keeps out of the tool's way: its
                 dialogs' buttons are where the pill rests.) */}
             <div className="stkf-frame" data-figure data-clear-pill>
-              <DemoCursor steps={steps}>
+              <DemoCursor steps={told}>
                 <StickerTool start={start} />
+                {(shot < pains.length || leaving) && (
+                  <div
+                    className="stkf-before"
+                    data-out={shot >= pains.length || undefined}
+                    onAnimationEnd={(e) => {
+                      if (e.target === e.currentTarget) setLeaving(false)
+                    }}
+                  >
+                    {pains.map((pain, i) => (
+                      <button
+                        key={pain.slide}
+                        type="button"
+                        // (Only the one showing is there for the cursor.)
+                        data-before={i === shot ? i : undefined}
+                        data-on={
+                          i === Math.min(shot, pains.length - 1) || undefined
+                        }
+                        aria-hidden={i !== shot || undefined}
+                        tabIndex={i === shot ? 0 : -1}
+                        aria-label={`The old tool: ${pain.name}. Next`}
+                        onClick={() => {
+                          if (i + 1 >= pains.length) setLeaving(true)
+                          setShot(i + 1)
+                        }}
+                      >
+                        <img
+                          src={`/work/stickers/before/before-${String(pain.slide).padStart(2, "0")}.webp`}
+                          alt=""
+                          draggable={false}
+                        />
+                      </button>
+                    ))}
+                    <span className="stkf-before-tag">
+                      Before · {Math.min(shot, pains.length - 1) + 1} /{" "}
+                      {pains.length}
+                    </span>
+                  </div>
+                )}
               </DemoCursor>
             </div>
           </div>
@@ -328,6 +405,19 @@ export const PreviewDoc = () => <Stage steps={PREVIEW_STEPS} />
 export const DetailsDoc = () => <Stage steps={DETAILS_STEPS} />
 export const BulkDoc = () => <Stage steps={BULK_STEPS} />
 export const UploadDoc = () => <Stage steps={UPLOAD_STEPS} />
+
+/** The same five on the Stage: the old tool's screens first, then the tool. */
+export const CatalogStory = () => (
+  <Stage steps={CATALOG_STEPS} story="catalog" />
+)
+export const PreviewStory = () => (
+  <Stage steps={PREVIEW_STEPS} story="preview" />
+)
+export const DetailsStory = () => (
+  <Stage steps={DETAILS_STEPS} story="details" />
+)
+export const BulkStory = () => <Stage steps={BULK_STEPS} story="bulk" />
+export const UploadStory = () => <Stage steps={UPLOAD_STEPS} story="upload" />
 
 /*
  * Before: what each chapter's design replaced (Leo, 2026-12-02: "I'd also
