@@ -71,9 +71,12 @@ export function Resizable({
   label = "Figure width",
   sizes,
   bleed = false,
+  url,
   className,
   children,
 }: {
+  /** The address in the browser's bar, where it is not the site's own. */
+  url?: string
   min?: number
   label?: string
   sizes?: Sizes
@@ -282,7 +285,9 @@ export function Resizable({
           to the other projects where they make sense"), unless the
           figures' menu has it off. It adds its own height to the figure. */}
       {bleed && chrome && (
-        <BrowserBar url={scope === "ads" ? "anthropic.com" : "claude.com"} />
+        <BrowserBar
+          url={url ?? (scope === "ads" ? "anthropic.com" : "claude.com")}
+        />
       )}
       <div
         ref={box}

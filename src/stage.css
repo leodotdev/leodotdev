@@ -308,8 +308,7 @@
   /* The fade over the preview's foot is progressive (Leo, 2026-12-09: "fix
      stage's top and bottom blurs, more progressive i think"; it was one
      straight ramp from 40%, which read as a band): the ground eases away
-     over many stops, and under it what scrolls past is blurred more the
-     nearer the foot it is (`::before`). */
+     over many stops. */
   background: var(--stg-fade-up);
 }
 .stg-box {
@@ -338,40 +337,8 @@
     transparent 100%
   );
 }
-.stg-foot::before,
-.stg-foot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-/* Two layers of blur, the stronger one only near the foot. */
-.stg-foot::before {
-  top: -24px;
-  backdrop-filter: blur(3px);
-  mask-image: linear-gradient(
-    to top,
-    #000 0%,
-    rgb(0 0 0 / 0.8) 18%,
-    rgb(0 0 0 / 0.5) 42%,
-    rgb(0 0 0 / 0.22) 68%,
-    rgb(0 0 0 / 0.06) 88%,
-    transparent 100%
-  );
-}
-.stg-foot::after {
-  backdrop-filter: blur(10px);
-  mask-image: linear-gradient(
-    to top,
-    #000 0%,
-    rgb(0 0 0 / 0.8) 18%,
-    rgb(0 0 0 / 0.5) 42%,
-    rgb(0 0 0 / 0.22) 68%,
-    rgb(0 0 0 / 0.06) 88%,
-    transparent 100%
-  );
-}
+/* (No blur under the fades, at the foot or the top: Leo, 2026-12-10,
+   "remove stage blurs entirely". The fades themselves stay.) */
 .stg-line {
   display: flex;
   flex: 1;
@@ -1084,16 +1051,6 @@ html:root:has(.stg) {
      row is clear of it.) */
   height: 40px;
   background: var(--stg-fade-down);
-  backdrop-filter: blur(4px);
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    rgb(0 0 0 / 0.8) 18%,
-    rgb(0 0 0 / 0.5) 42%,
-    rgb(0 0 0 / 0.22) 68%,
-    rgb(0 0 0 / 0.06) 88%,
-    transparent 100%
-  );
   pointer-events: none;
 }
 

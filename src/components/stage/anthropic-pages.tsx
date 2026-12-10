@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import {
   FORM_DEMO,
   STATS_DEMO,
@@ -147,11 +147,17 @@ function Window({
   name,
   steps,
   over,
+  nav,
+  url,
   children,
 }: {
   name: string
   steps: Array<DemoStep>
   over?: React.ReactNode
+  /** The page's own header, in place of the skeleton one. */
+  nav?: React.ReactNode
+  /** The address in the browser's bar. */
+  url?: string
   children: React.ReactNode
 }) {
   return (
@@ -161,12 +167,13 @@ function Window({
           label="Page width"
           min={390}
           bleed
+          url={url}
           sizes={[["Desktop"], ["Tablet", 1023], ["Mobile", 639]]}
           className="stg-ap"
         >
           <div className={`stg-ap-stage ${name}`}>
             <div className="stg-ap-scroll">
-              <SkeletonSiteNav />
+              {nav ?? <SkeletonSiteNav />}
               {children}
             </div>
             {over}
@@ -179,67 +186,175 @@ function Window({
 
 // ── Cards & Lists ────────────────────────────────────────────────────────
 
-// An index's page: the figures that make its point, the case studies, the
-// grid of posts, two downloads, and a tout; then the news items, the
-// thumbnails, and the list items; the related list beside a stretch of
-// text; and the latest updates.
+// Each card and list on the kind of page it is used on, not one after
+// another down one long page (Leo, 2026-12-10: "cards and list previews
+// should be how they're actually used on the site, not just in a long
+// scroll in sections. one idea is the demo cursor clicks a link or uses the
+// nav to go to another realistic skeleton page"). The window is a small
+// site of four skeleton pages, and the demo cursor goes round it as a
+// visitor would: the home page, with the latest updates under its hero; by
+// the header's News, the newsroom, with its news items, thumbnails, grid of
+// posts, and list items; by a press on a post there, an article, with the
+// related list beside its text; and by the header's Research, a research
+// page, with its figures, case studies, downloads, and a tout. The round
+// starts over from the wordmark, which is home. The Stage names the four
+// pages at its top left. Which page each thing is on is my choice: the
+// file draws them apart from any page.
+//
+// The window keeps its height, so a change of page moves nothing round it;
+// the new page starts from its top.
 
-export const CARDS_STOPS = [
-  "Stats",
-  "Cards",
-  "Lists",
-  "Related List",
-  "Latest Updates",
-]
+type SitePageKey = "home" | "news" | "article" | "research"
+
+export const CARDS_STOPS = ["Home", "News", "Article", "Research"]
+
+const PATHS: Record<SitePageKey, string> = {
+  home: "anthropic.com",
+  news: "anthropic.com/news",
+  article: "anthropic.com/news",
+  research: "anthropic.com/research",
+}
 
 const index = INDEX_DEMO.filter(noGrip)
 
+/** A press that goes to another page: the cursor rests there a moment. */
+const visit = (on: string, stop: string): DemoStep => ({
+  on,
+  click: true,
+  rest: 700,
+  spot: on,
+  stop,
+})
+
 const CARDS_STEPS: Array<DemoStep> = [
-  ...stretch("Stats", ".ads-stats", STATS_DEMO),
-  ...stretch("Cards", ".ads-cases", starts(CARDS_DEMO, ".ads-case")),
-  ...stretch(undefined, ".ads-post-grid", starts(CARDS_DEMO, ".ads-grid")),
-  ...stretch(undefined, ".stg-ap-assets", starts(CARDS_DEMO, ".ads-asset")),
-  ...stretch(undefined, ".ads-tout", [
-    { on: ".ads-tout .ads-oc-text-link", rest: 800 },
-  ]),
-  ...stretch("Lists", ".ads-news", starts(index, ".ads-news")),
-  ...stretch(undefined, ".ads-thumbs", starts(index, ".ads-thumb")),
+  visit(".stg-ap-mark", "Home"),
   ...stretch(
     undefined,
-    ".ads-list-items",
-    starts(index, ".ads-list-item").filter((step) => !step.idle)
-  ),
-  ...stretch("Related List", ".ads-related", RELATED_DEMO.slice(0, 2)),
-  ...stretch(
-    "Latest Updates",
     ".ads-updates",
     // (The docs' module scrolls in a window of its own; here it is the
     // page that does.)
     UPDATES_DEMO.filter((step) => step.scroll === undefined)
   ),
+  visit('.stg-ap-pill[data-page="news"]', "News"),
+  ...stretch(undefined, ".ads-news", starts(index, ".ads-news")),
+  ...stretch(undefined, ".ads-thumbs", starts(index, ".ads-thumb")),
+  ...stretch(undefined, ".ads-post-grid", starts(CARDS_DEMO, ".ads-grid")),
+  ...stretch(
+    undefined,
+    ".ads-list-items",
+    starts(index, ".ads-list-item").filter((step) => !step.idle)
+  ),
+  // A post pressed is its article.
+  {
+    on: ".stg-ap-posts .ads-list-item",
+    click: true,
+    rest: 700,
+    spot: ".ads-list-items",
+    stop: "Article",
+  },
+  ...stretch(undefined, ".ads-related", RELATED_DEMO.slice(0, 2)),
+  visit('.stg-ap-pill[data-page="research"]', "Research"),
+  ...stretch(undefined, ".ads-stats", STATS_DEMO),
+  ...stretch(undefined, ".ads-cases", starts(CARDS_DEMO, ".ads-case")),
+  ...stretch(undefined, ".stg-ap-assets", starts(CARDS_DEMO, ".ads-asset")),
+  ...stretch(undefined, ".ads-tout", [
+    { on: ".ads-tout .ads-oc-text-link", rest: 800 },
+  ]),
 ]
 
-export function CardsListsPage() {
+/**
+ * The small site's header: the skeleton header's bars, with the two pages
+ * the round goes to as real, named pills, and the wordmark, which is home.
+ * It stays at the top of the window while the page scrolls, as the site's
+ * does, so the cursor can always reach it.
+ */
+function SiteNav({
+  page,
+  go,
+}: {
+  page: SitePageKey
+  go: (to: SitePageKey) => void
+}) {
+  const pill = (to: SitePageKey, label: string) => (
+    <button
+      type="button"
+      className="stg-ap-pill"
+      data-page={to}
+      aria-current={
+        page === to || (to === "news" && page === "article")
+          ? "page"
+          : undefined
+      }
+      onClick={() => go(to)}
+    >
+      {label}
+    </button>
+  )
   return (
-    <Window name="stg-ap-index" steps={CARDS_STEPS}>
-      <Opening />
-      <div className="ads-lr-page stg-ap-block">
-        <div className="ads-lr-column">
-          <Stats />
-          <Lines count={2} last="58%" />
-          <div className="ads-stats-single">
-            <StatItem type="single" />
-          </div>
+    <div className="ads-demo-skel-nav stg-ap-nav">
+      <span>
+        {pill("research", "Research")}
+        <Bar w={76} h={28} className="cds-skel-outline" />
+        <Bar w={96} h={28} className="cds-skel-outline" />
+        {pill("news", "News")}
+      </span>
+      <button
+        type="button"
+        className="stg-ap-mark"
+        aria-label="Home"
+        onClick={() => go("home")}
+      >
+        <Bar w={166} h={19} r={2} />
+      </button>
+      <span aria-hidden>
+        <Bar w={84} h={28} className="cds-skel-outline" />
+        <Bar w={92} h={28} className="cds-skel-outline" />
+        {[0, 1, 2].map((i) => (
+          <Bar key={i} w={28} h={28} r={8} className="cds-skel-outline" />
+        ))}
+      </span>
+    </div>
+  )
+}
+
+/** The home page: a hero, then the latest updates. */
+function HomeSite() {
+  return (
+    <>
+      <div className="stg-ap-hero" aria-hidden>
+        <Bar w="min(640px, 88%)" h={44} r={8} />
+        <Bar w="min(480px, 64%)" h={44} r={8} />
+        <Lines count={2} last="58%" />
+        <span className="flex gap-2">
+          <Bar w={112} h={36} r={8} />
+          <Bar w={96} h={36} r={8} className="cds-skel-outline" />
+        </span>
+      </div>
+      <div className="stg-ap-side stg-ap-last">
+        <div className="mx-auto w-[600px] max-w-full">
+          <LatestUpdates />
         </div>
       </div>
-      <div className="stg-ap-side">
+    </>
+  )
+}
+
+/** The newsroom: featured posts, more of them smaller, a grid, and a list. */
+function NewsSite({ read }: { read: () => void }) {
+  return (
+    <>
+      <Opening />
+      <div className="stg-ap-side stg-ap-last">
         <div className="ads-oc-c stg-ap-run">
+          <NewsItem />
+          <NewsItem flip />
           <div className="stg-ap-group">
-            <SkelHeading center />
-            <div className="ads-cases">
-              <CaseStudyCard />
-              <CaseStudyCard />
-              <CaseStudyCard />
+            <SkelHeading />
+            <div className="ads-oc-c ads-thumbs">
+              <NewsThumb />
+              <NewsThumb style="smaller" />
+              <NewsThumb style="right" />
+              <NewsThumb style="text" />
             </div>
           </div>
           <div className="stg-ap-group">
@@ -256,6 +371,72 @@ export function CardsListsPage() {
               ))}
             </div>
           </div>
+          {/* A press on a post in the list goes to its article. */}
+          <div
+            className="stg-ap-group stg-ap-posts items-center"
+            onClick={(e) => {
+              if (!(e.target as Element).closest(".ads-list-item")) return
+              e.preventDefault()
+              read()
+            }}
+          >
+            <SkelHeading />
+            <ListItems />
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+/** An article: its head, and the related list beside a stretch of text. */
+function ArticleSite() {
+  return (
+    <div className="stg-ap-side stg-ap-last">
+      <div className="ads-oc-c">
+        <div className="ads-rel-article">
+          <div className="stg-ap-arthead" aria-hidden>
+            <Bar w={120} h={12} />
+            <Bar w="86%" h={36} r={8} />
+            <Bar w="58%" h={36} r={8} />
+            <Bar w={180} />
+          </div>
+          <SkelText count={3} />
+          <RelatedList />
+          <SkelText count={3} />
+          <SkelHeading line={false} />
+          <SkelText count={3} />
+          <SkelText count={2} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** A research page: its figures, case studies, downloads, and a tout. */
+function ResearchSite() {
+  return (
+    <>
+      <Opening />
+      <div className="ads-lr-page stg-ap-block">
+        <div className="ads-lr-column">
+          <Stats />
+          <Lines count={2} last="58%" />
+          <div className="ads-stats-single">
+            <StatItem type="single" />
+          </div>
+        </div>
+      </div>
+      <div className="stg-ap-side stg-ap-last">
+        <div className="ads-oc-c stg-ap-run">
+          <div className="stg-ap-group">
+            <SkelHeading center />
+            <div className="ads-cases">
+              <CaseStudyCard />
+              <CaseStudyCard />
+              <CaseStudyCard />
+            </div>
+          </div>
           <div className="stg-ap-group">
             <SkelHeading />
             <div className="stg-ap-assets flex flex-wrap items-start justify-center gap-6">
@@ -269,42 +450,29 @@ export function CardsListsPage() {
           </div>
         </div>
       </div>
-      <div className="stg-ap-side">
-        <div className="ads-oc-c stg-ap-run">
-          <Between />
-          <NewsItem />
-          <NewsItem flip />
-          <div className="stg-ap-group">
-            <SkelHeading />
-            <div className="ads-oc-c ads-thumbs">
-              <NewsThumb />
-              <NewsThumb style="smaller" />
-              <NewsThumb style="right" />
-              <NewsThumb style="text" />
-            </div>
-          </div>
-          <div className="stg-ap-group items-center">
-            <SkelHeading />
-            <ListItems />
-          </div>
-        </div>
-      </div>
-      <div className="stg-ap-side">
-        <div className="ads-oc-c">
-          <div className="ads-rel-article">
-            <SkelHeading line={false} />
-            <SkelText count={3} />
-            <RelatedList />
-            <SkelText count={3} />
-            <SkelText count={2} />
-          </div>
-        </div>
-      </div>
-      <div className="stg-ap-side stg-ap-last">
-        <Between last="48%" />
-        <div className="mx-auto w-[600px] max-w-full">
-          <LatestUpdates />
-        </div>
+    </>
+  )
+}
+
+export function CardsListsPage() {
+  const [page, setPage] = useState<SitePageKey>("home")
+  const body = useRef<HTMLDivElement>(null)
+  // A page gone to starts from its top, before it is painted.
+  useLayoutEffect(() => {
+    body.current?.closest(".stg-ap-scroll")?.scrollTo(0, 0)
+  }, [page])
+  return (
+    <Window
+      name="stg-ap-index"
+      steps={CARDS_STEPS}
+      url={PATHS[page]}
+      nav={<SiteNav page={page} go={setPage} />}
+    >
+      <div ref={body} key={page} className="stg-ap-page" data-site-page={page}>
+        {page === "home" && <HomeSite />}
+        {page === "news" && <NewsSite read={() => setPage("article")} />}
+        {page === "article" && <ArticleSite />}
+        {page === "research" && <ResearchSite />}
       </div>
     </Window>
   )

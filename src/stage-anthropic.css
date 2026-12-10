@@ -115,3 +115,74 @@
     min-width: 0;
   }
 }
+
+/* Cards & Lists is a small site of four pages (anthropic-pages.tsx). Its
+   header stays at the top of the window while a page scrolls, as the
+   site's does, and two of its pills and its wordmark are real: they go to
+   a page. The pills show at every width, so the round can be made on a
+   phone too; narrow, the bars beside them give way. */
+.stg-ap-scroll > .stg-ap-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.stg-ap-nav > span:first-child {
+  display: flex !important;
+  align-items: center;
+}
+.stg-ap-pill {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  corner-shape: round;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ads-fg) 18%, transparent);
+  font-size: 13px;
+  line-height: 28px;
+  color: var(--ads-fg);
+  cursor: pointer;
+}
+.stg-ap-pill:hover,
+.stg-ap-pill[data-state="hover"],
+.stg-ap-pill[aria-current="page"] {
+  background: color-mix(in srgb, var(--ads-fg) 8%, transparent);
+}
+.stg-ap-mark {
+  display: flex;
+  cursor: pointer;
+}
+@container (max-width: 1019px) {
+  .stg-ap-nav > span:first-child > .cds-skel {
+    display: none;
+  }
+}
+/* A page gone to fades in, quickly; nothing moves. */
+.stg-ap-page {
+  animation: stg-ap-arrive 180ms ease-out;
+}
+@keyframes stg-ap-arrive {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-ap-page {
+    animation: none;
+  }
+}
+/* The home page's hero, and an article's head. */
+.stg-ap-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 56px var(--stg-ap-side) 16px;
+  max-width: 760px;
+}
+.stg-ap-hero > span {
+  margin-top: 8px;
+}
+.stg-ap-arthead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 8px;
+}

@@ -304,7 +304,11 @@
   left: -8px;
   z-index: 4;
   display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  /* A column is as wide as its longest link, which never wraps: with
+     columns that could shrink to nothing the menu kept to its least
+     width and a long link ran out of it (Leo, 2026-12-10, of Policy's:
+     "policy menu is banged up"). */
+  grid-template-columns: repeat(var(--cols), minmax(max-content, 1fr));
   column-gap: 8px;
   min-width: calc(var(--cols) * 140px + (var(--cols) - 1) * 8px + 22px);
   padding: 10px;
