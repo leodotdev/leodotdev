@@ -28,7 +28,12 @@ export function Side({
   current: string
   pick: (to: string) => void
 }) {
-  const { sectionRef, visible, toggle } = useShowMore(recentWork, "stage-work")
+  // (Two rows to start with, as the Recent work list has it.)
+  const { sectionRef, visible, toggle } = useShowMore(
+    recentWork,
+    "stage-work",
+    2
+  )
   return (
     <div className="stg-side">
       <Navigation className="px-4 pt-0 md:px-4" />
