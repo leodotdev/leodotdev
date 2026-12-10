@@ -32,7 +32,7 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
           // no click of its own, and only the name is a link (Leo,
           // 2026-12-10: "they shouldnt hover and click (except the name
           // should still be a link to their linkedin)").
-          <div key={reference.id} className="mx-3 md:mx-6">
+          <div key={reference.id} className="group/ref mx-3 md:mx-6">
             <div className="p-6">
               {/* The title and company are the small line under the name,
                   as a row's company is under its title (Leo, 2026-12-10:
@@ -46,7 +46,11 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
                 </Avatar>
                 <div className="flex min-w-0 flex-col">
                   <a
-                    className="self-start hover:text-tint hover:underline"
+                    // The pointer anywhere on the reference underlines the name,
+                    // dotted, to say it is a link; with no pointer to hover
+                    // (a phone) it is always underlined (Leo, 2026-12-10).
+                    // On the name itself: the accent and a solid line.
+                    className="self-start decoration-dotted underline-offset-4 group-hover/ref:underline hover:text-tint hover:decoration-solid [@media(hover:none)]:underline"
                     href={reference.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
