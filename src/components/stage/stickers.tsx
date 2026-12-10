@@ -51,7 +51,7 @@ export const STICKERS: StageProject = {
     {
       slug: "research",
       title: "Stories Sticker Tool",
-      caption: "The Story Creation team’s UX research, as I received it",
+      caption: "UX research",
       text: [
         "The internal tool Facebook’s teams used to manage every sticker available to people using Facebook and Instagram Stories. In 2019 I was briefly dispatched to the Story Creation team, which had no designer of its own, to redesign it in a rapid design sprint.",
         "This is where the project started: the team’s own UX research into the old tool, which I was handed when I arrived. It audits the six steps it took to deploy one sticker, and says what to build in their place.",
