@@ -18,7 +18,7 @@ export function Skel({ className }: { className?: string }) {
 
 /**
  * A line of text that is waited for: a bar in the middle of a box as tall
- * as the line it stands for (21px for the site's 14px text, 17px for its
+ * as the line it stands for (20px for the site's 14px text, 17px for its
  * 12px text), so a row of lines is exactly as tall as the row of words.
  * `width` is the words' likely width; the bar never runs past its column.
  */
@@ -37,7 +37,7 @@ export function SkelLine({
       aria-hidden
       className={cn(
         "flex max-w-full items-center",
-        small ? "h-[17px]" : "h-[21px]",
+        small ? "h-[17px]" : "h-5",
         className
       )}
       style={{ width }}

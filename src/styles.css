@@ -41,12 +41,12 @@
      (blue-500, zinc-200, ...) is switched off. */
   --color-*: initial;
   --text-*: initial;
-  /* The site's text is 14px on lines of 21px, on trial (Leo, 2026-12-09:
-     "make all the 16 font 14"; it was 16px on 24px, `1rem` and the same
-     1.5). The body takes it too, below, so text with no size class
+  /* The site's text is 14px on lines of 20px, on trial (Leo, 2026-12-09:
+     "make all the 16 font 14", then "make the 14 font lineheight 20"; it
+     was 16px on 24px). The body takes it too, below, so text with no size class
      follows. */
   --text-base: 0.875rem;
-  --text-base--line-height: 1.5;
+  --text-base--line-height: 1.25rem;
   /* A third size, for a page's headline: a work project's title and each of
      its tabs' (Leo, 2026-12-02: "so far the whole site has 2 font sizes: 12
      and 16. lets intro 32 for headlines"). Its lines are a whole number of
