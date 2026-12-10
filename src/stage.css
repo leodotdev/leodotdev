@@ -12,8 +12,15 @@
      its edges on every side (it was 72px until he said the same day
      "site padding is still 72, should be 36"). The lists take four and
      the Stage the other eight. */
+  /* Since 2026-12-10 the lists' column is no share of the window (Leo, of
+     a proposal he asked for, "is there a better grid and column system":
+     "lets do 1"): it is 26% of the window, never under 320px or over
+     400px, since a list gains nothing from more room (four of twelve was
+     about 320px at 1100px and 600px at 1920px), and the Stage has the
+     rest. The Stage still lays its insides out on eight columns of its
+     own width (`--col`). */
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: clamp(320px, 26vw, 400px) minmax(0, 1fr);
   --gut: 24px;
   column-gap: var(--gut);
   row-gap: 48px;
@@ -39,7 +46,6 @@
   flex-direction: column;
   gap: 24px;
   min-width: 0;
-  grid-column: span 4;
   /* Everything in it keeps inside the four columns, a row's fill and the
      buttons included (Leo, 2026-12-09: "the left should fit within the
      cols"; they reached 16px past them for a few minutes), so the words
@@ -68,7 +74,6 @@
 
 .stg-main {
   min-width: 0;
-  grid-column: span 8;
   /* One of the Stage's eight columns, for what is laid out inside it. */
   --col: calc((100cqw - 7 * var(--gut)) / 8);
 }
@@ -530,14 +535,12 @@
 /* Narrow: one column, the Stage first. */
 @media (max-width: 1099px) {
   .stg {
-    /* 24px at the sides on a tablet and 36px on a phone (Leo, 2026-12-09:
-       "make site margins 24 on mobile", then "i mean 36"). */
-    --edge: 24px;
+    /* 36px at the sides, and 12px on a phone (Leo, 2026-12-10: "a padding
+       of 72 on large screens, 36 on regular, and 12 on mobile"; it was
+       24px on a tablet and 36px on a phone). */
+    --edge: 36px;
+    grid-template-columns: minmax(0, 1fr);
     padding: 24px var(--edge);
-  }
-  .stg-side,
-  .stg-main {
-    grid-column: 1 / -1;
   }
   .stg-main {
     order: -1;
@@ -591,7 +594,7 @@
 }
 @media (max-width: 640px) {
   .stg {
-    --edge: 36px;
+    --edge: 12px;
   }
   .stg-box {
     height: min(133.33cqw, 100svh - 144px);
@@ -613,12 +616,12 @@ html.show-grid:has(.stg) body::after {
 }
 @media (max-width: 1099px) {
   html.show-grid:has(.stg) body::after {
-    --margin: 24px;
+    --margin: 36px;
   }
 }
 @media (max-width: 640px) {
   html.show-grid:has(.stg) body::after {
-    --margin: 36px;
+    --margin: 12px;
   }
 }
 
