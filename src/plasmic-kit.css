@@ -2643,3 +2643,10 @@
   background: #e5edff;
   color: #2563eb;
 }
+
+/* The rebuilt Plasmic studio keeps its own semibold: the site's is medium
+   on trial (`--font-weight-semibold` in `src/styles.css`), and this is a
+   product's interface, not the site's. */
+.pk {
+  --font-weight-semibold: 600;
+}
