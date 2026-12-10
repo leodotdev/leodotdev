@@ -415,7 +415,10 @@
 /* Narrow: one column, the Stage first. */
 @media (max-width: 1099px) {
   .stg {
-    padding: 24px;
+    /* 24px at the sides on a tablet and 36px on a phone (Leo, 2026-12-09:
+       "make site margins 24 on mobile", then "i mean 36"). */
+    --edge: 24px;
+    padding: 24px var(--edge);
   }
   .stg-side,
   .stg-main {
@@ -442,8 +445,8 @@
     top: 0;
     z-index: 30;
     order: -2;
-    margin: -24px -24px 0;
-    padding: 16px 24px;
+    margin: -24px calc(-1 * var(--edge)) 0;
+    padding: 16px var(--edge);
     background: var(--color-background);
   }
   .stg-view {
@@ -472,6 +475,9 @@
   }
 }
 @media (max-width: 640px) {
+  .stg {
+    --edge: 36px;
+  }
   .stg-box {
     height: min(133.33cqw, 100svh - 144px);
   }
@@ -493,6 +499,11 @@ html.show-grid:has(.stg) body::after {
 @media (max-width: 1099px) {
   html.show-grid:has(.stg) body::after {
     --margin: 24px;
+  }
+}
+@media (max-width: 640px) {
+  html.show-grid:has(.stg) body::after {
+    --margin: 36px;
   }
 }
 
