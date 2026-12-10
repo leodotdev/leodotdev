@@ -745,35 +745,52 @@ html.show-grid:has(.stg) body::after {
 .stg-basics > * > .stg-bento-tile {
   padding: 16px;
 }
-/* The box is wider than the previews' screen and laid out like masonry
-   (Leo, 2026-12-10: "no need to squeeze everything into current bento
-   layout, i think we can be wider if needed and more masonry like"; until
-   then it was the screen's six columns at its ratio, in three rows of one
-   height): it reaches out over the view's side padding to 20px from the
-   Stage's edges and fills the view's height, three columns of tiles (four,
-   five, and three of twelve), each column cut at its own heights on twelve
-   rows, so the forms and the menu are tall and the swatches short. */
-@container (min-width: 561px) {
+/* The box is as tall as the previews' screen and wider, out from the
+   middle, laid out like masonry (Leo, 2026-12-10: "no need to squeeze
+   everything into current bento layout, i think we can be wider if needed
+   and more masonry like", then, of a first pass that also filled the
+   view's height: "the height of the group should be the same as previews.
+   thats why i said these bentos can expand/overflow x from the center… on
+   tablet it might definitely overflow and trigger hscroll, which is
+   okay"). It reaches out over the view's side padding to 20px from the
+   Stage's edges, and is never narrower than 760px as drawn: where the
+   Stage is, its part scrolls sideways. Three columns of tiles (four, five,
+   and three of twelve), each cut at its own heights on twelve rows. Until
+   that day it was the screen's six columns in three rows of one height. */
+@container (min-width: 421px) {
   .stg-part:has(.stg-basics) {
+    --scr-w: min(100cqw, 100cqh * 2560 / 1664);
+    --scr-h: calc(var(--scr-w) * 1664 / 2560);
+    width: calc(100cqw + (100cqw + var(--gut)) / 3 - 40px);
     margin-inline: calc(20px - (100cqw + var(--gut)) / 6);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
   .stg-view .stg-basics {
     grid-template-rows: repeat(12, minmax(0, 1fr));
-    height: calc(100cqh / var(--stg-z, 1));
+    min-width: 1040px;
+    height: 524px;
     min-height: 0;
+  }
+  /* It is laid out at one size, 524px tall and 1040px wide or more, and
+     drawn as tall as the previews' screen (80% at 1440px, as the figures
+     are): the ratio of two lengths, by the tangent of an angle. */
+  .stg-zoom:has(> .stg-basics) {
+    --stg-z: tan(atan2(var(--scr-h), 524px));
+    --cds-hair: calc(1px / var(--stg-z));
+    --cds-unscale: calc(1 / var(--stg-z));
+    zoom: var(--stg-z);
   }
   .stg-view .stg-basics > [data-figure] {
     min-height: 0;
     overflow: hidden;
   }
-  .stg-basics > .stg-a-color {
-    grid-area: 1 / 1 / span 3 / span 4;
-  }
   .stg-basics > .stg-m-forms {
-    grid-area: 4 / 1 / span 6 / span 4;
+    grid-area: 1 / 1 / span 8 / span 4;
   }
-  .stg-basics > .stg-a-art {
-    grid-area: 10 / 1 / span 3 / span 4;
+  .stg-basics > .stg-a-color {
+    grid-area: 9 / 1 / span 4 / span 4;
   }
   .stg-basics > .stg-m-buttons {
     grid-area: 1 / 5 / span 4 / span 5;
@@ -785,17 +802,35 @@ html.show-grid:has(.stg) body::after {
     grid-area: 9 / 5 / span 4 / span 5;
   }
   .stg-basics > .stg-a-layout {
-    grid-area: 1 / 10 / span 4 / span 3;
+    grid-area: 1 / 10 / span 3 / span 3;
+  }
+  .stg-basics > .stg-a-art {
+    grid-area: 4 / 10 / span 3 / span 3;
   }
   .stg-basics > .stg-m-menu {
-    grid-area: 5 / 10 / span 8 / span 3;
+    grid-area: 7 / 10 / span 6 / span 3;
+  }
+}
+/* In one column the view has little side padding to reach over: the part
+   keeps to the view, and the bento scrolls sideways in it. */
+@media (max-width: 1099px) {
+  .stg-view .stg-part:has(.stg-basics) {
+    width: 100cqw;
+    margin-inline: 0;
   }
 }
 /* At the screen's ratio a row is shorter than it was at four to three, so
    Claude.com's taller tiles give a little: the four rows of buttons and
    the art are drawn smaller, and the typography's headline is left out,
    as on Anthropic.com's tile. */
-@container stg-view (min-width: 561px) {
+@container stg-view (min-width: 421px) {
+  /* (At the screen's height the menu and the art are a little taller than
+     their tiles: drawn a step smaller, whole. By the view's width, which
+     is named: a tile is a nearer container.) */
+  .stg-view .stg-basics .stg-m-menu .stg-bento-tile > *,
+  .stg-view .stg-basics .stg-a-art .stg-scene > * {
+    zoom: 0.84;
+  }
   .stg-view .stg-basics .stg-bento-btns {
     zoom: 0.72;
   }
@@ -850,7 +885,7 @@ html.show-grid:has(.stg) body::after {
    through them, and a demo cursor scrolls it to the tile it is going to
    (`data-demo-scroll`). The view is the container, so this goes by the
    Stage's own width. */
-@container (max-width: 560px) {
+@container (max-width: 420px) {
   .stg-bento {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;

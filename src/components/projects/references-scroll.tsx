@@ -47,10 +47,11 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
                 <div className="flex min-w-0 flex-col">
                   <a
                     // The pointer anywhere on the reference underlines the name,
-                    // dotted, to say it is a link; with no pointer to hover
+                    // a plain line (Leo, 2026-12-10: "remove dotted, just regular
+                    // underline"), to say it is a link; with no pointer to hover
                     // (a phone) it is always underlined (Leo, 2026-12-10).
                     // On the name itself: the accent and a solid line.
-                    className="self-start decoration-dotted underline-offset-4 group-hover/ref:underline hover:text-tint hover:decoration-solid [@media(hover:none)]:underline"
+                    className="self-start underline-offset-4 group-hover/ref:underline hover:text-tint [@media(hover:none)]:underline"
                     href={reference.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
