@@ -226,6 +226,7 @@ export function useShowMore<T>(
       // it fades in, and become their rows in the same order (Leo,
       // 2026-12-09: "have show more less items stagger skeleton load in,
       // snappier").
+      const top = (fresh[0] as HTMLElement).offsetTop
       fresh.forEach((el, n) => {
         anims.push(
           el.animate(
@@ -241,8 +242,22 @@ export function useShowMore<T>(
             }
           )
         )
+        // A row stays a skeleton until the list's edge has opened past
+        // its top, so a tall row far down the new room (a reference's
+        // quote) is still a skeleton when it comes into sight, as a short
+        // row is (Leo, 2026-12-10: "show more show less for references
+        // should be same as others with skeletons load"; by the count
+        // alone, every reference was already its words before the edge
+        // reached it).
+        const down = Math.max(
+          0,
+          Math.min(1, ((el as HTMLElement).offsetTop - top) / room)
+        )
         timers.push(
-          window.setTimeout(() => el.removeAttribute("data-skel"), 200 + n * 45)
+          window.setTimeout(
+            () => el.removeAttribute("data-skel"),
+            200 + Math.max(n * 45, down * SPRING * 0.7)
+          )
         )
       })
       timers.push(window.setTimeout(end, SPRING + fresh.length * 45))
