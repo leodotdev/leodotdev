@@ -1085,3 +1085,26 @@ html:root:has(.stg) {
 .stg-view .audio-versions {
   grid-template-columns: minmax(0, auto);
 }
+
+/* One line color on this page (Leo, 2026-12-10: "dividers colors should
+   match preview borders and grips"): a preview's grips at rest are its
+   border's color, the Stage's divider tone for the theme it wears, where
+   they were a darker step of the figure's own; and on the light page the
+   column's dividers are that tone as the Stage has it before a theme is
+   picked, where they were the site's paler line. On the dark page the
+   Stage is a light box, so its lines and the page's cannot be one color,
+   and the page's stay the site's. */
+.stg-view .cds-resize-grip::after {
+  background: var(--color-border);
+}
+.stg-view
+  .cds-resize-grip:is(:hover, [data-state="hover"], [data-dragging])::after {
+  background: color-mix(
+    in srgb,
+    var(--color-foreground) 40%,
+    var(--color-border)
+  );
+}
+html:not(.dark) .stg {
+  --color-border: var(--cds-gray-300);
+}
