@@ -986,8 +986,12 @@ html:root:has(.stg) {
 /* The header's three round switches are 12px apart in the column, as the
    Stage's theme dots are (Leo, 2026-12-09: "make smallr the gap btwn
    these", when they went from the other pages' 16px to 8px, then "lets
-   try 12 gap"), still 16px after Contact. */
-.stg-side .shrink-0.gap-4 > button + button + button {
+   try 12 gap"), still 16px after Contact. By `~`, not `+`: the Contact
+   menu, open, puts its focus guards between the buttons, so the second
+   switch no longer followed two buttons directly, lost this margin, and
+   Contact and the light switch moved 4px (Leo, 2026-12-10: "clicking the
+   contact menu dropdown shifts neighboring elements unexpectedly"). */
+.stg-side .shrink-0.gap-4 > button ~ button ~ button {
   margin-left: -4px;
 }
 
