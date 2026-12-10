@@ -98,7 +98,10 @@ function useGrow(strip: React.RefObject<HTMLUListElement | null>) {
       el.dataset.up = ""
       // As tall as the Stage has, and no wider than the row has room for.
       const ratio = el.offsetWidth / el.offsetHeight
-      const full = Math.min(row.clientHeight, (row.clientWidth - 64) / ratio)
+      const full = Math.min(
+        row.clientHeight - 24,
+        (row.clientWidth - 64) / ratio
+      )
       el.style.setProperty("--full", `${Math.max(full, el.offsetHeight)}px`)
       el.focus({ preventScroll: true })
       play(el, 0, 1, () => {
