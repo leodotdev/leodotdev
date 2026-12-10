@@ -352,7 +352,12 @@ const HOLD = 4000
  * clips, /work/amo's research, /work/stickers' deck, and the two projects'
  * Explorations.
  */
-export function useDriftStrip<T>(all: Array<T>) {
+export function useDriftStrip<T>(
+  all: Array<T>,
+  /** A box round the row (a selector for one of its ancestors) in which a
+   *  wheel turned up or down moves the row sideways; the Stage's strip. */
+  wheelIn?: string
+) {
   const strip = useRef<HTMLUListElement>(null)
   // Where the drift has got to. Kept here, not read back each frame: a
   // browser may round `scrollLeft`, and a slow drift read back would stall.
@@ -521,7 +526,27 @@ export function useDriftStrip<T>(all: Array<T>) {
     row.addEventListener("pointercancel", up)
     row.addEventListener("click", click, true)
 
+    // A wheel turned up or down over the box moves the row sideways (Leo,
+    // 2026-12-10, of the Stage's strip: "scrolling up or down on the hscroll
+    // overview stage should work too, hscrolling the items"). At the row's
+    // two ends the wheel is the page's again, so nobody is held there, and
+    // a wheel turned sideways is left to the row itself.
+    const box = wheelIn ? row.closest<HTMLElement>(wheelIn) : null
+    const turn = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
+      const max = row.scrollWidth - row.clientWidth
+      const by = e.deltaY * (e.deltaMode === 1 ? 16 : 1)
+      const to = Math.max(0, Math.min(max, row.scrollLeft + by))
+      if (max <= 0 || Math.abs(to - row.scrollLeft) < 1) return
+      e.preventDefault()
+      cancelAnimationFrame(glide)
+      hold()
+      row.scrollLeft = to
+    }
+    box?.addEventListener("wheel", turn, { passive: false })
+
     return () => {
+      box?.removeEventListener("wheel", turn)
       cancelAnimationFrame(frame)
       cancelAnimationFrame(glide)
       observer.disconnect()
@@ -535,7 +560,7 @@ export function useDriftStrip<T>(all: Array<T>) {
       row.removeEventListener("pointercancel", up)
       row.removeEventListener("click", click, true)
     }
-  }, [])
+  }, [wheelIn])
 
   return { strip, items: all }
 }

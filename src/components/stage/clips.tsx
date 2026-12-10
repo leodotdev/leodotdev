@@ -31,7 +31,7 @@ export function AnthropicStrip() {
 }
 
 function Strip({ all }: { all: Array<StripItem> }) {
-  const { strip, items } = useDriftStrip(all)
+  const { strip, items } = useDriftStrip(all, ".stg-view")
   return (
     <ul
       ref={strip}
