@@ -73,8 +73,16 @@ export function ThemeProvider({
   themes = THEMES,
   accent = "claude",
   whole,
+  night,
   children,
 }: {
+  /**
+   * The theme worn while the site is in dark mode and nothing is picked
+   * (the Stage's: Leo, 2026-12-10, "switching to global dark should switch
+   * to stage dark mode if it can"). Without it, Ivory whatever the site
+   * wears, as on the docs.
+   */
+  night?: string
   /**
    * One box that wears the pick whole (a selector: the Stage's): a pick's
    * wave plays on it alone, not on each figure inside it.
@@ -98,7 +106,7 @@ export function ThemeProvider({
   }
 
   // Ivory, the system's own default theme, until another is picked.
-  const theme = picked ?? "ivory"
+  const theme = picked ?? (dark && night ? night : "ivory")
 
   const setTheme = (id: string, from?: React.MouseEvent) => {
     // The same look: nothing to carry.

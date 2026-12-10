@@ -36,6 +36,8 @@ export type StageProject = {
   scope?: string
   /** Its system's themes, for the dots; Claude.com's by default. */
   themes?: ReadonlyArray<{ id: string; name: string }>
+  /** Its dark theme, worn while the site is dark and nothing is picked. */
+  night?: string
   /**
    * Its figures' annotations and highlights show in the Stage (Leo,
    * 2026-12-09, of the Sticker Tool: "keep annotations and highlights

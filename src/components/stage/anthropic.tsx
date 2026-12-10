@@ -34,6 +34,7 @@ export const ANTHROPIC: StageProject = {
   accent: "anthropic",
   scope: "ads",
   themes: THEMES,
+  night: "slate",
   segments: [
     {
       slug: "overview",

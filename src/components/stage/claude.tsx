@@ -29,6 +29,7 @@ const part = (slug: string, name: string) => ({ slug, name })
 export const CLAUDE: StageProject = {
   to: "/work/claude",
   accent: "claude",
+  night: "dark-3",
   segments: [
     {
       slug: "overview",

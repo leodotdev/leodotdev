@@ -358,6 +358,7 @@ export function Stage({ project }: { project: StageProject }) {
       scope={project.scope}
       themes={project.themes}
       whole=".stg-box"
+      night={project.night}
     >
       <Box set={setBox}>
         <div className="stg-top">
@@ -401,7 +402,11 @@ export function Stage({ project }: { project: StageProject }) {
           ) : (
             <span />
           )}
-          {!part.plain && <Themes />}
+          {/* (On the overview's row too, so the site's dark mode shows
+              there as a pick: Leo, 2026-12-10, "overviews i thinkg should
+              show sub themes again like awhile ago". A project with no
+              themes has no dots.) */}
+          <Themes />
         </div>
 
         <div
