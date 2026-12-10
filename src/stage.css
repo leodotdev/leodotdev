@@ -786,7 +786,10 @@ html.show-grid:has(.stg) body::after {
      drawn as tall as the previews' screen (80% at 1440px, as the figures
      are): the ratio of two lengths, by the tangent of an angle. */
   .stg-zoom:has(> .stg-basics) {
-    --stg-z: tan(atan2(var(--scr-h), 524px));
+    /* Never past the figures' own 80% (Leo, 2026-12-10: "the bento group
+       is still huge": in one column, where a preview is as wide as the
+       Stage and so much taller, the bento was drawn at 118%). */
+    --stg-z: min(0.8, tan(atan2(var(--scr-h), 524px)));
     --cds-hair: calc(1px / var(--stg-z));
     --cds-unscale: calc(1 / var(--stg-z));
     zoom: var(--stg-z);
