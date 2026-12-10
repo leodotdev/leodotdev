@@ -41,7 +41,7 @@ export type RecentWork = {
 
 export const recentWork: Array<RecentWork> = [
   {
-    title: "Anthropic.com Design System & Web Design",
+    title: "Anthropic.com, Design System & Web Design",
     summary:
       "Components, patterns, and pages for the new Anthropic.com website.",
     logo: "/logo-anthropic.svg",
@@ -50,7 +50,7 @@ export const recentWork: Array<RecentWork> = [
     to: "/work/anthropic",
   },
   {
-    title: "Claude.com Design System & Web Design",
+    title: "Claude.com, Design System & Web Design",
     summary:
       "Components, patterns, pages, and QA for the new Claude.com website.",
     logo: "/logo-claude.svg",
@@ -156,7 +156,7 @@ export const recentWork: Array<RecentWork> = [
   {
     // (The row's title, as Leo set it on 2026-12-03; the page's own
     // headline is unchanged.)
-    title: "Stories Sticker Tool Product Design",
+    title: "Stories Sticker Tool, Product Design Sprint",
     summary:
       "The internal tool for managing global stickers in Facebook and Instagram Stories.",
     // The same mark as Facebook's row in the Experience list (Leo,
