@@ -38,7 +38,8 @@ const Rounds = () => <RoundsDoc bare />
     by a note, then the working tool and its demo, in the same window
     (`story` on the figure's `Stage`, figures.tsx). */
 const one = (slug: string, name: string, view: React.ComponentType) => [
-  { slug, name, view, plain: true },
+  // (The two halves of its story, named at the Stage's top left.)
+  { slug, name, view, plain: true, stops: ["Before", "After"] },
 ]
 
 export const STICKERS: StageProject = {

@@ -62,16 +62,8 @@
 .stg-view .stkf-frame[data-figure] {
   box-shadow: none;
 }
-/* On a phone's Stage the tool keeps the docs' least width and scrolls
-   sideways in its figure, as it does on the docs. */
-@container (max-width: 560px) {
-  .stg-view .stkf {
-    width: 100cqw;
-  }
-  .stg-view .stkf-box {
-    --stkf-w: 682px;
-  }
-}
+/* (On a phone's Stage too: it kept the docs' least width, 682px, and
+   scrolled sideways, twice the other projects' previews there.) */
 
 /* The notes' cards lie on the tool, which is light whatever the page
    wears: so they are the dark card, the light page's, on both. */

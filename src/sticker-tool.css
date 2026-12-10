@@ -1226,17 +1226,6 @@ img.stk-person {
     0 12px 32px rgb(0 0 0 / 0.12);
   corner-shape: round;
 }
-.stkf-before-tag {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  padding: 4px 10px;
-  border-radius: 96px;
-  background: #1c1e21;
-  color: #fff;
-  font: 500 13px/20px var(--font-mono);
-  corner-shape: round;
-}
 .stkf-before[data-out] {
   pointer-events: none;
   animation: stkf-before-out 420ms cubic-bezier(0.23, 1, 0.32, 1) forwards;

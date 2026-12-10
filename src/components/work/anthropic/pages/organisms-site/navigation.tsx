@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import {
   TbAlignLeft,
   TbChevronDown,
@@ -139,6 +139,23 @@ export function SiteNavigation({
       document.removeEventListener("keydown", onKey)
     }
   }, [open])
+
+  // With no page inside it the header is only its bar's height, so its
+  // expanded menu, which is as tall as the header, takes its height from
+  // the window the header scrolls in instead (`--xnav-h`; the rules for
+  // `data-bare` in src/anthropic/organisms-site.css).
+  const bare = !children
+  useLayoutEffect(() => {
+    const nav = bar.current?.parentElement
+    if (!bare || open !== "panel" || !nav) return
+    let box: HTMLElement | null = nav.parentElement
+    while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY))
+      box = box.parentElement
+    if (!box) return
+    // (In the box's own pixels, whatever scale the figure is drawn at.)
+    nav.style.setProperty("--xnav-h", `${box.clientHeight}px`)
+    box.scrollTo({ top: 0 })
+  }, [bare, open])
 
   // A dropdown hangs from its pill's outer side: Company's, the one pill
   // whose dropdown would otherwise run past the header, from its right.

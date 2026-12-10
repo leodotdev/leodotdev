@@ -67,7 +67,7 @@
    clip above cut its menus off just under the bar (Leo, 2026-12-10: "menu
    dropdown in the preview getting clipped"). There it does not clip, and
    lies over the page that follows; its expanded menu, which slides in
-   under that clip, is not there until it is opened. */
+   under that clip, is not there until it is opened (below). */
 .ads-nav[data-bare] {
   z-index: 6;
   flex: none;
@@ -75,6 +75,31 @@
 }
 .ads-nav[data-bare] .ads-xnav:not([data-open]) {
   display: none;
+}
+/* Open, it is as tall as the window the header scrolls in (`--xnav-h`,
+   measured as it opens) and wipes in from the right, where the header's
+   own clip is not there to slide it in under. */
+.ads-nav[data-bare] .ads-xnav {
+  inset-block: 0 auto;
+  height: var(--xnav-h, 100%);
+  transform: none;
+  transition: none;
+}
+.ads-nav[data-bare] .ads-xnav[data-open] {
+  animation: ads-xnav-wipe 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ads-xnav-wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ads-nav[data-bare] .ads-xnav[data-open] {
+    animation: none;
+  }
 }
 /* The bar is 84px tall with the page's side margin, 32px, 48px from 768px,
    and 80px from 1280px; its contents keep to 1920px. Narrow, it is the

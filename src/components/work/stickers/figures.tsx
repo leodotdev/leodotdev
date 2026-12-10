@@ -67,11 +67,15 @@ function Stage({
           on: `[data-before="${i}"]`,
           at: [0.5, 0.5],
           idle: true,
+          // (The Stage names the two at its top left: `stops`.)
+          stop: i === 0 ? "Before" : undefined,
           note: { kind: "discovery", title: pain.name, text: pain.text },
         },
         { on: `[data-before="${i}"]`, at: [0.5, 0.5], click: true },
       ]),
-      ...steps,
+      ...steps.map((step, i) =>
+        i === 0 && pains.length ? { ...step, stop: "After" } : step
+      ),
     ],
     [pains, steps]
   )
@@ -132,7 +136,19 @@ function Stage({
             {/* (The back-to-top pill keeps out of the tool's way: its
                 dialogs' buttons are where the pill rests.) */}
             <div className="stkf-frame" data-figure data-clear-pill>
-              <DemoCursor steps={told}>
+              <DemoCursor
+                steps={told}
+                // Each round starts on the old tool again, so Before at
+                // the Stage's top left goes back to its screens.
+                onRound={
+                  pains.length
+                    ? () => {
+                        setShot(0)
+                        setLeaving(false)
+                      }
+                    : undefined
+                }
+              >
                 <StickerTool start={start} />
                 {(shot < pains.length || leaving) && (
                   <div
@@ -146,8 +162,9 @@ function Stage({
                       <button
                         key={pain.slide}
                         type="button"
-                        // (Only the one showing is there for the cursor.)
-                        data-before={i === shot ? i : undefined}
+                        // (Each keeps its hook: sent on to After, the
+                        // cursor presses them all at once.)
+                        data-before={i}
                         data-on={
                           i === Math.min(shot, pains.length - 1) || undefined
                         }
@@ -156,7 +173,7 @@ function Stage({
                         aria-label={`The old tool: ${pain.name}. Next`}
                         onClick={() => {
                           if (i + 1 >= pains.length) setLeaving(true)
-                          setShot(i + 1)
+                          setShot((now) => Math.max(now, i + 1))
                         }}
                       >
                         <img
@@ -166,10 +183,6 @@ function Stage({
                         />
                       </button>
                     ))}
-                    <span className="stkf-before-tag">
-                      Before · {Math.min(shot, pains.length - 1) + 1} /{" "}
-                      {pains.length}
-                    </span>
                   </div>
                 )}
               </DemoCursor>
