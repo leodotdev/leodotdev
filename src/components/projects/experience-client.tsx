@@ -149,10 +149,11 @@ const company = (exp: Experience) =>
 /** A row's team, client, and projects, as one run of small text. The
     Stage's column leaves the projects out (`bare`; Leo, 2026-12-09:
     "remove Projects: Claude.ai & Anthropic.com and Project:
-    Earn.sapien.io"). */
+    Earn.sapien.io"), and the team (2026-12-10: "remove Team: Identity &
+    Multi-profile Experience and from the other too"). */
 const rest = (exp: Experience, bare?: boolean) => (
   <>
-    {exp.team}
+    {!bare && exp.team}
     {exp.projectCompany && (
       <>
         Client:{" "}
@@ -213,7 +214,7 @@ export function ExperienceClient({
                 short ? (
                   <>
                     <span className="block">{company(exp)}</span>
-                    {(exp.team || exp.projectCompany) && (
+                    {exp.projectCompany && (
                       <span className="block">{rest(exp, true)}</span>
                     )}
                   </>
