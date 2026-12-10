@@ -41,12 +41,6 @@
      (blue-500, zinc-200, ...) is switched off. */
   --color-*: initial;
   --text-*: initial;
-  /* What was semibold is medium, on trial (Leo, 2026-12-09: "lets try
-     medium everywhere that's semibold instead"): `font-semibold` sets 500
-     sitewide, and the three `font-weight: 500` in this file marked
-     "was 600" go with it. To go back, take this line out and put those
-     back to 600. */
-  --font-weight-semibold: 500;
   --text-base: 1rem;
   --text-base--line-height: 1.5;
   /* A third size, for a page's headline: a work project's title and each of
@@ -166,8 +160,8 @@
   --font-playfair: "Playfair Display Variable", "Playfair Display", serif;
   --font-mono:
     "DM Mono", "DM Mono Fallback", "Paper Mono", "Paper Mono Fallback",
-    "Paper Mono Fallback Win", "Paper Mono Fallback Else", ui-monospace,
-    "SF Mono", Menlo, monospace;
+    "Paper Mono Fallback Win",
+    "Paper Mono Fallback Else", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* The accent (links on hover, marks, the focus outline) is `tint`: blue on
      the site, Clay on /work/claude. The others color and label things: the
@@ -529,7 +523,7 @@ html:has([data-accent="goldsky"]) {
 }
 .nav-link[aria-current] {
   color: var(--color-foreground);
-  font-weight: 500; /* was 600 */
+  font-weight: 600;
 }
 .nav-list[data-orientation="horizontal"] .nav-link {
   display: inline-flex;
@@ -574,7 +568,7 @@ html:has([data-accent="goldsky"]) {
    minutes every tab was semibold, as a pill button is). */
 .nav-list[data-orientation="horizontal"] .nav-link[aria-current] {
   color: var(--color-foreground);
-  font-weight: 500; /* was 600 */
+  font-weight: 600;
 }
 /* A name holds the width of its heavier, current form, so the list does not
    shift when the current entry changes. */
@@ -585,7 +579,7 @@ html:has([data-accent="goldsky"]) {
 .nav-label::after {
   height: 0;
   overflow: hidden;
-  font-weight: 500; /* was 600 */
+  font-weight: 600;
   visibility: hidden;
   content: attr(data-label);
 }
