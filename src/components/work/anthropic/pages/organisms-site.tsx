@@ -43,7 +43,7 @@ export { HeroCarousel } from "@/components/work/anthropic/pages/organisms-site/h
 // follows the site, so its notes keep to what the file itself has: the
 // "Navigation" component's states and switches, and the frames of its
 // "Expanded navigation" section.
-const NAV_DEMO: Array<DemoStep> = [
+export const NAV_DEMO: Array<DemoStep> = [
   { on: ".ads-xnav-close", click: "close", rest: 200 },
   { on: ".ads-nav-search-close", click: true, rest: 200 },
   { on: ".ads-nav-pill", text: "Research", rest: 600 },
@@ -150,7 +150,7 @@ function NavigationDoc() {
 // lets the figure out again. Its notes are the file's component sets:
 // "Prefooter/Media" and "Prefooter/Signoff", the ".footer/ Link Group" and
 // its states, and the "Footer" and its open states.
-const FOOTER_DEMO: Array<DemoStep> = [
+export const FOOTER_DEMO: Array<DemoStep> = [
   {
     on: ".ads-contact",
     text: "Press",

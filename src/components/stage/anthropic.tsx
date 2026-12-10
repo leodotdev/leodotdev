@@ -7,6 +7,7 @@ import {
 } from "@/components/stage/anthropic-live"
 import { AnthropicBasics } from "@/components/stage/anthropic-basics"
 import { POST_STOPS, PostPage } from "@/components/stage/anthropic-post"
+import { SITE_STOPS, SitePage } from "@/components/stage/anthropic-site"
 import { AnthropicStrip } from "@/components/stage/clips"
 import type { StageProject } from "@/components/stage/types"
 import { THEMES } from "@/components/work/anthropic/docs"
@@ -98,13 +99,16 @@ export const ANTHROPIC: StageProject = {
         "What begins and ends every page: the header with its menus, the menu opened wide, and two calls over the site’s directory.",
         "I improved and standardized layouts like these across device sizes. The header changes its layout as the window narrows, down to the mark alone on a phone.",
       ],
+      // One page, the header at its top and the footer at its end (Leo,
+      // 2026-12-09: "header & footer should be in 1 preview").
       parts: [
         {
-          slug: "navigation",
-          name: "Header",
-          view: organismSite("navigation"),
+          slug: "site",
+          name: "A Page",
+          view: SitePage,
+          stops: SITE_STOPS,
+          time: 50000,
         },
-        { slug: "footer", name: "Footer", view: organismSite("footer") },
       ],
     },
     {
