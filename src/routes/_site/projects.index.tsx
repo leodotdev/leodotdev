@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { HomePage } from "@/components/projects/home-page"
-import { ProjectsSkeleton } from "@/components/projects/projects-skeleton"
+import { StageHome } from "@/components/stage/side"
 import { getHomePage } from "@/server/content"
 
 // /projects used to be the home page (/ redirected here with a permanent 308,
@@ -10,11 +9,10 @@ import { getHomePage } from "@/server/content"
 export const Route = createFileRoute("/_site/projects/")({
   loader: () => getHomePage(),
   head: () => ({ links: [{ rel: "canonical", href: "https://leo.dev/" }] }),
-  pendingComponent: ProjectsSkeleton,
   component: ProjectsPage,
 })
 
 function ProjectsPage() {
   const { experiences, references } = Route.useLoaderData()
-  return <HomePage experiences={experiences} references={references} />
+  return <StageHome experiences={experiences} references={references} />
 }
