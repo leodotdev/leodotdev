@@ -62,6 +62,20 @@
   overflow: hidden;
   background: var(--ads-bg);
 }
+/* A header with no page inside it is only as tall as its bar (the News,
+   Model, and research page templates, whose page comes after it), so the
+   clip above cut its menus off just under the bar (Leo, 2026-12-10: "menu
+   dropdown in the preview getting clipped"). There it does not clip, and
+   lies over the page that follows; its expanded menu, which slides in
+   under that clip, is not there until it is opened. */
+.ads-nav[data-bare] {
+  z-index: 6;
+  flex: none;
+  overflow: visible;
+}
+.ads-nav[data-bare] .ads-xnav:not([data-open]) {
+  display: none;
+}
 /* The bar is 84px tall with the page's side margin, 32px, 48px from 768px,
    and 80px from 1280px; its contents keep to 1920px. Narrow, it is the
    wordmark at the left and the rest at the right. */

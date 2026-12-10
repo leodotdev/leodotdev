@@ -177,7 +177,13 @@ export function SiteNavigation({
     )
 
   return (
-    <div className="ads-nav" data-search={search ? "" : undefined}>
+    <div
+      className="ads-nav"
+      data-search={search ? "" : undefined}
+      // Alone, with no page inside it (the templates, whose page follows
+      // it): it does not clip, so its menus open over what comes after.
+      data-bare={children ? undefined : ""}
+    >
       <div ref={bar} className="ads-nav-bar">
         <div className="ads-nav-start">
           {LEFT_MENUS.map(([label, columns]) => pill(label, columns))}
