@@ -1486,3 +1486,11 @@ html.show-grid body::after {
     transition: opacity 0.2s ease-out;
   }
 }
+
+/* The layout overlay is the outlines alone (Leo, 2026-12-10: "no need for
+   the column view in the outline view mode"): the columns it drew over
+   the page, the rules above and those for the Stage page in
+   src/stage.css, are not shown. */
+html.show-grid body::after {
+  content: none !important;
+}
