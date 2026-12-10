@@ -1141,3 +1141,14 @@ html:root:has(.stg) {
 html:not(.dark) .stg {
   --color-border: var(--cds-gray-300);
 }
+
+/* No space between the column's list rows for now (Leo, 2026-12-10:
+   "remove all gaps between listitmes on the left for now"): Recent Work's
+   rows were 4px apart, and each row keeps its 1px edge, which overlaps
+   the next row's. */
+.stg-side .flex.flex-col.gap-1 {
+  gap: 0;
+}
+.stg-side .flex.flex-col > [class~="group/item"] + [class~="group/item"] {
+  margin-top: -1px;
+}
