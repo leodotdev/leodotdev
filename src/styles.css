@@ -41,7 +41,11 @@
      (blue-500, zinc-200, ...) is switched off. */
   --color-*: initial;
   --text-*: initial;
-  --text-base: 1rem;
+  /* The site's text is 14px on lines of 21px, on trial (Leo, 2026-12-09:
+     "make all the 16 font 14"; it was 16px on 24px, `1rem` and the same
+     1.5). The body takes it too, below, so text with no size class
+     follows. */
+  --text-base: 0.875rem;
   --text-base--line-height: 1.5;
   /* A third size, for a page's headline: a work project's title and each of
      its tabs' (Leo, 2026-12-02: "so far the whole site has 2 font sizes: 12
@@ -447,7 +451,7 @@ html:has([data-accent="goldsky"]) {
     corner-shape: round;
   }
   body {
-    @apply bg-background font-sans text-foreground;
+    @apply bg-background font-sans text-base text-foreground;
   }
   /* A focused text link's outline (below) gets soft corners; a link with its
      own radius class keeps that. */
