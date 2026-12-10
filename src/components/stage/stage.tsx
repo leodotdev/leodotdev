@@ -266,11 +266,13 @@ export function Stage({ project }: { project: StageProject }) {
     [notes]
   )
 
-  // The parts not being shown: nothing plays in them until their turn.
-  const still = useMemo(
-    () => ({ tell: () => {}, quiet: true, still: true }),
-    []
-  )
+  // Whether this part took another's place in the same segment (it fades
+  // in) or came with a new segment (the wave carries it).
+  const segmentSeen = useRef<number | null>(null)
+  const swapped = segmentSeen.current === at
+  useEffect(() => {
+    segmentSeen.current = at
+  }, [at])
 
   // A new segment starts from its top; another part of the same one is
   // scrolled to, where it sits as it would alone in the Stage.
@@ -423,18 +425,25 @@ export function Stage({ project }: { project: StageProject }) {
         >
           <FreeScroll value>
             <FlatProvider value>
-              {segment.parts.map((p, i) => (
-                // Every part of the segment, one under another, each as
-                // tall as the Stage's view at least; only the one being
-                // shown has its demo cursor.
-                <div key={p.slug} className="stg-part" data-part={i}>
-                  <NoteSinkProvider value={i === pick ? sink : still}>
-                    <Suspense fallback={null}>
-                      <Shown part={p} />
-                    </Suspense>
-                  </NoteSinkProvider>
-                </div>
-              ))}
+              {/* One part at a time (Leo, 2026-12-10: "every stage segment
+                  (except overview) should be a bento group or a single
+                  preview"; a segment's parts were stacked one under
+                  another, a window to each, and the view scrolled from
+                  one to the next). Another part of the same segment takes
+                  this one's place with a quick fade; a new segment comes
+                  in on the wave, with no fade under it. */}
+              <div
+                key={part.slug}
+                className="stg-part"
+                data-part={pick}
+                data-swap={swapped ? "" : undefined}
+              >
+                <NoteSinkProvider value={sink}>
+                  <Suspense fallback={null}>
+                    <Shown part={part} />
+                  </Suspense>
+                </NoteSinkProvider>
+              </div>
             </FlatProvider>
           </FreeScroll>
         </div>

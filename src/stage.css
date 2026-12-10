@@ -272,6 +272,19 @@
     }
   }
 }
+.stg-part[data-swap] {
+  animation: stg-swap 200ms ease-out;
+}
+@keyframes stg-swap {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-part[data-swap] {
+    animation: none;
+  }
+}
 .stg-part > :first-child {
   margin-top: auto;
 }

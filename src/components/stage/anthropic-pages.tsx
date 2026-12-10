@@ -64,7 +64,6 @@ import {
   SearchIcon,
 } from "@/components/work/anthropic/pages/organisms-site/icons"
 import { Wordmark } from "@/components/work/anthropic/pages/organisms-site/logo"
-import { SkeletonSiteNav } from "@/components/work/anthropic/pages/organisms-site/skeleton"
 import { Button } from "@/components/work/anthropic/specimens"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
@@ -176,7 +175,7 @@ function Window({
         >
           <div className={`stg-ap-stage ${name}`}>
             <div className="stg-ap-scroll">
-              {nav ?? <SkeletonSiteNav />}
+              {nav ?? <SiteNav />}
               {children}
             </div>
             {over}
@@ -292,8 +291,10 @@ function SiteNav({
   page,
   go,
 }: {
-  page: SitePageKey
-  go: (to: SitePageKey) => void
+  /** The page showing, and how to go to another: without them it is the
+   *  header alone, the wordmark, Try Claude, search, and the menu. */
+  page?: SitePageKey
+  go?: (to: SitePageKey) => void
 }) {
   const pill = (to: SitePageKey, label: string, menu = false) => (
     <Button
@@ -309,7 +310,7 @@ function SiteNav({
           ? "page"
           : undefined
       }
-      onClick={() => go(to)}
+      onClick={() => go?.(to)}
     >
       {label}
     </Button>
@@ -320,13 +321,14 @@ function SiteNav({
         type="button"
         className="stg-ap-mark"
         aria-label="Home"
-        onClick={() => go("home")}
+        tabIndex={go ? undefined : -1}
+        onClick={() => go?.("home")}
       >
         <Wordmark />
       </button>
       <span>
-        {pill("news", "News")}
-        {pill("research", "Research", true)}
+        {go && pill("news", "News")}
+        {go && pill("research", "Research", true)}
         <Button
           variant="tertiary"
           size="small"

@@ -24,9 +24,9 @@ export type Doc = {
 
 /** The system's five themes, the file's "Themes" collection. */
 export const THEMES = [
+  { id: "white", name: "White" },
   { id: "ivory", name: "Ivory" },
   { id: "ivory-medium", name: "Ivory Medium" },
-  { id: "white", name: "White" },
   { id: "slate", name: "Slate" },
   { id: "image", name: "Image (High Contrast)" },
 ] as const
