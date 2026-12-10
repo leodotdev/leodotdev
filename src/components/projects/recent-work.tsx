@@ -19,7 +19,14 @@ export function RecentWorkSection() {
   const { open, warm, ready } = useOpenWork()
 
   // Like the page's other sections: its first rows, then Show more.
-  const { sectionRef, visible, toggle } = useShowMore(recentWork, "recent-work")
+  // Two rows to start with, not the other lists' three (Leo, 2026-12-09:
+  // "put show more back in recent work and put stories sticker tool behind
+  // it"): with three projects listed, the third waits behind Show more.
+  const { sectionRef, visible, toggle } = useShowMore(
+    recentWork,
+    "recent-work",
+    2
+  )
 
   return (
     <div id="recent-work" ref={sectionRef} className={SHEET}>
