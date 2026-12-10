@@ -78,7 +78,7 @@ export const ANTHROPIC: StageProject = {
     },
     {
       slug: "post",
-      title: "A Post’s Pieces",
+      title: "Organisms: Posts",
       text: [
         "Much of the site is long reading, so the system has parts made for it, shown here in one post: a table of contents that stays under the header, who wrote a piece and when, a player to listen to it, and the cover that plays a video.",
         "Then the text itself, with its drop caps, citations, footnotes, and quotes, code to read, Claude at work in a terminal, the notes that open from the text, and a narrator held in the corner.",

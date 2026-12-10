@@ -72,7 +72,7 @@ import { Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 
 // Three of Anthropic.com's segments on the Stage, each one page in one
-// figure, as A Post's Pieces is (./anthropic-post.tsx; Leo, 2026-12-09:
+// figure, as Organisms: Posts is (./anthropic-post.tsx; Leo, 2026-12-09:
 // "whenever possible, put everything in 1 preview with accurate skeletons
 // and demo cursor navigating or scrolling to everything listed and
 // demoing"): Cards & Lists, an index's page; Table, Form & Accordion, a

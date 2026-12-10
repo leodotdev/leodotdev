@@ -5,7 +5,7 @@
    is, so it wins over the utilities and the docs' own rules. */
 
 /* The window, with the browser's bar over it, is as tall as the Stage's
-   view, and the page scrolls inside it, as A Post's Pieces does
+   view, and the page scrolls inside it, as Organisms: Posts does
    (`.stg-post` in stage.css). The figure is drawn at 80% from 1024px. */
 .stg-view .stg-ap {
   height: calc(100cqh - 52px);
