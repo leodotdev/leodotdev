@@ -96,7 +96,11 @@ export function ResumeButtons({
     <div
       role="group"
       aria-label="Résumé"
-      className={cn("flex", !short && "gap-0.5")}
+      // (Short, the buttons are plain until the pointer is on them, so
+      // the pair hangs 15px past the column's edge: the download icon then
+      // ends where the rows' dates do. Leo, 2026-12-09: "pdf + icon should
+      // align with the other txt here".)
+      className={cn("flex", short ? "-mr-[15px]" : "gap-0.5")}
     >
       <Button
         variant="pill"
