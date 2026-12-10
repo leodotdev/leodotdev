@@ -14,13 +14,14 @@
      the Stage the other eight. */
   /* Since 2026-12-10 the lists' column is no share of the window (Leo, of
      a proposal he asked for, "is there a better grid and column system":
-     "lets do 1"): it is 26% of the window, never under 320px or over
-     400px, since a list gains nothing from more room (four of twelve was
+     "lets do 1"): it is 32% of the window, never under 320px or over
+     460px ("400 is too thin for the elft side, try 460"; it was 26% and
+     400px for an hour), since a list gains nothing from more room (four of twelve was
      about 320px at 1100px and 600px at 1920px), and the Stage has the
      rest. The Stage still lays its insides out on eight columns of its
      own width (`--col`). */
   display: grid;
-  grid-template-columns: clamp(320px, 26vw, 400px) minmax(0, 1fr);
+  grid-template-columns: clamp(320px, 32vw, 460px) minmax(0, 1fr);
   --gut: 24px;
   column-gap: var(--gut);
   row-gap: 48px;
@@ -598,6 +599,19 @@
   }
   .stg-box {
     height: min(133.33cqw, 100svh - 144px);
+  }
+}
+/* In one column the project's writing starts where the lists' words do,
+   16px in from the Stage's sides, with room under it before the first
+   line of the lists (Leo, 2026-12-10, of a phone: "this should be padded
+   nicer"; it sat on the page's 12px edge, 16px left of the rows under
+   it, and 24px over their line). */
+@media (max-width: 1099px) {
+  .stg-text {
+    padding: 0 16px 24px;
+  }
+  .stg-cap {
+    padding-inline: 16px;
   }
 }
 
