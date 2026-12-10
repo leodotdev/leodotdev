@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { StageHome } from "@/components/stage/side"
+import { StagePage } from "@/components/stage/page"
 import { getHomePage } from "@/server/content"
 
 // /projects used to be the home page (/ redirected here with a permanent 308,
@@ -13,6 +13,5 @@ export const Route = createFileRoute("/_site/projects/")({
 })
 
 function ProjectsPage() {
-  const { experiences, references } = Route.useLoaderData()
-  return <StageHome experiences={experiences} references={references} />
+  return <StagePage {...Route.useLoaderData()} />
 }
