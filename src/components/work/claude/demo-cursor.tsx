@@ -548,6 +548,19 @@ export function DemoCursor({
       under = el
     }
 
+    // Whether the figure is narrowed to a phone: its resizable box, where
+    // it has one, at a phone's width. There nothing is hovered (Leo,
+    // 2026-12-11: "when demo cursor goes to mobile on previews, there's no
+    // need to showcase hovers whatsoever, just clicks/taps and other
+    // interactions"): a step that only rests on something is passed over,
+    // and what is pressed is not shown under the pointer first.
+    const phone = () => {
+      const box = (
+        stage.closest(".cds-frame") ?? stage
+      ).querySelector<HTMLElement>(".cds-resize-box")
+      return !!box && box.offsetWidth > 0 && box.offsetWidth <= 520
+    }
+
     // The fields it has typed in, and what each held before.
     const typed = new Map<HTMLInputElement | HTMLTextAreaElement, string>()
     // A field is told its value changed, as typing tells it: `input`, for
@@ -1003,6 +1016,17 @@ export function DemoCursor({
             )
               continue
           }
+          const narrow = phone()
+          if (
+            narrow &&
+            !step.click &&
+            step.drag === undefined &&
+            step.type === undefined &&
+            step.scroll === undefined &&
+            !step.idle &&
+            !step.note
+          )
+            continue
           // On the way to another note: done at once, and on.
           if (i < until) {
             await hurry(step, el)
@@ -1028,7 +1052,10 @@ export function DemoCursor({
           if (step.idle) hover(null)
           await travel(point.x, point.y, 1, !shown || prompt)
           if (!live()) return
-          hover(step.idle ? null : el)
+          // (A grip is the window's, not the page's: it is still held.)
+          hover(
+            step.idle || (narrow && !el.closest(".cds-resize-grip")) ? null : el
+          )
           await sleep(prompt ? 120 : (step.rest ?? 420))
           if (!live()) return
           if (step.drag !== undefined && el.isConnected) {
