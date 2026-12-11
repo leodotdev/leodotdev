@@ -1,6 +1,13 @@
 import { flushSync } from "react-dom"
 import { linger, wave } from "@/lib/wave"
-import { Suspense, useEffect, useMemo, useRef, useState } from "react"
+import {
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
 import { FreeScroll } from "@/components/work/nested-scroll"
@@ -56,6 +63,62 @@ function keepTip(e: { currentTarget: HTMLElement }) {
     Math.max(0, room.left + air - (mid - half)) -
     Math.max(0, mid + half - (room.right - air))
   bar.style.setProperty("--tip-x", `${Math.round(over)}px`)
+}
+
+/**
+ * How far the Stage's contents are pulled aside by a push toward another
+ * segment, -1 to 1 (Leo, 2026-12-11: "items bento groups (maybe items each
+ * move a bit on their own) and previews should pull left and right if i
+ * hscroll left or right, add an arch or a fan so they're being swiped away
+ * at slight curvature downward"): `--pull` and its square, `--drop`, on the
+ * Stage's box, which `.stg-box[data-pull]` in src/stage.css draws from. It
+ * follows the push with no easing, and springs back when let go.
+ */
+const pulls = new WeakMap<HTMLElement, number>()
+function pull(box: HTMLElement, by: number) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  window.clearTimeout(pulls.get(box))
+  const p = Math.max(-1, Math.min(1, by))
+  box.style.setProperty("--pull", p.toFixed(3))
+  box.style.setProperty("--drop", (p * p).toFixed(3))
+  box.dataset.pull = "on"
+}
+/**
+ * The push went through: what is on the Stage is swiped off along its arc,
+ * and the next segment then comes in on the wave, already in its place
+ * (Leo, 2026-12-11: "maybe the item/group/preview swipes away, and then
+ * wave effect w/ next segment (meaning the next item/group/preview doesnt
+ * need to swipe in)"). Returns how long the swipe takes; the Stage clears
+ * it as the segment changes (`landed`).
+ */
+function throwOut(box: HTMLElement, by: number) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0
+  window.clearTimeout(pulls.get(box))
+  box.style.setProperty("--pull", String(by))
+  box.style.setProperty("--drop", "1")
+  box.dataset.pull = "out"
+  return 240
+}
+function landed(box: HTMLElement) {
+  window.clearTimeout(pulls.get(box))
+  delete box.dataset.pull
+  box.style.removeProperty("--pull")
+  box.style.removeProperty("--drop")
+}
+function letGo(box: HTMLElement) {
+  if (!box.dataset.pull) return
+  window.clearTimeout(pulls.get(box))
+  box.style.setProperty("--pull", "0")
+  box.style.setProperty("--drop", "0")
+  box.dataset.pull = "back"
+  pulls.set(
+    box,
+    window.setTimeout(() => {
+      delete box.dataset.pull
+      box.style.removeProperty("--pull")
+      box.style.removeProperty("--drop")
+    }, 700)
+  )
 }
 
 export function Stage({ project }: { project: StageProject }) {
@@ -124,12 +187,132 @@ export function Stage({ project }: { project: StageProject }) {
   // its end hands the next swipe on to the next segment. Not from a
   // control that is itself dragged. Up and down are the page's own scroll
   // on a phone, so they do not change the project.
+  // (A segment swiped away is cleared as the next takes its place, in the
+  // same commit, so the wave's picture of the next has it at rest.)
+  useLayoutEffect(() => {
+    if (box) landed(box)
+  }, [box, at])
   const swipe = useRef((_by: number) => {})
   useEffect(() => {
     swipe.current = (by) => {
-      if (at + by >= 0 && at + by < segments.length) go(at + by)
+      if (!box) return
+      // (Nothing that way: what was pulled springs back.)
+      if (at + by < 0 || at + by >= segments.length) return letGo(box)
+      const was = box.querySelector(".stg-part")
+      const to = at + by
+      window.setTimeout(() => go(to), throwOut(box, by))
+      if (by > 0) return
+      // Going back, a segment that is a row is taken up at its end, where
+      // the way back into it starts: once the segment is there (the wave
+      // swaps it in a few frames on), its row is put at its far end.
+      // (Kept there for a moment, since the row grows as its pictures
+      // take their sizes, unless the visitor moves it first.)
+      const until = performance.now() + 2000
+      let own = false
+      const mine = () => {
+        own = true
+      }
+      const stop = () => {
+        box.removeEventListener("wheel", mine)
+        box.removeEventListener("touchstart", mine)
+        box.removeEventListener("pointerdown", mine)
+      }
+      const seek = () => {
+        if (own || performance.now() > until) return stop()
+        const now = box.querySelector(".stg-part")
+        if (now && now !== was) {
+          const row = [
+            ...box.querySelectorAll<HTMLElement>(".stg-strip, .stg-part"),
+          ].find((el) => el.scrollWidth - el.clientWidth > 1)
+          if (row) row.scrollLeft = row.scrollWidth - row.clientWidth
+        }
+        requestAnimationFrame(seek)
+      }
+      // (After the push that brought it here has run out.)
+      window.setTimeout(() => {
+        box.addEventListener("wheel", mine, { passive: true })
+        box.addEventListener("touchstart", mine, { passive: true })
+        box.addEventListener("pointerdown", mine)
+      }, 700)
+      requestAnimationFrame(seek)
     }
   })
+  // And a sideways scroll, on a trackpad or a wheel turned with Shift (Leo,
+  // 2026-12-11: "if i were to hscroll (or gesture) all the way to the end
+  // of the overview items, i should be able to transition on to the next
+  // segment (and back if i scroll back the other way)"): while something
+  // under the pointer can still scroll that way, it scrolls; once it is at
+  // its end, or where nothing scrolls sideways, a new push of 140px goes
+  // to the next segment or the one before. One step to a gesture: the
+  // coasting of the scroll that reached the end, and of the one that made
+  // the step, is let run out first. The browser's own swipe back through
+  // history is kept from starting over the Stage.
+  useEffect(() => {
+    if (!box) return
+    let sum = 0
+    let last = 0
+    let hold = 0
+    let rest = 0
+    const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey || !(e.target instanceof Element)) return
+      const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX
+      if (!dx || (!e.shiftKey && Math.abs(dx) <= Math.abs(e.deltaY))) return
+      const now = e.timeStamp
+      for (
+        let el: Element | null = e.target;
+        el && box.contains(el);
+        el = el.parentElement
+      ) {
+        const room = el.scrollWidth - el.clientWidth
+        if (room <= 1) continue
+        const way = getComputedStyle(el).overflowX
+        if (way !== "auto" && way !== "scroll") continue
+        if (dx > 0 ? el.scrollLeft < room - 1 : el.scrollLeft > 1) {
+          sum = 0
+          hold = now + 220
+          return
+        }
+      }
+      e.preventDefault()
+      // (Over the Stage's top or foot, outside the row: the row is moved
+      // from here, so the same push works anywhere on the Stage.)
+      const row = [
+        ...box.querySelectorAll<HTMLElement>(".stg-strip, .stg-part"),
+      ].find((el) => el.scrollWidth - el.clientWidth > 1)
+      if (row && !row.contains(e.target)) {
+        const room = row.scrollWidth - row.clientWidth
+        if (dx > 0 ? row.scrollLeft < room - 1 : row.scrollLeft > 1) {
+          row.scrollLeft += dx
+          sum = 0
+          hold = now + 220
+          return
+        }
+      }
+      if (now < hold) {
+        hold = now + 220
+        return
+      }
+      if (now - last > 300) sum = 0
+      last = now
+      sum += dx
+      // What is on the Stage goes with the push, and back if it stops
+      // short.
+      pull(box, sum / 140)
+      window.clearTimeout(rest)
+      rest = window.setTimeout(() => {
+        sum = 0
+        letGo(box)
+      }, 180)
+      if (Math.abs(sum) < 140) return
+      const by = sum > 0 ? 1 : -1
+      sum = 0
+      hold = now + 700
+      window.clearTimeout(rest)
+      swipe.current(by)
+    }
+    box.addEventListener("wheel", wheel, { passive: false })
+    return () => box.removeEventListener("wheel", wheel)
+  }, [box])
   useEffect(() => {
     if (!box) return
     type Start = {
@@ -168,31 +351,53 @@ export function Stage({ project }: { project: StageProject }) {
     const up = (e: TouchEvent) => {
       const was = from
       from = null
-      if (!was) return
+      if (!was) return letGo(box)
       const touch = e.changedTouches[0]
       const dx = touch.clientX - was.x
       const dy = touch.clientY - was.y
-      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return
-      if (e.timeStamp - was.t > 600) return
-      if (window.scrollX !== was.page[0] || window.scrollY !== was.page[1])
-        return
-      if (
+      const swiped =
+        Math.abs(dx) >= 56 &&
+        Math.abs(dx) >= Math.abs(dy) * 1.5 &&
+        e.timeStamp - was.t <= 600 &&
+        window.scrollX === was.page[0] &&
+        window.scrollY === was.page[1] &&
+        !was.boxes.some(
+          ([el, left, top]) =>
+            Math.abs(el.scrollLeft - left) > 1 ||
+            Math.abs(el.scrollTop - top) > 1
+        )
+      if (swiped) swipe.current(dx < 0 ? 1 : -1)
+      else letGo(box)
+    }
+    const drop = () => {
+      from = null
+      letGo(box)
+    }
+    // The Stage's contents go with the finger while it is a swipe to
+    // another segment: sideways, with nothing scrolling under it.
+    const drag = (e: TouchEvent) => {
+      const was = from
+      if (!was) return
+      const touch = e.touches[0]
+      const dx = touch.clientX - was.x
+      const dy = touch.clientY - was.y
+      const scrolled =
+        window.scrollY !== was.page[1] ||
         was.boxes.some(
           ([el, left, top]) =>
             Math.abs(el.scrollLeft - left) > 1 ||
             Math.abs(el.scrollTop - top) > 1
         )
-      )
-        return
-      swipe.current(dx < 0 ? 1 : -1)
+      if (scrolled || Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.5)
+        return letGo(box)
+      pull(box, -dx / 140)
     }
-    const drop = () => {
-      from = null
-    }
+    box.addEventListener("touchmove", drag, { passive: true })
     box.addEventListener("touchstart", down, { passive: true })
     box.addEventListener("touchend", up, { passive: true })
     box.addEventListener("touchcancel", drop, { passive: true })
     return () => {
+      box.removeEventListener("touchmove", drag)
       box.removeEventListener("touchstart", down)
       box.removeEventListener("touchend", up)
       box.removeEventListener("touchcancel", drop)

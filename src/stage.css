@@ -1591,3 +1591,69 @@ html:not(.dark) .stg {
     transition: none;
   }
 }
+
+/* A push toward another segment pulls what is on the Stage aside (`pull`
+   in stage.tsx; Leo, 2026-12-11: "previews should pull left and right if
+   i hscroll left or right, add an arch or a fan so they're being swiped
+   away at slight curvature downward"): it goes the way of the push, up to
+   64px, sinks as the square of how far, up to 22px, and leans up to 3deg
+   about a point far under it, so it leaves on an arc. A bento's tiles each
+   go a little further on their own, the later ones more, and lean their
+   own way, like a hand of cards fanned. It follows the push with no
+   easing; let go short of the next segment, it springs back. Only
+   `translate` and `rotate` move, and nothing is set at rest. */
+.stg-box[data-pull] .stg-part > * {
+  transform-origin: 50% 300%;
+  translate: calc(var(--pull, 0) * -64px) calc(var(--drop, 0) * 22px);
+  rotate: calc(var(--pull, 0) * -3deg);
+}
+.stg-box[data-pull] .stg-basics > [data-figure] {
+  translate: calc(var(--pull, 0) * var(--own, 0px) * -1)
+    calc(var(--drop, 0) * var(--sink, 0px));
+  rotate: calc(var(--pull, 0) * var(--lean, 0deg));
+}
+.stg-box[data-pull] .stg-basics > [data-figure]:nth-child(4n + 1) {
+  --own: 10px;
+  --sink: 4px;
+  --lean: -0.6deg;
+}
+.stg-box[data-pull] .stg-basics > [data-figure]:nth-child(4n + 2) {
+  --own: 22px;
+  --sink: 9px;
+  --lean: 0.9deg;
+}
+.stg-box[data-pull] .stg-basics > [data-figure]:nth-child(4n + 3) {
+  --own: 16px;
+  --sink: 6px;
+  --lean: -1.2deg;
+}
+.stg-box[data-pull] .stg-basics > [data-figure]:nth-child(4n) {
+  --own: 30px;
+  --sink: 12px;
+  --lean: 0.5deg;
+}
+.stg-box[data-pull="back"] .stg-part > *,
+.stg-box[data-pull="back"] .stg-basics > [data-figure] {
+  transition:
+    translate var(--spring-time, 0.5s) var(--ease-spring, ease-out),
+    rotate var(--spring-time, 0.5s) var(--ease-spring, ease-out);
+}
+/* Pushed through, it is swiped off along the same arc and fades as it
+   goes; the next segment arrives on the wave, in its place. */
+.stg-box[data-pull="out"] .stg-part > * {
+  translate: calc(var(--pull, 0) * -70cqw) 96px;
+  rotate: calc(var(--pull, 0) * -9deg);
+  opacity: 0;
+  transition:
+    translate 0.24s cubic-bezier(0.32, 0.72, 0, 1),
+    rotate 0.24s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.2s ease-out 0.04s;
+}
+.stg-box[data-pull="out"] .stg-basics > [data-figure] {
+  translate: calc(var(--pull, 0) * var(--own, 0px) * -4)
+    calc(var(--sink, 0px) * 4);
+  rotate: calc(var(--pull, 0) * var(--lean, 0deg) * 4);
+  transition:
+    translate 0.24s cubic-bezier(0.32, 0.72, 0, 1),
+    rotate 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
