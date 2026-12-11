@@ -23,11 +23,6 @@ import {
   Menu,
   TopicDate,
 } from "@/components/work/anthropic/pages/molecules/menu"
-import {
-  AnalysisMetadata,
-  SECTIONS,
-} from "@/components/work/anthropic/pages/molecules/article"
-import { AudioPlayer } from "@/components/work/anthropic/pages/molecules/audio"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { Specimen } from "@/components/work/claude/ui"
@@ -81,10 +76,6 @@ const STEPS: Array<DemoStep> = [
   },
   // The four added on 2026-12-11: the audio player played, scrubbed, and
   // paused again, and a post's menu opened and shut.
-  { on: ".stg-x-audio .ads-audio-play", nth: 0, click: true, rest: 900 },
-  { on: ".stg-x-audio .ads-audio-bar", nth: 0, click: true, at: [0.6, 0.5] },
-  { on: ".stg-x-audio .ads-audio-play", nth: 0, click: true, rest: 500 },
-  { on: ".stg-x-meta .ads-meta-link", nth: 0, rest: 600 },
   { on: ".stg-x-topic .ads-topic-date button", nth: 0, click: true, rest: 900 },
   { on: ".stg-x-topic .ads-topic-date button", nth: 0, click: true, rest: 400 },
 ]
@@ -103,8 +94,6 @@ export function AnthropicBasics() {
         <TabsTile className="stg-m-tabs" />
         <PagesTile className="stg-m-pages" />
         <MarksTile className="stg-span-4 stg-a-art" />
-        <AudioTile className="stg-x-audio" />
-        <MetaTile className="stg-x-meta" />
         <TopicTile className="stg-x-topic" />
       </DemoCursor>
     </div>
@@ -834,7 +823,7 @@ function MarksTile({ className }: { className: string }) {
       <div className="stg-bento-tile">
         <Board
           lay="row"
-          gap={40}
+          gap={24}
           scenes={[
             {
               name: "Powered by Claude",
@@ -871,83 +860,6 @@ const SCALE = [
   ["Body 1", "ads-body-1"],
   ["Body 3", "ads-body-3"],
 ] as const
-
-function AudioTile({ className }: { className: string }) {
-  return (
-    <Specimen className={className}>
-      <span className="stg-tile-cap">Audio Player</span>
-      <div className="stg-bento-tile">
-        <Board
-          lay="column"
-          gap={16}
-          scenes={[
-            {
-              name: "Article",
-              view: (
-                <div className="w-full">
-                  <AudioPlayer version={2} />
-                </div>
-              ),
-            },
-            {
-              name: "Podcast",
-              view: (
-                <div className="w-full">
-                  <AudioPlayer version={1} />
-                </div>
-              ),
-            },
-          ]}
-        />
-      </div>
-    </Specimen>
-  )
-}
-
-function MetaTile({ className }: { className: string }) {
-  return (
-    <Specimen className={className}>
-      <span className="stg-tile-cap">Metadata</span>
-      <div className="stg-bento-tile">
-        <Board
-          lay="row"
-          gap={24}
-          scenes={[
-            {
-              name: "Values",
-              view: (
-                <div className="w-full">
-                  <AnalysisMetadata value="mono" />
-                  <AnalysisMetadata value="link" />
-                  <AnalysisMetadata value="list">
-                    <span>Name One</span>
-                    <span>Name Two</span>
-                  </AnalysisMetadata>
-                  <AnalysisMetadata value="share" />
-                </div>
-              ),
-            },
-            {
-              name: "Table of contents",
-              view: (
-                <div className="w-full">
-                  {SECTIONS.slice(0, 5).map((label, i) => (
-                    <AnalysisMetadata
-                      key={label}
-                      value="toc"
-                      number={String(i + 1).padStart(2, "0")}
-                      label={label}
-                    />
-                  ))}
-                </div>
-              ),
-            },
-          ]}
-        />
-      </div>
-    </Specimen>
-  )
-}
 
 function TopicTile({ className }: { className: string }) {
   return (

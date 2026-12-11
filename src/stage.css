@@ -895,82 +895,76 @@ html.show-grid:has(.stg) body::after {
      resize tiles to best fit things"): columns as wide as their widest
      tile's contents, each cut on the 24 rows at its tiles' heights. */
   .stg-view .stg-basics.stg-basics-a {
-    grid-template-columns: 690px 440px 635px 436px 440px 440px 716px;
+    grid-template-columns: 440px 480px 690px 635px 436px 440px;
   }
   .stg-basics-a > .stg-m-buttons {
-    grid-area: 1 / 1 / span 11 / span 1;
+    grid-area: 1 / 3 / span 11 / span 1;
   }
   .stg-basics-a > .stg-m-group {
-    grid-area: 12 / 1 / span 13 / span 1;
+    grid-area: 12 / 3 / span 13 / span 1;
   }
   .stg-basics-a > .stg-m-tabs {
-    grid-area: 20 / 7 / span 5 / span 1;
+    grid-area: 16 / 4 / span 9 / span 1;
   }
   .stg-basics-a > .stg-a-type {
-    grid-area: 1 / 2 / span 24 / span 1;
+    grid-area: 1 / 1 / span 19 / span 1;
   }
   .stg-basics-a > .stg-a-color {
-    grid-area: 1 / 5 / span 15 / span 1;
+    grid-area: 1 / 2 / span 15 / span 1;
   }
   .stg-basics-a > .stg-m-forms {
-    grid-area: 1 / 3 / span 15 / span 1;
+    grid-area: 1 / 4 / span 15 / span 1;
   }
   .stg-basics-a > .stg-a-layout {
-    grid-area: 16 / 3 / span 9 / span 1;
+    grid-area: 16 / 2 / span 9 / span 1;
   }
   .stg-basics-a > .stg-m-menu {
-    grid-area: 1 / 4 / span 17 / span 1;
+    grid-area: 1 / 5 / span 24 / span 1;
   }
   .stg-basics-a > .stg-m-pages {
-    grid-area: 16 / 5 / span 9 / span 1;
-  }
-  .stg-basics-a > .stg-x-audio {
-    grid-area: 1 / 6 / span 24 / span 1;
-  }
-  .stg-basics-a > .stg-x-meta {
-    grid-area: 1 / 7 / span 14 / span 1;
+    grid-area: 13 / 6 / span 12 / span 1;
   }
   .stg-basics-a > .stg-a-art {
-    grid-area: 15 / 7 / span 5 / span 1;
+    grid-area: 20 / 1 / span 5 / span 1;
   }
   .stg-basics-a > .stg-x-topic {
-    grid-area: 18 / 4 / span 7 / span 1;
+    grid-area: 1 / 6 / span 12 / span 1;
   }
   .stg-view .stg-basics.stg-basics-c {
-    grid-template-columns: 615px 440px 682px 325px 300px;
+    grid-template-columns: 440px 325px 682px 615px 300px 325px;
   }
   .stg-basics-c > .stg-m-buttons {
-    grid-area: 1 / 1 / span 12 / span 1;
+    grid-area: 1 / 4 / span 12 / span 1;
   }
   .stg-basics-c > .stg-m-tooltip {
-    grid-area: 13 / 1 / span 6 / span 1;
+    grid-area: 13 / 4 / span 6 / span 1;
   }
   .stg-basics-c > .stg-x-tabs {
-    grid-area: 19 / 1 / span 6 / span 1;
+    grid-area: 19 / 4 / span 6 / span 1;
   }
   .stg-basics-c > .stg-a-type {
-    grid-area: 1 / 2 / span 24 / span 1;
+    grid-area: 1 / 1 / span 24 / span 1;
   }
   .stg-basics-c > .stg-m-forms {
-    grid-area: 1 / 3 / span 16 / span 1;
+    grid-area: 9 / 3 / span 16 / span 1;
   }
   .stg-basics-c > .stg-a-layout {
-    grid-area: 17 / 3 / span 8 / span 1;
+    grid-area: 1 / 3 / span 8 / span 1;
   }
   .stg-basics-c > .stg-a-color {
-    grid-area: 1 / 4 / span 14 / span 1;
+    grid-area: 1 / 2 / span 14 / span 1;
   }
   .stg-basics-c > .stg-x-select {
-    grid-area: 15 / 4 / span 5 / span 1;
+    grid-area: 1 / 6 / span 12 / span 1;
   }
   .stg-basics-c > .stg-x-carousel {
-    grid-area: 20 / 4 / span 5 / span 1;
+    grid-area: 13 / 6 / span 12 / span 1;
   }
   .stg-basics-c > .stg-a-art {
-    grid-area: 1 / 5 / span 9 / span 1;
+    grid-area: 15 / 2 / span 10 / span 1;
   }
   .stg-basics-c > .stg-m-menu {
-    grid-area: 10 / 5 / span 15 / span 1;
+    grid-area: 1 / 5 / span 24 / span 1;
   }
 }
 /* In one column the view's side padding is 16px, which the row reaches
