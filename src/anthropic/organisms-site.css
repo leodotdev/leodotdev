@@ -733,7 +733,9 @@
   grid-template-rows: auto 1fr;
   grid-template-columns: minmax(0, 280px) minmax(0, 872px) minmax(0, 280px);
   justify-content: space-between;
-  column-gap: 4px;
+  /* At least the laptop layout's gap: at 4px the mission ran straight on
+     from the directory's carets wherever the columns were under their caps. */
+  column-gap: 48px;
   row-gap: 80px;
   /* The content keeps to the middle of a footer dragged wide. */
   padding: 80px max(clamp(32px, 5cqw, 80px), (100cqw - 1760px) / 2);
