@@ -91,23 +91,30 @@ export function ButtonsTile({ className }: { className: string }) {
         <Reel
           delay={350}
           scenes={[
-            // A scene to each variant: its sizes, and the icon alone.
-            ...VARIANTS.map((name) => ({
-              name: title(name),
+            // The variants together, a row each: small, medium, and the
+            // icon alone (Leo, 2026-12-11: "show pri sec and tertiary
+            // buttons at once"; a scene to each until then).
+            {
+              name: "Variants",
               view: (
-                <div className="flex items-center justify-center gap-3">
-                  {[
-                    <Button key="s" variant={name} size="small" />,
-                    <Button key="m" variant={name} />,
-                    <Button key="only" variant={name} icon="only" />,
-                  ].map((button, i) => (
-                    <span key={i} className="stg-pop" style={pop(i * 3)}>
-                      {button}
-                    </span>
-                  ))}
+                <div
+                  className="stg-matrix"
+                  style={{ "--n": 3 } as React.CSSProperties}
+                >
+                  {VARIANTS.flatMap((name) => [
+                    <div key={`${name}-s`} style={{ zoom: 0.95 }}>
+                      <Button variant={name} size="small" />
+                    </div>,
+                    <div key={`${name}-m`} style={{ zoom: 0.95 }}>
+                      <Button variant={name} />
+                    </div>,
+                    <div key={`${name}-i`} style={{ zoom: 0.95 }}>
+                      <Button variant={name} icon="only" />
+                    </div>,
+                  ])}
                 </div>
               ),
-            })),
+            },
             // Then every variant at rest, hovered, and focused, with its
             // label and as the icon alone, set out as Anthropic.com's
             // "Button Interactive States" board is.

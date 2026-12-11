@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react"
+import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
 import { FreeScroll } from "@/components/work/nested-scroll"
@@ -237,82 +238,12 @@ export function Stage({ project }: { project: StageProject }) {
       requestAnimationFrame(seek)
     }
   })
-  // And a sideways scroll, on a trackpad or a wheel turned with Shift (Leo,
-  // 2026-12-11: "if i were to hscroll (or gesture) all the way to the end
-  // of the overview items, i should be able to transition on to the next
-  // segment (and back if i scroll back the other way)"): while something
-  // under the pointer can still scroll that way, it scrolls; once it is at
-  // its end, or where nothing scrolls sideways, a new push of 140px goes
-  // to the next segment or the one before. One step to a gesture: the
-  // coasting of the scroll that reached the end, and of the one that made
-  // the step, is let run out first. The browser's own swipe back through
-  // history is kept from starting over the Stage.
-  useEffect(() => {
-    if (!box) return
-    let sum = 0
-    let last = 0
-    let hold = 0
-    let rest = 0
-    const wheel = (e: WheelEvent) => {
-      if (e.ctrlKey || !(e.target instanceof Element)) return
-      const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX
-      if (!dx || (!e.shiftKey && Math.abs(dx) <= Math.abs(e.deltaY))) return
-      const now = e.timeStamp
-      for (
-        let el: Element | null = e.target;
-        el && box.contains(el);
-        el = el.parentElement
-      ) {
-        const room = el.scrollWidth - el.clientWidth
-        if (room <= 1) continue
-        const way = getComputedStyle(el).overflowX
-        if (way !== "auto" && way !== "scroll") continue
-        if (dx > 0 ? el.scrollLeft < room - 1 : el.scrollLeft > 1) {
-          sum = 0
-          hold = now + 220
-          return
-        }
-      }
-      e.preventDefault()
-      // (Over the Stage's top or foot, outside the row: the row is moved
-      // from here, so the same push works anywhere on the Stage.)
-      const row = [
-        ...box.querySelectorAll<HTMLElement>(".stg-strip, .stg-part"),
-      ].find((el) => el.scrollWidth - el.clientWidth > 1)
-      if (row && !row.contains(e.target)) {
-        const room = row.scrollWidth - row.clientWidth
-        if (dx > 0 ? row.scrollLeft < room - 1 : row.scrollLeft > 1) {
-          row.scrollLeft += dx
-          sum = 0
-          hold = now + 220
-          return
-        }
-      }
-      if (now < hold) {
-        hold = now + 220
-        return
-      }
-      if (now - last > 300) sum = 0
-      last = now
-      sum += dx
-      // What is on the Stage goes with the push, and back if it stops
-      // short.
-      pull(box, sum / 140)
-      window.clearTimeout(rest)
-      rest = window.setTimeout(() => {
-        sum = 0
-        letGo(box)
-      }, 180)
-      if (Math.abs(sum) < 140) return
-      const by = sum > 0 ? 1 : -1
-      sum = 0
-      hold = now + 700
-      window.clearTimeout(rest)
-      swipe.current(by)
-    }
-    box.addEventListener("wheel", wheel, { passive: false })
-    return () => box.removeEventListener("wheel", wheel)
-  }, [box])
+  // (A sideways scroll on a trackpad went from segment to segment too,
+  // for a few hours on 2026-12-11; Leo had it taken out: "you can remove
+  // hscrolling to advance to the next last segment for now, it isnt
+  // working". A row under the pointer scrolls as any row does, and the
+  // segment changes by its bar, the chevrons, the arrow keys, a finger's
+  // swipe, or the demo cursor's own press.)
   useEffect(() => {
     if (!box) return
     type Start = {
@@ -523,9 +454,19 @@ export function Stage({ project }: { project: StageProject }) {
   const jumper = useRef<((name: string) => void) | null>(null)
   useEffect(() => setStop(null), [part.slug])
   const hand = useRef<HTMLImageElement>(null)
-  const where = useRef({ at, pick, parts: segment.parts.length })
+  const where = useRef({
+    at,
+    pick,
+    parts: segment.parts.length,
+    of: segments.length,
+  })
   useEffect(() => {
-    where.current = { at, pick, parts: segment.parts.length }
+    where.current = {
+      at,
+      pick,
+      parts: segment.parts.length,
+      of: segments.length,
+    }
   })
   const sink = useMemo(
     () => ({
@@ -542,13 +483,19 @@ export function Stage({ project }: { project: StageProject }) {
         const top = tip?.closest(".stg-box")
         if (!tip || !top) return
         const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
-        if (what !== "theme") return
-        const dots = [
-          ...top.querySelectorAll<HTMLElement>(
-            '.stg-themes button[aria-pressed="false"]'
-          ),
-        ]
-        const to = dots.at(Math.floor(Math.random() * dots.length))
+        let to: HTMLElement | null | undefined
+        if (what === "theme") {
+          const dots = [
+            ...top.querySelectorAll<HTMLElement>(
+              '.stg-themes button[aria-pressed="false"]'
+            ),
+          ]
+          to = dots.at(Math.floor(Math.random() * dots.length))
+        } else if (what === "next")
+          // The next segment's bar in the timeline.
+          to = top.querySelector<HTMLElement>(
+            `.stg-line li:nth-child(${where.current.at + 2}) button`
+          )
         if (!to) return
         const ground = top.getBoundingClientRect()
         const goal = to.getBoundingClientRect()
@@ -573,6 +520,21 @@ export function Stage({ project }: { project: StageProject }) {
         to.click()
         await wait(700)
         tip.style.opacity = "0"
+      },
+      // A segment's last part ends its round by going down to the next
+      // segment's bar and pressing it (Leo, 2026-12-11: "when a demo
+      // cursor is at it's end have it actually go and click the next
+      // segment to advance"): one more step for the cursor, out of its
+      // figure, which `reach` above does with the Stage's own hand. The
+      // press is the bar's own, so the segment changes on the wave from
+      // it, as when a visitor presses it.
+      weave: (steps: Array<DemoStep>) => {
+        const now = where.current
+        return steps.length > 1 &&
+          now.pick === now.parts - 1 &&
+          now.at + 1 < now.of
+          ? [...steps, { on: "", out: "next" }]
+          : steps
       },
       stop: (name: string) => setStop(name),
       jumps: (to: (name: string) => void) => {

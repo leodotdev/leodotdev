@@ -370,15 +370,30 @@ function ButtonsTile({ className }: { className: string }) {
         <Reel
           delay={350}
           scenes={[
-            // A scene to each variant, then the sizes and the two corners.
-            ...VARIANTS.map((name) => ({
-              name: title(name),
-              view: row([
-                <Button key="s" variant={name} size="small" icon="trailing" />,
-                <Button key="m" variant={name} corner="round" />,
-                <Button key="only" variant={name} icon="only" />,
-              ]),
-            })),
+            // The variants together, a row each: small with an arrow,
+            // round, and the icon alone (Leo, 2026-12-11: "show pri sec
+            // and tertiary buttons at once"; a scene to each until then).
+            {
+              name: "Variants",
+              view: (
+                <div
+                  className="stg-matrix"
+                  style={{ "--n": 3 } as React.CSSProperties}
+                >
+                  {VARIANTS.flatMap((name) => [
+                    <div key={`${name}-s`} style={{ zoom: 1.05 }}>
+                      <Button variant={name} size="small" icon="trailing" />
+                    </div>,
+                    <div key={`${name}-m`} style={{ zoom: 1.05 }}>
+                      <Button variant={name} corner="round" />
+                    </div>,
+                    <div key={`${name}-i`} style={{ zoom: 1.05 }}>
+                      <Button variant={name} icon="only" />
+                    </div>,
+                  ])}
+                </div>
+              ),
+            },
             // Then the file's "Button Interactive States" board: each
             // variant, with its label and as the icon alone, at rest,
             // hovered, and focused.
