@@ -84,6 +84,9 @@ export function Side({
                       key={row.title}
                       type="button"
                       aria-pressed={row.to === current}
+                      // The picked row goes nowhere, so it takes no hover wave
+                      // (Leo, 2026-12-11).
+                      data-wave-hover={row.to === current ? "off" : undefined}
                       data-accent-of={accent}
                       className={cn(
                         ROW,
