@@ -262,6 +262,10 @@
    as that makes it, smaller where the view is shorter. The two lengths
    are registered, so they are worked out here, against the view, and not
    against whatever container a figure deeper in has of its own. */
+/* (These go by the view's content box, which beside the lists is its six
+   columns: about 510px in a window of 1150px. The phone's layout starts
+   under 421px, as the bentos' does; at 561px a narrow desktop window had
+   no screen size at all, and a preview was its browser bar alone.) */
 @property --scr-w {
   syntax: "<length>";
   inherits: true;
@@ -272,7 +276,7 @@
   inherits: true;
   initial-value: 0px;
 }
-@container (min-width: 561px) {
+@container (min-width: 421px) {
   .stg-part {
     --scr-w: min(100cqw, 100cqh * 2560 / 1664);
     --scr-h: calc(var(--scr-w) * 1664 / 2560);
@@ -290,7 +294,7 @@
   }
 }
 @media (min-width: 1024px) {
-  @container (min-width: 561px) {
+  @container (min-width: 421px) {
     .stg-view .pl-safari-box + .cds-resize-box {
       height: calc(var(--scr-h) / 0.8 - 52px) !important;
     }
@@ -1644,7 +1648,7 @@ html:not(.dark) .stg {
   gap: 30px;
   margin-block: auto;
 }
-@container (min-width: 561px) {
+@container (min-width: 421px) {
   .stg-part:has(.stg-ann[data-has]) {
     margin-inline: calc(24px - (100cqw + var(--gut)) / 6);
   }
@@ -1723,7 +1727,7 @@ html:not(.dark) .stg {
 }
 /* On a phone's Stage there are no gutters: the part, then its notes as a
    list under it, the Stage scrolling. */
-@container stg-view (max-width: 560px) {
+@container stg-view (max-width: 420px) {
   .stg-ann[data-has] {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
