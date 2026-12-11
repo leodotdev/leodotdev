@@ -829,7 +829,7 @@ html.show-grid:has(.stg) body::after {
     scrollbar-width: none;
   }
   .stg-view .stg-basics {
-    grid-template-columns: 430px 430px 340px 280px 340px 320px;
+    grid-template-columns: 600px 430px 340px 280px 340px 320px;
     grid-template-rows: repeat(24, minmax(0, 1fr));
     width: max-content;
     height: calc(var(--scr-h) / 0.8);
@@ -1472,7 +1472,7 @@ html:not(.dark) .stg {
    its column. */
 .stg-matrix-tight {
   justify-items: center;
-  gap: 12px 10px;
+  gap: 14px 12px;
 }
 /* No labels (Leo, 2026-12-11, of the buttons' states: "lists like these in
    bentos dont need labels, just make sure they're all centered and spaced

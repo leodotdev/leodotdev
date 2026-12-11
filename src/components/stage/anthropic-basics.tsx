@@ -398,7 +398,7 @@ function ButtonsTile({ className }: { className: string }) {
                       <Button key="i" variant={name} icon="only" />,
                       <Button key="d" variant={name} size="small" disabled />,
                     ].map((button, i) => (
-                      <div key={`${name}-${i}`} style={{ zoom: 0.52 }}>
+                      <div key={`${name}-${i}`} style={{ zoom: 0.82 }}>
                         {button}
                       </div>
                     ))
@@ -413,7 +413,7 @@ function ButtonsTile({ className }: { className: string }) {
               name: "Interactive states",
               view: (
                 <Matrix
-                  zoom={0.85}
+                  zoom={1}
                   cols={["Default", "Hover", "Focus"]}
                   rows={VARIANTS.map((name) => [
                     title(name),
