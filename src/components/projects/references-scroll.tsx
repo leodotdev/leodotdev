@@ -70,7 +70,10 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
                   should span this many columns"; it was inset by the
                   avatar's width on the right too, and ended in a gutter).
                   A phone keeps that inset. */}
-              <p className="mt-2 max-w-cols-10 pl-9 text-muted-foreground max-md:pr-11">
+              {/* Under the pointer the quote comes up from the secondary
+                  color to the text's (Leo, 2026-12-11: "hovering over a
+                  ref should bring the quote to primary from secondary"). */}
+              <p className="mt-2 max-w-cols-10 pl-9 text-muted-foreground transition-colors duration-150 ease-out group-hover/ref:text-foreground motion-reduce:transition-none max-md:pr-11">
                 &#34;{reference.quote}&#34;
               </p>
             </div>
