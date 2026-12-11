@@ -1781,3 +1781,24 @@ html:not(.dark) .stg {
 .stg-board[data-lay="grid"] > .stg-board-part:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
+
+/* Stacked (Leo, 2026-12-11, of Claude.com's Forms tile: "text inputs on
+   top, switches and all on bottom"): the fields across the tile's width,
+   the small controls in one row under them. */
+.stg-forms[data-lay="stack"] {
+  flex-direction: column;
+  gap: 22px;
+}
+.stg-forms[data-lay="stack"] > .stg-forms-fields {
+  flex: none;
+  width: 100%;
+  max-width: none;
+  gap: 10px 14px;
+}
+.stg-forms[data-lay="stack"] > .stg-forms-side {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  min-width: 0;
+}

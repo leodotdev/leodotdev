@@ -132,12 +132,12 @@ function ColorTile({ className }: { className: string }) {
             {
               name: "Grays",
               view: (
-                <div className="flex w-full justify-center gap-[3px]">
+                <div className="grid grid-cols-7 gap-1.5">
                   {GRAYS.map(([step, value], i) => (
                     <div
                       key={step}
                       title={value}
-                      className="stg-pop h-12 max-w-4 flex-1 rounded-[3px]"
+                      className="stg-pop h-7 w-7 rounded-[4px]"
                       style={swatch(value, i, i < 2)}
                     />
                   ))}
@@ -172,7 +172,7 @@ function ColorTile({ className }: { className: string }) {
                       key={id}
                       title={name}
                       data-theme={id}
-                      className="ads stg-pop grid h-14 w-11 place-items-center rounded-[8px]"
+                      className="ads stg-pop grid h-11 w-11 place-items-center rounded-[8px]"
                       style={{
                         ...pop(i * 2),
                         background: "var(--ads-bg)",

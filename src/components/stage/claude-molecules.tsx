@@ -180,34 +180,34 @@ export function FormsTile({ className }: { className: string }) {
             {
               name: "States",
               view: (
-                <div className="stg-forms">
+                <div className="stg-forms" data-lay="stack">
                   <div className="stg-forms-fields">
                     {[
-                      <div key="0" data-fixed style={{ zoom: 0.76 }}>
+                      <div key="0" data-fixed style={{ zoom: 0.8 }}>
                         <TextInput />
                       </div>,
-                      <div key="1" data-fixed style={{ zoom: 0.76 }}>
+                      <div key="1" data-fixed style={{ zoom: 0.8 }}>
                         <TextInput state="focus" />
                       </div>,
-                      <div key="2" data-fixed style={{ zoom: 0.76 }}>
+                      <div key="2" data-fixed style={{ zoom: 0.8 }}>
                         <TextInput
                           trailing="icon"
                           defaultValue="Thank-you note"
                         />
                       </div>,
-                      <div key="3" data-fixed style={{ zoom: 0.76 }}>
+                      <div key="3" data-fixed style={{ zoom: 0.8 }}>
                         <TextInput leading />
                       </div>,
-                      <div key="4" data-fixed style={{ zoom: 0.76 }}>
+                      <div key="4" data-fixed style={{ zoom: 0.8 }}>
                         <TextInput trailing="icon" />
                       </div>,
-                      <div key="5" data-fixed style={{ zoom: 0.76 }}>
+                      <div key="5" data-fixed style={{ zoom: 0.8 }}>
                         <TextInput trailing="button" />
                       </div>,
-                      <div key="6" data-fixed style={{ zoom: 0.76 }}>
+                      <div key="6" data-fixed style={{ zoom: 0.8 }}>
                         <TextInput size="larger" />
                       </div>,
-                      <div key="7" data-fixed style={{ zoom: 0.76 }}>
+                      <div key="7" data-fixed style={{ zoom: 0.8 }}>
                         <TextInput size="larger" trailing="button" />
                       </div>,
                     ]}
