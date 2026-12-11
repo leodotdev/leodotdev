@@ -645,8 +645,34 @@ export function DemoCursor({
       )
       return Math.abs(to - box.scrollTop) < 2 ? 0 : to - box.scrollTop
     }
+    // A box round the figure that scrolls sideways and asks to follow the
+    // cursor (`data-demo-side`: the Stage's part, where a bento is a row
+    // wider than the Stage), and how far it has to scroll for an element's
+    // tile, or the element, to show whole in it.
+    const sideOf = (el: Element) => {
+      const box = root.closest<HTMLElement>("[data-demo-side]")
+      if (!box || box.scrollWidth - box.clientWidth <= 1) return null
+      const tile = el.closest("[data-figure]")
+      const part = (
+        tile && tile !== root && root.contains(tile) ? tile : el
+      ).getBoundingClientRect()
+      const port = box.getBoundingClientRect()
+      const air = 20
+      let by = 0
+      if (part.width + 2 * air >= port.width)
+        by = part.left + part.width / 2 - (port.left + port.width / 2)
+      else if (part.left < port.left + air) by = part.left - port.left - air
+      else if (part.right > port.right - air) by = part.right - port.right + air
+      const to = Math.min(
+        box.scrollWidth - box.clientWidth,
+        Math.max(0, box.scrollLeft + by)
+      )
+      return Math.abs(to - box.scrollLeft) < 2
+        ? null
+        : { box, by: to - box.scrollLeft }
+    }
     const cutOff = (el: Element) =>
-      scrollers(el).some((box) => offBy(el, box) !== 0)
+      sideOf(el) !== null || scrollers(el).some((box) => offBy(el, box) !== 0)
     /**
      * Scrolls an element back into view where a box that scrolls inside the
      * figure has cut it off, as a wheel would (Leo, 2026-11-23: a note was
@@ -654,6 +680,22 @@ export function DemoCursor({
      * should scroll thing back into view for annotation").
      */
     const bring = async (el: Element, live: () => boolean) => {
+      const side = sideOf(el)
+      if (side) {
+        const from = side.box.scrollLeft
+        hover(null)
+        await everyFrame(
+          Math.min(1200, Math.max(400, Math.abs(side.by) * 1.5)),
+          (t) => {
+            const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2
+            side.box.scrollLeft = from + side.by * eased
+          },
+          live
+        )
+        if (!live()) return
+        await sleep(250)
+        if (!live()) return
+      }
       for (const box of scrollers(el)) {
         const by = offBy(el, box)
         if (!by) continue

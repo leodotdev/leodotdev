@@ -1,4 +1,3 @@
-import { Middle } from "@/components/stage/middle"
 import {
   ArtTile,
   ColorTile,
@@ -25,7 +24,6 @@ export function BasicsBento() {
   return (
     <div className="stg-zoom">
       <DemoCursor steps={MOLECULE_STEPS} className="stg-bento stg-basics">
-        <Middle />
         <ColorTile className="stg-span-5 stg-a-color" />
         <TypeTile className="stg-span-4 stg-a-type" />
         <LayoutTile className="stg-span-3 stg-a-layout" />

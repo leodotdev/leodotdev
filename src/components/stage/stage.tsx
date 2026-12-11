@@ -441,6 +441,9 @@ export function Stage({ project }: { project: StageProject }) {
               <div
                 key={part.slug}
                 className="stg-part"
+                // (Where a part scrolls sideways, a bento's row, the demo
+                // cursor scrolls it to the tile it is going to.)
+                data-demo-side=""
                 data-part={pick}
                 data-swap={swapped ? "" : undefined}
               >

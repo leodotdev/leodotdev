@@ -754,85 +754,81 @@ html.show-grid:has(.stg) body::after {
 .stg-basics > * > .stg-bento-tile {
   padding: 16px;
 }
-/* The box is as tall as the previews' screen and wider, out from the
-   middle, laid out like masonry (Leo, 2026-12-10: "no need to squeeze
-   everything into current bento layout, i think we can be wider if needed
-   and more masonry like", then, of a first pass that also filled the
-   view's height: "the height of the group should be the same as previews.
-   thats why i said these bentos can expand/overflow x from the center… on
-   tablet it might definitely overflow and trigger hscroll, which is
-   okay"). It reaches out over the view's side padding to 20px from the
-   Stage's edges, and is never narrower than 760px as drawn: where the
-   Stage is, its part scrolls sideways. Three columns of tiles (four, five,
-   and three of twelve), each cut at its own heights on twelve rows. Until
-   that day it was the screen's six columns in three rows of one height. */
+/* The bento is a masonry that scrolls sideways, as tall as the previews'
+   screen (Leo, 2026-12-11: "change bentos to hscroll masonry, the group
+   height should still be same as previews"): four columns of two tiles,
+   each column its own width and cut at its own height, drawn at the
+   figures' 80% whatever the Stage's size, in a row that runs to the
+   Stage's two edges and scrolls where it is wider than the Stage; where it
+   fits it sits in the middle. The demo cursor scrolls the row to the tile
+   it is going to (`data-demo-side` on the part). Until that day it was
+   three columns scaled to fit the Stage's width, which in one column made
+   it either larger than the figures or shorter than a preview. */
 @container (min-width: 421px) {
   .stg-part:has(.stg-basics) {
     --scr-w: min(100cqw, 100cqh * 2560 / 1664);
     --scr-h: calc(var(--scr-w) * 1664 / 2560);
-    width: calc(100cqw + (100cqw + var(--gut)) / 3 - 40px);
-    margin-inline: calc(20px - (100cqw + var(--gut)) / 6);
+    width: calc(100cqw + (100cqw + var(--gut)) / 3);
+    margin-inline: calc((100cqw + var(--gut)) / -6);
+    padding-inline: 20px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
   .stg-view .stg-basics {
-    grid-template-rows: repeat(12, minmax(0, 1fr));
-    min-width: 1040px;
-    height: 524px;
+    grid-template-columns: 430px 430px 340px 280px;
+    grid-template-rows: repeat(24, minmax(0, 1fr));
+    width: max-content;
+    height: calc(var(--scr-h) / 0.8);
     min-height: 0;
   }
-  /* It is laid out at one size, 524px tall and 1040px wide or more, and
-     drawn as tall as the previews' screen (80% at 1440px, as the figures
-     are): the ratio of two lengths, by the tangent of an angle. */
   .stg-zoom:has(> .stg-basics) {
-    /* Never past the figures' own 80% (Leo, 2026-12-10: "the bento group
-       is still huge": in one column, where a preview is as wide as the
-       Stage and so much taller, the bento was drawn at 118%). */
-    --stg-z: min(0.8, tan(atan2(var(--scr-h), 524px)));
-    --cds-hair: calc(1px / var(--stg-z));
-    --cds-unscale: calc(1 / var(--stg-z));
-    zoom: var(--stg-z);
-    /* In the middle of the Stage's height, as a preview is (Leo,
-       2026-12-10: "bento groups should be centered", "like previews
-       too"): it sat at the top once it was no longer the view's height. */
-    margin-block: auto;
+    --stg-z: 0.8;
+    --cds-hair: 1.25px;
+    --cds-unscale: 1.25;
+    zoom: 0.8;
+    flex: none;
+    width: max-content;
+    /* In the middle of the Stage, across and down, where there is room;
+       a row wider than the Stage starts at its left. */
+    margin: auto;
   }
   .stg-view .stg-basics > [data-figure] {
     min-height: 0;
     overflow: hidden;
   }
-  .stg-basics > .stg-m-forms {
-    grid-area: 1 / 1 / span 8 / span 4;
-  }
-  .stg-basics > .stg-a-color {
-    grid-area: 9 / 1 / span 4 / span 4;
-  }
   .stg-basics > .stg-m-buttons {
-    grid-area: 1 / 5 / span 4 / span 5;
+    grid-area: 1 / 1 / span 13 / span 1;
   }
   .stg-basics > :is(.stg-m-tabs, .stg-m-tooltip) {
-    grid-area: 5 / 5 / span 4 / span 5;
+    grid-area: 14 / 1 / span 11 / span 1;
   }
   .stg-basics > .stg-a-type {
-    grid-area: 9 / 5 / span 4 / span 5;
+    grid-area: 1 / 2 / span 12 / span 1;
+  }
+  .stg-basics > .stg-a-color {
+    grid-area: 13 / 2 / span 12 / span 1;
+  }
+  .stg-basics > .stg-m-forms {
+    grid-area: 1 / 3 / span 16 / span 1;
   }
   .stg-basics > .stg-a-layout {
-    grid-area: 1 / 10 / span 3 / span 3;
+    grid-area: 17 / 3 / span 8 / span 1;
   }
   .stg-basics > .stg-a-art {
-    grid-area: 4 / 10 / span 3 / span 3;
+    grid-area: 1 / 4 / span 9 / span 1;
   }
   .stg-basics > .stg-m-menu {
-    grid-area: 7 / 10 / span 6 / span 3;
+    grid-area: 10 / 4 / span 15 / span 1;
   }
 }
-/* In one column the view has little side padding to reach over: the part
-   keeps to the view, and the bento scrolls sideways in it. */
+/* In one column the view's side padding is 16px, which the row reaches
+   over to the Stage's edges the same way. */
 @media (max-width: 1099px) {
   .stg-view .stg-part:has(.stg-basics) {
-    width: 100cqw;
-    margin-inline: 0;
+    width: calc(100cqw + 32px);
+    margin-inline: -16px;
+    padding-inline: 16px;
   }
 }
 /* At the screen's ratio a row is shorter than it was at four to three, so
