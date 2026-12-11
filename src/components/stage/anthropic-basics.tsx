@@ -251,7 +251,7 @@ function TypeTile({ className }: { className: string }) {
             {
               name: "Samples",
               view: (
-                <div className="flex flex-col items-center gap-2">
+                <div className="flex flex-col items-center gap-4">
                   {FAMILIES.map(([name, stack, weight]) => (
                     <div
                       key={name}
