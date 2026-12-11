@@ -58,12 +58,7 @@ import {
   CAROUSEL_DEMO,
   QuoteCarousel,
 } from "@/components/work/anthropic/pages/organisms-media/quotes"
-import {
-  ChevronIcon,
-  MenuIcon,
-  SearchIcon,
-} from "@/components/work/anthropic/pages/organisms-site/icons"
-import { Wordmark } from "@/components/work/anthropic/pages/organisms-site/logo"
+import { SiteNavigation } from "@/components/work/anthropic/pages/organisms-site/navigation"
 import { Button } from "@/components/work/anthropic/specimens"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import { Resizable } from "@/components/work/claude/resizable"
@@ -175,7 +170,7 @@ function Window({
         >
           <div className={`stg-ap-stage ${name}`}>
             <div className="stg-ap-scroll">
-              {nav ?? <SiteNav />}
+              {nav ?? <SiteNavigation />}
               {children}
             </div>
             {over}
@@ -245,7 +240,7 @@ const visit = (on: string, stop: string, spot = on): DemoStep => ({
 })
 
 const CARDS_STEPS: Array<DemoStep> = [
-  visit(".stg-ap-mark", "Home"),
+  visit(".ads-nav-logo", "Home"),
   ...stretch(undefined, ".ads-post-grid", starts(CARDS_DEMO, ".ads-grid")),
   // A post pressed on the home page is the model's page.
   visit(".stg-ap-posts .ads-grid-item-title", "Model", ".ads-post-grid"),
@@ -262,7 +257,10 @@ const CARDS_STEPS: Array<DemoStep> = [
   ...stretch(undefined, ".ads-tout", [
     { on: ".ads-tout .ads-oc-text-link", rest: 800 },
   ]),
-  visit('.stg-ap-pill[data-page="news"]', "News"),
+  // News and Research are reached through the header's expanded menu, as
+  // on the site at this width, where its pills have folded away.
+  { on: ".ads-nav-burger", click: true, rest: 600, stop: "News" },
+  { on: ".ads-xnav-link", text: "News", click: true, rest: 700 },
   ...stretch(undefined, ".ads-news", starts(index, ".ads-news")),
   ...stretch(undefined, ".stg-ap-thumbs", starts(index, ".ads-thumb")),
   ...stretch(
@@ -273,95 +271,12 @@ const CARDS_STEPS: Array<DemoStep> = [
   // A post pressed in the list is its article.
   visit(".stg-ap-posts .ads-list-item", "Article", ".ads-list-items"),
   ...stretch(undefined, ".ads-related", RELATED_DEMO.slice(0, 2)),
-  visit('.stg-ap-pill[data-page="research"]', "Research"),
+  { on: ".ads-nav-burger", click: true, rest: 600, stop: "Research" },
+  { on: ".ads-xnav-link", text: "Research", click: true, rest: 500 },
+  { on: ".ads-xnav-sub-link", nth: 0, click: true, rest: 700 },
   ...stretch(undefined, ".ads-news", starts(index, ".ads-news").slice(0, 1)),
   ...stretch(undefined, ".ads-post-grid", starts(CARDS_DEMO, ".ads-grid")),
 ]
-
-/** The site's header as it is at this window's width (the file's Tablet
- *  frame of 1121:8796, and the site below 1100px): the wordmark at the
- *  left, which is home, and at the right Try Claude, search, and the menu,
- *  all the system's own small tertiary buttons. Before Try Claude it keeps
- *  the two section pills the pages here are reached by, News and Research,
- *  which the site shows from 1100px; the page being shown has its pill
- *  filled, as on the site. (Leo, 2026-12-10: "our header navigation doesnt
- *  quite match the figma or the site"; it was the wordmark drawn small,
- *  two flat pills, and outlines standing in for the rest.) */
-function SiteNav({
-  page,
-  go,
-}: {
-  /** The page showing, and how to go to another: without them it is the
-   *  header alone, the wordmark, Try Claude, search, and the menu. */
-  page?: SitePageKey
-  go?: (to: SitePageKey) => void
-}) {
-  const pill = (to: SitePageKey, label: string, menu = false) => (
-    <Button
-      variant="tertiary"
-      size="small"
-      corner="round"
-      icon={menu ? "trailing" : "none"}
-      glyph={menu ? <ChevronIcon /> : undefined}
-      className="stg-ap-pill"
-      data-page={to}
-      aria-current={
-        page === to || (to === "news" && page === "article")
-          ? "page"
-          : undefined
-      }
-      onClick={() => go?.(to)}
-    >
-      {label}
-    </Button>
-  )
-  return (
-    <div className="stg-ap-nav">
-      <button
-        type="button"
-        className="stg-ap-mark"
-        aria-label="Home"
-        tabIndex={go ? undefined : -1}
-        onClick={() => go?.("home")}
-      >
-        <Wordmark />
-      </button>
-      <span>
-        {go && pill("news", "News")}
-        {go && pill("research", "Research", true)}
-        <Button
-          variant="tertiary"
-          size="small"
-          corner="round"
-          icon="trailing"
-          glyph={<ChevronIcon />}
-          className="stg-ap-try"
-          tabIndex={-1}
-        >
-          Try Claude
-        </Button>
-        <Button
-          variant="tertiary"
-          size="small"
-          icon="only"
-          glyph={<SearchIcon />}
-          aria-label="Search"
-          className="stg-ap-icon"
-          tabIndex={-1}
-        />
-        <Button
-          variant="tertiary"
-          size="small"
-          icon="only"
-          glyph={<MenuIcon />}
-          aria-label="Menu"
-          className="stg-ap-icon"
-          tabIndex={-1}
-        />
-      </span>
-    </div>
-  )
-}
 
 /** A section's bar, as the site's sections open: a label and, at the
  *  right, a date or a link, over a rule. */
@@ -631,7 +546,15 @@ export function CardsListsPage() {
       name="stg-ap-index"
       steps={CARDS_STEPS}
       url={PATHS[page]}
-      nav={<SiteNav page={page} go={setPage} />}
+      nav={
+        <SiteNavigation
+          go={(to) => {
+            const key = to.toLowerCase()
+            if (key === "home" || key === "news" || key === "research")
+              setPage(key)
+          }}
+        />
+      }
     >
       <div ref={body} key={page} className="stg-ap-page" data-site-page={page}>
         {page === "home" && <HomeSite open={() => setPage("model")} />}

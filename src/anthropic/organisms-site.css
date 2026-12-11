@@ -101,6 +101,14 @@
     animation: none;
   }
 }
+/* The header at rest on a page a figure is not about (`HeaderStill`): a
+   layer of its own, so the bare header's z-index stays under whatever the
+   page holds at its top (an article's subnav). */
+.ads-nav-still {
+  position: relative;
+  z-index: 0;
+  flex: none;
+}
 /* The bar is 84px tall with the page's side margin, 32px, 48px from 768px,
    and 80px from 1280px; its contents keep to 1920px. Narrow, it is the
    wordmark at the left and the rest at the right. */

@@ -95,9 +95,15 @@ function IconButton({
 
 export function SiteNavigation({
   children,
+  go,
 }: {
   /** The page under the header, where a figure shows one. */
   children?: React.ReactNode
+  /** Where the header leads somewhere (a small site of pages in one
+   *  window): called with a section's name ("Home", "News", "Research")
+   *  when the wordmark, a plain pill, or a link of the expanded menu is
+   *  pressed. Without it they are the buttons of a figure, going nowhere. */
+  go?: (to: string) => void
 } = {}) {
   // The open dropdown (a pill's label), or "panel" for the expanded menu.
   const [open, setOpen] = useState<string | null>(null)
@@ -188,6 +194,7 @@ export function SiteNavigation({
         size="small"
         corner="round"
         className="ads-nav-pill"
+        onClick={go ? () => go(label) : undefined}
       >
         {label}
       </Button>
@@ -205,10 +212,26 @@ export function SiteNavigation({
         <div className="ads-nav-start">
           {LEFT_MENUS.map(([label, columns]) => pill(label, columns))}
         </div>
-        <span className="ads-nav-logo">
-          <Wordmark />
-          <Mark />
-        </span>
+        {go ? (
+          <button
+            type="button"
+            className="ads-nav-logo"
+            aria-label="Home"
+            style={{ cursor: "pointer" }}
+            onClick={() => {
+              setOpen(null)
+              go("Home")
+            }}
+          >
+            <Wordmark />
+            <Mark />
+          </button>
+        ) : (
+          <span className="ads-nav-logo">
+            <Wordmark />
+            <Mark />
+          </span>
+        )}
         <div className="ads-nav-end">
           <div className="ads-nav-actions">
             {/* The right-hand pills and the search field share one place:
@@ -265,7 +288,28 @@ export function SiteNavigation({
       <ExpandedNavigation
         open={open === "panel"}
         onClose={() => setOpen(null)}
+        go={
+          go &&
+          ((to) => {
+            setOpen(null)
+            go(to)
+          })
+        }
       />
+    </div>
+  )
+}
+
+/**
+ * The header as part of a page a figure is not about: the real header, at
+ * rest, out of the pointer's, the keyboard's, and the demo cursor's reach
+ * (Leo, 2026-12-11: "the header nav should be correct on all the
+ * previews"; these pages had headers of bars and outlines until then).
+ */
+export function HeaderStill() {
+  return (
+    <div className="ads-nav-still" inert>
+      <SiteNavigation />
     </div>
   )
 }
@@ -317,9 +361,13 @@ const CONTACT_ICONS = [TbMailbox, TbHelpCircle, TbDownload]
 export function ExpandedNavigation({
   open,
   onClose,
+  go,
 }: {
   open: boolean
   onClose: () => void
+  /** A section pressed, or a link under one, where the header leads
+   *  somewhere (`go` on `SiteNavigation`): called with the section's name. */
+  go?: (to: string) => void
 }) {
   const [section, setSection] = useState<string | null>(null)
   const [row, setRow] = useState<string | null>(null)
@@ -374,6 +422,7 @@ export function ExpandedNavigation({
                   type="button"
                   className="ads-xnav-link ads-heading-3"
                   aria-current={i === 0 ? "page" : undefined}
+                  onClick={go ? () => go(label) : undefined}
                   {...quiet}
                 >
                   {label}
@@ -387,6 +436,7 @@ export function ExpandedNavigation({
                         key={link}
                         type="button"
                         className="ads-xnav-sub-link"
+                        onClick={go ? () => go(label) : undefined}
                         {...quiet}
                       >
                         {link}

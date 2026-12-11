@@ -116,75 +116,13 @@
   }
 }
 
-/* Cards & Lists is a small site of five pages (anthropic-pages.tsx), each
-   laid out as anthropic.com lays that page out. Its header is the site's:
-   the wordmark at the left, which is home, and the pills at the right, two
-   of them real. It stays at the top of the window while a page scrolls.
-   The real pills show at every width, so the round can be made on a phone
-   too; narrow, the bars beside them give way. */
-.stg-ap-nav {
+/* The header is the system's own (`SiteNavigation`, with no page inside
+   it: Leo, 2026-12-11, "the header nav should be correct on all the
+   previews"; until then a stand-in of the wordmark and a few buttons). It
+   stays at the window's top while the page scrolls under it. */
+.stg-ap-scroll > .ads-nav {
   position: sticky;
   top: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 84px;
-  padding-inline: var(--stg-ap-side);
-  background: var(--ads-bg);
-}
-.stg-ap-nav > span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.stg-ap-mark {
-  display: flex;
-  color: var(--ads-fg);
-  cursor: pointer;
-}
-.stg-ap-mark .ads-logo-word {
-  width: 170px;
-  height: 24px;
-}
-/* Its buttons, as the header's own are (`.ads-nav .ads-btn` in
-   src/anthropic/organisms-site.css): regular weight, the theme's darker
-   label, 4px before a chevron, plain 8px corners and a 20px icon on the
-   square ones. The page being shown has its pill a step darker. */
-.stg-ap-nav .ads-btn {
-  font-weight: 400;
-  color: var(--ads-nav-fg);
-  transition-duration: 0.2s;
-  transition-timing-function: ease-in-out;
-}
-.stg-ap-nav .ads-btn:is(:hover, [data-state="hover"]) {
-  color: var(--ads-fg);
-}
-.stg-ap-nav .ads-btn[data-icon="trailing"] {
-  gap: 4px;
-}
-.stg-ap-nav .ads-btn.stg-ap-icon {
-  border-radius: 8px;
-  corner-shape: round;
-}
-.stg-ap-nav .ads-btn.stg-ap-icon svg {
-  width: 20px;
-  height: 20px;
-}
-.stg-ap-nav .ads-btn[aria-current="page"] {
-  border-color: var(--ads-border-2);
-  background: var(--ads-tertiary-border);
-  color: var(--ads-fg);
-}
-@container (max-width: 639px) {
-  .stg-ap-nav .stg-ap-try {
-    display: none;
-  }
-  .stg-ap-mark .ads-logo-word {
-    width: 114px;
-    height: 16px;
-  }
 }
 /* A page gone to fades in, quickly; nothing moves. */
 .stg-ap-page {

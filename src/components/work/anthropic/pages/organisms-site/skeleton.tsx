@@ -1,3 +1,4 @@
+import { HeaderStill } from "@/components/work/anthropic/pages/organisms-site/navigation"
 import { useEffect, useRef } from "react"
 import { Bar, Lines } from "@/components/work/claude/skeleton"
 import { usePreviewTheme } from "@/components/work/claude/ui"
@@ -11,25 +12,9 @@ import { usePreviewTheme } from "@/components/work/claude/ui"
 // kit's (`Bar`, `Lines`); the layouts are `.ads-demo-skel*` in
 // src/anthropic/organisms-site.css.
 
-/** The site's header as bars: pills, the wordmark, pills and icons. */
+/** The site's header over a skeleton page: the real one, at rest. */
 export function SkeletonSiteNav() {
-  return (
-    <div className="ads-demo-skel-nav" aria-hidden>
-      <span>
-        {[44, 76, 60, 96].map((w) => (
-          <Bar key={w} w={w} h={28} className="cds-skel-outline" />
-        ))}
-      </span>
-      <Bar w={166} h={19} r={2} />
-      <span>
-        <Bar w={84} h={28} className="cds-skel-outline" />
-        <Bar w={92} h={28} className="cds-skel-outline" />
-        {[0, 1, 2].map((i) => (
-          <Bar key={i} w={28} h={28} r={8} className="cds-skel-outline" />
-        ))}
-      </span>
-    </div>
-  )
+  return <HeaderStill />
 }
 
 /** A hero: a two-line headline, a rule, then a line of text and a button. */

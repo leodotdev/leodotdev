@@ -15,7 +15,13 @@ import { cn } from "@/lib/utils"
  * marks `data-state`). It does not move under reduced motion or while the
  * page is hidden.
  */
-export function useReel(count: number, time = 2800, delay = 0) {
+// How much longer a scene stays than its tile asks for (Leo, 2026-12-11:
+// "scale back the animation in general here"): the tiles turned every
+// three seconds or so, eight of them at once.
+const PACE = 2.4
+
+export function useReel(count: number, base = 2800, delay = 0) {
+  const time = base * PACE
   const ref = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
   useEffect(() => {

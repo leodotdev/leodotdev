@@ -1,3 +1,4 @@
+import { HeaderStill } from "@/components/work/anthropic/pages/organisms-site/navigation"
 import {
   Fragment,
   useCallback,
@@ -251,43 +252,6 @@ export function ArticleSubnav({
   )
 }
 
-/**
- * A skeleton of the site's header as an analysis has it: the four menus at
- * the left, the wordmark in the middle, and Company, Try Claude, and three
- * small buttons at the right. From a tablet down the wordmark moves to the
- * left with Try Claude and two buttons across from it; a phone's has the
- * mark in place of the wordmark.
- */
-function HeaderSkeleton() {
-  return (
-    <div className="ads-article-head" aria-hidden>
-      <div className="ads-article-wide">
-        {[52, 96, 76, 118].map((w) => (
-          <Bar key={w} w={w} h={28} r={999} className="cds-skel-outline" />
-        ))}
-      </div>
-      <Bar w={140} h={20} r={2} className="ads-article-logo cds-skel-solid" />
-      <div>
-        <Bar
-          w={104}
-          h={28}
-          r={999}
-          className="ads-article-wide cds-skel-outline"
-        />
-        <Bar w={108} h={28} r={999} className="cds-skel-outline" />
-        <Bar
-          w={28}
-          h={28}
-          r={8}
-          className="ads-article-wide cds-skel-outline"
-        />
-        <Bar w={28} h={28} r={8} className="cds-skel-outline" />
-        <Bar w={28} h={28} r={8} className="cds-skel-outline" />
-      </div>
-    </div>
-  )
-}
-
 // How each section of the skeleton analysis is drawn: its paragraphs'
 // lengths, and whether a figure card comes first.
 const BODY: Array<{ card?: boolean; paragraphs: Array<number> }> = [
@@ -390,7 +354,7 @@ export function SubnavArticle({
   return (
     <div ref={win} className="ads-article-window">
       <div className="ads-article">
-        <HeaderSkeleton />
+        <HeaderStill />
         <ArticleSubnav current={current} onPick={goTo} />
         {top}
         {chunks.map((chunk) => (

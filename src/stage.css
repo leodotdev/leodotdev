@@ -4,8 +4,13 @@
    project's writing under it. Unlayered, so these win over the utilities
    the reused home sections carry. */
 .stg {
-  /* Out of the site's 960px column, to the window's edges. */
-  margin-inline: calc(50% - 50vw);
+  /* Out of the site's 960px column, to the window's edges: on this page
+     the column has no cap (the rule after this one). Until 2026-12-11 it
+     reached out with `calc(50% - 50vw)`, and a wave over the whole window
+     drew the page shifted left for a frame (Leo: "sometimes the whole site
+     shifts left right before the wave effect, jarring"): the wave's
+     picture of the page is an image, where `vw` is the image's own width
+     and not the window's. No viewport units in this page's layout. */
   /* The page's grid (Leo, 2026-12-09: "lets actually get everything on
      grid. left can be 4 col, right can be the rest, 72 margins, 24
      gutters"): twelve columns across the window, 24px apart, and 36px in from
@@ -21,13 +26,16 @@
      rest. The Stage still lays its insides out on eight columns of its
      own width (`--col`). */
   display: grid;
-  grid-template-columns: clamp(320px, 32vw, 460px) minmax(0, 1fr);
+  grid-template-columns: clamp(320px, 32% + 23px, 460px) minmax(0, 1fr);
   --gut: 24px;
   column-gap: var(--gut);
   row-gap: 48px;
   align-items: start;
   --pad: 36px;
   padding: var(--pad);
+}
+.site-frame:has(> .stg) {
+  max-width: none;
 }
 /* An ultrawide window keeps the 72px ("only 72 on ultrawide screens"),
    taken here as 1920px and wider. */
@@ -188,8 +196,14 @@
   font-size: 12px;
   line-height: 17px;
 }
+/* (A name's box reaches 6px past its word each side, so the keyboard's
+   focus outline is a rounded box with air round the word and not a tight
+   square: Leo, 2026-12-11, "focus outlines should look nice too".) */
 .stg-parts button {
-  padding: 4px 0;
+  margin-inline: -6px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  outline-offset: 0;
   color: var(--color-muted-foreground);
   transition: color 0.15s ease;
 }
@@ -446,11 +460,15 @@
 .stg-line button {
   position: relative;
 }
+/* (Kept inside the Stage: where the name would run past one of its sides,
+   as the first bars' do on a narrow Stage, the Stage moves it over by
+   `--tip-x`, measured as the pointer or the focus arrives. Leo, 2026-12-11:
+   "segment tooltips getting clipped at smaller screens".) */
 .stg-line button::after {
   content: attr(data-name);
   position: absolute;
   bottom: calc(100% - 4px);
-  left: 50%;
+  left: calc(50% + var(--tip-x, 0px));
   translate: -50% 4px;
   padding: 4px 10px;
   border-radius: 96px;
@@ -466,6 +484,14 @@
   transition:
     opacity 0.15s ease,
     translate 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* The focus outline is the bar's own shape, not the 36px box round it. */
+.stg-line button:focus-visible {
+  outline: none;
+}
+.stg-line button:focus-visible i {
+  outline: 2px solid var(--color-tint);
+  outline-offset: 2px;
 }
 .stg-line button:focus-visible::after {
   opacity: 1;
@@ -1305,28 +1331,22 @@ html:not(.dark) .stg {
     opacity 0.2s ease-out,
     visibility 0s 0.2s;
 }
+/* Scaled back (Leo, 2026-12-11: "scale back the animation in general
+   here, not get rid of it entirely, like the topright captions dont need
+   to animate also"): a scene fades in where it is, whole, with nothing
+   rising, growing, or arriving a beat apart, its name simply changes, and
+   the scenes turn less than half as often (`PACE` in reel.tsx). Until
+   then a scene rose 10px and grew from 97%, its things popping in 35ms
+   apart, and the name slid in. */
 .stg-scene[data-on] {
   opacity: 1;
   visibility: visible;
   transition: none;
-  animation: stg-scene-in 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.12s both;
-}
-.stg-scene[data-on] .stg-pop {
-  animation: stg-pop-in 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
-  animation-delay: calc(0.14s + var(--i, 0) * 0.035s);
+  animation: stg-scene-in 0.35s ease-out 0.1s both;
 }
 @keyframes stg-scene-in {
   from {
     opacity: 0;
-    translate: 0 10px;
-    scale: 0.97;
-  }
-}
-@keyframes stg-pop-in {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-    scale: 0.86;
   }
 }
 /* The scene's name, at the tile's top right, in the caption's type. */
@@ -1341,13 +1361,6 @@ html:not(.dark) .stg {
   white-space: nowrap;
   color: var(--cds-fg-3);
   pointer-events: none;
-  animation: stg-name-in 0.5s ease-out 0.1s both;
-}
-@keyframes stg-name-in {
-  from {
-    opacity: 0;
-    translate: 6px 0;
-  }
 }
 /* A component's states, each under its name (`States` in reel.tsx), or in
    rows with the name before it. */
@@ -1418,9 +1431,7 @@ html:not(.dark) .stg {
     border-radius 0.8s cubic-bezier(0.77, 0, 0.175, 1);
 }
 @media (prefers-reduced-motion: reduce) {
-  .stg-scene[data-on],
-  .stg-scene[data-on] .stg-pop,
-  .stg-reel-name {
+  .stg-scene[data-on] {
     animation: none;
   }
   .stg-morph {

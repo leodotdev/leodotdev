@@ -32,6 +32,32 @@ import { cn } from "@/lib/utils"
  *
  * A rough first pass, at /stage. Styled by `.stg-*` in src/stage.css.
  */
+/**
+ * Keeps a bar's name inside the Stage: the name is centered over its bar,
+ * and over the first or last bars of a narrow Stage it ran past the Stage's
+ * side, which clips it. Its width is measured off screen, in its own type.
+ */
+function keepTip(e: { currentTarget: HTMLElement }) {
+  const bar = e.currentTarget
+  const box = bar.closest(".stg-box")
+  if (!box) return
+  const probe = document.createElement("span")
+  probe.textContent = bar.dataset.name ?? ""
+  probe.style.cssText =
+    "position:absolute;visibility:hidden;white-space:nowrap;padding:0 10px;font:12px/17px var(--font-mono)"
+  bar.appendChild(probe)
+  const half = probe.getBoundingClientRect().width / 2
+  probe.remove()
+  const at = bar.getBoundingClientRect()
+  const mid = at.left + at.width / 2
+  const room = box.getBoundingClientRect()
+  const air = 12
+  const over =
+    Math.max(0, room.left + air - (mid - half)) -
+    Math.max(0, mid + half - (room.right - air))
+  bar.style.setProperty("--tip-x", `${Math.round(over)}px`)
+}
+
 export function Stage({ project }: { project: StageProject }) {
   const { segments } = project
   // Where the presentation is: the segment, and which of its parts.
@@ -483,6 +509,8 @@ export function Stage({ project }: { project: StageProject }) {
                   aria-current={i === at ? "step" : undefined}
                   data-done={i < at ? "" : undefined}
                   data-name={s.title}
+                  onPointerEnter={keepTip}
+                  onFocus={keepTip}
                   onClick={() => go(i)}
                 >
                   <i />

@@ -1,3 +1,4 @@
+import { HeaderStill } from "@/components/work/anthropic/pages/organisms-site/navigation"
 import { TbDots, TbX } from "react-icons/tb"
 import { quiet } from "@/components/work/anthropic/specimens"
 import { Bar, Lines } from "@/components/work/claude/skeleton"
@@ -91,17 +92,7 @@ export function SkelText({ count = 4 }: { count?: number }) {
   return <Lines count={count} className="ads-oc-skel-text" />
 }
 
-/** The top of the site's header: the logo at the left, links at the right. */
+/** The site's header at the top of a page: the real one, at rest. */
 export function SkelNav() {
-  return (
-    <div className="ads-oc-skel-nav" aria-hidden>
-      <Bar w={112} h={20} />
-      <span>
-        {[64, 56, 72, 48].map((w) => (
-          <Bar key={w} w={w} />
-        ))}
-        <Bar w={92} h={32} r={8} className="cds-skel-solid" />
-      </span>
-    </div>
-  )
+  return <HeaderStill />
 }
