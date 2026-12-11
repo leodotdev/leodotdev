@@ -386,7 +386,7 @@ function ButtonsTile({ className }: { className: string }) {
               name: "Interactive states",
               view: (
                 <Matrix
-                  zoom={0.8}
+                  zoom={0.85}
                   cols={["Default", "Hover", "Focus"]}
                   rows={VARIANTS.map((name) => [
                     title(name),

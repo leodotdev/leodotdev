@@ -1458,21 +1458,30 @@ html:not(.dark) .stg {
 /* Variants down the side, states across the top (`Matrix` in reel.tsx). */
 .stg-matrix {
   display: grid;
-  grid-template-columns: auto repeat(var(--n), auto);
+  grid-template-columns: repeat(var(--n), auto);
   align-items: center;
   justify-content: center;
-  gap: 9px 22px;
+  /* (Room between the cells for the focus state's ring, which reaches
+     past its button.) */
+  gap: 16px 32px;
 }
 .stg-matrix-row {
   display: contents;
 }
-.stg-matrix-row > .stg-state-name {
-  text-align: right;
+/* No labels (Leo, 2026-12-11, of the buttons' states: "lists like these in
+   bentos dont need labels, just make sure they're all centered and spaced
+   and sized nicely"): the variants' and states' names are still in the
+   markup, not shown, and the grid is the buttons alone, centered in the
+   tile. The scene's name at the tile's top right says what they are. */
+.stg-matrix > span,
+.stg-matrix .stg-state-name {
+  display: none;
 }
 .stg-matrix-cell {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
 }
 
 /* What one thing in a tile turns into the next: a frame's width, a box's
