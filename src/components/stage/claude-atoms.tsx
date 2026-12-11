@@ -172,7 +172,7 @@ export function TypeTile({
             {
               name: "Samples",
               view: (
-                <div className="flex flex-col items-center gap-2.5 text-center">
+                <div className="flex flex-col items-center gap-5 text-center">
                   {FAMILIES.map((family) => (
                     <div
                       key={family.name}
