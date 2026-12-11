@@ -212,7 +212,7 @@ const CORNERS = RADII.filter((_, i) => i % 2)
 /** Every breakpoint's frame at once, widest last, each with its columns. */
 function Frames() {
   return (
-    <div className="flex w-full flex-col items-center gap-1.5">
+    <div className="flex w-full flex-col items-center gap-3">
       {BREAKPOINTS.map((b) => (
         <div
           key={b.name}

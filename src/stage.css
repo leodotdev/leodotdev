@@ -898,13 +898,13 @@ html.show-grid:has(.stg) body::after {
     grid-template-columns: 690px 440px 635px 436px 440px 440px 716px;
   }
   .stg-basics-a > .stg-m-buttons {
-    grid-area: 1 / 1 / span 9 / span 1;
+    grid-area: 1 / 1 / span 11 / span 1;
   }
   .stg-basics-a > .stg-m-group {
-    grid-area: 10 / 1 / span 10 / span 1;
+    grid-area: 12 / 1 / span 13 / span 1;
   }
   .stg-basics-a > .stg-m-tabs {
-    grid-area: 20 / 1 / span 5 / span 1;
+    grid-area: 20 / 7 / span 5 / span 1;
   }
   .stg-basics-a > .stg-a-type {
     grid-area: 1 / 2 / span 24 / span 1;
@@ -931,7 +931,7 @@ html.show-grid:has(.stg) body::after {
     grid-area: 1 / 7 / span 14 / span 1;
   }
   .stg-basics-a > .stg-a-art {
-    grid-area: 15 / 7 / span 10 / span 1;
+    grid-area: 15 / 7 / span 5 / span 1;
   }
   .stg-basics-a > .stg-x-topic {
     grid-area: 18 / 4 / span 7 / span 1;
@@ -1588,7 +1588,11 @@ html:not(.dark) .stg {
    its column. */
 .stg-matrix-tight {
   justify-items: center;
-  gap: 14px 12px;
+  gap: 24px 12px;
+}
+/* (Claude.com's has four rows of variants, which fill its tile at 14px.) */
+.stg-basics-c .stg-matrix-tight {
+  row-gap: 14px;
 }
 /* No labels (Leo, 2026-12-11, of the buttons' states: "lists like these in
    bentos dont need labels, just make sure they're all centered and spaced
