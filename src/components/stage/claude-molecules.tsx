@@ -319,24 +319,19 @@ export function TooltipTile({ className }: { className: string }) {
 // a phone (the classes are fluid; `--cds-vw` says how wide the page is).
 const SCALE = [0, 2, 5, 10, 13].map((i) => STYLES[i])
 
-export function ScaleTile({ className }: { className: string }) {
+/** The type scale as its sizes alone, largest first, on one baseline. */
+export function ScaleLine() {
   return (
-    <Specimen className={className}>
-      <span className="stg-tile-cap">Type Scale</span>
-      <div className="stg-bento-tile">
-        <div
-          className="stg-scale"
-          style={{ "--cds-vw": "20rem" } as React.CSSProperties}
-        >
-          {SCALE.map(([name, style]) => (
-            <div key={name} className="stg-scale-row">
-              <span className="cds-caption">{name}</span>
-              <span className={style}>Aa</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Specimen>
+    <div
+      className="stg-scale-line"
+      style={{ "--cds-vw": "20rem" } as React.CSSProperties}
+    >
+      {SCALE.map(([name, style]) => (
+        <span key={name} className={style} title={name}>
+          Aa
+        </span>
+      ))}
+    </div>
   )
 }
 

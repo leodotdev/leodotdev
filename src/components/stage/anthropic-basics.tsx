@@ -103,7 +103,6 @@ export function AnthropicBasics() {
         <TabsTile className="stg-m-tabs" />
         <PagesTile className="stg-m-pages" />
         <MarksTile className="stg-span-4 stg-a-art" />
-        <ScaleTile className="stg-x-scale" />
         <AudioTile className="stg-x-audio" />
         <MetaTile className="stg-x-meta" />
         <TopicTile className="stg-x-topic" />
@@ -209,8 +208,8 @@ function TypeTile({ className }: { className: string }) {
       <span className="stg-tile-cap">Typography</span>
       <div className="stg-bento-tile">
         <Board
-          lay="row"
-          gap={32}
+          lay="column"
+          gap={28}
           scenes={[
             {
               name: "Families",
@@ -252,7 +251,7 @@ function TypeTile({ className }: { className: string }) {
             {
               name: "Samples",
               view: (
-                <div className="flex flex-col items-start gap-2">
+                <div className="flex flex-col items-center gap-2">
                   {FAMILIES.map(([name, stack, weight]) => (
                     <div
                       key={name}
@@ -266,6 +265,21 @@ function TypeTile({ className }: { className: string }) {
                     >
                       {SAMPLE}
                     </div>
+                  ))}
+                </div>
+              ),
+            },
+            {
+              name: "Scale",
+              view: (
+                <div
+                  className="stg-scale-line"
+                  style={{ "--ads-vw": "390px" } as React.CSSProperties}
+                >
+                  {SCALE.map(([name, style]) => (
+                    <span key={name} className={style} title={name}>
+                      Aa
+                    </span>
                   ))}
                 </div>
               ),
@@ -858,35 +872,14 @@ const SCALE = [
   ["Body 3", "ads-body-3"],
 ] as const
 
-function ScaleTile({ className }: { className: string }) {
-  return (
-    <Specimen className={className}>
-      <span className="stg-tile-cap">Type Scale</span>
-      <div className="stg-bento-tile">
-        <div
-          className="stg-scale"
-          style={{ "--ads-vw": "390px" } as React.CSSProperties}
-        >
-          {SCALE.map(([name, style]) => (
-            <div key={name} className="stg-scale-row">
-              <span className="ads-caption-2">{name}</span>
-              <span className={style}>Aa</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Specimen>
-  )
-}
-
 function AudioTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Audio Player</span>
       <div className="stg-bento-tile">
         <Board
-          lay="row"
-          gap={20}
+          lay="column"
+          gap={16}
           scenes={[
             {
               name: "Article",

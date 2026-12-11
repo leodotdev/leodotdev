@@ -10,7 +10,7 @@ import {
   FormsTile,
   MOLECULE_STEPS,
   MenuTile,
-  ScaleTile,
+  ScaleLine,
   SelectTile,
   TabsTile,
   TooltipTile,
@@ -32,14 +32,13 @@ export function BasicsBento() {
         className="stg-bento stg-basics stg-basics-c"
       >
         <ColorTile className="stg-span-5 stg-a-color" />
-        <TypeTile className="stg-span-4 stg-a-type" />
+        <TypeTile className="stg-span-4 stg-a-type" scale={<ScaleLine />} />
         <LayoutTile className="stg-span-3 stg-a-layout" />
         <ButtonsTile className="stg-span-5 stg-m-buttons" />
         <FormsTile className="stg-span-4 stg-m-forms" />
         <MenuTile className="stg-span-3 stg-rows-2 stg-m-menu" />
         <ArtTile className="stg-span-4 stg-a-art" />
         <TooltipTile className="stg-span-5 stg-m-tooltip" />
-        <ScaleTile className="stg-x-scale" />
         <TabsTile className="stg-x-tabs" />
         <SelectTile className="stg-x-select" />
         <CarouselTile className="stg-x-carousel" />

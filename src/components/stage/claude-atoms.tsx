@@ -116,14 +116,20 @@ export function ColorTile({ className }: { className: string }) {
 // A family on its own: its letters and figures, and what it is for.
 const SAMPLE = "Aa Bb Cc 123"
 
-export function TypeTile({ className }: { className: string }) {
+export function TypeTile({
+  className,
+  scale,
+}: {
+  className: string
+  scale?: React.ReactNode
+}) {
   return (
     <Specimen className={className}>
       <span className="stg-tile-cap">Typography</span>
       <div className="stg-bento-tile">
         <Board
-          lay="row"
-          gap={32}
+          lay="column"
+          gap={28}
           scenes={[
             {
               name: "Families",
@@ -166,11 +172,11 @@ export function TypeTile({ className }: { className: string }) {
             {
               name: "Samples",
               view: (
-                <div className="flex flex-col items-start gap-2.5">
+                <div className="flex flex-col items-center gap-2.5 text-center">
                   {FAMILIES.map((family) => (
                     <div
                       key={family.name}
-                      className="flex flex-col items-start gap-0.5"
+                      className="flex flex-col items-center gap-0.5"
                     >
                       <div
                         className="stg-pop whitespace-nowrap"
@@ -192,6 +198,7 @@ export function TypeTile({ className }: { className: string }) {
                 </div>
               ),
             },
+            ...(scale ? [{ name: "Scale", view: scale }] : []),
           ]}
         />
       </div>

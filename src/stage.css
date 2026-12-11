@@ -891,7 +891,7 @@ html.show-grid:has(.stg) body::after {
      resize tiles to best fit things"): columns as wide as their widest
      tile's contents, each cut on the 24 rows at its tiles' heights. */
   .stg-view .stg-basics.stg-basics-a {
-    grid-template-columns: 690px 500px 635px 436px 716px 716px;
+    grid-template-columns: 690px 440px 635px 436px 440px 440px 716px;
   }
   .stg-basics-a > .stg-m-buttons {
     grid-area: 1 / 1 / span 9 / span 1;
@@ -903,10 +903,10 @@ html.show-grid:has(.stg) body::after {
     grid-area: 20 / 1 / span 5 / span 1;
   }
   .stg-basics-a > .stg-a-type {
-    grid-area: 1 / 2 / span 9 / span 1;
+    grid-area: 1 / 2 / span 24 / span 1;
   }
   .stg-basics-a > .stg-a-color {
-    grid-area: 10 / 2 / span 15 / span 1;
+    grid-area: 1 / 5 / span 15 / span 1;
   }
   .stg-basics-a > .stg-m-forms {
     grid-area: 1 / 3 / span 15 / span 1;
@@ -918,25 +918,22 @@ html.show-grid:has(.stg) body::after {
     grid-area: 1 / 4 / span 17 / span 1;
   }
   .stg-basics-a > .stg-m-pages {
-    grid-area: 18 / 4 / span 7 / span 1;
+    grid-area: 16 / 5 / span 9 / span 1;
   }
   .stg-basics-a > .stg-x-audio {
-    grid-area: 1 / 5 / span 13 / span 1;
-  }
-  .stg-basics-a > .stg-x-scale {
-    grid-area: 14 / 5 / span 11 / span 1;
+    grid-area: 1 / 6 / span 24 / span 1;
   }
   .stg-basics-a > .stg-x-meta {
-    grid-area: 1 / 6 / span 14 / span 1;
+    grid-area: 1 / 7 / span 14 / span 1;
   }
   .stg-basics-a > .stg-a-art {
-    grid-area: 15 / 6 / span 5 / span 1;
+    grid-area: 15 / 7 / span 10 / span 1;
   }
   .stg-basics-a > .stg-x-topic {
-    grid-area: 20 / 6 / span 5 / span 1;
+    grid-area: 18 / 4 / span 7 / span 1;
   }
   .stg-view .stg-basics.stg-basics-c {
-    grid-template-columns: 615px 540px 682px 325px 300px;
+    grid-template-columns: 615px 440px 682px 325px 300px;
   }
   .stg-basics-c > .stg-m-buttons {
     grid-area: 1 / 1 / span 12 / span 1;
@@ -948,10 +945,7 @@ html.show-grid:has(.stg) body::after {
     grid-area: 19 / 1 / span 6 / span 1;
   }
   .stg-basics-c > .stg-a-type {
-    grid-area: 1 / 2 / span 12 / span 1;
-  }
-  .stg-basics-c > .stg-x-scale {
-    grid-area: 13 / 2 / span 12 / span 1;
+    grid-area: 1 / 2 / span 24 / span 1;
   }
   .stg-basics-c > .stg-m-forms {
     grid-area: 1 / 3 / span 16 / span 1;
@@ -1815,24 +1809,6 @@ html:not(.dark) .stg {
 
 /* The Type Scale tile of the two Atoms & Molecules rows: a style to a
    line, its name before a sample set in it, the samples on one edge. */
-.stg-scale {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-}
-.stg-scale-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-}
-.stg-scale-row > :first-child {
-  opacity: 0.6;
-}
-.stg-scale-row > :last-child {
-  line-height: 1;
-}
 
 /* The Forms tile's matrix of states (Leo, 2026-12-11: "do the same for
    forms, show as many states at once"): the fields in two columns, a row
@@ -1924,4 +1900,17 @@ html:not(.dark) .stg {
 /* Claude.com's menu is two pixels taller than its fifteen rows. */
 .stg-view .stg-basics-c > .stg-m-menu > .stg-bento-tile {
   padding-bottom: 16px;
+}
+
+/* The type scale in the Typography tile: its sizes alone, largest first, on
+   one baseline. */
+.stg-scale-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 24px;
+  white-space: nowrap;
+}
+.stg-scale-line > * {
+  margin: 0;
 }
