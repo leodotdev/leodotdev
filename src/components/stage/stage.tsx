@@ -832,7 +832,7 @@ export function Stage({ project }: { project: StageProject }) {
         </div>
       </Box>
 
-      <p className="stg-cap">
+      <p className="stg-cap" data-no-wave="">
         {/* A bento's tiles are named in the tiles; the Stage's own caption
             is short: what is showing where that needs saying, and the
             segment's number. */}
@@ -846,7 +846,7 @@ export function Stage({ project }: { project: StageProject }) {
         {String(segments.length).padStart(2, "0")}
       </p>
 
-      <div className="stg-text">
+      <div className="stg-text" data-no-wave="">
         <h2 className="font-semibold">{segment.title}</h2>
         {segment.text.map((text) => (
           <p key={text} className="text-pretty">
