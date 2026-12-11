@@ -75,9 +75,13 @@ function Strip({ all }: { all: Array<StripItem> }) {
         <li
           key={col[0]}
           className="stg-mason-col"
+          // As wide as makes its clips fill the row's height at their own
+          // shapes, the gaps between them counted, so none is cropped
+          // (Leo, 2026-12-11: "dont unecessarily over crop").
           style={{
-            aspectRatio:
-              1 / col.reduce((sum, i) => sum + 1 / items[i].ratio, 0),
+            width: `calc((var(--clip-h) - ${(col.length - 1) * 12}px) * ${
+              1 / col.reduce((sum, i) => sum + 1 / items[i].ratio, 0)
+            })`,
           }}
         >
           {col.map((i) => {

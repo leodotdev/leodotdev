@@ -92,7 +92,7 @@ const STEPS: Array<DemoStep> = [
 export function AnthropicBasics() {
   return (
     <div className="stg-zoom">
-      <DemoCursor steps={STEPS} className="stg-bento stg-basics">
+      <DemoCursor steps={STEPS} className="stg-bento stg-basics stg-basics-a">
         <ColorTile className="stg-span-5 stg-a-color" />
         <TypeTile className="stg-span-4 stg-a-type" />
         <LayoutTile className="stg-span-3 stg-a-layout" />
@@ -404,9 +404,7 @@ function ButtonsTile({ className }: { className: string }) {
                       <Button key="i" variant={name} icon="only" />,
                       <Button key="d" variant={name} size="small" disabled />,
                     ].map((button, i) => (
-                      <div key={`${name}-${i}`} style={{ zoom: 0.82 }}>
-                        {button}
-                      </div>
+                      <div key={`${name}-${i}`}>{button}</div>
                     ))
                   )}
                 </div>
@@ -419,7 +417,6 @@ function ButtonsTile({ className }: { className: string }) {
               name: "Interactive states",
               view: (
                 <Matrix
-                  zoom={1}
                   cols={["Default", "Hover", "Focus"]}
                   rows={VARIANTS.map((name) => [
                     title(name),
@@ -467,17 +464,17 @@ function FormsTile({ className }: { className: string }) {
                 <div className="stg-forms">
                   <div className="stg-forms-fields">
                     {[
-                      <div key="i-Default" data-fixed style={{ zoom: 1 }}>
+                      <div key="i-Default" data-fixed>
                         <TextInput
                           label={null}
                           aria-label="Default"
                           size="small"
                         />
                       </div>,
-                      <div key="s-Default" data-fixed style={{ zoom: 1 }}>
+                      <div key="s-Default" data-fixed>
                         <Select label={null} size="small" options={OPTIONS} />
                       </div>,
-                      <div key="i-Hover" data-fixed style={{ zoom: 1 }}>
+                      <div key="i-Hover" data-fixed>
                         <TextInput
                           label={null}
                           aria-label="Hover"
@@ -485,7 +482,7 @@ function FormsTile({ className }: { className: string }) {
                           state="hover"
                         />
                       </div>,
-                      <div key="s-Hover" data-fixed style={{ zoom: 1 }}>
+                      <div key="s-Hover" data-fixed>
                         <Select
                           label={null}
                           size="small"
@@ -493,7 +490,7 @@ function FormsTile({ className }: { className: string }) {
                           state="hover"
                         />
                       </div>,
-                      <div key="i-Focus" data-fixed style={{ zoom: 1 }}>
+                      <div key="i-Focus" data-fixed>
                         <TextInput
                           label={null}
                           aria-label="Focus"
@@ -501,7 +498,7 @@ function FormsTile({ className }: { className: string }) {
                           state="focus"
                         />
                       </div>,
-                      <div key="s-Focus" data-fixed style={{ zoom: 1 }}>
+                      <div key="s-Focus" data-fixed>
                         <Select
                           label={null}
                           size="small"
@@ -509,7 +506,7 @@ function FormsTile({ className }: { className: string }) {
                           state="focus"
                         />
                       </div>,
-                      <div key="i-Filled" data-fixed style={{ zoom: 1 }}>
+                      <div key="i-Filled" data-fixed>
                         <TextInput
                           label={null}
                           aria-label="Filled"
@@ -517,7 +514,7 @@ function FormsTile({ className }: { className: string }) {
                           defaultValue="Input value"
                         />
                       </div>,
-                      <div key="s-Filled" data-fixed style={{ zoom: 1 }}>
+                      <div key="s-Filled" data-fixed>
                         <Select
                           label={null}
                           size="small"
@@ -525,7 +522,7 @@ function FormsTile({ className }: { className: string }) {
                           defaultValue="Research"
                         />
                       </div>,
-                      <div key="i-Error" data-fixed style={{ zoom: 1 }}>
+                      <div key="i-Error" data-fixed>
                         <TextInput
                           label={null}
                           aria-label="Error"
@@ -534,7 +531,7 @@ function FormsTile({ className }: { className: string }) {
                           defaultValue="Input value"
                         />
                       </div>,
-                      <div key="s-Error" data-fixed style={{ zoom: 1 }}>
+                      <div key="s-Error" data-fixed>
                         <Select
                           label={null}
                           size="small"
@@ -543,7 +540,7 @@ function FormsTile({ className }: { className: string }) {
                           defaultValue="Research"
                         />
                       </div>,
-                      <div key="i-Disabled" data-fixed style={{ zoom: 1 }}>
+                      <div key="i-Disabled" data-fixed>
                         <TextInput
                           label={null}
                           aria-label="Disabled"
@@ -551,7 +548,7 @@ function FormsTile({ className }: { className: string }) {
                           disabled
                         />
                       </div>,
-                      <div key="s-Disabled" data-fixed style={{ zoom: 1 }}>
+                      <div key="s-Disabled" data-fixed>
                         <Select
                           label={null}
                           size="small"
@@ -657,7 +654,6 @@ function FormsTile({ className }: { className: string }) {
               view: (
                 <States
                   rows
-                  zoom={0.85}
                   items={[
                     [
                       "Small",
@@ -702,7 +698,7 @@ function FormsTile({ className }: { className: string }) {
             {
               name: "Field",
               view: (
-                <div className="stg-pop w-full" style={{ zoom: 0.62 }}>
+                <div className="stg-pop w-full">
                   <TextInput
                     label="Label"
                     help="Help text"
@@ -718,11 +714,7 @@ function FormsTile({ className }: { className: string }) {
             {
               name: "Select, open",
               view: (
-                <div
-                  className="stg-select-open w-full"
-                  data-fixed
-                  style={{ zoom: 0.5 }}
-                >
+                <div className="stg-select-open w-full" data-fixed>
                   <Select label={null} size="small" options={OPTIONS} open />
                 </div>
               ),
@@ -769,13 +761,13 @@ function GroupTile({ className }: { className: string }) {
         >
           {([undefined, "hover", "focus"] as const).flatMap((state) =>
             (["secondary", "tertiary"] as const).map((variant) => (
-              <div key={`${variant}-${state}`} data-fixed style={{ zoom: 0.6 }}>
+              <div key={`${variant}-${state}`} data-fixed>
                 <ButtonGroup variant={variant} count={3} state={state} />
               </div>
             ))
           )}
           {(["secondary", "tertiary"] as const).map((variant) => (
-            <div key={variant} data-fixed style={{ zoom: 0.6 }}>
+            <div key={variant} data-fixed>
               <ButtonGroup variant={variant} type="icons" />
             </div>
           ))}
@@ -790,7 +782,7 @@ function TabsTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Tabs</span>
       <div className="stg-bento-tile">
-        <div style={{ zoom: 0.72 }}>
+        <div>
           <Tabs
             labels={["Overview", "Research", "News"]}
             idBase="ads-bento-tabs"
@@ -808,10 +800,10 @@ function PagesTile({ className }: { className: string }) {
       <span className="stg-tile-cap">Pagination</span>
       <div className="stg-bento-tile">
         <div className="flex flex-col items-center gap-2.5">
-          <div style={{ zoom: 0.8 }}>
+          <div>
             <Pagination total={12} />
           </div>
-          <div className="stg-forms-line" data-fixed style={{ zoom: 0.6 }}>
+          <div className="stg-forms-line" data-fixed>
             <Pagination total={12} page={1} />
             <Pagination total={12} page={12} />
           </div>
@@ -827,8 +819,8 @@ function MarksTile({ className }: { className: string }) {
       <span className="stg-tile-cap">Marks</span>
       <div className="stg-bento-tile">
         <Board
-          lay="column"
-          gap={18}
+          lay="row"
+          gap={40}
           scenes={[
             {
               name: "Powered by Claude",
@@ -841,7 +833,6 @@ function MarksTile({ className }: { className: string }) {
                   <PlayButton size="small" />
                   <PlayButton size="small" state="hover" />
                   <PlayButton size="small" state="focus" />
-                  <PlayButton />
                 </div>
               ),
             },
@@ -900,7 +891,7 @@ function AudioTile({ className }: { className: string }) {
             {
               name: "Article",
               view: (
-                <div className="w-full" style={{ zoom: 0.8 }}>
+                <div className="w-full">
                   <AudioPlayer version={2} />
                 </div>
               ),
@@ -908,7 +899,7 @@ function AudioTile({ className }: { className: string }) {
             {
               name: "Podcast",
               view: (
-                <div className="w-full" style={{ zoom: 0.8 }}>
+                <div className="w-full">
                   <AudioPlayer version={1} />
                 </div>
               ),
@@ -926,13 +917,13 @@ function MetaTile({ className }: { className: string }) {
       <span className="stg-tile-cap">Metadata</span>
       <div className="stg-bento-tile">
         <Board
-          lay="column"
-          gap={14}
+          lay="row"
+          gap={24}
           scenes={[
             {
               name: "Values",
               view: (
-                <div className="w-full" style={{ zoom: 0.66 }}>
+                <div className="w-full">
                   <AnalysisMetadata value="mono" />
                   <AnalysisMetadata value="link" />
                   <AnalysisMetadata value="list">
@@ -946,7 +937,7 @@ function MetaTile({ className }: { className: string }) {
             {
               name: "Table of contents",
               view: (
-                <div className="w-full" style={{ zoom: 0.66 }}>
+                <div className="w-full">
                   {SECTIONS.slice(0, 5).map((label, i) => (
                     <AnalysisMetadata
                       key={label}

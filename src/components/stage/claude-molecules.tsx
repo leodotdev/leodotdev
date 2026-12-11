@@ -121,9 +121,7 @@ export function ButtonsTile({ className }: { className: string }) {
                       />,
                       <Button key="i" variant={name} icon="only" />,
                     ].map((button, i) => (
-                      <div key={`${name}-${i}`} style={{ zoom: 0.85 }}>
-                        {button}
-                      </div>
+                      <div key={`${name}-${i}`}>{button}</div>
                     ))
                   )}
                 </div>
@@ -136,7 +134,6 @@ export function ButtonsTile({ className }: { className: string }) {
               name: "Interactive states",
               view: (
                 <Matrix
-                  zoom={0.9}
                   cols={["Default", "Hover", "Focus"]}
                   rows={VARIANTS.map((name) => [
                     title(name),
@@ -183,31 +180,31 @@ export function FormsTile({ className }: { className: string }) {
                 <div className="stg-forms" data-lay="stack">
                   <div className="stg-forms-fields">
                     {[
-                      <div key="0" data-fixed style={{ zoom: 0.8 }}>
+                      <div key="0" data-fixed>
                         <TextInput />
                       </div>,
-                      <div key="1" data-fixed style={{ zoom: 0.8 }}>
+                      <div key="1" data-fixed>
                         <TextInput state="focus" />
                       </div>,
-                      <div key="2" data-fixed style={{ zoom: 0.8 }}>
+                      <div key="2" data-fixed>
                         <TextInput
                           trailing="icon"
                           defaultValue="Thank-you note"
                         />
                       </div>,
-                      <div key="3" data-fixed style={{ zoom: 0.8 }}>
+                      <div key="3" data-fixed>
                         <TextInput leading />
                       </div>,
-                      <div key="4" data-fixed style={{ zoom: 0.8 }}>
+                      <div key="4" data-fixed>
                         <TextInput trailing="icon" />
                       </div>,
-                      <div key="5" data-fixed style={{ zoom: 0.8 }}>
+                      <div key="5" data-fixed>
                         <TextInput trailing="button" />
                       </div>,
-                      <div key="6" data-fixed style={{ zoom: 0.8 }}>
+                      <div key="6" data-fixed>
                         <TextInput size="larger" />
                       </div>,
-                      <div key="7" data-fixed style={{ zoom: 0.8 }}>
+                      <div key="7" data-fixed>
                         <TextInput size="larger" trailing="button" />
                       </div>,
                     ]}
@@ -257,11 +254,7 @@ export function FormsTile({ className }: { className: string }) {
                         {""}
                       </Check>
                     </div>
-                    <div
-                      className="stg-forms-line"
-                      data-fixed
-                      style={{ zoom: 0.88 }}
-                    >
+                    <div className="stg-forms-line" data-fixed>
                       <Switch key="o">{""}</Switch>
                       <Switch key="h" state="hover">
                         {""}
@@ -354,7 +347,7 @@ export function TabsTile({ className }: { className: string }) {
       <div className="stg-bento-tile">
         <Board
           lay="column"
-          gap={18}
+          gap={8}
           scenes={[
             { name: "Small", view: <Tabs size="small" max={3} /> },
             { name: "Icons", view: <Tabs size="small" icons max={3} /> },

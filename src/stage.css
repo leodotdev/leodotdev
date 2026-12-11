@@ -388,6 +388,15 @@
 .stg-mason {
   --clip-h: min(100cqh, 100cqw * 1664 / 2560);
 }
+/* A row narrower than the Stage sits in its middle (Leo, 2026-12-11, of
+   Claude.com's seven clips: "should be centered here"); a wider one
+   starts at its left. */
+.stg-mason > :first-child {
+  margin-left: auto;
+}
+.stg-mason > :last-child {
+  margin-right: auto;
+}
 .stg-mason-col {
   display: flex;
   flex: none;
@@ -856,9 +865,6 @@ html.show-grid:has(.stg) body::after {
     scrollbar-width: none;
   }
   .stg-view .stg-basics {
-    /* The first column is two, so the Button Group can sit beside the
-       Tabs over the Pagination under the Buttons, which span both. */
-    grid-template-columns: 372px 276px 640px 640px 280px 560px 320px;
     grid-template-rows: repeat(24, minmax(0, 1fr));
     width: max-content;
     height: calc(var(--scr-h) / 0.8);
@@ -879,53 +885,93 @@ html.show-grid:has(.stg) body::after {
     min-height: 0;
     overflow: hidden;
   }
-  .stg-basics > .stg-m-buttons {
-    grid-area: 1 / 1 / span 13 / span 2;
+  /* Each project's row has a grid of its own, every tile sized to what it
+     shows at the row's one scale (Leo, 2026-12-11: "components should all
+     be scaled the same in tiles, i think 80%", and "dont be afraid to
+     resize tiles to best fit things"): columns as wide as their widest
+     tile's contents, each cut on the 24 rows at its tiles' heights. */
+  .stg-view .stg-basics.stg-basics-a {
+    grid-template-columns: 690px 500px 635px 436px 716px 716px;
   }
-  /* Two more columns since 2026-12-11 ("add more masonry items to atoms &
-     molecules"): the type scale over the audio player or the tabs, and
-     the metadata or the select over the topic and date or the carousel's
-     controls. */
-  .stg-basics > .stg-x-scale {
+  .stg-basics-a > .stg-m-buttons {
+    grid-area: 1 / 1 / span 9 / span 1;
+  }
+  .stg-basics-a > .stg-m-group {
+    grid-area: 10 / 1 / span 10 / span 1;
+  }
+  .stg-basics-a > .stg-m-tabs {
+    grid-area: 20 / 1 / span 5 / span 1;
+  }
+  .stg-basics-a > .stg-a-type {
+    grid-area: 1 / 2 / span 9 / span 1;
+  }
+  .stg-basics-a > .stg-a-color {
+    grid-area: 10 / 2 / span 15 / span 1;
+  }
+  .stg-basics-a > .stg-m-forms {
+    grid-area: 1 / 3 / span 15 / span 1;
+  }
+  .stg-basics-a > .stg-a-layout {
+    grid-area: 16 / 3 / span 9 / span 1;
+  }
+  .stg-basics-a > .stg-m-menu {
+    grid-area: 1 / 4 / span 17 / span 1;
+  }
+  .stg-basics-a > .stg-m-pages {
+    grid-area: 18 / 4 / span 7 / span 1;
+  }
+  .stg-basics-a > .stg-x-audio {
+    grid-area: 1 / 5 / span 13 / span 1;
+  }
+  .stg-basics-a > .stg-x-scale {
+    grid-area: 14 / 5 / span 11 / span 1;
+  }
+  .stg-basics-a > .stg-x-meta {
     grid-area: 1 / 6 / span 14 / span 1;
   }
-  .stg-basics > :is(.stg-x-audio, .stg-x-tabs) {
-    grid-area: 15 / 6 / span 10 / span 1;
+  .stg-basics-a > .stg-a-art {
+    grid-area: 15 / 6 / span 5 / span 1;
   }
-  .stg-basics > :is(.stg-x-meta, .stg-x-select) {
-    grid-area: 1 / 7 / span 15 / span 1;
+  .stg-basics-a > .stg-x-topic {
+    grid-area: 20 / 6 / span 5 / span 1;
   }
-  .stg-basics > :is(.stg-x-topic, .stg-x-carousel) {
-    grid-area: 16 / 7 / span 9 / span 1;
+  .stg-view .stg-basics.stg-basics-c {
+    grid-template-columns: 615px 540px 682px 325px 300px;
   }
-  .stg-basics > .stg-m-tooltip {
-    grid-area: 14 / 1 / span 11 / span 2;
+  .stg-basics-c > .stg-m-buttons {
+    grid-area: 1 / 1 / span 12 / span 1;
   }
-  .stg-basics > .stg-m-group {
-    grid-area: 14 / 1 / span 11 / span 1;
+  .stg-basics-c > .stg-m-tooltip {
+    grid-area: 13 / 1 / span 6 / span 1;
   }
-  .stg-basics > .stg-m-tabs {
-    grid-area: 14 / 2 / span 5 / span 1;
+  .stg-basics-c > .stg-x-tabs {
+    grid-area: 19 / 1 / span 6 / span 1;
   }
-  .stg-basics > .stg-m-pages {
-    grid-area: 19 / 2 / span 6 / span 1;
+  .stg-basics-c > .stg-a-type {
+    grid-area: 1 / 2 / span 12 / span 1;
   }
-  .stg-basics > .stg-a-type {
-    grid-area: 1 / 3 / span 10 / span 1;
+  .stg-basics-c > .stg-x-scale {
+    grid-area: 13 / 2 / span 12 / span 1;
   }
-  .stg-basics > .stg-a-color {
-    grid-area: 11 / 3 / span 14 / span 1;
+  .stg-basics-c > .stg-m-forms {
+    grid-area: 1 / 3 / span 16 / span 1;
   }
-  .stg-basics > .stg-m-forms {
-    grid-area: 1 / 4 / span 16 / span 1;
+  .stg-basics-c > .stg-a-layout {
+    grid-area: 17 / 3 / span 8 / span 1;
   }
-  .stg-basics > .stg-a-layout {
-    grid-area: 17 / 4 / span 8 / span 1;
+  .stg-basics-c > .stg-a-color {
+    grid-area: 1 / 4 / span 14 / span 1;
   }
-  .stg-basics > .stg-a-art {
+  .stg-basics-c > .stg-x-select {
+    grid-area: 15 / 4 / span 5 / span 1;
+  }
+  .stg-basics-c > .stg-x-carousel {
+    grid-area: 20 / 4 / span 5 / span 1;
+  }
+  .stg-basics-c > .stg-a-art {
     grid-area: 1 / 5 / span 9 / span 1;
   }
-  .stg-basics > .stg-m-menu {
+  .stg-basics-c > .stg-m-menu {
     grid-area: 10 / 5 / span 15 / span 1;
   }
 }
@@ -946,16 +992,10 @@ html.show-grid:has(.stg) body::after {
   /* (At the screen's height the menu and the art are a little taller than
      their tiles: drawn a step smaller, whole. By the view's width, which
      is named: a tile is a nearer container.) */
-  .stg-view .stg-basics .stg-m-menu .stg-bento-tile > *,
-  .stg-view .stg-basics .stg-a-art .stg-scene > * {
-    zoom: 0.84;
-  }
-  .stg-view .stg-basics .stg-bento-btns {
-    zoom: 0.72;
-  }
-  .stg-view .stg-basics .stg-bento-art {
-    zoom: 0.4;
-  }
+  /* Nothing in a tile has a scale of its own (Leo, 2026-12-11:
+     "components should all be scaled the same in tiles, i think 80%"):
+     the row's one zoom is the only one, and a tile is sized to what it
+     shows. */
   .stg-view .stg-basics {
     --stg-bp: 14px;
   }
@@ -1879,4 +1919,9 @@ html:not(.dark) .stg {
   justify-content: center;
   gap: 28px;
   min-width: 0;
+}
+
+/* Claude.com's menu is two pixels taller than its fifteen rows. */
+.stg-view .stg-basics-c > .stg-m-menu > .stg-bento-tile {
+  padding-bottom: 16px;
 }
