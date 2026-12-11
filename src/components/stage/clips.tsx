@@ -34,28 +34,27 @@ export function AnthropicStrip() {
 /**
  * The row's items in columns, for a masonry that scrolls sideways (Leo,
  * 2026-12-11: "overview hscroll should become bento/masonry hscroll,
- * should be same way we display many 'items'"): a column is one item at
- * the row's whole height, or two stacked where they come out wide enough
- * together, by turns, so the row is a mix of large and small. Nothing is
- * cropped: a column of two is as wide as makes their two heights fill it.
- * Takes the items' shapes (width over height) and returns runs of indexes.
+ * should be same way we display many 'items'"): a column is two items
+ * stacked wherever the two come out wide enough together, and one alone
+ * only where they would not (a tall one). Nothing is cropped: a column of
+ * two is as wide as makes their two heights fill it. No item is as tall as
+ * the row (the same day: "none should take up the whole height"; for a
+ * few hours a column was one item at the row's whole height and then two
+ * stacked, by turns): one alone is shorter than the row and set against
+ * its top or its foot, by turns (`data-solo`). Takes the items' shapes
+ * (width over height) and returns runs of indexes.
  */
 export function columns(ratios: Array<number>) {
   const cols: Array<Array<number>> = []
-  let paired = true
   for (let i = 0; i < ratios.length; i++) {
     const next = ratios.at(i + 1)
     // Two stacked share a width: as a column they are this wide for
     // their height.
     const both = next ? 1 / (1 / ratios[i] + 1 / next) : 0
-    if (!paired && both >= 0.45) {
+    if (both >= 0.45) {
       cols.push([i, i + 1])
       i++
-      paired = true
-    } else {
-      cols.push([i])
-      paired = false
-    }
+    } else cols.push([i])
   }
   return cols
 }
@@ -70,10 +69,11 @@ function Strip({ all }: { all: Array<StripItem> }) {
       aria-label="Clips of the finished site"
       className="stg-strip stg-mason"
     >
-      {cols.map((col) => (
+      {cols.map((col, n) => (
         <li
           key={col[0]}
           className="stg-mason-col"
+          data-solo={col.length > 1 ? undefined : n % 2 ? "down" : "up"}
           style={{
             aspectRatio:
               1 / col.reduce((sum, i) => sum + 1 / items[i].ratio, 0),
