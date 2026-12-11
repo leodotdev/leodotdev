@@ -420,11 +420,16 @@ export function Stage({ project }: { project: StageProject }) {
         .slice(0, pick)
         .reduce((sum, p) => sum + timeOf(p), 0)
       const bar = line.current?.children[at] as HTMLElement | undefined
+      // The overview, a project's first segment, has no playhead (Leo,
+      // 2026-12-11: "except overview, make that just flat and filled when
+      // on it"): its bar is full for as long as it is the one showing.
       bar?.style.setProperty(
         "--fill",
-        String(
-          Math.min(1, (before + through * timeOf(seg.parts[pick])) / total)
-        )
+        at === 0
+          ? "1"
+          : String(
+              Math.min(1, (before + through * timeOf(seg.parts[pick])) / total)
+            )
       )
     }
     cursor.current = null
@@ -434,10 +439,18 @@ export function Stage({ project }: { project: StageProject }) {
       frame = requestAnimationFrame(tick)
       const by = Math.min(100, now - last)
       last = now
-      if (calm.matches || over.current || !seen || document.hidden) return
+      if (calm.matches || !seen || document.hidden) return
       // (Nor while a picture from the Stage is open large: a lightbox.)
       if (document.querySelector(".stka-veil")) return
-      spent.current += by
+      // A part its demo cursor is playing keeps its playhead while the
+      // visitor's pointer is in the Stage (Leo, 2026-12-11: "the playheads
+      // should still work for these, moving along with the democursor"):
+      // the cursor stops itself when the pointer comes into its figure, and
+      // the bar follows the cursor, so it stood still only where the
+      // pointer was in the Stage but the cursor was still going. A part
+      // that goes by its time still waits for the pointer to leave.
+      if (over.current && !cursor.current) return
+      if (!over.current) spent.current += by
       const time = timeOf(segments[at].parts[pick])
       // A part with a demo cursor goes by the cursor (Leo, 2026-12-09:
       // "this should fill/progress as the demo cursor advances"): the bar
