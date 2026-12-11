@@ -1207,8 +1207,9 @@ html:root:has(.stg) {
   z-index: 40;
   top: 0;
   left: 0;
-  width: 12px;
-  height: 19px;
+  /* (Twice the system's size, as the figures' cursor is.) */
+  width: 24px;
+  height: 38px;
   max-width: none;
   opacity: 0;
   pointer-events: none;
@@ -1217,9 +1218,9 @@ html:root:has(.stg) {
     opacity 0.15s ease;
 }
 .stg-hand[src$="pointer.svg"] {
-  width: 17px;
-  height: 18px;
-  margin: 0 0 0 -5px;
+  width: 34px;
+  height: 36px;
+  margin: 0 0 0 -10px;
 }
 .stg-parts button[data-state="hover"] {
   color: var(--color-foreground);
