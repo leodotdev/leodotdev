@@ -34,27 +34,29 @@ export function AnthropicStrip() {
 /**
  * The row's items in columns, for a masonry that scrolls sideways (Leo,
  * 2026-12-11: "overview hscroll should become bento/masonry hscroll,
- * should be same way we display many 'items'"): a column is two items
- * stacked wherever the two come out wide enough together, and one alone
- * only where they would not (a tall one). Nothing is cropped: a column of
- * two is as wide as makes their two heights fill it. No item is as tall as
- * the row (the same day: "none should take up the whole height"; for a
- * few hours a column was one item at the row's whole height and then two
- * stacked, by turns): one alone is shorter than the row and set against
- * its top or its foot, by turns (`data-solo`). Takes the items' shapes
- * (width over height) and returns runs of indexes.
+ * should be same way we display many 'items'"): every column is two items
+ * stacked, filling the row's height between them, so no item is as tall
+ * as the row and no column leaves room over or under it (the same day:
+ * "none should take up the whole height", then, of lone items set short
+ * against the top or the foot, "but there shouldnt be gaps either").
+ * Nothing is cropped: a column is as wide as makes its items' heights
+ * fill it. With an odd number, one column is three: the three in a row
+ * that come out widest together. Takes the items' shapes (width over
+ * height) and returns runs of indexes.
  */
 export function columns(ratios: Array<number>) {
+  // How wide a stack of these is for its height.
+  const wide = (from: number, count: number) =>
+    1 / ratios.slice(from, from + count).reduce((sum, r) => sum + 1 / r, 0)
+  let three = -1
+  if (ratios.length % 2 && ratios.length >= 3)
+    for (let i = 0; i + 3 <= ratios.length; i += 2)
+      if (three < 0 || wide(i, 3) > wide(three, 3)) three = i
   const cols: Array<Array<number>> = []
-  for (let i = 0; i < ratios.length; i++) {
-    const next = ratios.at(i + 1)
-    // Two stacked share a width: as a column they are this wide for
-    // their height.
-    const both = next ? 1 / (1 / ratios[i] + 1 / next) : 0
-    if (both >= 0.45) {
-      cols.push([i, i + 1])
-      i++
-    } else cols.push([i])
+  for (let i = 0; i < ratios.length;) {
+    const count = Math.min(i === three ? 3 : 2, ratios.length - i)
+    cols.push(Array.from({ length: count }, (_, k) => i + k))
+    i += count
   }
   return cols
 }
@@ -69,11 +71,10 @@ function Strip({ all }: { all: Array<StripItem> }) {
       aria-label="Clips of the finished site"
       className="stg-strip stg-mason"
     >
-      {cols.map((col, n) => (
+      {cols.map((col) => (
         <li
           key={col[0]}
           className="stg-mason-col"
-          data-solo={col.length > 1 ? undefined : n % 2 ? "down" : "up"}
           style={{
             aspectRatio:
               1 / col.reduce((sum, i) => sum + 1 / items[i].ratio, 0),

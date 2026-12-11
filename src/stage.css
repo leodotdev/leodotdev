@@ -395,18 +395,6 @@
   gap: 12px;
   height: var(--clip-h);
 }
-/* An item alone in its column is shorter than the row, against its top
-   or its foot by turns (Leo, 2026-12-11: "none should take up the whole
-   height"); the margin keeps the column's place in the row's middle. */
-.stg-mason-col[data-solo] {
-  height: calc(var(--clip-h) * 0.72);
-}
-.stg-mason-col[data-solo="up"] {
-  margin-bottom: calc(var(--clip-h) * 0.28);
-}
-.stg-mason-col[data-solo="down"] {
-  margin-top: calc(var(--clip-h) * 0.28);
-}
 .stg-mason .stg-clip {
   flex: 1 1 0;
   width: 100%;
