@@ -12,7 +12,7 @@ import { STYLES } from "@/components/work/claude/pages/typography"
 import { useState } from "react"
 import { Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
-import { Matrix, Reel, States, pop } from "@/components/stage/reel"
+import { Matrix, Reel } from "@/components/stage/reel"
 
 // The Claude.com molecules on the Stage, as tiles of a bento box (the box
 // itself, with the atoms' tiles in it too, is claude-basics.tsx)
@@ -39,8 +39,6 @@ const FORMS: Array<DemoStep> = [
   { on: ".stg-m-forms .cds-input .cds-btn", click: true },
   { on: checkbox, nth: 0, click: true },
   { on: checkbox, nth: 0, click: true, rest: 300 },
-  { on: '.stg-m-forms input[name="bento-radio"]', nth: 1, click: true },
-  { on: '.stg-m-forms input[name="bento-radio"]', nth: 0, click: true },
   { on: ".stg-m-forms .cds-switch input", nth: 0, click: true },
   { on: ".stg-m-forms .cds-switch input", nth: 0, click: true, rest: 600 },
 ]
@@ -173,136 +171,67 @@ export function FormsTile({ className }: { className: string }) {
           delay={1750}
           time={3400}
           scenes={[
+            // Every state at once (Leo, 2026-12-11: "do the same for forms,
+            // show as many states at once"): the text input's states,
+            // variants, and sizes in two columns, and beside them the
+            // checkbox's, the radio's, and the switch's states, a line
+            // each. No labels; there was a scene to each. (The system's
+            // stylesheet has no disabled or error style for these.)
             {
-              name: "Text input",
+              name: "States",
               view: (
-                <div className="stg-pop flex w-full justify-center">
-                  <TextInput trailing="button" />
-                </div>
-              ),
-            },
-            {
-              name: "Input states",
-              view: (
-                <States
-                  rows
-                  zoom={0.9}
-                  items={[
-                    ["Default", <TextInput key="d" />],
-                    ["Focus", <TextInput key="f" state="focus" />],
-                    [
-                      "Value",
-                      <TextInput
-                        key="v"
-                        trailing="icon"
-                        defaultValue="Thank-you note"
-                      />,
-                    ],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Input variants",
-              view: (
-                <States
-                  rows
-                  zoom={0.9}
-                  items={[
-                    ["Leading", <TextInput key="l" leading />],
-                    ["Trailing", <TextInput key="t" trailing="icon" />],
-                    ["Action", <TextInput key="b" trailing="button" />],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Input sizes",
-              view: (
-                <States
-                  rows
-                  zoom={0.9}
-                  items={[
-                    ["Medium", <TextInput key="m" />],
-                    ["Larger", <TextInput key="l" size="larger" />],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Checkbox & Radio",
-              view: (
-                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-                  {[
-                    <Check key="c" defaultChecked>
-                      Selected
-                    </Check>,
-                    <Check
-                      key="1"
-                      type="radio"
-                      name="bento-radio"
-                      defaultChecked
-                    >
-                      One
-                    </Check>,
-                    <Check key="2" type="radio" name="bento-radio">
-                      Two
-                    </Check>,
-                  ].map((control, i) => (
-                    <span key={i} className="stg-pop" style={pop(i * 3)}>
-                      {control}
-                    </span>
-                  ))}
-                </div>
-              ),
-            },
-            {
-              name: "Checkbox states",
-              view: (
-                <States
-                  items={[
-                    ["Default", <Check key="d">{""}</Check>],
-                    [
-                      "Hover",
+                <div className="stg-forms">
+                  <div className="stg-forms-fields">
+                    {[
+                      <div key="0" data-fixed style={{ zoom: 0.76 }}>
+                        <TextInput />
+                      </div>,
+                      <div key="1" data-fixed style={{ zoom: 0.76 }}>
+                        <TextInput state="focus" />
+                      </div>,
+                      <div key="2" data-fixed style={{ zoom: 0.76 }}>
+                        <TextInput
+                          trailing="icon"
+                          defaultValue="Thank-you note"
+                        />
+                      </div>,
+                      <div key="3" data-fixed style={{ zoom: 0.76 }}>
+                        <TextInput leading />
+                      </div>,
+                      <div key="4" data-fixed style={{ zoom: 0.76 }}>
+                        <TextInput trailing="icon" />
+                      </div>,
+                      <div key="5" data-fixed style={{ zoom: 0.76 }}>
+                        <TextInput trailing="button" />
+                      </div>,
+                      <div key="6" data-fixed style={{ zoom: 0.76 }}>
+                        <TextInput size="larger" />
+                      </div>,
+                      <div key="7" data-fixed style={{ zoom: 0.76 }}>
+                        <TextInput size="larger" trailing="button" />
+                      </div>,
+                    ]}
+                  </div>
+                  <div className="stg-forms-side">
+                    <div className="stg-forms-line" data-fixed>
+                      <Check key="d">{""}</Check>
                       <Check key="h" state="hover">
                         {""}
-                      </Check>,
-                    ],
-                    [
-                      "Focus",
+                      </Check>
                       <Check key="f" state="focus">
                         {""}
-                      </Check>,
-                    ],
-                    [
-                      "Checked",
+                      </Check>
                       <Check key="c" defaultChecked>
                         {""}
-                      </Check>,
-                    ],
-                    [
-                      "Mixed",
+                      </Check>
                       <Check key="m" indeterminate>
                         {""}
-                      </Check>,
-                    ],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Radio states",
-              view: (
-                <States
-                  items={[
-                    [
-                      "Default",
+                      </Check>
+                    </div>
+                    <div className="stg-forms-line" data-fixed>
                       <Check key="d" type="radio" name="bento-r-d">
                         {""}
-                      </Check>,
-                    ],
-                    [
-                      "Hover",
+                      </Check>
                       <Check
                         key="h"
                         type="radio"
@@ -310,10 +239,7 @@ export function FormsTile({ className }: { className: string }) {
                         state="hover"
                       >
                         {""}
-                      </Check>,
-                    ],
-                    [
-                      "Focus",
+                      </Check>
                       <Check
                         key="f"
                         type="radio"
@@ -321,10 +247,7 @@ export function FormsTile({ className }: { className: string }) {
                         state="focus"
                       >
                         {""}
-                      </Check>,
-                    ],
-                    [
-                      "Selected",
+                      </Check>
                       <Check
                         key="c"
                         type="radio"
@@ -332,58 +255,29 @@ export function FormsTile({ className }: { className: string }) {
                         defaultChecked
                       >
                         {""}
-                      </Check>,
-                    ],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Switch",
-              view: (
-                <div className="flex items-center justify-center gap-6">
-                  {[
-                    <Switch key="on" defaultChecked>
-                      On
-                    </Switch>,
-                    <Switch key="blue" tone="blue" defaultChecked>
-                      Blue
-                    </Switch>,
-                  ].map((control, i) => (
-                    <span key={i} className="stg-pop" style={pop(i * 3)}>
-                      {control}
-                    </span>
-                  ))}
-                </div>
-              ),
-            },
-            {
-              name: "Switch states",
-              view: (
-                <States
-                  zoom={0.8}
-                  items={[
-                    ["Off", <Switch key="o">{""}</Switch>],
-                    [
-                      "Hover",
+                      </Check>
+                    </div>
+                    <div
+                      className="stg-forms-line"
+                      data-fixed
+                      style={{ zoom: 0.88 }}
+                    >
+                      <Switch key="o">{""}</Switch>
                       <Switch key="h" state="hover">
                         {""}
-                      </Switch>,
-                    ],
-                    [
-                      "Focus",
+                      </Switch>
                       <Switch key="f" state="focus">
                         {""}
-                      </Switch>,
-                    ],
-                    [
-                      "On",
+                      </Switch>
                       <Switch key="n" defaultChecked>
                         {""}
-                      </Switch>,
-                    ],
-                  ]}
-                />
+                      </Switch>
+                      <Switch key="b" tone="blue" defaultChecked>
+                        {""}
+                      </Switch>
+                    </div>
+                  </div>
+                </div>
               ),
             },
           ]}

@@ -829,7 +829,7 @@ html.show-grid:has(.stg) body::after {
     scrollbar-width: none;
   }
   .stg-view .stg-basics {
-    grid-template-columns: 600px 430px 340px 280px 340px 320px;
+    grid-template-columns: 600px 430px 640px 280px 340px 320px;
     grid-template-rows: repeat(24, minmax(0, 1fr));
     width: max-content;
     height: calc(var(--scr-h) / 0.8);
@@ -1714,4 +1714,37 @@ html:not(.dark) .stg {
 }
 .stg-scale-row > :last-child {
   line-height: 1;
+}
+
+/* The Forms tile's matrix of states (Leo, 2026-12-11: "do the same for
+   forms, show as many states at once"): the fields in two columns, a row
+   to a state, and beside them the small controls, a line to each, with no
+   labels. */
+.stg-forms {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+}
+.stg-forms-fields {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+  max-width: 400px;
+}
+.stg-forms-side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 170px;
+}
+.stg-forms-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }

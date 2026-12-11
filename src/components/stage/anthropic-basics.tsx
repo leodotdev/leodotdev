@@ -57,8 +57,6 @@ const STEPS: Array<DemoStep> = [
   // (Each control is pressed twice, so it comes back to how it started.)
   { on: ".stg-m-forms .ads-checkbox input", nth: 0, click: true },
   { on: ".stg-m-forms .ads-checkbox input", nth: 0, click: true, rest: 300 },
-  { on: ".stg-m-forms .ads-radio", nth: 1, click: true },
-  { on: ".stg-m-forms .ads-radio", nth: 0, click: true },
   { on: ".stg-m-forms [role='slider']", nth: 0, drag: 30 },
   { on: ".stg-m-forms [role='slider']", nth: 0, drag: 60, rest: 500 },
   { on: ".stg-m-menu .ads-menu-item", nth: 1 },
@@ -448,85 +446,202 @@ function FormsTile({ className }: { className: string }) {
           delay={1750}
           time={3400}
           scenes={[
+            // Every state at once (Leo, 2026-12-11: "do the same for forms,
+            // show as many states at once, and disabled doesnt need its
+            // own, fit in to the matrix somehow"): the text input and the
+            // select side by side, a row to each state (default, hover,
+            // focus, filled, error, disabled), and beside them the
+            // checkbox's and the radio's states, the checkbox's sizes, the
+            // slider, and its range. No labels; there was a scene to each.
             {
-              name: "Text input",
+              name: "States",
               view: (
-                <div className="stg-pop w-full max-w-[300px]">
-                  <TextInput label={null} aria-label="Text input" />
-                </div>
-              ),
-            },
-            // The field's six states, as the file sets them out, in one scene.
-            {
-              name: "Input states",
-              view: (
-                <States
-                  rows
-                  zoom={0.9}
-                  items={[
-                    [
-                      "Default",
-                      <TextInput
-                        key="d"
-                        label={null}
+                <div className="stg-forms">
+                  <div className="stg-forms-fields">
+                    {[
+                      <div key="i-Default" data-fixed style={{ zoom: 1 }}>
+                        <TextInput
+                          label={null}
+                          aria-label="Default"
+                          size="small"
+                        />
+                      </div>,
+                      <div key="s-Default" data-fixed style={{ zoom: 1 }}>
+                        <Select label={null} size="small" options={OPTIONS} />
+                      </div>,
+                      <div key="i-Hover" data-fixed style={{ zoom: 1 }}>
+                        <TextInput
+                          label={null}
+                          aria-label="Hover"
+                          size="small"
+                          state="hover"
+                        />
+                      </div>,
+                      <div key="s-Hover" data-fixed style={{ zoom: 1 }}>
+                        <Select
+                          label={null}
+                          size="small"
+                          options={OPTIONS}
+                          state="hover"
+                        />
+                      </div>,
+                      <div key="i-Focus" data-fixed style={{ zoom: 1 }}>
+                        <TextInput
+                          label={null}
+                          aria-label="Focus"
+                          size="small"
+                          state="focus"
+                        />
+                      </div>,
+                      <div key="s-Focus" data-fixed style={{ zoom: 1 }}>
+                        <Select
+                          label={null}
+                          size="small"
+                          options={OPTIONS}
+                          state="focus"
+                        />
+                      </div>,
+                      <div key="i-Filled" data-fixed style={{ zoom: 1 }}>
+                        <TextInput
+                          label={null}
+                          aria-label="Filled"
+                          size="small"
+                          defaultValue="Input value"
+                        />
+                      </div>,
+                      <div key="s-Filled" data-fixed style={{ zoom: 1 }}>
+                        <Select
+                          label={null}
+                          size="small"
+                          options={OPTIONS}
+                          defaultValue="Research"
+                        />
+                      </div>,
+                      <div key="i-Error" data-fixed style={{ zoom: 1 }}>
+                        <TextInput
+                          label={null}
+                          aria-label="Error"
+                          size="small"
+                          error
+                          defaultValue="Input value"
+                        />
+                      </div>,
+                      <div key="s-Error" data-fixed style={{ zoom: 1 }}>
+                        <Select
+                          label={null}
+                          size="small"
+                          options={OPTIONS}
+                          error
+                          defaultValue="Research"
+                        />
+                      </div>,
+                      <div key="i-Disabled" data-fixed style={{ zoom: 1 }}>
+                        <TextInput
+                          label={null}
+                          aria-label="Disabled"
+                          size="small"
+                          disabled
+                        />
+                      </div>,
+                      <div key="s-Disabled" data-fixed style={{ zoom: 1 }}>
+                        <Select
+                          label={null}
+                          size="small"
+                          options={OPTIONS}
+                          disabled
+                        />
+                      </div>,
+                    ]}
+                  </div>
+                  <div className="stg-forms-side">
+                    <div className="stg-forms-line" data-fixed>
+                      <Checkbox key="Default" aria-label="Default">
+                        {""}
+                      </Checkbox>
+                      <Checkbox key="Hover" aria-label="Hover" state="hover">
+                        {""}
+                      </Checkbox>
+                      <Checkbox key="Focus" aria-label="Focus" state="focus">
+                        {""}
+                      </Checkbox>
+                      <Checkbox
+                        key="Checked"
+                        aria-label="Checked"
+                        defaultChecked
+                      >
+                        {""}
+                      </Checkbox>
+                      <Checkbox key="Mixed" aria-label="Mixed" indeterminate>
+                        {""}
+                      </Checkbox>
+                      <Checkbox key="Disabled" aria-label="Disabled" disabled>
+                        {""}
+                      </Checkbox>
+                    </div>
+                    <div className="stg-forms-line" data-fixed>
+                      <Radio
+                        key="Default"
+                        name="ads-bento-r-Default"
                         aria-label="Default"
-                        size="small"
-                      />,
-                    ],
-                    [
-                      "Hover",
-                      <TextInput
-                        key="h"
-                        label={null}
+                      >
+                        {""}
+                      </Radio>
+                      <Radio
+                        key="Hover"
+                        name="ads-bento-r-Hover"
                         aria-label="Hover"
-                        size="small"
                         state="hover"
-                      />,
-                    ],
-                    [
-                      "Focus",
-                      <TextInput
-                        key="f"
-                        label={null}
+                      >
+                        {""}
+                      </Radio>
+                      <Radio
+                        key="Focus"
+                        name="ads-bento-r-Focus"
                         aria-label="Focus"
-                        size="small"
                         state="focus"
-                      />,
-                    ],
-
-                    [
-                      "Value",
-                      <TextInput
-                        key="v"
-                        label={null}
-                        aria-label="Value"
-                        size="small"
-                        defaultValue="Input value"
-                      />,
-                    ],
-                    [
-                      "Error",
-                      <TextInput
-                        key="e"
-                        label={null}
-                        aria-label="Error"
-                        size="small"
-                        error
-                        defaultValue="Input value"
-                      />,
-                    ],
-                    [
-                      "Disabled",
-                      <TextInput
-                        key="x"
-                        label={null}
+                      >
+                        {""}
+                      </Radio>
+                      <Radio
+                        key="Selected"
+                        name="ads-bento-r-Selected"
+                        aria-label="Selected"
+                        defaultChecked
+                      >
+                        {""}
+                      </Radio>
+                      <Radio
+                        key="Disabled"
+                        name="ads-bento-r-Disabled"
                         aria-label="Disabled"
-                        size="small"
                         disabled
-                      />,
-                    ],
-                  ]}
-                />
+                      >
+                        {""}
+                      </Radio>
+                    </div>
+                    <div className="stg-forms-line">
+                      <Checkbox size="small" defaultChecked aria-label="Small">
+                        {""}
+                      </Checkbox>
+                      <Checkbox
+                        size="medium"
+                        defaultChecked
+                        aria-label="Medium"
+                      >
+                        {""}
+                      </Checkbox>
+                      <Checkbox size="large" defaultChecked aria-label="Large">
+                        {""}
+                      </Checkbox>
+                    </div>
+                    <Slider size="small" className="stg-forms-slider" />
+                    <Slider
+                      size="small"
+                      defaultValue={[25, 70]}
+                      className="stg-forms-slider"
+                    />
+                  </div>
+                </div>
               ),
             },
             {
@@ -593,89 +708,6 @@ function FormsTile({ className }: { className: string }) {
             },
             // The select ("Dropdown" in the file), and its states.
             {
-              name: "Select",
-              view: (
-                <div
-                  className="stg-pop w-full max-w-[300px]"
-                  style={{ zoom: 0.8 }}
-                >
-                  <Select label={null} options={OPTIONS} />
-                </div>
-              ),
-            },
-            {
-              name: "Select states",
-              view: (
-                <States
-                  rows
-                  zoom={0.9}
-                  items={[
-                    [
-                      "Default",
-                      <Select
-                        key="d"
-                        label={null}
-                        size="small"
-                        options={OPTIONS}
-                      />,
-                    ],
-                    [
-                      "Hover",
-                      <Select
-                        key="h"
-                        label={null}
-                        size="small"
-                        options={OPTIONS}
-                        state="hover"
-                      />,
-                    ],
-                    [
-                      "Focus",
-                      <Select
-                        key="f"
-                        label={null}
-                        size="small"
-                        options={OPTIONS}
-                        state="focus"
-                      />,
-                    ],
-
-                    [
-                      "Filled",
-                      <Select
-                        key="v"
-                        label={null}
-                        size="small"
-                        options={OPTIONS}
-                        defaultValue="Research"
-                      />,
-                    ],
-                    [
-                      "Error",
-                      <Select
-                        key="e"
-                        label={null}
-                        size="small"
-                        options={OPTIONS}
-                        error
-                        defaultValue="Research"
-                      />,
-                    ],
-                    [
-                      "Disabled",
-                      <Select
-                        key="x"
-                        label={null}
-                        size="small"
-                        options={OPTIONS}
-                        disabled
-                      />,
-                    ],
-                  ]}
-                />
-              ),
-            },
-            {
               name: "Select, open",
               view: (
                 <div
@@ -684,164 +716,6 @@ function FormsTile({ className }: { className: string }) {
                   style={{ zoom: 0.5 }}
                 >
                   <Select label={null} size="small" options={OPTIONS} open />
-                </div>
-              ),
-            },
-            {
-              name: "Checkbox & Radio",
-              view: row(
-                [
-                  <Checkbox key="c" defaultChecked>
-                    On
-                  </Checkbox>,
-                  <Radio key="1" name="ads-bento-radio" defaultChecked>
-                    One
-                  </Radio>,
-                  <Radio key="2" name="ads-bento-radio">
-                    Two
-                  </Radio>,
-                ],
-                "gap-6"
-              ),
-            },
-            {
-              name: "Checkbox states",
-              view: (
-                <States
-                  items={[
-                    [
-                      "Default",
-                      <Checkbox key="d" aria-label="Default">
-                        {""}
-                      </Checkbox>,
-                    ],
-                    [
-                      "Hover",
-                      <Checkbox key="h" aria-label="Hover" state="hover">
-                        {""}
-                      </Checkbox>,
-                    ],
-                    [
-                      "Focus",
-                      <Checkbox key="f" aria-label="Focus" state="focus">
-                        {""}
-                      </Checkbox>,
-                    ],
-                    [
-                      "Checked",
-                      <Checkbox key="c" aria-label="Checked" defaultChecked>
-                        {""}
-                      </Checkbox>,
-                    ],
-                    [
-                      "Mixed",
-                      <Checkbox key="m" aria-label="Mixed" indeterminate>
-                        {""}
-                      </Checkbox>,
-                    ],
-                    [
-                      "Disabled",
-                      <Checkbox key="x" aria-label="Disabled" disabled>
-                        {""}
-                      </Checkbox>,
-                    ],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Radio states",
-              view: (
-                <States
-                  items={[
-                    [
-                      "Default",
-                      <Radio key="d" name="ads-bento-r-d" aria-label="Default">
-                        {""}
-                      </Radio>,
-                    ],
-                    [
-                      "Hover",
-                      <Radio
-                        key="h"
-                        name="ads-bento-r-h"
-                        aria-label="Hover"
-                        state="hover"
-                      >
-                        {""}
-                      </Radio>,
-                    ],
-                    [
-                      "Focus",
-                      <Radio
-                        key="f"
-                        name="ads-bento-r-f"
-                        aria-label="Focus"
-                        state="focus"
-                      >
-                        {""}
-                      </Radio>,
-                    ],
-                    [
-                      "Selected",
-                      <Radio
-                        key="c"
-                        name="ads-bento-r-c"
-                        aria-label="Selected"
-                        defaultChecked
-                      >
-                        {""}
-                      </Radio>,
-                    ],
-                    [
-                      "Disabled",
-                      <Radio
-                        key="x"
-                        name="ads-bento-r-x"
-                        aria-label="Disabled"
-                        disabled
-                      >
-                        {""}
-                      </Radio>,
-                    ],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Choice sizes",
-              view: row(
-                [
-                  <Checkbox key="s" size="small" defaultChecked>
-                    Small
-                  </Checkbox>,
-                  <Checkbox key="m" size="medium" defaultChecked>
-                    Medium
-                  </Checkbox>,
-                  <Checkbox key="l" size="large" defaultChecked>
-                    Large
-                  </Checkbox>,
-                ],
-                "gap-4"
-              ),
-            },
-            {
-              name: "Slider",
-              view: (
-                <div className="stg-pop w-full max-w-[300px]">
-                  <Slider size="small" className="stg-forms-slider" />
-                </div>
-              ),
-            },
-            {
-              name: "Range",
-              view: (
-                <div className="stg-pop w-full max-w-[300px]">
-                  <Slider
-                    size="small"
-                    defaultValue={[25, 70]}
-                    className="stg-forms-slider"
-                  />
                 </div>
               ),
             },
