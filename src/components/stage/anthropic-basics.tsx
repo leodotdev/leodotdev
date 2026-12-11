@@ -19,7 +19,15 @@ import {
   Pagination,
   Tabs,
 } from "@/components/work/anthropic/pages/molecules/controls"
-import { Menu } from "@/components/work/anthropic/pages/molecules/menu"
+import {
+  Menu,
+  TopicDate,
+} from "@/components/work/anthropic/pages/molecules/menu"
+import {
+  AnalysisMetadata,
+  SECTIONS,
+} from "@/components/work/anthropic/pages/molecules/article"
+import { AudioPlayer } from "@/components/work/anthropic/pages/molecules/audio"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { Specimen } from "@/components/work/claude/ui"
@@ -73,6 +81,14 @@ const STEPS: Array<DemoStep> = [
     click: true,
     rest: 700,
   },
+  // The four added on 2026-12-11: the audio player played, scrubbed, and
+  // paused again, and a post's menu opened and shut.
+  { on: ".stg-x-audio .ads-audio-play", nth: 0, click: true, rest: 900 },
+  { on: ".stg-x-audio .ads-audio-bar", nth: 0, click: true, at: [0.6, 0.5] },
+  { on: ".stg-x-audio .ads-audio-play", nth: 0, click: true, rest: 500 },
+  { on: ".stg-x-meta .ads-meta-link", nth: 0, rest: 600 },
+  { on: ".stg-x-topic .ads-topic-date button", nth: 0, click: true, rest: 900 },
+  { on: ".stg-x-topic .ads-topic-date button", nth: 0, click: true, rest: 400 },
 ]
 
 export function AnthropicBasics() {
@@ -87,6 +103,10 @@ export function AnthropicBasics() {
         <MenuTile className="stg-span-3 stg-rows-2 stg-m-menu" />
         <TabsTile className="stg-span-5 stg-m-tabs" />
         <MarksTile className="stg-span-4 stg-a-art" />
+        <ScaleTile className="stg-x-scale" />
+        <AudioTile className="stg-x-audio" />
+        <MetaTile className="stg-x-meta" />
+        <TopicTile className="stg-x-topic" />
       </DemoCursor>
     </div>
   )
@@ -1035,6 +1055,128 @@ function MarksTile({ className }: { className: string }) {
             },
           ]}
         />
+      </div>
+    </Specimen>
+  )
+}
+
+// Four more tiles, in two more columns of the row (Leo, 2026-12-11: "add
+// more masonry items to atoms & molecules"): the type scale, the audio
+// player, a post's metadata, and its topic and date. All four are the
+// docs' own components and classes.
+
+// The scale's styles, largest to smallest, at the sizes the file gives a
+// phone (the classes are fluid; `--ads-vw` says how wide the page is).
+const SCALE = [
+  ["Display 1", "ads-display-1"],
+  ["Heading 1", "ads-heading-1"],
+  ["Heading 3", "ads-heading-3"],
+  ["Body 1", "ads-body-1"],
+  ["Body 3", "ads-body-3"],
+] as const
+
+function ScaleTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Type Scale</span>
+      <div className="stg-bento-tile">
+        <div
+          className="stg-scale"
+          style={{ "--ads-vw": "390px" } as React.CSSProperties}
+        >
+          {SCALE.map(([name, style]) => (
+            <div key={name} className="stg-scale-row">
+              <span className="ads-caption-2">{name}</span>
+              <span className={style}>Aa</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Specimen>
+  )
+}
+
+function AudioTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Audio Player</span>
+      <div className="stg-bento-tile">
+        <Reel
+          delay={1200}
+          scenes={[
+            {
+              name: "Article",
+              view: (
+                <div className="w-full" style={{ zoom: 0.8 }}>
+                  <AudioPlayer version={2} />
+                </div>
+              ),
+            },
+            {
+              name: "Podcast",
+              view: (
+                <div className="w-full" style={{ zoom: 0.8 }}>
+                  <AudioPlayer version={1} />
+                </div>
+              ),
+            },
+          ]}
+        />
+      </div>
+    </Specimen>
+  )
+}
+
+function MetaTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Metadata</span>
+      <div className="stg-bento-tile">
+        <Reel
+          delay={1700}
+          scenes={[
+            {
+              name: "Values",
+              view: (
+                <div className="w-full" style={{ zoom: 0.85 }}>
+                  <AnalysisMetadata value="mono" />
+                  <AnalysisMetadata value="link" />
+                  <AnalysisMetadata value="list">
+                    <span>Name One</span>
+                    <span>Name Two</span>
+                  </AnalysisMetadata>
+                  <AnalysisMetadata value="share" />
+                </div>
+              ),
+            },
+            {
+              name: "Table of contents",
+              view: (
+                <div className="w-full" style={{ zoom: 0.85 }}>
+                  {SECTIONS.slice(0, 5).map((label, i) => (
+                    <AnalysisMetadata
+                      key={label}
+                      value="toc"
+                      number={String(i + 1).padStart(2, "0")}
+                      label={label}
+                    />
+                  ))}
+                </div>
+              ),
+            },
+          ]}
+        />
+      </div>
+    </Specimen>
+  )
+}
+
+function TopicTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Topic & Date</span>
+      <div className="stg-bento-tile">
+        <TopicDate />
       </div>
     </Specimen>
   )

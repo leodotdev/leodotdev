@@ -379,6 +379,33 @@
   overflow: hidden;
   border-radius: 20px;
 }
+/* The row as a masonry (`columns` in clips.tsx; Leo, 2026-12-11: "overview
+   hscroll should become bento/masonry hscroll"): columns as tall as the
+   previews' screen, each one clip or two stacked, a column of two as wide
+   as makes the two fill its height at their own shapes. A clip pressed is
+   brought up over the row (`useRaise`). Until then it was one line of
+   clips 384px tall. */
+.stg-mason {
+  --clip-h: min(100cqh, 100cqw * 1664 / 2560);
+}
+.stg-mason-col {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+  height: var(--clip-h);
+}
+.stg-mason .stg-clip {
+  flex: 1 1 0;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+.stg-mason:has([data-raise]) {
+  /* (The row clips up and down as it scrolls sideways; one of its clips
+     brought up keeps inside it, since the row is the view's height.) */
+  z-index: 4;
+}
 .stg-clip > * {
   position: absolute;
   inset: 0;
@@ -802,7 +829,7 @@ html.show-grid:has(.stg) body::after {
     scrollbar-width: none;
   }
   .stg-view .stg-basics {
-    grid-template-columns: 430px 430px 340px 280px;
+    grid-template-columns: 430px 430px 340px 280px 340px 320px;
     grid-template-rows: repeat(24, minmax(0, 1fr));
     width: max-content;
     height: calc(var(--scr-h) / 0.8);
@@ -825,6 +852,22 @@ html.show-grid:has(.stg) body::after {
   }
   .stg-basics > .stg-m-buttons {
     grid-area: 1 / 1 / span 13 / span 1;
+  }
+  /* Two more columns since 2026-12-11 ("add more masonry items to atoms &
+     molecules"): the type scale over the audio player or the tabs, and
+     the metadata or the select over the topic and date or the carousel's
+     controls. */
+  .stg-basics > .stg-x-scale {
+    grid-area: 1 / 5 / span 14 / span 1;
+  }
+  .stg-basics > :is(.stg-x-audio, .stg-x-tabs) {
+    grid-area: 15 / 5 / span 10 / span 1;
+  }
+  .stg-basics > :is(.stg-x-meta, .stg-x-select) {
+    grid-area: 1 / 6 / span 15 / span 1;
+  }
+  .stg-basics > :is(.stg-x-topic, .stg-x-carousel) {
+    grid-area: 16 / 6 / span 9 / span 1;
   }
   .stg-basics > :is(.stg-m-tabs, .stg-m-tooltip) {
     grid-area: 14 / 1 / span 11 / span 1;
@@ -1096,10 +1139,10 @@ html:root:has(.stg) {
   font-size: 13px;
   line-height: 18px;
 }
-.stg-view .stg-bento > .stg-m-tooltip {
+.stg-view .stg-bento > :is(.stg-m-tooltip, .stg-x-select, .stg-x-topic) {
   overflow: visible;
 }
-.stg-view .stg-bento > .stg-m-tooltip::after {
+.stg-view .stg-bento > :is(.stg-m-tooltip, .stg-x-select, .stg-x-topic)::after {
   inset: 0;
   border-radius: var(--cds-figure-r, 20px);
   box-shadow: inset 0 0 0 var(--cds-hair, 1px) var(--color-border);
@@ -1594,66 +1637,66 @@ html:not(.dark) .stg {
 
 /* A push toward another segment pulls what is on the Stage aside (`pull`
    in stage.tsx; Leo, 2026-12-11: "previews should pull left and right if
-   i hscroll left or right, add an arch or a fan so they're being swiped
-   away at slight curvature downward"): it goes the way of the push, up to
-   64px, sinks as the square of how far, up to 22px, and leans up to 3deg
-   about a point far under it, so it leaves on an arc. A bento's tiles each
-   go a little further on their own, the later ones more, and lean their
-   own way, like a hand of cards fanned. It follows the push with no
-   easing; let go short of the next segment, it springs back. Only
-   `translate` and `rotate` move, and nothing is set at rest. */
+   i hscroll left or right"): it goes the way of the push, up to 64px,
+   straight across. A bento's tiles each go a little further on their own,
+   the later ones more. It follows the push with no easing; let go short of
+   the next segment, it springs back. Only `translate` moves, and nothing
+   is set at rest. For an hour it also sank and leaned, on an arc, which he
+   took back ("forget the curvature thing, straight to the left or right
+   is fine"): no drop and no turn. */
 .stg-box[data-pull] .stg-part > * {
-  transform-origin: 50% 300%;
-  translate: calc(var(--pull, 0) * -64px) calc(var(--drop, 0) * 22px);
-  rotate: calc(var(--pull, 0) * -3deg);
+  translate: calc(var(--pull, 0) * -64px) 0;
 }
 .stg-box[data-pull] .stg-basics > [data-figure] {
-  translate: calc(var(--pull, 0) * var(--own, 0px) * -1)
-    calc(var(--drop, 0) * var(--sink, 0px));
-  rotate: calc(var(--pull, 0) * var(--lean, 0deg));
+  translate: calc(var(--pull, 0) * var(--own, 0px) * -1) 0;
 }
 .stg-box[data-pull] .stg-basics > [data-figure]:nth-child(4n + 1) {
-  --own: 10px;
-  --sink: 4px;
-  --lean: -0.6deg;
+  --own: 8px;
 }
 .stg-box[data-pull] .stg-basics > [data-figure]:nth-child(4n + 2) {
-  --own: 22px;
-  --sink: 9px;
-  --lean: 0.9deg;
+  --own: 20px;
 }
 .stg-box[data-pull] .stg-basics > [data-figure]:nth-child(4n + 3) {
-  --own: 16px;
-  --sink: 6px;
-  --lean: -1.2deg;
+  --own: 14px;
 }
 .stg-box[data-pull] .stg-basics > [data-figure]:nth-child(4n) {
-  --own: 30px;
-  --sink: 12px;
-  --lean: 0.5deg;
+  --own: 28px;
 }
 .stg-box[data-pull="back"] .stg-part > *,
 .stg-box[data-pull="back"] .stg-basics > [data-figure] {
-  transition:
-    translate var(--spring-time, 0.5s) var(--ease-spring, ease-out),
-    rotate var(--spring-time, 0.5s) var(--ease-spring, ease-out);
+  transition: translate var(--spring-time, 0.5s) var(--ease-spring, ease-out);
 }
-/* Pushed through, it is swiped off along the same arc and fades as it
-   goes; the next segment arrives on the wave, in its place. */
+/* Pushed through, it is swiped straight off and fades as it goes; the next
+   segment arrives on the wave, in its place. */
 .stg-box[data-pull="out"] .stg-part > * {
-  translate: calc(var(--pull, 0) * -70cqw) 96px;
-  rotate: calc(var(--pull, 0) * -9deg);
+  translate: calc(var(--pull, 0) * -70cqw) 0;
   opacity: 0;
   transition:
     translate 0.24s cubic-bezier(0.32, 0.72, 0, 1),
-    rotate 0.24s cubic-bezier(0.32, 0.72, 0, 1),
     opacity 0.2s ease-out 0.04s;
 }
 .stg-box[data-pull="out"] .stg-basics > [data-figure] {
-  translate: calc(var(--pull, 0) * var(--own, 0px) * -4)
-    calc(var(--sink, 0px) * 4);
-  rotate: calc(var(--pull, 0) * var(--lean, 0deg) * 4);
-  transition:
-    translate 0.24s cubic-bezier(0.32, 0.72, 0, 1),
-    rotate 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+  translate: calc(var(--pull, 0) * var(--own, 0px) * -4) 0;
+  transition: translate 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* The Type Scale tile of the two Atoms & Molecules rows: a style to a
+   line, its name before a sample set in it, the samples on one edge. */
+.stg-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.stg-scale-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.stg-scale-row > :first-child {
+  opacity: 0.6;
+}
+.stg-scale-row > :last-child {
+  line-height: 1;
 }

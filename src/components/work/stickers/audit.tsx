@@ -1,7 +1,8 @@
 import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { Lightbox } from "@/components/work/stickers/lightbox"
-import { useGrow } from "@/components/stage/clips"
+import { columns } from "@/components/stage/clips"
+import { useRaise } from "@/components/stage/raise"
 import type { Shot } from "@/components/work/stickers/lightbox"
 import { useDriftStrip, usePicture } from "@/components/work/claude/media"
 
@@ -178,10 +179,12 @@ function Slide({
   big,
   onOpen,
 }: Slide & {
-  /** On the Stage, where a slide is as large as the other projects' clips. */
+  /** On the Stage, where a slide is as large as the other projects' clips,
+   *  and one of a column of the row's masonry, not an item of the list. */
   big: boolean
   onOpen: () => void
 }) {
+  const Item = big ? "div" : "li"
   const file = fileOf(n)
   // The picture has no address until the page has landed: on a page
   // arriving in a wave (the project's row, pressed) the wave's picture of
@@ -194,7 +197,7 @@ function Slide({
     n <= FIRST ? small(n) : undefined
   )
   return (
-    <li className="stka-item" aria-label={name}>
+    <Item className="stka-item" aria-label={name}>
       {/* A slide is small, so its number and name go over it, on a line
           of their own (Leo, 2026-12-02: "overview slide captions should be
           on top"; they were under it for a few hours), not over its corner
@@ -232,7 +235,7 @@ function Slide({
           draggable={false}
         />
       </div>
-    </li>
+    </Item>
   )
 }
 
@@ -268,9 +271,14 @@ export function AuditStrip({
 }) {
   const { strip, items } = useDriftStrip(SLIDES)
   const [open, setOpen] = useState<number | null>(null)
-  // On the Stage a press brings a slide up large in its row and another
+  // On the Stage a press brings a slide up large over its row and another
   // puts it back, as the design systems' clips are: no lightbox there.
-  useGrow(strip, bare ? ".stka-slide" : null)
+  // (The hook does nothing outside the Stage's view.)
+  useRaise(strip, ".stg-stk-row .stka-slide")
+  // And there the row is a masonry, as theirs is (Leo, 2026-12-11:
+  // "overview hscroll should become bento/masonry hscroll, should be same
+  // way we display many 'items'"): a slide alone, then two stacked.
+  const cols = bare ? columns(items.map(() => 16 / 9)) : null
   return (
     // (96px under it, before the overview's list of contents: the same on
     // every project. Leo, 2026-12-03: "bump up the gap above all overview
@@ -281,20 +289,35 @@ export function AuditStrip({
         aria-label="The team’s research"
         tabIndex={0}
         className={cn(
-          bare ? "stg-stk-row" : "bleed",
+          bare ? "stg-stk-row stg-mason" : "bleed",
           "amor-strip scrollbar-hide flex cursor-grab gap-8 overflow-x-auto data-[dragging]:cursor-grabbing data-[dragging]:select-none"
         )}
       >
-        {items.map((slide) => (
-          <Slide
-            key={slide.id}
-            {...slide}
-            big={bare}
-            onOpen={() => {
-              if (!bare) setOpen(slide.n)
-            }}
-          />
-        ))}
+        {cols
+          ? cols.map((col) => (
+              <li
+                key={col[0]}
+                className="stg-mason-col"
+                style={{ "--n": col.length } as React.CSSProperties}
+              >
+                {col.map((i) => (
+                  <Slide
+                    key={items[i].id}
+                    {...items[i]}
+                    big
+                    onOpen={() => {}}
+                  />
+                ))}
+              </li>
+            ))
+          : items.map((slide) => (
+              <Slide
+                key={slide.id}
+                {...slide}
+                big={false}
+                onOpen={() => setOpen(slide.n)}
+              />
+            ))}
       </ul>
       {!bare && (
         <figcaption className="text-xs text-muted-foreground">

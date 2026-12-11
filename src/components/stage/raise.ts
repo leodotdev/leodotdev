@@ -19,12 +19,14 @@ export function useRaise(
     const el = root.current
     if (!el) return
     let up: HTMLElement | null = null
+    let anchor = 0
     const lower = () => {
       if (!up) return
       const was = up
       up = null
       delete was.dataset.up
       was.style.transform = ""
+      if (document.activeElement === was) was.blur()
       // (Over its neighbors until it is back in line.)
       window.setTimeout(() => {
         if (was !== up) delete was.dataset.raise
@@ -49,6 +51,11 @@ export function useRaise(
       const dx = room.left + room.width / 2 - (box.left + box.width / 2)
       const dy = room.top + room.height / 2 - (box.top + box.height / 2)
       up = it
+      // (In a row that drifts, the keyboard's focus is what holds the row
+      // still while something of it is up; and the row's place then, so a
+      // scroll of it sends the thing back.)
+      it.focus({ preventScroll: true })
+      anchor = el.scrollLeft
       it.dataset.raise = ""
       it.dataset.up = ""
       it.style.transform = `translate(${(dx / k).toFixed(1)}px, ${(dy / k).toFixed(1)}px) scale(${scale.toFixed(4)})`
@@ -62,11 +69,17 @@ export function useRaise(
       if (e.key === "Escape") lower()
     }
     const view = el.closest(".stg-view")
+    // Where the root is itself a row that scrolls sideways.
+    const moved = () => {
+      if (up && Math.abs(el.scrollLeft - anchor) > 48) lower()
+    }
+    el.addEventListener("scroll", moved, { passive: true })
     document.addEventListener("click", click)
     document.addEventListener("keydown", key)
     view?.addEventListener("scroll", lower, { passive: true })
     window.addEventListener("resize", lower)
     return () => {
+      el.removeEventListener("scroll", moved)
       document.removeEventListener("click", click)
       document.removeEventListener("keydown", key)
       view?.removeEventListener("scroll", lower)

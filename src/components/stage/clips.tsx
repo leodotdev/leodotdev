@@ -8,6 +8,7 @@ import {
 } from "@/components/work/claude/media"
 import type { Clip, StripItem } from "@/components/work/claude/media"
 import { ANTHROPIC_MEDIA } from "@/components/work/anthropic/media"
+import { useRaise } from "@/components/stage/raise"
 
 // The studio's clips of the finished site, as one large row in the Stage
 // that scrolls sideways (Leo, 2026-12-09: "overview vidoes/images can be a
@@ -30,166 +31,77 @@ export function AnthropicStrip() {
   return <Strip all={ANTHROPIC_MEDIA} />
 }
 
-// A press on a clip brings it up (Leo, 2026-12-10: "clicking an overview
-// hscroll item should bounce that one bigger to the middle (to preview
-// size) and scrolling away resizes nicely fluidly back to orginal size in
-// line"): it springs up to the Stage's height, or as wide as the row has
-// room for, as the row brings it to its middle, the clips after it moving
-// over; from there its size follows the row's scroll, so scrolling it away
-// sends it back into line. One clip is up at a
-// time; a press on it sends it back. It has the keyboard's focus while it
-// is up, which is what holds the row's drift (`useDriftStrip`). How large
-// it is is one number on the clip, `--grow`, from 0 to 1 and a little past
-// on the bounce; `.stg-clip` in src/stage.css turns it into a height.
-export function useGrow(
-  strip: React.RefObject<HTMLUListElement | null>,
-  /** What in the row is brought up; nothing is where this is null. */
-  pick: string | null = ".stg-clip"
-) {
-  useEffect(() => {
-    const row = strip.current
-    if (!row || !pick) return
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
-    let up: HTMLElement | null = null
-    let frame = 0
-    // Where the row rested with the clip up, once it has arrived.
-    let anchor: number | null = null
-    const set = (el: HTMLElement, grow: number) =>
-      el.style.setProperty("--grow", grow.toFixed(4))
-    // (Measured on screen: a slide in a list item of its own is not laid
-    // out from the row.)
-    const middle = (el: HTMLElement) => {
-      const box = el.getBoundingClientRect()
-      const ground = row.getBoundingClientRect()
-      return (
-        row.scrollLeft +
-        box.left +
-        box.width / 2 -
-        (ground.left + ground.width / 2)
-      )
+/**
+ * The row's items in columns, for a masonry that scrolls sideways (Leo,
+ * 2026-12-11: "overview hscroll should become bento/masonry hscroll,
+ * should be same way we display many 'items'"): a column is one item at
+ * the row's whole height, or two stacked where they come out wide enough
+ * together, by turns, so the row is a mix of large and small. Nothing is
+ * cropped: a column of two is as wide as makes their two heights fill it.
+ * Takes the items' shapes (width over height) and returns runs of indexes.
+ */
+export function columns(ratios: Array<number>) {
+  const cols: Array<Array<number>> = []
+  let paired = true
+  for (let i = 0; i < ratios.length; i++) {
+    const next = ratios.at(i + 1)
+    // Two stacked share a width: as a column they are this wide for
+    // their height.
+    const both = next ? 1 / (1 / ratios[i] + 1 / next) : 0
+    if (!paired && both >= 0.45) {
+      cols.push([i, i + 1])
+      i++
+      paired = true
+    } else {
+      cols.push([i])
+      paired = false
     }
-    const drop = (el: HTMLElement) => {
-      el.style.removeProperty("--grow")
-      el.style.removeProperty("--full")
-      delete el.dataset.up
-      if (document.activeElement === el) el.blur()
-      if (up === el) up = null
-    }
-    // A spring from 0 to 1: about a tenth past, and back, in 0.6s.
-    const spring = (t: number) =>
-      1 - Math.exp(-7 * t) * Math.cos(9 * t) * (1 - t)
-    const play = (
-      el: HTMLElement,
-      from: number,
-      to: number,
-      done: () => void
-    ) => {
-      cancelAnimationFrame(frame)
-      anchor = null
-      const start = performance.now()
-      const scroll = row.scrollLeft
-      const time = reduced ? 1 : to ? 620 : 260
-      const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / time)
-        const eased = to ? spring(t) : 1 - Math.pow(1 - t, 3)
-        set(el, from + (to - from) * eased)
-        // The row goes to wherever the clip's middle is now.
-        if (to) {
-          const glide = 1 - Math.pow(1 - t, 3)
-          row.scrollLeft = scroll + (middle(el) - scroll) * glide
-        }
-        if (t < 1) frame = requestAnimationFrame(tick)
-        else done()
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    const raise = (el: HTMLElement) => {
-      if (up && up !== el) drop(up)
-      up = el
-      el.dataset.up = ""
-      // As tall as the Stage has, and no wider than the row has room for.
-      const ratio = el.offsetWidth / el.offsetHeight
-      // (Less whatever its list item has over it: a slide's name.)
-      const over =
-        (el.parentElement?.offsetHeight ?? el.offsetHeight) - el.offsetHeight
-      const full = Math.min(
-        row.clientHeight - 24 - (el.parentElement === row ? 0 : over),
-        (row.clientWidth - 64) / ratio
-      )
-      el.style.setProperty("--full", `${Math.max(full, el.offsetHeight)}px`)
-      el.focus({ preventScroll: true })
-      play(el, 0, 1, () => {
-        anchor = row.scrollLeft
-      })
-    }
-    const lower = (el: HTMLElement) => {
-      const from = parseFloat(el.style.getPropertyValue("--grow")) || 0
-      play(el, from, 0, () => drop(el))
-    }
-    const click = (e: MouseEvent) => {
-      const el = (e.target as Element).closest<HTMLElement>(pick)
-      if (!el) return
-      if (el === up) lower(el)
-      else raise(el)
-    }
-    // Scrolled away, it goes back in line, on its own quick way down and
-    // not by how far the row has gone (Leo, 2026-12-10: "scrolling away
-    // should just put the hscroll item pack in line, not scroll based
-    // scale back down, too distracting").
-    const scrolled = () => {
-      if (!up || anchor === null) return
-      if (Math.abs(row.scrollLeft - anchor) > 48) lower(up)
-    }
-    const key = (e: KeyboardEvent) => {
-      if (e.key !== "Enter" && e.key !== " ") return
-      const el = (e.target as Element).closest<HTMLElement>(pick)
-      if (!el || e.target !== el) return
-      e.preventDefault()
-      if (el === up) lower(el)
-      else raise(el)
-    }
-    row.addEventListener("click", click)
-    row.addEventListener("keydown", key)
-    row.addEventListener("scroll", scrolled, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      row.removeEventListener("click", click)
-      row.removeEventListener("keydown", key)
-      row.removeEventListener("scroll", scrolled)
-    }
-  }, [strip, pick])
+  }
+  return cols
 }
 
 function Strip({ all }: { all: Array<StripItem> }) {
   const { strip, items } = useDriftStrip(all, ".stg-view")
-  useGrow(strip)
+  useRaise(strip, ".stg-clip")
+  const cols = columns(items.map((item) => item.ratio))
   return (
     <ul
       ref={strip}
       aria-label="Clips of the finished site"
-      className="stg-strip"
+      className="stg-strip stg-mason"
     >
-      {items.map((item) =>
-        "id" in item ? (
-          <Tile key={item.id} {...item} />
-        ) : (
-          // A still, from the studio's image host, which sizes it by `w`.
-          <li
-            key={item.src}
-            className="stg-clip"
-            tabIndex={-1}
-            style={{ aspectRatio: item.ratio, background: item.tone }}
-          >
-            <img
-              src={`${item.src}?w=1280&auto=format`}
-              alt={item.label}
-              draggable={false}
-            />
-          </li>
-        )
-      )}
+      {cols.map((col) => (
+        <li
+          key={col[0]}
+          className="stg-mason-col"
+          style={{
+            aspectRatio:
+              1 / col.reduce((sum, i) => sum + 1 / items[i].ratio, 0),
+          }}
+        >
+          {col.map((i) => {
+            const item = items[i]
+            return "id" in item ? (
+              <Tile key={item.id} {...item} />
+            ) : (
+              // A still, from the studio's image host, which sizes it by
+              // `w`.
+              <div
+                key={item.src}
+                className="stg-clip"
+                tabIndex={-1}
+                style={{ flexGrow: 100 / item.ratio, background: item.tone }}
+              >
+                <img
+                  src={`${item.src}?w=1280&auto=format`}
+                  alt={item.label}
+                  draggable={false}
+                />
+              </div>
+            )
+          })}
+        </li>
+      ))}
     </ul>
   )
 }
@@ -211,10 +123,10 @@ function Tile({ id, ratio, label, tone }: Clip) {
     el.play().catch(() => {})
   }, [id])
   return (
-    <li
+    <div
       className="stg-clip"
       tabIndex={-1}
-      style={{ aspectRatio: ratio, background: tone }}
+      style={{ flexGrow: 100 / ratio, background: tone }}
     >
       <img src={still(id)} alt="" aria-hidden draggable={false} />
       {streams ? (
@@ -229,6 +141,6 @@ function Tile({ id, ratio, label, tone }: Clip) {
       ) : (
         <img src={animated(id)} alt={label} draggable={false} />
       )}
-    </li>
+    </div>
   )
 }

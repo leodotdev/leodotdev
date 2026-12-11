@@ -94,20 +94,31 @@
 .stg-view .stg-stk-row.amor-strip {
   gap: 12px;
 }
-.stg-view .stg-stk-row .amor-tile.stka-slide {
-  --clip-h: min(384px, 100cqh - 25px);
-  /* Its own height, and up to `--full` as it is brought up (`useGrow` in
-     src/components/stage/clips.tsx, as the design systems' clips are: no
-     lightbox on the Stage). */
-  height: calc(
-    var(--clip-h) + (var(--full, var(--clip-h)) - var(--clip-h)) *
-      var(--grow, 0)
+/* Since 2026-12-11 the row is a masonry, as the design systems' clips are
+   (`.stg-mason` in src/stage.css): a slide alone at the row's height, then
+   two stacked, by turns. A column is as wide as its slides come out at
+   their own shape, each under its line of name, so no slide is cropped. A
+   slide pressed is brought up over the row (`useRaise`). */
+.stg-view .stg-stk-row.stg-mason .stg-mason-col {
+  width: calc(
+    (var(--clip-h) - var(--n) * 25px - (var(--n) - 1) * 12px) / var(--n) * 16 /
+      9
   );
+  justify-content: space-between;
+}
+.stg-view .stg-stk-row .stka-item {
+  flex: none;
+  width: 100%;
+}
+.stg-view .stg-stk-row .amor-tile.stka-slide {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 20px;
   cursor: pointer;
 }
-/* The row is as tall as the view, its slides in the middle of that, so one
-   brought up has the room. */
+/* The row is as tall as the view, its columns in the middle of that, so a
+   slide brought up has the room. */
 .stg-view .stg-stk-row.amor-strip {
   align-items: center;
   height: 100cqh;

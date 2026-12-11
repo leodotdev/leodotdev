@@ -6,9 +6,13 @@ import {
 } from "@/components/stage/claude-atoms"
 import {
   ButtonsTile,
+  CarouselTile,
   FormsTile,
   MOLECULE_STEPS,
   MenuTile,
+  ScaleTile,
+  SelectTile,
+  TabsTile,
   TooltipTile,
 } from "@/components/stage/claude-molecules"
 import { DemoCursor } from "@/components/work/claude/demo-cursor"
@@ -32,6 +36,10 @@ export function BasicsBento() {
         <MenuTile className="stg-span-3 stg-rows-2 stg-m-menu" />
         <ArtTile className="stg-span-4 stg-a-art" />
         <TooltipTile className="stg-span-5 stg-m-tooltip" />
+        <ScaleTile className="stg-x-scale" />
+        <TabsTile className="stg-x-tabs" />
+        <SelectTile className="stg-x-select" />
+        <CarouselTile className="stg-x-carousel" />
       </DemoCursor>
     </div>
   )

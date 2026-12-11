@@ -1,11 +1,15 @@
 import { Item, Tooltip } from "@/components/work/claude/pages/overlays"
 import {
   Button,
+  CarouselUi,
   Check,
   Switch,
   TextInput,
   VARIANTS,
 } from "@/components/work/claude/specimens"
+import { Select, Tabs } from "@/components/work/claude/pages/disclosure"
+import { STYLES } from "@/components/work/claude/pages/typography"
+import { useState } from "react"
 import { Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { Matrix, Reel, States, pop } from "@/components/stage/reel"
@@ -56,7 +60,26 @@ const TOOLTIP: Array<DemoStep> = [
 // One cursor for the whole box, going from one tile to the next (Leo,
 // 2026-12-09: "for bento boxes, 1 demo cursor bouncing from 1 to the
 // other"; each tile had its own until then).
-export const MOLECULE_STEPS = [...BUTTONS, ...FORMS, ...MENU, ...TOOLTIP]
+// The tiles added on 2026-12-11: the tabs gone through, the select opened
+// and shut, and the carousel's controls stepped along and back.
+const MORE: Array<DemoStep> = [
+  { on: ".stg-x-tabs .cds-tab", nth: 1, click: true, rest: 600 },
+  { on: ".stg-x-tabs .cds-tab", nth: 2, click: true, rest: 600 },
+  { on: ".stg-x-tabs .cds-tab", nth: 0, click: true, rest: 400 },
+  { on: ".stg-x-select .cds-select", nth: 0, click: true, rest: 900 },
+  { on: ".stg-x-select .cds-select", nth: 0, click: true, rest: 400 },
+  { on: ".stg-x-carousel .cds-btn", nth: 1, click: true, rest: 400 },
+  { on: ".stg-x-carousel .cds-btn", nth: 1, click: true, rest: 400 },
+  { on: ".stg-x-carousel .cds-btn", nth: 0, click: true, rest: 600 },
+]
+
+export const MOLECULE_STEPS = [
+  ...BUTTONS,
+  ...FORMS,
+  ...MENU,
+  ...TOOLTIP,
+  ...MORE,
+]
 
 const title = (name: string) => name[0].toUpperCase() + name.slice(1)
 
@@ -397,6 +420,82 @@ export function TooltipTile({ className }: { className: string }) {
       <span className="stg-tile-cap">Tooltip</span>
       <div className="stg-bento-tile">
         <Tooltip />
+      </div>
+    </Specimen>
+  )
+}
+
+// Four more tiles, in two more columns of the row (Leo, 2026-12-11: "add
+// more masonry items to atoms & molecules"): the type scale, tabs, the
+// select, and a carousel's controls, each the docs' own component.
+
+// The scale's styles, a few of the fifteen, at the sizes the system gives
+// a phone (the classes are fluid; `--cds-vw` says how wide the page is).
+const SCALE = [0, 2, 5, 10, 13].map((i) => STYLES[i])
+
+export function ScaleTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Type Scale</span>
+      <div className="stg-bento-tile">
+        <div
+          className="stg-scale"
+          style={{ "--cds-vw": "20rem" } as React.CSSProperties}
+        >
+          {SCALE.map(([name, style]) => (
+            <div key={name} className="stg-scale-row">
+              <span className="cds-caption">{name}</span>
+              <span className={style}>Aa</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Specimen>
+  )
+}
+
+export function TabsTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Tabs</span>
+      <div className="stg-bento-tile">
+        <Reel
+          delay={1300}
+          scenes={[
+            { name: "Small", view: <Tabs size="small" max={3} /> },
+            { name: "Icons", view: <Tabs size="small" icons max={3} /> },
+          ]}
+        />
+      </div>
+    </Specimen>
+  )
+}
+
+export function SelectTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Select</span>
+      <div className="stg-bento-tile">
+        <Select />
+      </div>
+    </Specimen>
+  )
+}
+
+export function CarouselTile({ className }: { className: string }) {
+  const [at, setAt] = useState(1)
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Carousel Controls</span>
+      <div className="stg-bento-tile">
+        <CarouselUi
+          count={5}
+          current={at}
+          size="small"
+          ends
+          onStep={(by) => setAt((now) => Math.max(0, Math.min(4, now + by)))}
+          onPick={setAt}
+        />
       </div>
     </Specimen>
   )

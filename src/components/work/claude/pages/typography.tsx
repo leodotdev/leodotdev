@@ -29,7 +29,7 @@ export const FAMILIES = [
 
 // name, class, size in px (on a 320px screen, then at 1440px and up) and
 // leading as a ratio, sample
-const STYLES: Array<[string, string, string, string]> = [
+export const STYLES: Array<[string, string, string, string]> = [
   ["Display 1", "cds-display-1", "42–72 · 1.1", HEADLINE],
   ["Display 2", "cds-display-2", "36–64 · 1.1", HEADLINE],
   ["Headline 1", "cds-headline-1", "34–52 · 1.2", HEADLINE],
