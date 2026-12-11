@@ -358,7 +358,9 @@ export function SelectTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Select</span>
       <div className="stg-bento-tile">
-        <Select />
+        <div className="w-[220px]">
+          <Select />
+        </div>
       </div>
     </Specimen>
   )
@@ -370,14 +372,16 @@ export function CarouselTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Carousel Controls</span>
       <div className="stg-bento-tile">
-        <CarouselUi
-          count={5}
-          current={at}
-          size="small"
-          ends
-          onStep={(by) => setAt((now) => Math.max(0, Math.min(4, now + by)))}
-          onPick={setAt}
-        />
+        <div className="w-[220px]">
+          <CarouselUi
+            count={5}
+            current={at}
+            size="small"
+            ends
+            onStep={(by) => setAt((now) => Math.max(0, Math.min(4, now + by)))}
+            onPick={setAt}
+          />
+        </div>
       </div>
     </Specimen>
   )

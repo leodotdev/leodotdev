@@ -134,7 +134,7 @@ export function TypeTile({
             {
               name: "Families",
               view: (
-                <div className="grid w-full grid-cols-3 items-center">
+                <div className="grid grid-cols-[repeat(3,auto)] items-center gap-x-12">
                   {FAMILIES.map((family, i) => (
                     <div
                       key={family.name}
@@ -212,7 +212,7 @@ const CORNERS = RADII.filter((_, i) => i % 2)
 /** Every breakpoint's frame at once, widest last, each with its columns. */
 function Frames() {
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className="flex w-[240px] flex-col items-center gap-3">
       {BREAKPOINTS.map((b) => (
         <div
           key={b.name}

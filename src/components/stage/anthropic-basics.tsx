@@ -203,7 +203,7 @@ function TypeTile({ className }: { className: string }) {
             {
               name: "Families",
               view: (
-                <div className="grid w-full grid-cols-3 items-center">
+                <div className="grid grid-cols-[repeat(3,auto)] items-center gap-x-12">
                   {FAMILIES.map(([name, stack, weight], i) => (
                     <div
                       key={name}
@@ -294,7 +294,7 @@ const CORNERS = RADII.filter((_, i) => i % 2 && i < 10)
 /** Every breakpoint's frame at once, widest last, each with its columns. */
 function Frames() {
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className="flex w-[176px] flex-col items-center gap-3">
       {FRAMES.map(([name, width, columns]) => (
         <div
           key={name}
@@ -701,7 +701,7 @@ function FormsTile({ className }: { className: string }) {
             {
               name: "Field",
               view: (
-                <div className="stg-pop w-full">
+                <div className="stg-pop w-[280px]">
                   <TextInput
                     label="Label"
                     help="Help text"
@@ -717,7 +717,7 @@ function FormsTile({ className }: { className: string }) {
             {
               name: "Select, open",
               view: (
-                <div className="stg-select-open w-full" data-fixed>
+                <div className="stg-select-open w-[280px]" data-fixed>
                   <Select label={null} size="small" options={OPTIONS} open />
                 </div>
               ),

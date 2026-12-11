@@ -1205,7 +1205,7 @@ html:root:has(.stg) {
 /* (Its paragraph is set small and as wide as the tile has: at its own
    size it ran out of the tile's top and foot, over the tiles round it.) */
 .stg-view .stg-basics .stg-m-tooltip .cds-tip-text {
-  max-width: none;
+  max-width: 480px;
   font-size: 13px;
   line-height: 18px;
 }
@@ -1825,12 +1825,12 @@ html:not(.dark) .stg {
 }
 .stg-forms-fields {
   display: grid;
-  flex: 1 1 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Nothing in a tile stretches to it (Leo, 2026-12-11): the fields have
+     a width of their own. */
+  flex: none;
+  grid-template-columns: repeat(2, 172px);
   align-items: center;
   gap: 8px 12px;
-  min-width: 0;
-  max-width: 400px;
 }
 .stg-forms-side {
   display: flex;
@@ -1886,9 +1886,7 @@ html:not(.dark) .stg {
   gap: 22px;
 }
 .stg-forms[data-lay="stack"] > .stg-forms-fields {
-  flex: none;
-  width: 100%;
-  max-width: none;
+  grid-template-columns: repeat(2, 290px);
   gap: 10px 14px;
 }
 .stg-forms[data-lay="stack"] > .stg-forms-side {
