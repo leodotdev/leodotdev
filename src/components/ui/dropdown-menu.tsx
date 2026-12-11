@@ -20,7 +20,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
   <Menu.SubmenuTrigger
     ref={ref}
     className={cn(
-      "flex cursor-default select-none items-center rounded-(--radius-menu-item) px-3 py-2 outline-hidden data-[highlighted]:bg-accent data-[popup-open]:bg-accent",
+      "flex cursor-default select-none items-center rounded-(--radius-menu-item) px-3 py-2 outline-hidden data-[highlighted]:bg-card data-[popup-open]:bg-card",
       className,
     )}
     {...props}
@@ -89,7 +89,7 @@ const DropdownMenuItem = React.forwardRef<
   <Menu.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--radius-menu-item) px-3 py-2 outline-hidden transition hover:!opacity-100 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-(--radius-menu-item) px-3 py-2 outline-hidden transition hover:!opacity-100 data-[highlighted]:bg-card data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}
@@ -104,7 +104,7 @@ const DropdownMenuLinkItem = React.forwardRef<
   <Menu.LinkItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--radius-menu-item) px-3 py-2 outline-hidden transition hover:!opacity-100 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-(--radius-menu-item) px-3 py-2 outline-hidden transition hover:!opacity-100 data-[highlighted]:bg-card data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}
@@ -119,7 +119,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   <Menu.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--radius-menu-item) py-2 pl-8 pr-3 outline-hidden transition hover:!opacity-100 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-(--radius-menu-item) py-2 pl-8 pr-3 outline-hidden transition hover:!opacity-100 data-[highlighted]:bg-card data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}
@@ -136,7 +136,7 @@ const DropdownMenuRadioItem = React.forwardRef<
   <Menu.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--radius-menu-item) py-2 pl-8 pr-3 outline-hidden transition hover:!opacity-100 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-(--radius-menu-item) py-2 pl-8 pr-3 outline-hidden transition hover:!opacity-100 data-[highlighted]:bg-card data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}
