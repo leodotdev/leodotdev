@@ -46,6 +46,12 @@ export const STICKERS: StageProject = {
   scope: "stickers",
   themes: [],
   notes: true,
+  facts: [
+    ["My Role", ["Product Designer"]],
+    ["Company", ["Facebook"]],
+    ["Team", ["Story Creation"]],
+    ["Year", ["2019"]],
+  ],
   segments: [
     {
       slug: "research",

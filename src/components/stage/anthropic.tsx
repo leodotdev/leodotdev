@@ -35,6 +35,60 @@ export const ANTHROPIC: StageProject = {
   scope: "ads",
   themes: THEMES,
   night: "slate",
+  facts: [
+    ["My Role", ["Design System Designer", "Web Designer"]],
+    [
+      "Design Team",
+      [
+        <a
+          key="Jordan Egstad"
+          className="hover:text-tint hover:underline"
+          href="https://x.com/jordanegstad"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Jordan Egstad
+        </a>,
+        <a
+          key="Stewart Scott-Curran"
+          className="hover:text-tint hover:underline"
+          href="https://x.com/stewartsc"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Stewart Scott-Curran
+        </a>,
+        "Leo Succar",
+      ],
+    ],
+    [
+      "Client",
+      [
+        <span key="client">
+          <a
+            key="Anthropic"
+            className="hover:text-tint hover:underline"
+            href="https://www.anthropic.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Anthropic
+          </a>{" "}
+          via{" "}
+          <a
+            key="Design Business Company"
+            className="hover:text-tint hover:underline"
+            href="https://dbco.online/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Design Business Company
+          </a>
+        </span>,
+      ],
+    ],
+    ["Year", ["2026"]],
+  ],
   segments: [
     {
       slug: "overview",

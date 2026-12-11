@@ -65,16 +65,16 @@ const STEPS: Array<DemoStep> = [
   { on: ".stg-m-tabs .ads-tab", nth: 1, click: true, rest: 700 },
   { on: ".stg-m-tabs .ads-tab", nth: 2, click: true, rest: 700 },
   { on: ".stg-m-tabs .ads-tab", nth: 0, click: true, rest: 500 },
-  { on: ".stg-m-tabs .ads-pagination .ads-btn", nth: 1, click: true },
-  { on: ".stg-m-tabs .ads-pagination .ads-btn", nth: 1, click: true },
+  { on: ".stg-m-pages .ads-pagination .ads-btn", nth: 1, click: true },
+  { on: ".stg-m-pages .ads-pagination .ads-btn", nth: 1, click: true },
   {
-    on: ".stg-m-tabs .ads-pagination .ads-btn",
+    on: ".stg-m-pages .ads-pagination .ads-btn",
     nth: 0,
     click: true,
     rest: 300,
   },
   {
-    on: ".stg-m-tabs .ads-pagination .ads-btn",
+    on: ".stg-m-pages .ads-pagination .ads-btn",
     nth: 0,
     click: true,
     rest: 700,
@@ -99,7 +99,9 @@ export function AnthropicBasics() {
         <ButtonsTile className="stg-span-5 stg-m-buttons" />
         <FormsTile className="stg-span-4 stg-m-forms" />
         <MenuTile className="stg-span-3 stg-rows-2 stg-m-menu" />
-        <TabsTile className="stg-span-5 stg-m-tabs" />
+        <GroupTile className="stg-m-group" />
+        <TabsTile className="stg-m-tabs" />
+        <PagesTile className="stg-m-pages" />
         <MarksTile className="stg-span-4 stg-a-art" />
         <ScaleTile className="stg-x-scale" />
         <AudioTile className="stg-x-audio" />
@@ -126,8 +128,8 @@ function ColorTile({ className }: { className: string }) {
       <span className="stg-tile-cap">Color</span>
       <div className="stg-bento-tile">
         <Board
-          lay="grid"
-          gap={18}
+          lay="column"
+          gap={14}
           scenes={[
             {
               name: "Grays",
@@ -750,52 +752,68 @@ function MenuTile({ className }: { className: string }) {
   )
 }
 
+// The Button Group, the Tabs, and the Pagination, a tile each (Leo,
+// 2026-12-11, of the one tile that held all three: "give these their own
+// tiles").
+
+/** The Button Group: its two variants side by side, a row to each state
+    (default, hover, focus), over the two with icons. No labels. */
+function GroupTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Button Group</span>
+      <div className="stg-bento-tile">
+        <div
+          className="stg-matrix stg-matrix-tight"
+          style={{ "--n": 2 } as React.CSSProperties}
+        >
+          {([undefined, "hover", "focus"] as const).flatMap((state) =>
+            (["secondary", "tertiary"] as const).map((variant) => (
+              <div key={`${variant}-${state}`} data-fixed style={{ zoom: 0.6 }}>
+                <ButtonGroup variant={variant} count={3} state={state} />
+              </div>
+            ))
+          )}
+          {(["secondary", "tertiary"] as const).map((variant) => (
+            <div key={variant} data-fixed style={{ zoom: 0.6 }}>
+              <ButtonGroup variant={variant} type="icons" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </Specimen>
+  )
+}
+
 function TabsTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
-      <span className="stg-tile-cap">Groups, Tabs & Pagination</span>
+      <span className="stg-tile-cap">Tabs</span>
       <div className="stg-bento-tile">
-        {/* All of it at once (Leo, 2026-12-11: "do the same for the other
-            tiles"): the Button Group's two variants side by side, a row to
-            each state (default, hover, focus) over the two with icons, and
-            beside them the tabs, the pagination, and its two ends. There
-            was a scene to each. */}
-        <div className="stg-forms">
-          <div
-            className="stg-matrix stg-matrix-tight"
-            style={{ "--n": 2 } as React.CSSProperties}
-          >
-            {([undefined, "hover", "focus"] as const).flatMap((state) =>
-              (["secondary", "tertiary"] as const).map((variant) => (
-                <div
-                  key={`${variant}-${state}`}
-                  data-fixed
-                  style={{ zoom: 0.6 }}
-                >
-                  <ButtonGroup variant={variant} count={3} state={state} />
-                </div>
-              ))
-            )}
-            {(["secondary", "tertiary"] as const).map((variant) => (
-              <div key={variant} data-fixed style={{ zoom: 0.6 }}>
-                <ButtonGroup variant={variant} type="icons" />
-              </div>
-            ))}
+        <div style={{ zoom: 0.72 }}>
+          <Tabs
+            labels={["Overview", "Research", "News"]}
+            idBase="ads-bento-tabs"
+          />
+        </div>
+      </div>
+    </Specimen>
+  )
+}
+
+/** The Pagination, over its two ends, where an arrow has nowhere to go. */
+function PagesTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Pagination</span>
+      <div className="stg-bento-tile">
+        <div className="flex flex-col items-center gap-2.5">
+          <div style={{ zoom: 0.8 }}>
+            <Pagination total={12} />
           </div>
-          <div className="stg-forms-side" style={{ alignItems: "center" }}>
-            <div style={{ zoom: 0.85 }}>
-              <Tabs
-                labels={["Overview", "Research", "News"]}
-                idBase="ads-bento-tabs"
-              />
-            </div>
-            <div style={{ zoom: 0.85 }}>
-              <Pagination total={12} />
-            </div>
-            <div className="stg-forms-line" data-fixed style={{ zoom: 0.7 }}>
-              <Pagination total={12} page={1} />
-              <Pagination total={12} page={12} />
-            </div>
+          <div className="stg-forms-line" data-fixed style={{ zoom: 0.6 }}>
+            <Pagination total={12} page={1} />
+            <Pagination total={12} page={12} />
           </div>
         </div>
       </div>

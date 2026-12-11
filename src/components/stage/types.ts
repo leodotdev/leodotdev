@@ -1,3 +1,4 @@
+import type React from "react"
 /** One thing a segment can show in the Stage, picked at its top left. */
 export type StagePart = {
   /** The docs' part (`LIVE` in thread/demo.tsx), unless it has a `view`. */
@@ -44,6 +45,12 @@ export type StageProject = {
   themes?: ReadonlyArray<{ id: string; name: string }>
   /** Its dark theme, worn while the site is dark and nothing is picked. */
   night?: string
+  /**
+   * The project's facts (role, team, client, year), as its docs page's
+   * introduction has them: shown with the overview, over its first
+   * paragraph, a label at the left and its values at the right.
+   */
+  facts?: Array<[label: string, values: Array<React.ReactNode>]>
   /**
    * It keeps its annotations (the Sticker Tool). Since 2026-12-10 that
    * only names the project: the notes are a part's own (`noted` on a

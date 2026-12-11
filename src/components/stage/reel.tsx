@@ -44,7 +44,7 @@ export function useReel(count: number, base = 2800, delay = 0) {
     timer = window.setTimeout(tick, time + delay)
     return () => window.clearTimeout(timer)
   }, [count, time, delay])
-  return { at, ref }
+  return { at, ref, setAt }
 }
 
 export type Scene = { name: string; view: React.ReactNode }
@@ -66,7 +66,7 @@ export function Reel({
   delay?: number
   className?: string
 }) {
-  const { at, ref } = useReel(scenes.length, time, delay)
+  const { at, ref, setAt } = useReel(scenes.length, time, delay)
   return (
     <div ref={ref} className={cn("stg-reel", className)}>
       {scenes.map((scene, i) => (
@@ -80,8 +80,27 @@ export function Reel({
           {scene.view}
         </div>
       ))}
-      <span key={at} className="stg-reel-name" aria-hidden>
-        {scenes[at].name}
+      <span className="stg-reel-name">
+        {/* A dot to each scene, the one showing filled, where a tile has
+            more than one (Leo, 2026-12-11: "if tiles have multiple slides,
+            show dots alongside these captions", then "i should be able to
+            click the inactive dots to get to them"). The pointer on the
+            tile holds the reel, so a scene gone to stays. */}
+        {scenes.length > 1 && (
+          <span className="stg-reel-dots">
+            {scenes.map((scene, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={scene.name}
+                aria-current={i === at ? "true" : undefined}
+                data-on={i === at ? "" : undefined}
+                onClick={() => setAt(i)}
+              />
+            ))}
+          </span>
+        )}
+        <span aria-hidden>{scenes[at].name}</span>
       </span>
     </div>
   )

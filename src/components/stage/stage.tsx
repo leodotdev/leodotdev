@@ -823,6 +823,22 @@ export function Stage({ project }: { project: StageProject }) {
 
       <div className="stg-text" data-no-wave="">
         <h2 className="font-semibold">{segment.title}</h2>
+        {/* The project's facts, with its overview (Leo, 2026-12-11: "the
+            overviews, maybe before 1st P block, should have the metadata we
+            had before, but make it label on the left, value on the
+            right"). */}
+        {pos.at === 0 && project.facts && (
+          <dl className="stg-facts">
+            {project.facts.map(([label, values]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                {values.map((value, i) => (
+                  <dd key={i}>{value}</dd>
+                ))}
+              </div>
+            ))}
+          </dl>
+        )}
         {segment.text.map((text) => (
           <p key={text} className="text-pretty">
             {text}
