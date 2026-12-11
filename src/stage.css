@@ -1468,6 +1468,12 @@ html:not(.dark) .stg {
 .stg-matrix-row {
   display: contents;
 }
+/* A matrix of many columns: the cells closer, and each in the middle of
+   its column. */
+.stg-matrix-tight {
+  justify-items: center;
+  gap: 12px 10px;
+}
 /* No labels (Leo, 2026-12-11, of the buttons' states: "lists like these in
    bentos dont need labels, just make sure they're all centered and spaced
    and sized nicely"): the variants' and states' names are still in the

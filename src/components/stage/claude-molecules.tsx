@@ -91,27 +91,43 @@ export function ButtonsTile({ className }: { className: string }) {
         <Reel
           delay={350}
           scenes={[
-            // The variants together, a row each: small, medium, and the
-            // icon alone (Leo, 2026-12-11: "show pri sec and tertiary
-            // buttons at once"; a scene to each until then).
+            // Every variant at once, a row each, across the button's
+            // properties: small, medium, and large, with no icon, the icon
+            // leading, and the icon alone (Leo, 2026-12-11: "show as many
+            // button variants at once in nice matrix"; there was a scene
+            // to each variant, then one of three buttons a row, and scenes
+            // of their own for Sizes and Icon).
             {
               name: "Variants",
               view: (
                 <div
-                  className="stg-matrix"
-                  style={{ "--n": 3 } as React.CSSProperties}
+                  className="stg-matrix stg-matrix-tight"
+                  style={{ "--n": 6 } as React.CSSProperties}
                 >
-                  {VARIANTS.flatMap((name) => [
-                    <div key={`${name}-s`} style={{ zoom: 0.95 }}>
-                      <Button variant={name} size="small" />
-                    </div>,
-                    <div key={`${name}-m`} style={{ zoom: 0.95 }}>
-                      <Button variant={name} />
-                    </div>,
-                    <div key={`${name}-i`} style={{ zoom: 0.95 }}>
-                      <Button variant={name} icon="only" />
-                    </div>,
-                  ])}
+                  {VARIANTS.flatMap((name) =>
+                    [
+                      <Button key="s" variant={name} size="small" />,
+                      <Button key="m" variant={name} />,
+                      <Button key="l" variant={name} size="large" />,
+                      <Button
+                        key="n"
+                        variant={name}
+                        size="small"
+                        icon="none"
+                      />,
+                      <Button
+                        key="b"
+                        variant={name}
+                        size="small"
+                        icon="leading"
+                      />,
+                      <Button key="i" variant={name} icon="only" />,
+                    ].map((button, i) => (
+                      <div key={`${name}-${i}`} style={{ zoom: 0.58 }}>
+                        {button}
+                      </div>
+                    ))
+                  )}
                 </div>
               ),
             },
@@ -139,30 +155,6 @@ export function ButtonsTile({ className }: { className: string }) {
                     )),
                   ])}
                 />
-              ),
-            },
-            {
-              name: "Sizes",
-              view: (
-                <States
-                  items={[
-                    ["Small", <Button key="s" size="small" />],
-                    ["Medium", <Button key="m" size="medium" />],
-                    ["Large", <Button key="l" size="large" />],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Icon",
-              view: (
-                <div className="flex items-center justify-center gap-3">
-                  {(["none", "leading", "trailing"] as const).map((icon, i) => (
-                    <span key={icon} className="stg-pop" style={pop(i * 3)}>
-                      <Button size="small" icon={icon} />
-                    </span>
-                  ))}
-                </div>
               ),
             },
           ]}

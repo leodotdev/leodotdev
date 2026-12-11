@@ -370,27 +370,39 @@ function ButtonsTile({ className }: { className: string }) {
         <Reel
           delay={350}
           scenes={[
-            // The variants together, a row each: small with an arrow,
-            // round, and the icon alone (Leo, 2026-12-11: "show pri sec
-            // and tertiary buttons at once"; a scene to each until then).
+            // Every variant at once, a row each, across the button's
+            // properties: tiny, small, and medium, round, with the arrow,
+            // the icon alone, and disabled (Leo, 2026-12-11: "show as many
+            // button variants at once in nice matrix"; there was a scene
+            // to each variant, then one of three buttons a row, and scenes
+            // of their own for Disabled, Sizes, and Corners).
             {
               name: "Variants",
               view: (
                 <div
-                  className="stg-matrix"
-                  style={{ "--n": 3 } as React.CSSProperties}
+                  className="stg-matrix stg-matrix-tight"
+                  style={{ "--n": 7 } as React.CSSProperties}
                 >
-                  {VARIANTS.flatMap((name) => [
-                    <div key={`${name}-s`} style={{ zoom: 1.05 }}>
-                      <Button variant={name} size="small" icon="trailing" />
-                    </div>,
-                    <div key={`${name}-m`} style={{ zoom: 1.05 }}>
-                      <Button variant={name} corner="round" />
-                    </div>,
-                    <div key={`${name}-i`} style={{ zoom: 1.05 }}>
-                      <Button variant={name} icon="only" />
-                    </div>,
-                  ])}
+                  {VARIANTS.flatMap((name) =>
+                    [
+                      <Button key="t" variant={name} size="tiny" />,
+                      <Button key="s" variant={name} size="small" />,
+                      <Button key="m" variant={name} />,
+                      <Button key="r" variant={name} corner="round" />,
+                      <Button
+                        key="a"
+                        variant={name}
+                        size="small"
+                        icon="trailing"
+                      />,
+                      <Button key="i" variant={name} icon="only" />,
+                      <Button key="d" variant={name} size="small" disabled />,
+                    ].map((button, i) => (
+                      <div key={`${name}-${i}`} style={{ zoom: 0.52 }}>
+                        {button}
+                      </div>
+                    ))
+                  )}
                 </div>
               ),
             },
@@ -419,29 +431,6 @@ function ButtonsTile({ className }: { className: string }) {
                   ])}
                 />
               ),
-            },
-            {
-              name: "Disabled",
-              view: row(
-                VARIANTS.map((name) => (
-                  <Button key={name} variant={name} size="small" disabled />
-                ))
-              ),
-            },
-            {
-              name: "Sizes",
-              view: row([
-                <Button key="t" size="tiny" />,
-                <Button key="s" size="small" />,
-                <Button key="m" size="medium" />,
-              ]),
-            },
-            {
-              name: "Corners",
-              view: row([
-                <Button key="q" corner="squircle" />,
-                <Button key="r" corner="round" />,
-              ]),
             },
           ]}
         />
