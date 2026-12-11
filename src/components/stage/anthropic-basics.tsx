@@ -438,7 +438,7 @@ function FormsTile({ className }: { className: string }) {
               view: (
                 <States
                   rows
-                  zoom={0.62}
+                  zoom={0.9}
                   items={[
                     [
                       "Default",
@@ -510,7 +510,7 @@ function FormsTile({ className }: { className: string }) {
               view: (
                 <States
                   rows
-                  zoom={0.6}
+                  zoom={0.85}
                   items={[
                     [
                       "Small",
@@ -584,7 +584,7 @@ function FormsTile({ className }: { className: string }) {
               view: (
                 <States
                   rows
-                  zoom={0.62}
+                  zoom={0.9}
                   items={[
                     [
                       "Default",
@@ -886,7 +886,7 @@ function TabsTile({ className }: { className: string }) {
               view: (
                 <States
                   rows
-                  zoom={0.8}
+                  zoom={1}
                   items={[
                     [
                       "Default",
@@ -923,7 +923,7 @@ function TabsTile({ className }: { className: string }) {
               view: (
                 <States
                   rows
-                  zoom={0.8}
+                  zoom={1}
                   items={[
                     [
                       "Default",

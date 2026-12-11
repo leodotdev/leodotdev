@@ -117,6 +117,87 @@ export function Stage({ project }: { project: StageProject }) {
     spent.current = 0
     move({ at: Math.max(0, Math.min(segments.length - 1, to)), pick: toPick })
   }
+  // On a touch screen a quick swipe sideways over the Stage goes to the
+  // next segment or the one before (Leo, 2026-12-11, of ways to make it
+  // work more like stories: "5"). Only a swipe that scrolled nothing: one
+  // that moved a row, a preview, or the page was a scroll, and a row at
+  // its end hands the next swipe on to the next segment. Not from a
+  // control that is itself dragged. Up and down are the page's own scroll
+  // on a phone, so they do not change the project.
+  const swipe = useRef((_by: number) => {})
+  useEffect(() => {
+    swipe.current = (by) => {
+      if (at + by >= 0 && at + by < segments.length) go(at + by)
+    }
+  })
+  useEffect(() => {
+    if (!box) return
+    type Start = {
+      x: number
+      y: number
+      t: number
+      page: [number, number]
+      boxes: Array<[Element, number, number]>
+    }
+    let from: Start | null = null
+    const down = (e: TouchEvent) => {
+      from = null
+      if (e.touches.length !== 1 || !(e.target instanceof Element)) return
+      if (
+        e.target.closest(
+          'input, textarea, [role="slider"], .cds-resize-grip, [data-up]'
+        )
+      )
+        return
+      const boxes: Start["boxes"] = []
+      for (
+        let el: Element | null = e.target;
+        el && box.contains(el);
+        el = el.parentElement
+      )
+        boxes.push([el, el.scrollLeft, el.scrollTop])
+      const touch = e.touches[0]
+      from = {
+        x: touch.clientX,
+        y: touch.clientY,
+        t: e.timeStamp,
+        page: [window.scrollX, window.scrollY],
+        boxes,
+      }
+    }
+    const up = (e: TouchEvent) => {
+      const was = from
+      from = null
+      if (!was) return
+      const touch = e.changedTouches[0]
+      const dx = touch.clientX - was.x
+      const dy = touch.clientY - was.y
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+      if (e.timeStamp - was.t > 600) return
+      if (window.scrollX !== was.page[0] || window.scrollY !== was.page[1])
+        return
+      if (
+        was.boxes.some(
+          ([el, left, top]) =>
+            Math.abs(el.scrollLeft - left) > 1 ||
+            Math.abs(el.scrollTop - top) > 1
+        )
+      )
+        return
+      swipe.current(dx < 0 ? 1 : -1)
+    }
+    const drop = () => {
+      from = null
+    }
+    box.addEventListener("touchstart", down, { passive: true })
+    box.addEventListener("touchend", up, { passive: true })
+    box.addEventListener("touchcancel", drop, { passive: true })
+    return () => {
+      box.removeEventListener("touchstart", down)
+      box.removeEventListener("touchend", up)
+      box.removeEventListener("touchcancel", drop)
+    }
+  }, [box])
   useEffect(() => {
     if (!box) return
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -496,13 +577,10 @@ export function Stage({ project }: { project: StageProject }) {
         <div className="stg-foot">
           <ol ref={line} className="stg-line" aria-label="Timeline">
             {segments.map((s, i) => (
-              <li
-                key={s.slug}
-                // A bar is as long as its segment plays for.
-                style={{
-                  flexGrow: s.parts.reduce((sum, p) => sum + timeOf(p), 0),
-                }}
-              >
+              // (The bars are all one length, as a story's are: Leo,
+              // 2026-12-11, "all equal length". Each was as long as its
+              // segment plays for until then.)
+              <li key={s.slug}>
                 <button
                   type="button"
                   aria-label={s.title}

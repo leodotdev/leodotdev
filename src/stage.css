@@ -442,8 +442,8 @@
   gap: 4px;
   min-width: 0;
 }
-/* A bar is as long as its segment plays for (its `flex-grow`), and never
-   too short to press. */
+/* The bars are all one length (Leo, 2026-12-11: "all equal length"),
+   and never too short to press. */
 .stg-line li {
   flex: 1 1 0;
   min-width: 12px;
@@ -1385,23 +1385,31 @@ html:not(.dark) .stg {
   white-space: nowrap;
   color: var(--cds-fg-3);
 }
+/* In rows the things are one centered column with no names beside them
+   (Leo, 2026-12-11: "lists like these in bentos dont need labels, just
+   make sure they're all centered and spaced and sized nicely"): each at
+   most 280px wide, 10px apart, in the middle of its tile. Until then a
+   name stood before each row, in a column of its own. */
 .stg-states[data-rows] {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-auto-flow: row dense;
+  flex-direction: column;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 7px 12px;
+  gap: 10px;
 }
 .stg-states[data-rows] .stg-state {
-  display: contents;
+  width: min(100%, 280px);
 }
 .stg-states[data-rows] .stg-state-name {
-  grid-column: 1;
-  order: -1;
+  display: none;
 }
 .stg-states[data-rows] .stg-state-thing {
-  grid-column: 2;
+  display: flex;
+  justify-content: center;
+  width: 100%;
   min-width: 0;
+}
+.stg-states[data-rows] .stg-state-thing > * {
+  max-width: 100%;
 }
 /* Variants down the side, states across the top (`Matrix` in reel.tsx). */
 .stg-matrix {

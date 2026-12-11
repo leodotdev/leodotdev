@@ -164,7 +164,7 @@ export function FormsTile({ className }: { className: string }) {
               view: (
                 <States
                   rows
-                  zoom={0.7}
+                  zoom={0.9}
                   items={[
                     ["Default", <TextInput key="d" />],
                     ["Focus", <TextInput key="f" state="focus" />],
@@ -185,7 +185,7 @@ export function FormsTile({ className }: { className: string }) {
               view: (
                 <States
                   rows
-                  zoom={0.7}
+                  zoom={0.9}
                   items={[
                     ["Leading", <TextInput key="l" leading />],
                     ["Trailing", <TextInput key="t" trailing="icon" />],
@@ -199,7 +199,7 @@ export function FormsTile({ className }: { className: string }) {
               view: (
                 <States
                   rows
-                  zoom={0.7}
+                  zoom={0.9}
                   items={[
                     ["Medium", <TextInput key="m" />],
                     ["Larger", <TextInput key="l" size="larger" />],
