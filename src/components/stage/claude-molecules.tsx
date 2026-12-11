@@ -12,7 +12,7 @@ import { STYLES } from "@/components/work/claude/pages/typography"
 import { useState } from "react"
 import { Specimen } from "@/components/work/claude/ui"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
-import { Matrix, Reel } from "@/components/stage/reel"
+import { Board, Matrix, Reel } from "@/components/stage/reel"
 
 // The Claude.com molecules on the Stage, as tiles of a bento box (the box
 // itself, with the atoms' tiles in it too, is claude-basics.tsx)
@@ -352,8 +352,9 @@ export function TabsTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Tabs</span>
       <div className="stg-bento-tile">
-        <Reel
-          delay={1300}
+        <Board
+          lay="column"
+          gap={18}
           scenes={[
             { name: "Small", view: <Tabs size="small" max={3} /> },
             { name: "Icons", view: <Tabs size="small" icons max={3} /> },

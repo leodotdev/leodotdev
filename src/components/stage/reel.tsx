@@ -168,3 +168,36 @@ export function Matrix({
     </div>
   )
 }
+
+/**
+ * A tile's views all at once, where a `Reel` shows them one at a time
+ * (Leo, 2026-12-11, of the buttons and the forms, then "do the same for
+ * the other tiles": as much of a thing as the tile can show at once, with
+ * no labels): the same list of scenes, each laid out in its place, in a
+ * column, a row, or two columns. A scene's name is not shown; it is the
+ * part's label for a screen reader.
+ */
+export function Board({
+  scenes,
+  lay = "column",
+  gap = 16,
+}: {
+  scenes: Array<{ name: string; view: React.ReactNode }>
+  lay?: "column" | "row" | "grid"
+  gap?: number
+}) {
+  return (
+    <div className="stg-board" data-lay={lay} style={{ gap }}>
+      {scenes.map((scene) => (
+        <div
+          key={scene.name}
+          role="group"
+          aria-label={scene.name}
+          className="stg-board-part"
+        >
+          {scene.view}
+        </div>
+      ))}
+    </div>
+  )
+}

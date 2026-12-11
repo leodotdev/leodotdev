@@ -8,7 +8,7 @@ import { FAMILIES } from "@/components/work/claude/pages/typography"
 import { THEMES } from "@/components/work/claude/docs"
 import { Specimen } from "@/components/work/claude/ui"
 import { Pic } from "@/components/work/pic"
-import { Reel, pop, useReel } from "@/components/stage/reel"
+import { Board, pop } from "@/components/stage/reel"
 
 // The Claude.com atoms on the Stage, as tiles of a bento box (Leo,
 // 2026-12-09: "bento box this to: Color, Typography, Layout,
@@ -30,7 +30,9 @@ export function ColorTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Color</span>
       <div className="stg-bento-tile">
-        <Reel
+        <Board
+          lay="grid"
+          gap={18}
           scenes={[
             {
               name: "Grays",
@@ -119,8 +121,9 @@ export function TypeTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Typography</span>
       <div className="stg-bento-tile">
-        <Reel
-          delay={700}
+        <Board
+          lay="row"
+          gap={32}
           scenes={[
             {
               name: "Families",
@@ -160,28 +163,35 @@ export function TypeTile({ className }: { className: string }) {
                 </div>
               ),
             },
-            ...FAMILIES.map((family) => ({
-              name: family.name.replace("Anthropic ", ""),
+            {
+              name: "Samples",
               view: (
-                <div className="flex flex-col items-center gap-2 text-center">
-                  <div
-                    className="stg-pop whitespace-nowrap"
-                    style={{
-                      ...pop(0),
-                      fontFamily: family.stack,
-                      fontWeight: family.weight,
-                      fontSize: 28,
-                      lineHeight: "36px",
-                    }}
-                  >
-                    {SAMPLE}
-                  </div>
-                  <div className="cds-caption stg-pop" style={pop(4)}>
-                    {family.note}
-                  </div>
+                <div className="flex flex-col items-start gap-2.5">
+                  {FAMILIES.map((family) => (
+                    <div
+                      key={family.name}
+                      className="flex flex-col items-start gap-0.5"
+                    >
+                      <div
+                        className="stg-pop whitespace-nowrap"
+                        style={{
+                          ...pop(0),
+                          fontFamily: family.stack,
+                          fontWeight: family.weight,
+                          fontSize: 22,
+                          lineHeight: "30px",
+                        }}
+                      >
+                        {SAMPLE}
+                      </div>
+                      <div className="cds-caption stg-pop" style={pop(4)}>
+                        {family.note}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               ),
-            })),
+            },
           ]}
         />
       </div>
@@ -192,53 +202,53 @@ export function TypeTile({ className }: { className: string }) {
 // The even radii, small to large.
 const CORNERS = RADII.filter((_, i) => i % 2)
 
-/** One frame that becomes each breakpoint's in turn, under its name. */
+/** Every breakpoint's frame at once, widest last, each with its columns. */
 function Frames() {
-  const { at, ref } = useReel(BREAKPOINTS.length, 1150)
-  const b = BREAKPOINTS[at]
   return (
-    <div ref={ref} className="flex w-full flex-col items-center gap-3">
-      <div
-        className="stg-morph"
-        style={{
-          width: `${(b.width / 1920) * 100}%`,
-          minWidth: 40,
-          height: 44,
-          display: "grid",
-          gridTemplateColumns: `repeat(${b.columns}, minmax(0, 1fr))`,
-          columnGap: `${(b.gutter / (b.width - 2 * b.margin)) * 100}%`,
-          paddingInline: `${(b.margin / b.width) * 100}%`,
-          background: "var(--cds-bg-2)",
-          borderRadius: "var(--cds-radius-tinier)",
-          outline: "var(--cds-hair, 1px) solid var(--cds-border-3)",
-        }}
-      >
-        {Array.from({ length: b.columns }, (_, i) => (
-          <div key={i} style={{ background: "var(--cds-border-2)" }} />
-        ))}
-      </div>
-      <div className="cds-caption whitespace-nowrap">
-        {b.name} · {b.width} · {b.columns}{" "}
-        {b.columns === 1 ? "column" : "columns"}
-      </div>
+    <div className="flex w-full flex-col items-center gap-1.5">
+      {BREAKPOINTS.map((b) => (
+        <div
+          key={b.name}
+          title={`${b.name} · ${b.width} · ${b.columns} ${b.columns === 1 ? "column" : "columns"}`}
+          style={{
+            width: `${(b.width / 1920) * 100}%`,
+            minWidth: 40,
+            height: 14,
+            display: "grid",
+            gridTemplateColumns: `repeat(${b.columns}, minmax(0, 1fr))`,
+            columnGap: `${(b.gutter / (b.width - 2 * b.margin)) * 100}%`,
+            paddingInline: `${(b.margin / b.width) * 100}%`,
+            background: "var(--cds-bg-2)",
+            borderRadius: 3,
+            outline: "var(--cds-hair, 1px) solid var(--cds-border-3)",
+          }}
+        >
+          {Array.from({ length: b.columns }, (_, i) => (
+            <div key={i} style={{ background: "var(--cds-border-2)" }} />
+          ))}
+        </div>
+      ))}
     </div>
   )
 }
 
-/** One box whose corners become each radius in turn, under its size. */
+/** Every other radius at once, each a box with its size under it. */
 function Corners() {
-  const { at, ref } = useReel(CORNERS.length, 920)
   return (
-    <div ref={ref} className="flex flex-col items-center gap-3">
-      <div
-        className="stg-morph h-14 w-28"
-        style={{
-          borderRadius: Math.min(CORNERS[at], 28),
-          background: "var(--cds-bg-3)",
-          border: "var(--cds-hair, 1px) solid var(--cds-border-2)",
-        }}
-      />
-      <div className="cds-caption">{CORNERS[at]}px</div>
+    <div className="flex items-end justify-center gap-2">
+      {CORNERS.map((px) => (
+        <div key={px} className="flex flex-col items-center gap-2">
+          <div
+            className="h-10 w-10"
+            style={{
+              borderRadius: Math.min(px, 20),
+              background: "var(--cds-bg-3)",
+              border: "var(--cds-hair, 1px) solid var(--cds-border-2)",
+            }}
+          />
+          <div className="cds-caption">{px}</div>
+        </div>
+      ))}
     </div>
   )
 }
@@ -248,9 +258,9 @@ export function LayoutTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Layout</span>
       <div className="stg-bento-tile">
-        <Reel
-          time={4600}
-          delay={1400}
+        <Board
+          lay="row"
+          gap={40}
           scenes={[
             { name: "Breakpoints", view: <Frames /> },
             { name: "Radii", view: <Corners /> },
@@ -266,14 +276,15 @@ export function ArtTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Iconography</span>
       <div className="stg-bento-tile">
-        <Reel
-          delay={2100}
+        <Board
+          lay="column"
+          gap={12}
           scenes={[
             {
               name: "Illustration",
               view: (
                 <div className="flex items-end justify-center gap-6">
-                  {[96, 56].map((width, i) => (
+                  {[72, 44].map((width, i) => (
                     <Pic
                       key={width}
                       className="cds-art stg-pop"
@@ -290,7 +301,7 @@ export function ArtTile({ className }: { className: string }) {
               name: "Pictogram",
               view: (
                 <div className="flex items-end justify-center gap-6">
-                  {[64, 44, 32].map((width, i) => (
+                  {[48, 34, 24].map((width, i) => (
                     <Pic
                       key={width}
                       className="cds-art stg-pop"

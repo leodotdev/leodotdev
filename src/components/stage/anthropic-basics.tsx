@@ -32,7 +32,7 @@ import { DemoCursor } from "@/components/work/claude/demo-cursor"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
 import { Specimen } from "@/components/work/claude/ui"
 import { THEMES } from "@/components/work/anthropic/docs"
-import { Matrix, Reel, States, pop, useReel } from "@/components/stage/reel"
+import { Board, Matrix, Reel, States, pop } from "@/components/stage/reel"
 
 // The Anthropic.com atoms and molecules on the Stage as one bento box of
 // eight tiles, on Claude.com's plan (./claude-basics.tsx; Leo, 2026-12-09:
@@ -125,7 +125,9 @@ function ColorTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Color</span>
       <div className="stg-bento-tile">
-        <Reel
+        <Board
+          lay="grid"
+          gap={18}
           scenes={[
             {
               name: "Grays",
@@ -204,8 +206,9 @@ function TypeTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Typography</span>
       <div className="stg-bento-tile">
-        <Reel
-          delay={700}
+        <Board
+          lay="row"
+          gap={32}
           scenes={[
             {
               name: "Families",
@@ -244,22 +247,27 @@ function TypeTile({ className }: { className: string }) {
                 </div>
               ),
             },
-            ...FAMILIES.map(([name, stack, weight]) => ({
-              name: name.replace("Anthropic ", ""),
+            {
+              name: "Samples",
               view: (
-                <div
-                  className="stg-pop whitespace-nowrap"
-                  style={{
-                    fontFamily: stack,
-                    fontWeight: weight,
-                    fontSize: 28,
-                    lineHeight: "36px",
-                  }}
-                >
-                  {SAMPLE}
+                <div className="flex flex-col items-start gap-2">
+                  {FAMILIES.map(([name, stack, weight]) => (
+                    <div
+                      key={name}
+                      className="whitespace-nowrap"
+                      style={{
+                        fontFamily: stack,
+                        fontWeight: weight,
+                        fontSize: 26,
+                        lineHeight: "34px",
+                      }}
+                    >
+                      {SAMPLE}
+                    </div>
+                  ))}
                 </div>
               ),
-            })),
+            },
           ]}
         />
       </div>
@@ -278,55 +286,53 @@ const FRAMES = [
 
 const CORNERS = RADII.filter((_, i) => i % 2 && i < 10)
 
-/** One frame that becomes each breakpoint's in turn, under its name. */
+/** Every breakpoint's frame at once, widest last, each with its columns. */
 function Frames() {
-  const { at, ref } = useReel(FRAMES.length, 1000)
-  const [name, width, columns] = FRAMES[at]
   return (
-    <div ref={ref} className="flex w-full flex-col items-center gap-3">
-      <div
-        className="stg-morph"
-        style={{
-          width: `${(width / 1920) * 100}%`,
-          minWidth: 40,
-          height: 44,
-          display: "grid",
-          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-          columnGap: "3%",
-          paddingInline: "4%",
-          background: "var(--ads-bg-2)",
-          borderRadius: 4,
-          outline: "1px solid var(--ads-border-2)",
-        }}
-      >
-        {Array.from({ length: columns }, (_, i) => (
-          <div key={i} style={{ background: "var(--ads-bg-4)" }} />
-        ))}
-      </div>
-      <div className="ads-caption-2 whitespace-nowrap">
-        {name} · {width} · {columns} columns
-      </div>
+    <div className="flex w-full flex-col items-center gap-1.5">
+      {FRAMES.map(([name, width, columns]) => (
+        <div
+          key={name}
+          title={`${name} · ${width} · ${columns} columns`}
+          style={{
+            width: `${(width / 1920) * 100}%`,
+            minWidth: 40,
+            height: 14,
+            display: "grid",
+            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+            columnGap: "3%",
+            paddingInline: "4%",
+            background: "var(--ads-bg-2)",
+            borderRadius: 3,
+            outline: "1px solid var(--ads-border-2)",
+          }}
+        >
+          {Array.from({ length: columns }, (_, i) => (
+            <div key={i} style={{ background: "var(--ads-bg-4)" }} />
+          ))}
+        </div>
+      ))}
     </div>
   )
 }
 
-/** One box whose corners become each radius in turn, under its name. */
+/** Every other radius at once, each a box with its size under it. */
 function Corners() {
-  const { at, ref } = useReel(CORNERS.length, 920)
-  const [name, px] = CORNERS[at]
   return (
-    <div ref={ref} className="flex flex-col items-center gap-3">
-      <div
-        className="stg-morph h-14 w-28"
-        style={{
-          borderRadius: Math.min(px, 28),
-          background: "var(--ads-bg-3)",
-          border: "1px solid var(--ads-border)",
-        }}
-      />
-      <div className="ads-caption-2 whitespace-nowrap">
-        {name} · {px}px
-      </div>
+    <div className="flex items-end justify-center gap-2">
+      {CORNERS.map(([name, px]) => (
+        <div key={name} className="flex flex-col items-center gap-2">
+          <div
+            className="h-10 w-10"
+            style={{
+              borderRadius: Math.min(px, 20),
+              background: "var(--ads-bg-3)",
+              border: "1px solid var(--ads-border)",
+            }}
+          />
+          <div className="ads-caption-2">{px}</div>
+        </div>
+      ))}
     </div>
   )
 }
@@ -336,9 +342,9 @@ function LayoutTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Layout</span>
       <div className="stg-bento-tile">
-        <Reel
-          time={5000}
-          delay={1400}
+        <Board
+          lay="row"
+          gap={40}
           scenes={[
             { name: "Breakpoints", view: <Frames /> },
             { name: "Radii", view: <Corners /> },
@@ -749,145 +755,49 @@ function TabsTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Groups, Tabs & Pagination</span>
       <div className="stg-bento-tile">
-        <Reel
-          delay={2450}
-          time={3600}
-          scenes={[
-            // Button Group: its two variants, with labels and with icons,
-            // then its states, as the file sets them out.
-            {
-              name: "Button Group",
-              view: (
-                <div className="flex flex-col items-center gap-3">
-                  {(["secondary", "tertiary"] as const).map((variant, i) => (
-                    <span key={variant} className="stg-pop" style={pop(i * 3)}>
-                      <ButtonGroup variant={variant} count={4} />
-                    </span>
-                  ))}
+        {/* All of it at once (Leo, 2026-12-11: "do the same for the other
+            tiles"): the Button Group's two variants side by side, a row to
+            each state (default, hover, focus) over the two with icons, and
+            beside them the tabs, the pagination, and its two ends. There
+            was a scene to each. */}
+        <div className="stg-forms">
+          <div
+            className="stg-matrix stg-matrix-tight"
+            style={{ "--n": 2 } as React.CSSProperties}
+          >
+            {([undefined, "hover", "focus"] as const).flatMap((state) =>
+              (["secondary", "tertiary"] as const).map((variant) => (
+                <div
+                  key={`${variant}-${state}`}
+                  data-fixed
+                  style={{ zoom: 0.6 }}
+                >
+                  <ButtonGroup variant={variant} count={3} state={state} />
                 </div>
-              ),
-            },
-            {
-              name: "Icons",
-              view: (
-                <div className="flex flex-col items-center gap-3">
-                  {(["secondary", "tertiary"] as const).map((variant, i) => (
-                    <span key={variant} className="stg-pop" style={pop(i * 3)}>
-                      <ButtonGroup variant={variant} type="icons" />
-                    </span>
-                  ))}
-                </div>
-              ),
-            },
-            {
-              name: "Secondary states",
-              view: (
-                <States
-                  rows
-                  zoom={1}
-                  items={[
-                    [
-                      "Default",
-                      <ButtonGroup
-                        key="Default"
-                        variant="secondary"
-                        count={3}
-                      />,
-                    ],
-                    [
-                      "Hover",
-                      <ButtonGroup
-                        key="Hover"
-                        variant="secondary"
-                        count={3}
-                        state="hover"
-                      />,
-                    ],
-                    [
-                      "Focus",
-                      <ButtonGroup
-                        key="Focus"
-                        variant="secondary"
-                        count={3}
-                        state="focus"
-                      />,
-                    ],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Tertiary states",
-              view: (
-                <States
-                  rows
-                  zoom={1}
-                  items={[
-                    [
-                      "Default",
-                      <ButtonGroup
-                        key="Default"
-                        variant="tertiary"
-                        count={3}
-                      />,
-                    ],
-                    [
-                      "Hover",
-                      <ButtonGroup
-                        key="Hover"
-                        variant="tertiary"
-                        count={3}
-                        state="hover"
-                      />,
-                    ],
-                    [
-                      "Focus",
-                      <ButtonGroup
-                        key="Focus"
-                        variant="tertiary"
-                        count={3}
-                        state="focus"
-                      />,
-                    ],
-                  ]}
-                />
-              ),
-            },
-            {
-              name: "Tabs",
-              view: (
-                <div className="stg-pop">
-                  <Tabs
-                    labels={["Overview", "Research", "News"]}
-                    idBase="ads-bento-tabs"
-                  />
-                </div>
-              ),
-            },
-            {
-              name: "Pagination",
-              view: (
-                <div className="stg-pop">
-                  <Pagination total={12} />
-                </div>
-              ),
-            },
-            // The two ends, where an arrow has nowhere to go.
-            {
-              name: "Pagination ends",
-              view: (
-                <States
-                  items={[
-                    ["First", <Pagination key="a" total={12} page={1} />],
-                    ["Middle", <Pagination key="b" total={12} page={6} />],
-                    ["Last", <Pagination key="c" total={12} page={12} />],
-                  ]}
-                  zoom={0.8}
-                />
-              ),
-            },
-          ]}
-        />
+              ))
+            )}
+            {(["secondary", "tertiary"] as const).map((variant) => (
+              <div key={variant} data-fixed style={{ zoom: 0.6 }}>
+                <ButtonGroup variant={variant} type="icons" />
+              </div>
+            ))}
+          </div>
+          <div className="stg-forms-side" style={{ alignItems: "center" }}>
+            <div style={{ zoom: 0.85 }}>
+              <Tabs
+                labels={["Overview", "Research", "News"]}
+                idBase="ads-bento-tabs"
+              />
+            </div>
+            <div style={{ zoom: 0.85 }}>
+              <Pagination total={12} />
+            </div>
+            <div className="stg-forms-line" data-fixed style={{ zoom: 0.7 }}>
+              <Pagination total={12} page={1} />
+              <Pagination total={12} page={12} />
+            </div>
+          </div>
+        </div>
       </div>
     </Specimen>
   )
@@ -898,8 +808,9 @@ function MarksTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Marks</span>
       <div className="stg-bento-tile">
-        <Reel
-          delay={2100}
+        <Board
+          lay="column"
+          gap={18}
           scenes={[
             {
               name: "Powered by Claude",
@@ -907,28 +818,13 @@ function MarksTile({ className }: { className: string }) {
             },
             {
               name: "Play button",
-              view: row(
-                [<PlayButton key="s" size="small" />, <PlayButton key="l" />],
-                "gap-6"
-              ),
-            },
-            {
-              name: "Play states",
               view: (
-                <States
-                  zoom={0.8}
-                  items={[
-                    ["Default", <PlayButton key="d" size="small" />],
-                    [
-                      "Hover",
-                      <PlayButton key="h" size="small" state="hover" />,
-                    ],
-                    [
-                      "Focus",
-                      <PlayButton key="f" size="small" state="focus" />,
-                    ],
-                  ]}
-                />
+                <div className="stg-forms-line" data-fixed>
+                  <PlayButton size="small" />
+                  <PlayButton size="small" state="hover" />
+                  <PlayButton size="small" state="focus" />
+                  <PlayButton />
+                </div>
               ),
             },
           ]}
@@ -979,8 +875,9 @@ function AudioTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Audio Player</span>
       <div className="stg-bento-tile">
-        <Reel
-          delay={1200}
+        <Board
+          lay="row"
+          gap={20}
           scenes={[
             {
               name: "Article",
@@ -1010,13 +907,14 @@ function MetaTile({ className }: { className: string }) {
     <Specimen className={className}>
       <span className="stg-tile-cap">Metadata</span>
       <div className="stg-bento-tile">
-        <Reel
-          delay={1700}
+        <Board
+          lay="column"
+          gap={14}
           scenes={[
             {
               name: "Values",
               view: (
-                <div className="w-full" style={{ zoom: 0.85 }}>
+                <div className="w-full" style={{ zoom: 0.66 }}>
                   <AnalysisMetadata value="mono" />
                   <AnalysisMetadata value="link" />
                   <AnalysisMetadata value="list">
@@ -1030,7 +928,7 @@ function MetaTile({ className }: { className: string }) {
             {
               name: "Table of contents",
               view: (
-                <div className="w-full" style={{ zoom: 0.85 }}>
+                <div className="w-full" style={{ zoom: 0.66 }}>
                   {SECTIONS.slice(0, 5).map((label, i) => (
                     <AnalysisMetadata
                       key={label}
