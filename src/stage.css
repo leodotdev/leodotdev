@@ -1408,9 +1408,16 @@ html:not(.dark) .stg {
 .stg-side .flex.flex-col > [class~="group/item"] + [class~="group/item"] {
   margin-top: 8px;
 }
+/* That reach is the gap over the row alone, never the row itself (Leo,
+   2026-12-13: "I'm unable to click the 2nd link here", then "i shoul dbe
+   able to hover and underline and override and parent links"): it used to
+   lie over the whole row, and being positioned it lay over the row's
+   words, so a link in a row never had the pointer and a press on it was
+   the row's. */
 .stg-side .flex.flex-col > [class~="group/item"]::before {
   position: absolute;
-  inset: -5px 0;
+  inset: -8px 0 auto;
+  height: 8px;
   content: "";
 }
 

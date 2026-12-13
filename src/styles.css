@@ -1547,3 +1547,17 @@ a[target="_blank"]:not(:has(*)):not(.im *):focus-visible::after,
 .stg-cap {
   --new-tab-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18'/%3E%3Cpath d='M8 6h10v10'/%3E%3C/svg%3E");
 }
+
+/* A link inside a list row wins over the row's own (Leo, 2026-12-13: "i
+   shoul dbe able to hover and underline and override and parent links"):
+   with the pointer on another link in the row, the link the row follows
+   (`row-link`) goes back to plain and gives up its arrow, so only the
+   link that a press would open is underlined. */
+.group\/item:has(a:not(.row-link):hover) .row-link {
+  color: inherit;
+  text-decoration-line: none;
+}
+.group\/item:has(a:not(.row-link):hover)
+  a.row-link[target="_blank"]:not(:has(*))::after {
+  opacity: 0;
+}

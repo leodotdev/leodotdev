@@ -13,7 +13,11 @@ export const ROW =
   "group/item block rounded-[20px] border border-transparent bg-background hover:bg-card mx-3 md:mx-6"
 
 /** For the name on the right when the row goes somewhere: it reads as the link while the row is hovered. */
-export const ROW_LINK = "group-hover/item:text-tint group-hover/item:underline"
+// `row-link` marks the link a press on the row follows. It wears the row's
+// hover, except while the pointer is on another link in the row, which
+// then is the one underlined (a rule at the end of src/styles.css).
+export const ROW_LINK =
+  "row-link group-hover/item:text-tint group-hover/item:underline"
 
 export function RowContent({
   logo,
