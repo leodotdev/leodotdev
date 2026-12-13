@@ -1538,12 +1538,12 @@ a[target="_blank"]:not(:has(*)):not(.im *):focus-visible::after,
   }
 }
 
-/* Beside the small mono text the arrow's stroke is a little lighter, about
-   a third of a pixel, so it is no heavier than the mono's own strokes
+/* Beside the small mono text the arrow's stroke is lighter, by three
+   tenths (he meant 25 to 33 percent), so it is no heavier than the mono's own strokes
    (Leo, 2026-12-13: "shave the weight of the top arrow icons on mono
    links only down a tiny bit"). The name is inherited, so it is set where
    the mono is: the small text size and the Stage's caption. */
 .text-xs,
 .stg-cap {
-  --new-tab-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18'/%3E%3Cpath d='M8 6h10v10'/%3E%3C/svg%3E");
+  --new-tab-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18'/%3E%3Cpath d='M8 6h10v10'/%3E%3C/svg%3E");
 }
