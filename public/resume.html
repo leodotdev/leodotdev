@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leo Succar — Résumé</title>
+<meta name="description" content="Résumé of Leo Succar, product designer and design engineer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
@@ -42,10 +43,12 @@
     box-sizing: border-box;
   }
 
+  /* One size, 11px on 15px lines, and one column read top to bottom, so a
+     parser that takes the page as plain text gets it in order. */
   html {
     font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 10px;
-    line-height: 16px;
+    font-size: 11px;
+    line-height: 15px;
     color: #09090b;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -56,9 +59,6 @@
     min-height: 11in;
     margin: 0 auto;
     background: white;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
     padding: 36px;
   }
 
@@ -67,135 +67,84 @@
     text-decoration: underline;
   }
 
-  /* ---- HEADER ---- */
-  .header {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .headshot {
-    width: 36px;
-    height: 36px;
-    border-radius: 99px;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
-  .header-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .name-block {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
-    white-space: nowrap;
-  }
-
-  .name {
-    font-size: 12px;
+  h1,
+  h2,
+  h3 {
+    font-size: 11px;
+    line-height: 15px;
     font-weight: 600;
-    line-height: 18px;
-  }
-
-  .contact {
-    font-size: 10px;
-    display: flex;
-    gap: 12px;
-    line-height: 16px;
-  }
-
-  /* ---- ENTRY ROW ---- */
-  .entry {
-    display: flex;
-    gap: 12px;
-  }
-
-  .entry-left {
-    width: 184px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .company-block {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .company {
-    font-weight: 600;
-  }
-
-  .role {
-    font-style: italic;
   }
 
   strong {
     font-weight: 600;
   }
 
-  /* ---- BULLET LISTS ---- */
-  ul {
-    margin: 0;
-    padding-left: 15px;
-    list-style: disc;
-    flex: 1;
-    min-width: 0;
-  }
-
-  ul li {
-    margin-bottom: 8px;
-    line-height: 16px;
-  }
-
-  ul li:last-child {
-    margin-bottom: 0;
-  }
-
-  /* ---- DIVIDER ---- */
-  hr {
-    border: none;
-    border-top: 1px dotted #d4d4d8;
-    width: 100%;
-  }
-
-  /* ---- INLINE WRAP LIST ---- */
-  .inline-list {
-    flex: 1;
-    min-width: 0;
+  /* ---- HEADER ---- */
+  .contact {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 0 12px;
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dotted #d4d4d8;
+  }
+
+  h2 {
+    margin-bottom: 4px;
+  }
+
+  /* ---- A JOB ---- */
+  .job + .job {
+    margin-top: 9px;
+  }
+
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .job-head h3 em,
+  .job-head h3 span {
+    font-weight: 400;
+  }
+
+  .job-head p {
+    flex: none;
     white-space: nowrap;
   }
 
-  .inline-list ul {
-    flex: none;
-    min-width: auto;
+  ul {
+    padding-left: 15px;
+    list-style: disc;
+  }
+
+  ul li + li {
+    margin-top: 1px;
   }
 
   /* ---- PRINT ---- */
   @media print {
+    /* Printed, the page is set in the stand-in (Arial at Inter's width):
+       a PDF made with the web font comes out with its words in pieces when
+       a parser reads its text ("S / u / ccar"), and one made with a system
+       font reads clean. The lines break where Inter's do. */
+    html {
+      font-family: 'Inter Fallback', Arial, Helvetica, sans-serif;
+    }
+
     html, body {
       width: 8.5in;
       min-height: 11in;
       height: auto;
       margin: 0;
-      padding: 0;
     }
 
-    body {
-      padding: 36px;
-    }
-
-    .entry {
+    .job {
       break-inside: avoid;
     }
 
@@ -207,172 +156,133 @@
 </head>
 <body>
 
-<!-- HEADER -->
-<div class="header">
-  <img class="headshot" src="/avatar.png" alt="Leo Succar">
-  <div class="header-text">
-    <div class="name-block">
-      <div class="name">Leo Succar</div>
-      <div class="contact">
-        <a href="https://leo.dev" target="_blank">leo.dev</a>
-        <a href="mailto:leo@leo.dev" target="_blank">leo@leo.dev</a>
-        <a href="https://twitter.com/leosuccarferre" target="_blank">@leosuccarferre</a>
-        <a href="https://www.linkedin.com/in/leosuccarferre/" target="_blank">linkedin.com/in/leosuccarferre</a>
-      </div>
+<header>
+  <h1>Leo Succar</h1>
+  <p class="contact">
+    <a href="https://leo.dev">leo.dev</a>
+    <a href="mailto:leo@leo.dev">leo@leo.dev</a>
+    <a href="https://www.linkedin.com/in/leosuccarferre/">linkedin.com/in/leosuccarferre</a>
+    <a href="https://twitter.com/leosuccarferre">twitter.com/leosuccarferre</a>
+  </p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>Product designer and design engineer with 10 years of experience in design systems, web and native product design, and end-to-end user experiences. Prototypes and builds with the latest AI tools, including Claude Code.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <h3>Design Business Company, <em>Web &amp; Design System Designer</em><span>. Client: Anthropic (<a href="https://claude.ai/">Claude.ai</a>, <a href="https://www.anthropic.com/">Anthropic.com</a>)</span></h3>
+      <p>2025–Present, Remote</p>
     </div>
-    <div>Designer using the latest tools for engineering and development, design systems, and crafting end-to-end experiences across web and native.</div>
+    <ul>
+      <li>Composed, refined, and documented nearly every page, section, component, animation, and interaction with 2 lead designers.</li>
+      <li>Built, extended, applied, and documented two multi-theme atomic design systems in Figma, including type ramps, spacing scales, theme colors, responsive layouts, and accessibility, so a small team could ready both sites for development quickly.</li>
+      <li>Ran exhaustive quality assurance with developers and the client's designers and managers.</li>
+      <li>Prototyped interactions and motion in detail through design engineering with Claude.</li>
+    </ul>
   </div>
-</div>
 
-<!-- EXPERIENCE -->
-<div class="entry">
-  <div class="entry-left">
-    <div class="company-block">
-      <div class="company">Design Business Company</div>
-      <div class="role">Web &amp; Design System Designer</div>
+  <div class="job">
+    <div class="job-head">
+      <h3>Sania Saleh Studio, <em>Web &amp; Product Designer</em></h3>
+      <p>2025, Remote</p>
     </div>
-    <div>2025–Present, Remote</div>
-    <div>Client: <strong>Anthropic</strong><br>Projects: <a href="https://claude.ai/">Claude.ai</a> &amp; <a href="https://www.anthropic.com/">Anthropic.com</a></div>
+    <ul>
+      <li>Designed views, components, and flows for an AI model-training consumer app where users complete multi-step tasks to earn rewards.</li>
+      <li>Designed visually rich website landing pages and implemented design explorations and experiments with Claude.</li>
+    </ul>
   </div>
-  <ul>
-    <li>Tight collaboration with 2 lead designers composing, refining, and documenting nearly every page, section, component, animation, and interaction as well as exhaustive quality assurance with developers and client designers and managers.</li>
-    <li>Employing Figma's best practices, I helped build, extend, apply, and document two multi-theme atomic design systems, helping our small team move super fast readying both sites for development.</li>
-    <li>Detailed rapid prototyping and design engineering with Claude.</li>
-  </ul>
-</div>
 
-<div class="entry">
-  <div class="entry-left">
-    <div class="company-block">
-      <div class="company">Sania Saleh Studio</div>
-      <div class="role">Web &amp; Product Designer</div>
+  <div class="job">
+    <div class="job-head">
+      <h3>Meta, <em>Senior Product Designer</em><span>. Team: Identity &amp; Multi-profile Experiences</span></h3>
+      <p>2024–2025, Remote</p>
     </div>
-    <div>2025, Remote</div>
+    <ul>
+      <li>Delivered end-to-end flows for Facebook's push and in-app notifications on iOS, Android, and web, covering all of a user's additional profiles across professional and personal use cases.</li>
+      <li>Made major updates to the team's guidance, architecture, and patterns, in line with internal design systems.</li>
+      <li>Documented UX problems and opportunities with internal AI tools and traditional methods, and partnered on designs that simplify managing multiple profile roles and types.</li>
+    </ul>
   </div>
-  <ul>
-    <li>Partnering with Sania, we designed views, components, and flows for the core consumer-facing app as well as visually rich website landing pages for an AI model-training platform where users complete multi-step tasks and earn rewards and compensation. I implemented explorations and experiments with Claude.</li>
-  </ul>
-</div>
 
-<div class="entry">
-  <div class="entry-left">
-    <div class="company-block">
-      <div class="company">Meta</div>
-      <div class="role">Senior Product Designer</div>
+  <div class="job">
+    <div class="job-head">
+      <h3>BitGo, <em>Senior Product &amp; Design System Designer</em></h3>
+      <p>2023–2024, Remote</p>
     </div>
-    <div>2024–'25, Remote</div>
-    <div>Team: <strong>Identity &amp; Multi-profile Experiences</strong></div>
+    <ul>
+      <li>Delivered data-driven interfaces and flows for financial web apps, including onboarding, dashboards, and global trading and transactions, working with 5 designers and many PMs and engineers.</li>
+      <li>Upgraded, extended, documented, and maintained a large atomic design system built on tokens and variables, including layouts, templates, flows, patterns, and content.</li>
+    </ul>
   </div>
-  <ul>
-    <li>I used internal AI tools and traditional methods to document and share UX problems and opportunities and partnered on the designs for simplifying the management of multiple profile roles and types.</li>
-    <li>I provided major updates to our guidance, architecture, and patterns, and delivering end-to-end flows for Facebook's cross-platform (iOS, Android, and web) push and in-app notifications from all of a user's additional profiles across diverse use cases—professional and personal—inline with precise internal systems.</li>
-  </ul>
-</div>
 
-<div class="entry">
-  <div class="entry-left">
-    <div class="company-block">
-      <div class="company">BitGo</div>
-      <div class="role">Senior Product &amp; Design System Designer</div>
+  <div class="job">
+    <div class="job-head">
+      <h3>Plasmic, <em>Founding Designer</em></h3>
+      <p>2020–2024, Remote</p>
     </div>
-    <div>2023–'24, Remote</div>
+    <ul>
+      <li>Led all interface, component, and flow design for a low-code visual design and development tool with up to 14 engineers worldwide.</li>
+      <li>Owned feature ideation, design strategy, documentation, design systems, templates, and implementation, along with company branding and communication design.</li>
+    </ul>
   </div>
-  <ul>
-    <li>Joining 5 designers and many PMs/engineers, we collected feedback and delivered data-driven interfaces and flows for financial web apps, including onboarding, dashboards, and global trading and transactions.</li>
-    <li>I upgraded, extended, iterated, documented, and maintained a large, token/variable-heavy atomic design system, including layouts, templates, flows, patterns, and content/copy.</li>
-  </ul>
-</div>
 
-<div class="entry">
-  <div class="entry-left">
-    <div class="company-block">
-      <div class="company">Plasmic</div>
-      <div class="role">Founding Designer</div>
+  <div class="job">
+    <div class="job-head">
+      <h3>Facebook, <em>Product &amp; Design System Designer</em><span>. Teams: xDesign, Core Systems</span></h3>
+      <p>2018–2020, Menlo Park, CA</p>
     </div>
-    <div>2020–'24, Remote</div>
+    <ul>
+      <li>Spearheaded and stress-tested, with 3 other designers, a unifying React-based atomic design system for internal teams that reshaped the visual design and UX of hundreds of tools and products.</li>
+      <li>Oversaw, with one other designer, the feedback- and interview-driven design of an expansive suite of software engineering and developer tools and web apps supporting Instagram, WhatsApp, Facebook, and Oculus.</li>
+      <li>Introduced and championed the move to Figma for internal teams, building large shared libraries and resources that sped up workflows.</li>
+      <li>Designed for several other teams with PMs, engineers, and designers across the company, and designed logos for internal tools.</li>
+    </ul>
   </div>
-  <ul>
-    <li>Supporting a global team of up to 14 engineers, I led the design of every interface, component, and flow for a low-code visual design and development tool including feature ideation, design strategy, documentation, design systems, templates, implementation, as well as company branding and communication design.</li>
-  </ul>
-</div>
 
-<div class="entry">
-  <div class="entry-left">
-    <div class="company-block">
-      <div class="company">Facebook</div>
-      <div class="role">Product &amp; Design System Designer</div>
+  <div class="job">
+    <div class="job-head">
+      <h3>Sourcegraph, <em>Senior Product Designer</em></h3>
+      <p>2017–2018, San Francisco, CA</p>
     </div>
-    <div>2018–'20, Menlo Park, CA</div>
-    <div>Teams: <strong>xDesign, Core Systems</strong></div>
+    <ul>
+      <li>Led design strategy, explorations, user flows, prototypes, and custom icon sets, primarily as the solo designer, for a web app and Chrome and VS Code extensions that let large developer teams search and understand their codebases.</li>
+      <li>Contributed to branding and growth projects.</li>
+    </ul>
   </div>
-  <ul>
-    <li>Another designer and I oversaw the feedback and interview-driven designs of a expansive suite of software engineering/developer tools and web apps supporting Instagram, WhatsApp, Facebook, Oculus, and more.</li>
-    <li>Alongside 3 other designers, we spearheaded and stress-tested a highly-in-demand unifying React-based atomic design system for internal teams, resulting in a visual and UX reshaping of 100s of our tools and products, as well as some internal logo designs.</li>
-    <li>I provided design services to a handful of unrelated teams, working closely with a mix of PMs, engineers, and/or designers from other cross-company products. As well, I introduced and championed the transition to Figma for internal teams, crafting large shared resources and libraries, speeding up our workflows and processes.</li>
-  </ul>
-</div>
 
-<div class="entry">
-  <div class="entry-left">
-    <div class="company-block">
-      <div class="company">Sourcegraph</div>
-      <div class="role">Senior Product Designer</div>
+  <div class="job">
+    <div class="job-head">
+      <h3>Zenefits, <em>Product Designer</em></h3>
+      <p>2016, San Francisco, CA</p>
     </div>
-    <div>2017–'18, San Francisco, CA</div>
+    <ul>
+      <li>Delivered full designs for one internal and three customer-facing web applications with PMs and engineers, including the new release of payroll and paid-time-off SaaS products.</li>
+      <li>Contributed to candidate hiring, design team growth, and training.</li>
+    </ul>
   </div>
-  <ul>
-    <li>Primarily a solo designer to a company of mostly engineers, I led design strategy, explorations, custom icon sets, user flows, and prototypes for a web app and Chrome/VS Code extensions that allowed large developer teams to search and understand their company codebases—along with branding and growth-led projects.</li>
-  </ul>
-</div>
+</section>
 
-<div class="entry">
-  <div class="entry-left">
-    <div class="company-block">
-      <div class="company">Zenefits</div>
-      <div class="role">Product Designer</div>
-    </div>
-    <div>2016, San Francisco, CA</div>
+<section>
+  <h2>Education</h2>
+  <div class="job-head">
+    <h3>Emerson College</h3>
+    <p>Boston, MA</p>
   </div>
-  <ul>
-    <li>Together with PMs and engineers, I delivered full designs for one internal and three customer-facing web applications, including the new release of employee payroll and paid-time-off SaaS products while also contributing to candidate hiring, design team growth, and training.</li>
-  </ul>
-</div>
+  <p>Bachelor of Arts, New Media. Bachelor of Science, Integrated Marketing Communications.</p>
+</section>
 
-<!-- DIVIDER -->
-<hr>
-
-<!-- EDUCATION -->
-<div class="entry">
-  <div class="entry-left">
-    <div class="company-block">
-      <div class="company">Emerson College</div>
-      <div>Boston, MA</div>
-    </div>
-  </div>
-  <div class="inline-list">
-    <ul><li>Bachelor of Arts, New Media</li></ul>
-    <ul><li>Bachelor of Science, Integrated Marketing Communications</li></ul>
-  </div>
-</div>
-
-<!-- DIVIDER -->
-<hr>
-
-<!-- SKILLS & TOOLS -->
-<div class="entry">
-  <div class="entry-left">
-    <div class="company">Skills and Tools</div>
-  </div>
-  <div class="inline-list">
-    <ul><li>Software, Visual, UI Design</li></ul>
-    <ul><li>Claude Code-based Design Engineering, Prototyping, and Development</li></ul>
-    <ul><li>Web Design and Development</li></ul>
-    <ul><li>Communication, Graphic Design</li></ul>
-    <ul><li>Figma, FigJam, Framer, Illustrator, Photoshop</li></ul>
-    <ul><li>HTML, CSS</li></ul>
-    <ul><li>Tailwind CSS, ShadCN UI</li></ul>
-  </div>
-</div>
+<section>
+  <h2>Skills</h2>
+  <p><strong>Design:</strong> Product Design, UI Design, UX Design, Visual Design, Design Systems, Prototyping, Web Design, Graphic &amp; Communication Design</p>
+  <p><strong>Tools:</strong> Figma, FigJam, Framer, Illustrator, Photoshop, Claude Code</p>
+  <p><strong>Development:</strong> HTML, CSS, Tailwind CSS, shadcn/ui, Design Engineering, Web Development</p>
+</section>
 
 </body>
 </html>
