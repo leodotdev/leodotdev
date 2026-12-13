@@ -80,37 +80,77 @@
   }
 
   /* ---- HEADER ---- */
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
   .contact {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 12px;
+    gap: 14px;
   }
 
   /* ---- SECTIONS ---- */
+  /* A rail down the left holds what a reader scans for (a job's years, a
+     skill group's name), in the quieter tone; everything else starts on
+     one edge to its right. The rail is only where things are drawn: in
+     the page's own order a job is its company and role, its place, its
+     years, then its bullets. */
   section {
-    margin-top: 9px;
+    --rail: 84px;
+    margin-top: 10px;
     padding-top: 9px;
-    border-top: 1px dotted #d4d4d8;
+    border-top: 1px solid #e4e4e7;
   }
 
   h2 {
-    margin-bottom: 4px;
+    margin-bottom: 5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #71717a;
   }
 
-  /* ---- A JOB ---- */
-  .job + .job {
+  .row {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .row > * {
+    grid-column: 2;
+  }
+
+  .row > .rail {
+    grid-column: 1;
+    grid-row: 1;
+    color: #71717a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .row + .row {
     margin-top: 9px;
+  }
+
+  .skills .row + .row {
+    margin-top: 1px;
   }
 
   .job-head {
     display: flex;
     justify-content: space-between;
     gap: 12px;
+    grid-row: 1;
   }
 
   .job-head h3 em,
   .job-head h3 span {
     font-weight: 400;
+  }
+
+  .job-head h3 span,
+  .job-head p {
+    color: #71717a;
   }
 
   .job-head p {
@@ -119,8 +159,12 @@
   }
 
   ul {
-    padding-left: 15px;
+    padding-left: 13px;
     list-style: disc;
+  }
+
+  ul li::marker {
+    color: #a1a1aa;
   }
 
   ul li + li {
@@ -144,7 +188,7 @@
       margin: 0;
     }
 
-    .job {
+    .row {
       break-inside: avoid;
     }
 
@@ -168,41 +212,44 @@
 
 <section>
   <h2>Summary</h2>
-  <p>Product designer and design engineer with 10 years of experience in design systems, web and native product design, and end-to-end user experiences. Prototypes and builds with the latest AI tools, including Claude Code.</p>
+  <div class="row"><p>Product designer and design engineer with 10 years of experience in design systems, web and native product design, and end-to-end user experiences. Prototypes and builds with the latest AI tools, including Claude Code.</p></div>
 </section>
 
 <section>
   <h2>Experience</h2>
 
-  <div class="job">
+  <div class="row job">
     <div class="job-head">
       <h3>Design Business Company, <em>Web &amp; Design System Designer</em><span>. Client: Anthropic (<a href="https://claude.ai/">Claude.ai</a>, <a href="https://www.anthropic.com/">Anthropic.com</a>)</span></h3>
-      <p>2025–Present, Remote</p>
+      <p>Remote</p>
     </div>
+    <p class="rail">2025–Present</p>
     <ul>
-      <li>Composed, refined, and documented nearly every page, section, component, animation, and interaction with 2 lead designers.</li>
-      <li>Built, extended, applied, and documented two multi-theme atomic design systems in Figma, including type ramps, spacing scales, theme colors, responsive layouts, and accessibility, so a small team could ready both sites for development quickly.</li>
+      <li>Designed, refined, and documented nearly every page, section, component, and interaction with 2 lead designers.</li>
+      <li>Built, extended, and documented two multi-theme atomic design systems in Figma, including type ramps, spacing scales, theme colors, responsive layouts, and accessibility, so a small team could ready both sites for development fast.</li>
       <li>Ran exhaustive quality assurance with developers and the client's designers and managers.</li>
       <li>Prototyped interactions and motion in detail through design engineering with Claude.</li>
     </ul>
   </div>
 
-  <div class="job">
+  <div class="row job">
     <div class="job-head">
       <h3>Sania Saleh Studio, <em>Web &amp; Product Designer</em></h3>
-      <p>2025, Remote</p>
+      <p>Remote</p>
     </div>
+    <p class="rail">2025</p>
     <ul>
-      <li>Designed views, components, and flows for an AI model-training consumer app where users complete multi-step tasks to earn rewards.</li>
+      <li>Designed views, components, and flows for an AI model-training app where users complete tasks to earn rewards.</li>
       <li>Designed visually rich website landing pages and implemented design explorations and experiments with Claude.</li>
     </ul>
   </div>
 
-  <div class="job">
+  <div class="row job">
     <div class="job-head">
       <h3>Meta, <em>Senior Product Designer</em><span>. Team: Identity &amp; Multi-profile Experiences</span></h3>
-      <p>2024–2025, Remote</p>
+      <p>Remote</p>
     </div>
+    <p class="rail">2024–2025</p>
     <ul>
       <li>Delivered end-to-end flows for Facebook's push and in-app notifications on iOS, Android, and web, covering all of a user's additional profiles across professional and personal use cases.</li>
       <li>Made major updates to the team's guidance, architecture, and patterns, in line with internal design systems.</li>
@@ -210,57 +257,62 @@
     </ul>
   </div>
 
-  <div class="job">
+  <div class="row job">
     <div class="job-head">
       <h3>BitGo, <em>Senior Product &amp; Design System Designer</em></h3>
-      <p>2023–2024, Remote</p>
+      <p>Remote</p>
     </div>
+    <p class="rail">2023–2024</p>
     <ul>
       <li>Delivered data-driven interfaces and flows for financial web apps, including onboarding, dashboards, and global trading and transactions, working with 5 designers and many PMs and engineers.</li>
       <li>Upgraded, extended, documented, and maintained a large atomic design system built on tokens and variables, including layouts, templates, flows, patterns, and content.</li>
     </ul>
   </div>
 
-  <div class="job">
+  <div class="row job">
     <div class="job-head">
       <h3>Plasmic, <em>Founding Designer</em></h3>
-      <p>2020–2024, Remote</p>
+      <p>Remote</p>
     </div>
+    <p class="rail">2020–2024</p>
     <ul>
-      <li>Led all interface, component, and flow design for a low-code visual design and development tool with up to 14 engineers worldwide.</li>
+      <li>Led all interface, component, and flow design for a low-code visual design and development tool with up to 14 engineers.</li>
       <li>Owned feature ideation, design strategy, documentation, design systems, templates, and implementation, along with company branding and communication design.</li>
     </ul>
   </div>
 
-  <div class="job">
+  <div class="row job">
     <div class="job-head">
       <h3>Facebook, <em>Product &amp; Design System Designer</em><span>. Teams: xDesign, Core Systems</span></h3>
-      <p>2018–2020, Menlo Park, CA</p>
+      <p>Menlo Park, CA</p>
     </div>
+    <p class="rail">2018–2020</p>
     <ul>
       <li>Spearheaded and stress-tested, with 3 other designers, a unifying React-based atomic design system for internal teams that reshaped the visual design and UX of hundreds of tools and products.</li>
       <li>Oversaw, with one other designer, the feedback- and interview-driven design of an expansive suite of software engineering and developer tools and web apps supporting Instagram, WhatsApp, Facebook, and Oculus.</li>
-      <li>Introduced and championed the move to Figma for internal teams, building large shared libraries and resources that sped up workflows.</li>
-      <li>Designed for several other teams with PMs, engineers, and designers across the company, and designed logos for internal tools.</li>
+      <li>Introduced and championed the move to Figma for internal teams, building large shared libraries that sped up workflows.</li>
+      <li>Designed for several other teams with PMs, engineers, and designers, and designed logos for internal tools.</li>
     </ul>
   </div>
 
-  <div class="job">
+  <div class="row job">
     <div class="job-head">
       <h3>Sourcegraph, <em>Senior Product Designer</em></h3>
-      <p>2017–2018, San Francisco, CA</p>
+      <p>San Francisco, CA</p>
     </div>
+    <p class="rail">2017–2018</p>
     <ul>
-      <li>Led design strategy, explorations, user flows, prototypes, and custom icon sets, primarily as the solo designer, for a web app and Chrome and VS Code extensions that let large developer teams search and understand their codebases.</li>
+      <li>Led design strategy, explorations, user flows, prototypes, and custom icon sets, primarily as the solo designer, for a web app and Chrome and VS Code extensions that help large teams search and understand their codebases.</li>
       <li>Contributed to branding and growth projects.</li>
     </ul>
   </div>
 
-  <div class="job">
+  <div class="row job">
     <div class="job-head">
       <h3>Zenefits, <em>Product Designer</em></h3>
-      <p>2016, San Francisco, CA</p>
+      <p>San Francisco, CA</p>
     </div>
+    <p class="rail">2016</p>
     <ul>
       <li>Delivered full designs for one internal and three customer-facing web applications with PMs and engineers, including the new release of payroll and paid-time-off SaaS products.</li>
       <li>Contributed to candidate hiring, design team growth, and training.</li>
@@ -270,18 +322,20 @@
 
 <section>
   <h2>Education</h2>
-  <div class="job-head">
-    <h3>Emerson College</h3>
-    <p>Boston, MA</p>
+  <div class="row">
+    <div class="job-head">
+      <h3>Emerson College</h3>
+      <p>Boston, MA</p>
+    </div>
+    <p>Bachelor of Arts, New Media. Bachelor of Science, Integrated Marketing Communications.</p>
   </div>
-  <p>Bachelor of Arts, New Media. Bachelor of Science, Integrated Marketing Communications.</p>
 </section>
 
-<section>
+<section class="skills">
   <h2>Skills</h2>
-  <p><strong>Design:</strong> Product Design, UI Design, UX Design, Visual Design, Design Systems, Prototyping, Web Design, Graphic &amp; Communication Design</p>
-  <p><strong>Tools:</strong> Figma, FigJam, Framer, Illustrator, Photoshop, Claude Code</p>
-  <p><strong>Development:</strong> HTML, CSS, Tailwind CSS, shadcn/ui, Design Engineering, Web Development</p>
+  <div class="row"><h3 class="rail">Design</h3><p>Product Design, UI Design, UX Design, Visual Design, Design Systems, Prototyping, Graphic &amp; Communication Design</p></div>
+  <div class="row"><h3 class="rail">Tools</h3><p>Figma, FigJam, Framer, Illustrator, Photoshop, Claude Code</p></div>
+  <div class="row"><h3 class="rail">Development</h3><p>HTML, CSS, Tailwind CSS, shadcn/ui, Design Engineering, Web Design, Web Development</p></div>
 </section>
 
 </body>
