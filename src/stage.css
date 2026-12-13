@@ -1673,8 +1673,19 @@ html:not(.dark) .stg {
   z-index: 3;
   display: flex;
   flex-direction: column;
+  align-self: stretch;
+  justify-content: center;
   gap: 10px;
   min-width: 0;
+}
+/* A note placed beside what it is about (`arrange` in notes.tsx). */
+@container stg-view (min-width: 421px) {
+  .stg-note[data-placed] {
+    position: absolute;
+    top: var(--top);
+    right: 0;
+    left: 0;
+  }
 }
 /* A sticky note, as FigJam's: one yellow on every theme, dark words. */
 .stg-note {
