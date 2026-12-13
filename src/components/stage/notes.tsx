@@ -103,10 +103,19 @@ export function Annotated({
       const rows =
         getComputedStyle(el).getPropertyValue("--rows").trim() === "1"
       if (rows) {
-        if (!marks.every(Boolean)) return
+        // A note whose part is not on the page yet (a panel the demo has
+        // still to open) is placed by its turn, and the rows are laid out
+        // all the same: left waiting, the notes kept the places they had
+        // in the gutters and lay across the preview, one over another.
         const mid = (frame.top + frame.bottom) / 2
-        const y = (i: number) => (marks[i]!.top + marks[i]!.bottom) / 2
-        const x = (i: number) => (marks[i]!.left + marks[i]!.right) / 2
+        const y = (i: number) => {
+          const t = marks[i]
+          return t ? (t.top + t.bottom) / 2 : mid + (i % 2 ? 1 : -1)
+        }
+        const x = (i: number) => {
+          const t = marks[i]
+          return t ? (t.left + t.right) / 2 : frame.left + i
+        }
         const most = Math.ceil(pins.length / 2)
         const count = { left: 0, right: 0 }
         const next: Array<Side> = pins.map(() => "left")
