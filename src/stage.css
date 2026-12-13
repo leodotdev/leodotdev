@@ -1658,21 +1658,33 @@ html:not(.dark) .stg {
   .stg-view .stg-part:has(.stg-ann[data-has]) {
     margin-inline: 0;
   }
-  /* There the preview keeps most of the Stage's width: it reaches three
-     quarters of a note under each gutter, and all the way under one with
-     no notes in it. */
+  /* There the notes are two rows, one over the preview and one under it,
+     and nothing covers it (Leo, 2026-12-13, picking the third of four
+     arrangements: "c makes the most sense for smaller screensizes"). The
+     gutter that was the left one is the row over. `--rows` tells
+     `arrange` in notes.tsx. */
+  .stg-view .stg-ann[data-has] {
+    --rows: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
   .stg-view .stg-ann[data-has] > .stg-ann-body {
-    margin-inline: calc(-1 * (var(--note) * 0.75 + 30px));
+    margin-inline: 0;
   }
-  .stg-view
-    .stg-ann[data-has]:has(> .stg-notes[data-side="left"]:empty)
-    > .stg-ann-body {
-    margin-left: calc(-1 * (var(--note) + 30px));
+  .stg-view .stg-notes {
+    flex-direction: row;
+    align-items: flex-end;
+    align-self: auto;
   }
-  .stg-view
-    .stg-ann[data-has]:has(> .stg-notes[data-side="right"]:empty)
-    > .stg-ann-body {
-    margin-right: calc(-1 * (var(--note) + 30px));
+  .stg-view .stg-notes[data-side="right"] {
+    align-items: flex-start;
+  }
+  .stg-view .stg-notes:empty {
+    display: none;
+  }
+  .stg-view .stg-note {
+    flex: 0 1 200px;
+    min-width: 0;
   }
 }
 /* (The part's own widths go by the room between the gutters.) On a Stage
@@ -1786,6 +1798,19 @@ html:not(.dark) .stg {
     > .stg-ann-body {
     order: -1;
     margin-inline: 0;
+  }
+  .stg-view .stg-ann[data-has] {
+    --rows: 0;
+    gap: 8px;
+  }
+  .stg-view .stg-notes,
+  .stg-view .stg-notes[data-side="right"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stg-view .stg-note {
+    flex: none;
+    order: 0 !important;
   }
   .stg-ink {
     display: none;

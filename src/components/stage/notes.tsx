@@ -57,6 +57,8 @@ export function Annotated({
   const [place, setPlace] = useState<{
     sides: Array<Side>
     tops: Array<number | null>
+    /** In rows over and under the part: a note's place along its row. */
+    orders?: Array<number>
   } | null>(null)
   const sides = useMemo(
     () =>
@@ -81,8 +83,11 @@ export function Annotated({
       const ground = el.getBoundingClientRect()
       const frame = inner.getBoundingClientRect()
       const cards = pins.map((_, i) => cardOf(i)?.getBoundingClientRect())
+      const lists = [...el.querySelectorAll(".stg-notes")].map((list) =>
+        list.getBoundingClientRect()
+      )
       // On a phone the notes are a list under the part: nothing to place.
-      if (cards.some((c) => c && c.top >= frame.bottom - 1)) {
+      if (lists.every((list) => list.top >= frame.bottom - 1)) {
         if (placed !== "") {
           placed = ""
           setPlace(null)
@@ -90,6 +95,38 @@ export function Annotated({
         return
       }
       const marks = pins.map((pin) => target(inner, pin.on))
+      // On a smaller Stage the notes are two rows, one over the part and
+      // one under it (Leo, 2026-12-13, of four arrangements he was shown:
+      // "c makes the most sense for smaller screensizes"): a note is in
+      // the row nearer its part, along it in the order the parts run
+      // across, and nothing covers the preview. `left` is the row over.
+      const rows =
+        getComputedStyle(el).getPropertyValue("--rows").trim() === "1"
+      if (rows) {
+        if (!marks.every(Boolean)) return
+        const mid = (frame.top + frame.bottom) / 2
+        const y = (i: number) => (marks[i]!.top + marks[i]!.bottom) / 2
+        const x = (i: number) => (marks[i]!.left + marks[i]!.right) / 2
+        const most = Math.ceil(pins.length / 2)
+        const count = { left: 0, right: 0 }
+        const next: Array<Side> = pins.map(() => "left")
+        pins
+          .map((_, i) => i)
+          .sort((p, q) => Math.abs(y(q) - mid) - Math.abs(y(p) - mid))
+          .forEach((i) => {
+            let side: Side = y(i) < mid ? "left" : "right"
+            if (count[side] >= most) side = side === "left" ? "right" : "left"
+            next[i] = side
+            count[side]++
+          })
+        const across = pins.map((_, i) => i).sort((p, q) => x(p) - x(q))
+        const orders = pins.map((_, i) => across.indexOf(i))
+        const key = "rows|" + next.join() + "|" + orders.join()
+        if (key === placed) return
+        placed = key
+        setPlace({ sides: next, tops: pins.map(() => null), orders })
+        return
+      }
       // A gutter each: the one a note names, else the one nearer its part,
       // neither holding more than its share.
       if (!fixed && marks.every(Boolean)) {
@@ -189,6 +226,33 @@ export function Annotated({
         const t = target(inner, pin.on)
         if (!c || !t) return null
         if (!c.width) return null
+        // A note in a row over or under the part: straight down or up to
+        // its part, from the edge that faces it.
+        const above = c.bottom <= frame.top + 2
+        if (above || c.top >= frame.bottom - 2) {
+          const tl = Math.max(t.left, frame.left)
+          const tr = Math.min(t.right, frame.right)
+          const tt = Math.max(t.top, frame.top)
+          const tb = Math.min(t.bottom, frame.bottom)
+          if (tr - tl < 3 || tb - tt < 3) return null
+          const pad = Math.min(14, (tr - tl) / 2)
+          const cx0 = (c.left + c.right) / 2
+          const x2 = Math.max(tl + pad, Math.min(tr - pad, cx0)) - ground.left
+          const x1 =
+            Math.max(c.left + 16, Math.min(c.right - 16, x2 + ground.left)) -
+            ground.left
+          const y1 = (above ? c.bottom + 4 : c.top - 4) - ground.top
+          const inset = Math.min(10, (tb - tt) / 2)
+          const y2 = (above ? tt + inset : tb - inset) - ground.top
+          const len = Math.hypot(x2 - x1, y2 - y1) || 1
+          const bow = Math.min(24, len * 0.14) * (i % 2 ? 1 : -1)
+          const mx = (x1 + x2) / 2 - ((y2 - y1) / len) * bow
+          const my = (y1 + y2) / 2 + ((x2 - x1) / len) * bow
+          const r = (n: number) => n.toFixed(1)
+          return {
+            d: `M${r(x1)} ${r(y1)}Q${r(mx)} ${r(my)} ${r(x2)} ${r(y2)}`,
+          }
+        }
         const left = c.left < (frame.left + frame.right) / 2
         // From the note's inner edge to just inside what it is about,
         // kept to the part of it the figure shows and no note covers.
@@ -255,7 +319,9 @@ export function Annotated({
             style={
               place?.tops[i] != null
                 ? ({ "--top": `${place.tops[i]}px` } as React.CSSProperties)
-                : undefined
+                : place?.orders
+                  ? { order: place.orders[i] }
+                  : undefined
             }
             title={pin.text}
           >
