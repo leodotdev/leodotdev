@@ -1651,6 +1651,30 @@ html:not(.dark) .stg {
     margin-inline: calc(24px - (100cqw + var(--gut)) / 6);
   }
 }
+/* In one column the view's side padding is 16px, not a column: the part
+   keeps inside it (Leo, 2026-12-13: "annotationas are getting cut off";
+   reaching out by a column there, the notes ran past the Stage's edges). */
+@media (max-width: 1099px) {
+  .stg-view .stg-part:has(.stg-ann[data-has]) {
+    margin-inline: 0;
+  }
+  /* There the preview keeps most of the Stage's width: it reaches three
+     quarters of a note under each gutter, and all the way under one with
+     no notes in it. */
+  .stg-view .stg-ann[data-has] > .stg-ann-body {
+    margin-inline: calc(-1 * (var(--note) * 0.75 + 30px));
+  }
+  .stg-view
+    .stg-ann[data-has]:has(> .stg-notes[data-side="left"]:empty)
+    > .stg-ann-body {
+    margin-left: calc(-1 * (var(--note) + 30px));
+  }
+  .stg-view
+    .stg-ann[data-has]:has(> .stg-notes[data-side="right"]:empty)
+    > .stg-ann-body {
+    margin-right: calc(-1 * (var(--note) + 30px));
+  }
+}
 /* (The part's own widths go by the room between the gutters.) On a Stage
    under 900px of view the part reaches in under its notes, up to two
    fifths of a note each side, so the notes lie over its edges a little
@@ -1756,8 +1780,12 @@ html:not(.dark) .stg {
     gap: 8px;
     margin-block: 0;
   }
-  .stg-ann[data-has] > .stg-ann-body {
+  .stg-view .stg-ann[data-has] > .stg-ann-body,
+  .stg-view
+    .stg-ann[data-has]:has(> .stg-notes[data-side]:empty)
+    > .stg-ann-body {
     order: -1;
+    margin-inline: 0;
   }
   .stg-ink {
     display: none;
