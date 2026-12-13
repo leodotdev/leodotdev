@@ -1530,11 +1530,11 @@ a[target="_blank"]:not(:has(*)):not(.im *):focus-visible::after,
 .stg-cap a[target="_blank"]:not(:has(*))::after,
 .group\/item:hover a[target="_blank"]:not(:has(*))::after,
 .group\/ref:hover a[target="_blank"]:not(:has(*))::after {
-  opacity: 0.7;
+  opacity: 1;
 }
 @media (hover: none) {
   a[target="_blank"]:not(:has(*)):not(.im *)::after {
-    opacity: 0.7;
+    opacity: 1;
   }
 }
 
