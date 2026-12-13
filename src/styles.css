@@ -1503,7 +1503,8 @@ html.show-grid body::after {
    element children and is left out, and so is the iMessage thread, which
    is another product's look. The arrow always has its room, so nothing
    moves when it shows: it only fades in, under the pointer, on keyboard
-   focus, and while the pointer is on a reference whose name it follows;
+   focus, and while the pointer is on the row or the reference whose
+   link it follows (the link takes its hover color from there too);
    where nothing can hover it is always there. */
 a[target="_blank"]:not(:has(*)):not(.im *)::after {
   content: "";
@@ -1520,6 +1521,7 @@ a[target="_blank"]:not(:has(*)):not(.im *)::after {
 }
 a[target="_blank"]:not(:has(*)):not(.im *):hover::after,
 a[target="_blank"]:not(:has(*)):not(.im *):focus-visible::after,
+.group\/item:hover a[target="_blank"]:not(:has(*))::after,
 .group\/ref:hover a[target="_blank"]:not(:has(*))::after {
   opacity: 0.7;
 }
