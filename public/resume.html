@@ -43,12 +43,12 @@
     box-sizing: border-box;
   }
 
-  /* One size, 11px on 15px lines, and one column read top to bottom, so a
+  /* One size, 11px on 15.5px lines, and one column read top to bottom, so a
      parser that takes the page as plain text gets it in order. */
   html {
     font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 11px;
-    line-height: 15px;
+    line-height: 15.5px;
     color: #09090b;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -71,7 +71,7 @@
   h2,
   h3 {
     font-size: 11px;
-    line-height: 15px;
+    line-height: 15.5px;
     font-weight: 600;
   }
 
@@ -95,13 +95,13 @@
   /* No columns: a job is its role, then one quieter line of company,
      years, and place, then its bullets, drawn in the order it is read. */
   section {
-    margin-top: 10px;
-    padding-top: 9px;
+    margin-top: 8px;
+    padding-top: 8px;
     border-top: 1px solid #e4e4e7;
   }
 
   h2 {
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     color: #71717a;
   }
 
@@ -130,10 +130,6 @@
 
   ul li::marker {
     color: #a1a1aa;
-  }
-
-  ul li + li {
-    margin-top: 1px;
   }
 
   /* ---- PRINT ---- */
