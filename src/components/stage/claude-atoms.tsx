@@ -32,7 +32,7 @@ export function ColorTile({ className }: { className: string }) {
       <div className="stg-bento-tile">
         <Board
           lay="column"
-          gap={14}
+          gap={24}
           scenes={[
             {
               name: "Grays",

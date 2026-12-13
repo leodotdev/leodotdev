@@ -952,7 +952,7 @@ html.show-grid:has(.stg) body::after {
     grid-area: 1 / 3 / span 8 / span 1;
   }
   .stg-basics-c > .stg-a-color {
-    grid-area: 1 / 2 / span 14 / span 1;
+    grid-area: 1 / 2 / span 15 / span 1;
   }
   .stg-basics-c > .stg-x-select {
     grid-area: 1 / 6 / span 12 / span 1;
@@ -961,7 +961,7 @@ html.show-grid:has(.stg) body::after {
     grid-area: 13 / 6 / span 12 / span 1;
   }
   .stg-basics-c > .stg-a-art {
-    grid-area: 15 / 2 / span 10 / span 1;
+    grid-area: 16 / 2 / span 9 / span 1;
   }
   .stg-basics-c > .stg-m-menu {
     grid-area: 1 / 5 / span 24 / span 1;
