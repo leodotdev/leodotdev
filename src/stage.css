@@ -1651,12 +1651,26 @@ html:not(.dark) .stg {
     margin-inline: calc(24px - (100cqw + var(--gut)) / 6);
   }
 }
-/* (The part's own widths go by the room between the gutters.) */
+/* (The part's own widths go by the room between the gutters.) On a Stage
+   under 900px of view the part reaches in under its notes, up to two
+   fifths of a note each side, so the notes lie over its edges a little
+   and the preview is not shrunk to fit between them (Leo, 2026-12-13:
+   "on smaller screen sizes i'd rather the annotation overlap the preview
+   a bit instead of shrinking the preview so much"). */
 .stg-ann[data-has] > .stg-ann-body {
   min-width: 0;
   container-type: inline-size;
 }
+@container stg-view (min-width: 421px) {
+  .stg-ann[data-has] > .stg-ann-body {
+    margin-inline: calc(
+      -1 * clamp(0px, (900px - 100cqw) * 0.5, var(--note) * 0.4 + 30px)
+    );
+  }
+}
 .stg-notes {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 10px;
