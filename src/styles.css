@@ -1494,3 +1494,37 @@ html.show-grid body::after {
 html.show-grid body::after {
   content: none !important;
 }
+
+/* A link that opens in a new tab says so with an arrow up and to the
+   right after its words, as the Contact menu's rows do (Leo, 2026-12-13:
+   "so should all other links on the site, but only show the arrow on
+   hover (except on mobile, always show it)"). It is for a link that is
+   words alone: a row, a card, or a button with an icon of its own has
+   element children and is left out, and so is the iMessage thread, which
+   is another product's look. The arrow always has its room, so nothing
+   moves when it shows: it only fades in, under the pointer, on keyboard
+   focus, and while the pointer is on a reference whose name it follows;
+   where nothing can hover it is always there. */
+a[target="_blank"]:not(:has(*)):not(.im *)::after {
+  content: "";
+  display: inline-block;
+  width: 0.64em;
+  height: 0.64em;
+  margin-left: 0.14em;
+  vertical-align: 0.3em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18'/%3E%3Cpath d='M8 6h10v10'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+a[target="_blank"]:not(:has(*)):not(.im *):hover::after,
+a[target="_blank"]:not(:has(*)):not(.im *):focus-visible::after,
+.group\/ref:hover a[target="_blank"]:not(:has(*))::after {
+  opacity: 0.7;
+}
+@media (hover: none) {
+  a[target="_blank"]:not(:has(*)):not(.im *)::after {
+    opacity: 0.7;
+  }
+}
