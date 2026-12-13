@@ -124,7 +124,7 @@ export function ResumeButtons({
         data-wave-click
         render={
           <a
-            href="/Leo-SF-Resume-May-2025.pdf"
+            href="/Leo-Succar-Resume.pdf"
             download="Leo-Succar-Resume.pdf"
           />
         }

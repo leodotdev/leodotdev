@@ -8,6 +8,12 @@ const REWRITES: Record<string, string> = {
   "/resume": "/resume.html",
 }
 
+// Addresses that have moved. The résumé's PDF had its month in its name
+// until it was printed from the résumé page on every deploy.
+const MOVED: Record<string, string> = {
+  "/Leo-SF-Resume-May-2025.pdf": "/Leo-Succar-Resume.pdf",
+}
+
 /**
  * /images/<key> → the `leodotdev-media` R2 object <key>. Keys are never
  * overwritten (uploads get a fresh name), so responses are immutable and
@@ -38,6 +44,8 @@ const entry = createServerEntry({
       (request.method === "GET" || request.method === "HEAD")
     )
       return serveImage(request, url)
+    const moved = MOVED[decodeURIComponent(url.pathname)]
+    if (moved) return Response.redirect(new URL(moved, url).href, 301)
     const target = REWRITES[url.pathname]
     if (target && (request.method === "GET" || request.method === "HEAD")) {
       const res = await env.ASSETS.fetch(new URL(target, url))
