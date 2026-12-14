@@ -597,6 +597,54 @@ export function Stage({ project }: { project: StageProject }) {
         : "smooth",
     })
   }, [at, pick])
+  // A wheel turned up or down over the Stage moves whatever there scrolls
+  // sideways (Leo, 2026-12-14: "v scrolling any stage that can h scroll,
+  // should h scroll"; the overview's row already did, by `wheelIn` on its
+  // drift, which runs first and is left alone here). Something under the
+  // pointer that can still scroll that way up or down keeps the wheel, and
+  // at the row's two ends the wheel is the page's again.
+  useEffect(() => {
+    const port = view.current
+    if (!port) return
+    const turn = (e: WheelEvent) => {
+      if (e.defaultPrevented || e.ctrlKey) return
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
+      const by = e.deltaY * (e.deltaMode === 1 ? 16 : 1)
+      const chain: Array<HTMLElement> = []
+      let el = e.target instanceof HTMLElement ? e.target : null
+      while (el && el !== port) {
+        chain.push(el)
+        el = el.parentElement
+      }
+      const part = port.querySelector<HTMLElement>(".stg-part")
+      if (part && !chain.includes(part)) chain.push(part)
+      let row: HTMLElement | null = null
+      for (const box of chain) {
+        const style = getComputedStyle(box)
+        const high = box.scrollHeight - box.clientHeight
+        if (
+          high > 1 &&
+          /auto|scroll/.test(style.overflowY) &&
+          (by > 0 ? box.scrollTop < high - 1 : box.scrollTop > 1)
+        )
+          return
+        if (
+          !row &&
+          box.scrollWidth - box.clientWidth > 1 &&
+          /auto|scroll/.test(style.overflowX)
+        )
+          row = box
+      }
+      if (!row || "wheelRow" in row.dataset) return
+      const max = row.scrollWidth - row.clientWidth
+      const to = Math.max(0, Math.min(max, row.scrollLeft + by))
+      if (Math.abs(to - row.scrollLeft) < 1) return
+      e.preventDefault()
+      row.scrollLeft = to
+    }
+    port.addEventListener("wheel", turn, { passive: false })
+    return () => port.removeEventListener("wheel", turn)
+  }, [])
   // A visitor who scrolls the preview to another part is at that part:
   // its name is the one marked, and its demo cursor the one that plays.
   useEffect(() => {

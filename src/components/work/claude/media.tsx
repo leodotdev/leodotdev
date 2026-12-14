@@ -543,6 +543,8 @@ export function useDriftStrip<T>(
       hold()
       row.scrollLeft = to
     }
+    // (Marked, so the Stage's own wheel handler leaves this row to this one.)
+    if (box) row.dataset.wheelRow = ""
     box?.addEventListener("wheel", turn, { passive: false })
 
     return () => {
