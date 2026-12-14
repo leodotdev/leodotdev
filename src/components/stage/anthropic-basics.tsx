@@ -76,6 +76,8 @@ const STEPS: Array<DemoStep> = [
   },
   // The four added on 2026-12-11: the audio player played, scrubbed, and
   // paused again, and a post's menu opened and shut.
+  { on: ".stg-x-select .ads-select-list li", nth: 0 },
+  { on: ".stg-x-select .ads-select-list li", nth: 2, click: true, rest: 700 },
   { on: ".stg-x-topic .ads-topic-date button", nth: 0, click: true, rest: 900 },
   { on: ".stg-x-topic .ads-topic-date button", nth: 0, click: true, rest: 400 },
 ]
@@ -95,6 +97,7 @@ export function AnthropicBasics() {
         <PagesTile className="stg-m-pages" />
         <MarksTile className="stg-span-4 stg-a-art" />
         <TopicTile className="stg-x-topic" />
+        <SelectTile className="stg-x-select" />
       </DemoCursor>
     </div>
   )
@@ -713,15 +716,6 @@ function FormsTile({ className }: { className: string }) {
                 </div>
               ),
             },
-            // The select ("Dropdown" in the file), and its states.
-            {
-              name: "Select, open",
-              view: (
-                <div className="stg-select-open w-[280px]" data-fixed>
-                  <Select label={null} size="small" options={OPTIONS} open />
-                </div>
-              ),
-            },
           ]}
         />
       </div>
@@ -860,6 +854,29 @@ const SCALE = [
   ["Body 1", "ads-body-1"],
   ["Body 3", "ads-body-3"],
 ] as const
+
+// The select ("Dropdown" in the file) in a tile of its own, open (Leo,
+// 2026-12-14: "this can be open and better sized and centered and make
+// select it's own tile"; it was the Forms tile's last scene, at the top of
+// the tile, and shut as soon as anything else was pressed). Its list is
+// held open and laid in the tile's flow, so the two are centered together.
+function SelectTile({ className }: { className: string }) {
+  return (
+    <Specimen className={className}>
+      <span className="stg-tile-cap">Select</span>
+      <div className="stg-bento-tile">
+        <div className="stg-select-held w-[280px]">
+          <Select
+            label={null}
+            options={OPTIONS}
+            defaultValue={OPTIONS[1]}
+            held
+          />
+        </div>
+      </div>
+    </Specimen>
+  )
+}
 
 function TopicTile({ className }: { className: string }) {
   return (

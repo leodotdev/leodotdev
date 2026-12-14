@@ -922,13 +922,16 @@ html.show-grid:has(.stg) body::after {
     grid-area: 1 / 5 / span 24 / span 1;
   }
   .stg-basics-a > .stg-m-pages {
-    grid-area: 13 / 6 / span 12 / span 1;
+    grid-area: 18 / 6 / span 7 / span 1;
+  }
+  .stg-basics-a > .stg-x-select {
+    grid-area: 8 / 6 / span 10 / span 1;
   }
   .stg-basics-a > .stg-a-art {
     grid-area: 20 / 1 / span 5 / span 1;
   }
   .stg-basics-a > .stg-x-topic {
-    grid-area: 1 / 6 / span 12 / span 1;
+    grid-area: 1 / 6 / span 7 / span 1;
   }
   .stg-view .stg-basics.stg-basics-c {
     grid-template-columns: 440px 325px 682px 615px 300px 325px;
@@ -1639,9 +1642,11 @@ html:not(.dark) .stg {
   }
 }
 
-/* The select shown open sits at the top of its tile, its list under it. */
-.stg-scene:has(> .stg-select-open) {
-  align-self: start;
+/* The select in its own tile: its list, held open, is in the tile's flow
+   under the field, so the two sit in the tile's middle as one thing. */
+.stg-select-held .ads-select-list {
+  position: static;
+  margin-top: 4px;
 }
 
 /* The Stage's annotations (`Annotated`, src/components/stage/notes.tsx;

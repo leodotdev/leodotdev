@@ -382,6 +382,7 @@ export function Select({
   onValueChange,
   placeholder = "Value",
   open: openProp,
+  held,
   state,
   className,
 }: {
@@ -399,16 +400,21 @@ export function Select({
   placeholder?: string
   /** Shows the list open, for the docs. */
   open?: boolean
+  /** The list stays open whatever is pressed or picked (a picture of the
+      open state that still takes a choice). */
+  held?: boolean
   state?: State
   className?: string
 }) {
   const id = useId()
   const [own, setOwn] = useState<string | null>(defaultValue ?? null)
   const picked = value === undefined ? own : value
-  const [open, setOpen] = useState(!!openProp)
+  const [shown, setShown] = useState(!!openProp || !!held)
+  const open = shown || !!held
+  const setOpen = (next: boolean) => setShown(next)
   // The choice the arrow keys are on while the list is open.
   const [active, setActive] = useState(0)
-  const ref = useDismiss(open, () => setOpen(false))
+  const ref = useDismiss(open && !held, () => setOpen(false))
   const button = useRef<HTMLButtonElement>(null)
 
   const show = (at = Math.max(0, options.indexOf(picked ?? ""))) => {
