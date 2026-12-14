@@ -1513,8 +1513,8 @@ html.show-grid body::after {
 a[target="_blank"]:not(:has(*)):not(.im *)::after {
   content: "";
   display: inline-block;
-  width: 0.86em;
-  height: 0.86em;
+  width: 10px;
+  height: 10px;
   margin-left: 0.3em;
   vertical-align: -0.08em;
   background: currentColor;
