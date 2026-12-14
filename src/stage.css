@@ -1210,7 +1210,19 @@ html:root:has(.stg) {
   line-height: 18px;
 }
 .stg-view .stg-bento > :is(.stg-m-tooltip, .stg-x-select, .stg-x-topic) {
+  /* Over the tiles after it, which would otherwise be painted over what
+     it opens (Leo, 2026-12-14, of the tip under the Tabs tile: "tooltip
+     example isnt working right"). */
+  z-index: 2;
   overflow: visible;
+}
+/* And what it opens is over the tile's own ring, which crossed it. */
+.stg-view
+  .stg-bento
+  > :is(.stg-m-tooltip, .stg-x-select, .stg-x-topic)
+  > .stg-bento-tile {
+  position: relative;
+  z-index: 1;
 }
 .stg-view .stg-bento > :is(.stg-m-tooltip, .stg-x-select, .stg-x-topic)::after {
   inset: 0;
