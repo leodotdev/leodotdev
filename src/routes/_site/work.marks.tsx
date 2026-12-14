@@ -4,6 +4,8 @@ import { Navigation } from "@/components/Navigation"
 import { INTRO } from "@/components/work/intro"
 import { MarkGrid } from "@/components/work/marks/grid"
 import { OtherProjects } from "@/components/work/next-project"
+import marksCss from "@/marks.css?url"
+import { needCss } from "@/lib/need-css"
 
 // leo.dev/work/marks: the logos Leo designed at Facebook for the services
 // its infrastructure teams used (Leo, 2026-12-03: "another work project to
@@ -23,7 +25,10 @@ import { OtherProjects } from "@/components/work/next-project"
 // the marks that are only in its iteration rows.
 
 export const Route = createFileRoute("/_site/work/marks")({
+  // This project's own stylesheet, which no other page loads.
+  beforeLoad: () => needCss(marksCss),
   head: () => ({
+    links: [{ rel: "stylesheet", href: marksCss }],
     meta: [
       { title: "Internal Tools Logo Design · Leo Succar" },
       { name: "robots", content: "noindex" },

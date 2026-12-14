@@ -23,7 +23,7 @@ export function ReferencesScroll({ references, first }: ReferencesScrollProps) {
   return (
     <div id="references" ref={sectionRef} className={cn(SHEET, "pb-24")}>
       <div className="px-9 pb-6 md:px-12">
-        <div className="font-semibold">References</div>
+        <h2 className="font-semibold">References</h2>
       </div>
 
       <div className="flex flex-col [&>*+*]:-mt-[0.5px]">

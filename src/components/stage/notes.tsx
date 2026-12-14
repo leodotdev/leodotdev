@@ -303,7 +303,15 @@ export function Annotated({
     // What a note is about moves under it as the demo plays (a panel
     // opens, a list scrolls), so the arrows are looked at again now and
     // then.
-    const timer = window.setInterval(measure, 240)
+    // (Only while it is on screen in a tab that is showing.)
+    let seen = true
+    const sight = new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting
+    })
+    sight.observe(el)
+    const timer = window.setInterval(() => {
+      if (seen && !document.hidden) measure()
+    }, 240)
     const watch = new ResizeObserver(() => {
       until = performance.now() + 900
       measure()
@@ -311,6 +319,7 @@ export function Annotated({
     watch.observe(el)
     return () => {
       window.clearInterval(timer)
+      sight.disconnect()
       watch.disconnect()
     }
     // `sides` is only the stand-in until the gutters are worked out here.

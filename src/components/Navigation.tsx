@@ -121,7 +121,7 @@ export function Navigation({ children, className }: NavigationProps) {
   // the home page.
   const back = Boolean(children)
   return (
-    <div
+    <header
       className={cn(
         "flex items-center justify-between gap-4 px-9 pt-12 md:px-12",
         back && "max-md:gap-2",
@@ -158,6 +158,6 @@ export function Navigation({ children, className }: NavigationProps) {
         <WaveSwitcher />
         <GridSwitcher />
       </div>
-    </div>
+    </header>
   )
 }

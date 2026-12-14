@@ -23,6 +23,8 @@ import { INTRO } from "@/components/work/intro"
 import { useSettledPath } from "@/components/work/settled-path"
 import { cn } from "@/lib/utils"
 import { wave } from "@/lib/wave"
+import internalAppCss from "@/internal-app.css?url"
+import { needCss } from "@/lib/need-css"
 
 // leo.dev/work/internal: a design polish for Internal.io, a startup whose
 // product lets a company build its own internal tools (Leo, 2026-12-03:
@@ -40,7 +42,10 @@ import { wave } from "@/lib/wave"
 // (src/components/work/internal/).
 
 export const Route = createFileRoute("/_site/work/internal")({
+  // This project's own stylesheet, which no other page loads.
+  beforeLoad: () => needCss(internalAppCss),
   head: () => ({
+    links: [{ rel: "stylesheet", href: internalAppCss }],
     meta: [
       { title: "Internal.io · Leo Succar" },
       { name: "robots", content: "noindex" },

@@ -14,15 +14,23 @@ import appCss from "../styles.css?url"
 // The one Inter file the site's own words need (the same file the stylesheet
 // names, so the same address), for the preload below.
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url"
+// The 12px text's font, on trial in Paper Mono's place: the file the
+// stylesheet names for its regular weight.
+import monoLatin from "@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2?url"
 
-const TITLE = "leo.dev"
+// The tab's and a search result's title: the name people search for, then
+// what he does. It was "leo.dev" alone.
+const TITLE = "Leo Succar, Designer & Developer"
 // The name a pasted link shows in Mail, Messages, and the like (Leo,
 // 2026-12-02: it read "Leo SF").
 const SHARE_TITLE = "Leo Succar, Designer & Developer"
-const DESCRIPTION = "Web, Software, Product Designer"
+const DESCRIPTION =
+  "Leo Succar is a product designer and developer. Recent work: the Anthropic.com and Claude.com design systems."
 
 export const Route = createRootRoute({
-  head: () => ({
+  // The page's own address, for a pasted link's card: it was the home page's
+  // on every page.
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -30,7 +38,12 @@ export const Route = createRootRoute({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: SHARE_TITLE },
       { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: "https://leo.dev" },
+      {
+        property: "og:url",
+        content:
+          "https://leo.dev" +
+          (matches.at(-1)?.pathname.replace(/(.)\/$/, "$1") ?? "/"),
+      },
       { property: "og:site_name", content: "leo.dev" },
       { property: "og:locale", content: "en_US" },
       { property: "og:type", content: "website" },
@@ -58,7 +71,7 @@ export const Route = createRootRoute({
         rel: "preload",
         as: "font",
         type: "font/woff2",
-        href: "/fonts/paper-mono-variable.woff2",
+        href: monoLatin,
         crossOrigin: "anonymous",
       },
       {

@@ -19,6 +19,8 @@ import { INTRO } from "@/components/work/intro"
 import { TABS } from "@/components/work/powersearch/docs"
 import { useSettledPath } from "@/components/work/settled-path"
 import { wave } from "@/lib/wave"
+import powersearchCss from "@/powersearch.css?url"
+import { needCss } from "@/lib/need-css"
 
 // leo.dev/work/powersearch: PowerSearch, a search field for Facebook's
 // internal tools that turns what is typed into tokens, a person, a tag, or
@@ -35,7 +37,10 @@ import { wave } from "@/lib/wave"
 // file's spec frames as one working copy (src/components/work/powersearch/).
 
 export const Route = createFileRoute("/_site/work/powersearch")({
+  // This project's own stylesheet, which no other page loads.
+  beforeLoad: () => needCss(powersearchCss),
   head: () => ({
+    links: [{ rel: "stylesheet", href: powersearchCss }],
     meta: [
       { title: "PowerSearch · Leo Succar" },
       { name: "robots", content: "noindex" },

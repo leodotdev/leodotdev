@@ -9,7 +9,12 @@ import {
   useState,
 } from "react"
 import type { DemoStep } from "@/components/work/claude/demo-cursor"
-import { TbChevronLeft, TbChevronRight } from "react-icons/tb"
+import {
+  TbChevronLeft,
+  TbChevronRight,
+  TbPlayerPauseFilled,
+  TbPlayerPlayFilled,
+} from "react-icons/tb"
 import type { StagePart, StageProject } from "@/components/stage/types"
 import { FreeScroll } from "@/components/work/nested-scroll"
 import { NoteSinkProvider } from "@/components/work/claude/note-sink"
@@ -144,6 +149,16 @@ export function Stage({ project }: { project: StageProject }) {
   const cursor = useRef<{ at: number; of: number; end: boolean } | null>(null)
   const line = useRef<HTMLOListElement>(null)
   const over = useRef(false)
+  // Paused by the button beside the arrows: the timeline holds and the
+  // demo cursor leaves until it is pressed again. Something that moves on
+  // its own for this long needs a way to stop it that is not a pointer.
+  const [paused, setPaused] = useState(false)
+  const held = useRef(paused)
+  useEffect(() => {
+    held.current = paused
+  }, [paused])
+  // Keyboard focus in the view holds the timeline as the pointer does.
+  const focused = useRef(false)
   const [box, setBox] = useState<HTMLDivElement | null>(null)
   // A change of what is on the Stage, to another segment or another part
   // of this one, played on or picked, is carried by the site's wave over
@@ -337,11 +352,26 @@ export function Stage({ project }: { project: StageProject }) {
   useEffect(() => {
     if (!box) return
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)")
-    let seen = true
+    // The loop only runs while the Stage is on screen and there is
+    // something left to play: it asked for a frame, every frame, for as
+    // long as the page was open.
+    let frame = 0
+    let running = false
+    let ended = false
+    const run = () => {
+      if (running || ended) return
+      running = true
+      last = performance.now()
+      frame = requestAnimationFrame(tick)
+    }
+    const halt = () => {
+      running = false
+      cancelAnimationFrame(frame)
+    }
     const watch = new IntersectionObserver(([entry]) => {
-      seen = entry.isIntersecting
+      if (entry.isIntersecting) run()
+      else halt()
     })
-    watch.observe(box)
     // How far through its part the Stage shows, 0 to 1.
     let through = 0
     const paint = () => {
@@ -366,11 +396,11 @@ export function Stage({ project }: { project: StageProject }) {
     cursor.current = null
     paint()
     let last = performance.now()
-    let frame = requestAnimationFrame(function tick(now) {
+    function tick(now: number) {
       frame = requestAnimationFrame(tick)
       const by = Math.min(100, now - last)
       last = now
-      if (calm.matches || !seen || document.hidden) return
+      if (calm.matches || document.hidden || held.current) return
       // (Nor while a picture from the Stage is open large: a lightbox.)
       if (document.querySelector(".stka-veil")) return
       // A part its demo cursor is playing keeps its playhead while the
@@ -380,8 +410,9 @@ export function Stage({ project }: { project: StageProject }) {
       // the bar follows the cursor, so it stood still only where the
       // pointer was in the Stage but the cursor was still going. A part
       // that goes by its time still waits for the pointer to leave.
-      if (over.current && !cursor.current) return
-      if (!over.current) spent.current += by
+      const mine = over.current || focused.current
+      if (mine && !cursor.current) return
+      if (!mine) spent.current += by
       const time = timeOf(segments[at].parts[pick])
       // A part with a demo cursor goes by the cursor (Leo, 2026-12-09:
       // "this should fill/progress as the demo cursor advances"): the bar
@@ -409,10 +440,13 @@ export function Stage({ project }: { project: StageProject }) {
         spent.current = time
         through = 1
         paint()
+        ended = true
+        halt()
       }
-    })
+    }
+    watch.observe(box)
     return () => {
-      cancelAnimationFrame(frame)
+      halt()
       watch.disconnect()
     }
   }, [box, segments, at, pick])
@@ -425,8 +459,17 @@ export function Stage({ project }: { project: StageProject }) {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
+      // Not from something that uses the arrows itself: a field, a
+      // slider, a row of tabs, a menu, a figure's grip, a player, a
+      // picture brought up, or anything that has already taken the key.
+      if (e.defaultPrevented) return
       const el = e.target as HTMLElement | null
-      if (el?.closest("input, textarea, select, [contenteditable]")) return
+      if (
+        el?.closest(
+          'input, textarea, select, [contenteditable], video, audio, [role="slider"], [role="tablist"], [role="radiogroup"], [role="menu"], [role="listbox"], [role="dialog"], [role="separator"], .cds-resize-grip, [data-raise]'
+        )
+      )
+        return
       if (e.key === "ArrowRight") step.current(at + 1)
       if (e.key === "ArrowLeft") step.current(at - 1)
     }
@@ -450,9 +493,16 @@ export function Stage({ project }: { project: StageProject }) {
   // 1 figure with a mock skeleton post, except for the components", then
   // "and should be the pattern everywhere"): the one the demo cursor is
   // on is marked, and a press on another sends the cursor there.
-  const [stop, setStop] = useState<string | null>(null)
+  // (Kept with the part it was said of, so a new part starts with none.)
+  const [stopOf, setStop] = useState<{ part: string; name: string } | null>(
+    null
+  )
+  const stop = stopOf?.part === part.slug ? stopOf.name : null
+  const showing = useRef(part.slug)
+  useEffect(() => {
+    showing.current = part.slug
+  }, [part.slug])
   const jumper = useRef<((name: string) => void) | null>(null)
-  useEffect(() => setStop(null), [part.slug])
   const hand = useRef<HTMLImageElement>(null)
   const where = useRef({
     at,
@@ -484,14 +534,7 @@ export function Stage({ project }: { project: StageProject }) {
         if (!tip || !top) return
         const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
         let to: HTMLElement | null | undefined
-        if (what === "theme") {
-          const dots = [
-            ...top.querySelectorAll<HTMLElement>(
-              '.stg-themes button[aria-pressed="false"]'
-            ),
-          ]
-          to = dots.at(Math.floor(Math.random() * dots.length))
-        } else if (what === "next")
+        if (what === "next")
           // The next segment's bar in the timeline.
           to = top.querySelector<HTMLElement>(
             `.stg-line li:nth-child(${where.current.at + 2}) button`
@@ -536,7 +579,7 @@ export function Stage({ project }: { project: StageProject }) {
           ? [...steps, { on: "", out: "next" }]
           : steps
       },
-      stop: (name: string) => setStop(name),
+      stop: (name: string) => setStop({ part: showing.current, name }),
       jumps: (to: (name: string) => void) => {
         jumper.current = to
         return () => {
@@ -554,9 +597,17 @@ export function Stage({ project }: { project: StageProject }) {
     []
   )
 
+  // Paused, the part's demo cursor is told to stay away (`still`).
+  const told = useMemo(
+    () => (paused ? { ...sink, still: true } : sink),
+    [sink, paused]
+  )
+
   // Whether this part took another's place in the same segment (it fades
   // in) or came with a new segment (the wave carries it).
   const segmentSeen = useRef<number | null>(null)
+  // (The ref is the last commit's segment, read on purpose.)
+  // eslint-disable-next-line react-hooks/refs
   const swapped = segmentSeen.current === at
   useEffect(() => {
     segmentSeen.current = at
@@ -763,6 +814,13 @@ export function Stage({ project }: { project: StageProject }) {
           onPointerLeave={(e) => {
             if (e.nativeEvent.isTrusted) over.current = false
           }}
+          onFocus={(e) => {
+            if (e.target.matches(":focus-visible")) focused.current = true
+          }}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget))
+              focused.current = false
+          }}
         >
           <FreeScroll value>
             <FlatProvider value>
@@ -782,7 +840,7 @@ export function Stage({ project }: { project: StageProject }) {
                 data-part={pick}
                 data-swap={swapped ? "" : undefined}
               >
-                <NoteSinkProvider value={sink}>
+                <NoteSinkProvider value={told}>
                   <Suspense fallback={null}>
                     <Annotated on={Boolean(part.noted)}>
                       <Shown part={part} />
@@ -829,6 +887,24 @@ export function Stage({ project }: { project: StageProject }) {
               2026-12-09: "left right chevron should be our regular button
               components, with wave effect hover and click"). */}
           <div className="stg-steps">
+            <Button
+              variant="pill"
+              className="w-9 px-0"
+              aria-label={paused ? "Play" : "Pause"}
+              aria-pressed={paused}
+              data-wave
+              data-wave-click
+              onClick={() => {
+                setPaused(!paused)
+                notify(paused ? "Stage playing" : "Stage paused")
+              }}
+            >
+              {paused ? (
+                <TbPlayerPlayFilled aria-hidden />
+              ) : (
+                <TbPlayerPauseFilled aria-hidden />
+              )}
+            </Button>
             <Button
               variant="pill"
               className="w-9 px-0"

@@ -22,6 +22,9 @@ import { useSettledPath } from "@/components/work/settled-path"
 import { notify } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import { wave } from "@/lib/wave"
+import powersearchCss from "@/powersearch.css?url"
+import goldskyCss from "@/goldsky.css?url"
+import { needCss } from "@/lib/need-css"
 
 // leo.dev/work/goldsky: the Goldsky Explorer, a design exercise Leo did
 // for Goldsky in March 2024 (Leo, 2026-12-03: "after which add another
@@ -39,7 +42,13 @@ import { wave } from "@/lib/wave"
 // (src/components/work/goldsky/).
 
 export const Route = createFileRoute("/_site/work/goldsky")({
+  // This project's own stylesheet, which no other page loads.
+  beforeLoad: () => needCss(powersearchCss, goldskyCss),
   head: () => ({
+    links: [
+      { rel: "stylesheet", href: powersearchCss },
+      { rel: "stylesheet", href: goldskyCss },
+    ],
     meta: [
       { title: "Goldsky Explorer · Leo Succar" },
       { name: "robots", content: "noindex" },

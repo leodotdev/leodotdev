@@ -24,6 +24,8 @@ import type { PkTheme } from "@/components/work/plasmic/theme"
 import { notify } from "@/components/ui/toast"
 import { cn } from "@/lib/utils"
 import { wave } from "@/lib/wave"
+import plasmicKitCss from "@/plasmic-kit.css?url"
+import { needCss } from "@/lib/need-css"
 
 // leo.dev/work/plasmic: the design of Plasmic, a visual tool for building
 // React apps, year by year (Leo, 2026-11-21). Unlisted, like /work. Built on
@@ -35,7 +37,10 @@ import { wave } from "@/lib/wave"
 // and has no stage, so neither the theme's dots nor a chapter bar.
 
 export const Route = createFileRoute("/_site/work/plasmic")({
+  // This project's own stylesheet, which no other page loads.
+  beforeLoad: () => needCss(plasmicKitCss),
   head: () => ({
+    links: [{ rel: "stylesheet", href: plasmicKitCss }],
     meta: [
       { title: "Plasmic · Leo Succar" },
       { name: "robots", content: "noindex" },
@@ -44,8 +49,7 @@ export const Route = createFileRoute("/_site/work/plasmic")({
   component: PlasmicWork,
 })
 
-const LINK =
-  "hover:text-tint hover:underline"
+const LINK = "hover:text-tint hover:underline"
 
 const FACTS: Array<[label: string, values: Array<React.ReactNode>]> = [
   ["My Role", ["Founding Designer"]],

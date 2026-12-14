@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { SpringLists } from "@/components/projects/show-more"
 import { ANTHROPIC } from "@/components/stage/anthropic"
-import { CLAUDE } from "@/components/stage/claude"
 import { Side } from "@/components/stage/side"
 import { Stage } from "@/components/stage/stage"
-import { STICKERS } from "@/components/stage/stickers"
+import type { StageProject } from "@/components/stage/types"
 import type { getHomePage } from "@/server/content"
 
 type PageData = Awaited<ReturnType<typeof getHomePage>>
@@ -15,13 +14,61 @@ type PageData = Awaited<ReturnType<typeof getHomePage>>
 // leo.dev/work since that evening ("make /stage the new /work entirely"),
 // and /stage, where it was built, still shows it.
 
-// (In the Recent Work list's order.)
-const PROJECTS = [ANTHROPIC, CLAUDE, STICKERS]
+// The works the Stage can play, in the Recent Work list's order. The
+// first is part of the page; the others are fetched once the page is idle,
+// or when one is picked before that: together they were about 150 KB of
+// script that every visit downloaded before anything could be pressed.
+const FIRST = ANTHROPIC
+const LATER: Record<string, () => Promise<StageProject>> = {
+  "/work/claude": () =>
+    import("@/components/stage/claude").then((m) => m.CLAUDE),
+  "/work/stickers": () =>
+    import("@/components/stage/stickers").then((m) => m.STICKERS),
+}
+const STAGED = [FIRST.to, ...Object.keys(LATER)]
+const fetched = new Map<string, Promise<StageProject>>()
+const fetchProject = (to: string) => {
+  let got = fetched.get(to)
+  if (!got) {
+    got = LATER[to]()
+    fetched.set(to, got)
+    // (A fetch that failed is tried again on the next press.)
+    got.catch(() => fetched.delete(to))
+  }
+  return got
+}
 
 export function StagePage({ experiences, references }: PageData) {
   // The most recent work the Stage can play is picked to start with.
-  const [current, setCurrent] = useState(PROJECTS[0].to)
-  const project = PROJECTS.find((p) => p.to === current) ?? PROJECTS[0]
+  // The row picked fills at once; the Stage changes when its project is
+  // here, which it nearly always is already.
+  const [current, setCurrent] = useState(FIRST.to)
+  const [project, setProject] = useState(FIRST)
+  const wanted = useRef(current)
+  const pick = (to: string) => {
+    wanted.current = to
+    setCurrent(to)
+    if (to === FIRST.to) return setProject(FIRST)
+    fetchProject(to).then(
+      (next) => {
+        if (wanted.current === to) setProject(next)
+      },
+      () => {
+        if (wanted.current !== to) return
+        wanted.current = project.to
+        setCurrent(project.to)
+      }
+    )
+  }
+  useEffect(() => {
+    const warm = () => Object.keys(LATER).forEach((to) => void fetchProject(to))
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(warm, { timeout: 4000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const timer = setTimeout(warm, 2000)
+    return () => clearTimeout(timer)
+  }, [])
   // The sticky header's glass refracts where the browser can run an SVG
   // filter on what is behind an element, which is Chromium alone; the
   // others keep the blurred glass (`html[data-refract]` in src/stage.css).
@@ -44,17 +91,25 @@ export function StagePage({ experiences, references }: PageData) {
   }, [])
   return (
     <div className="stg">
+      {/* For the keyboard: past the lists to the work. Out of sight until
+          it has focus. */}
+      <a
+        href="#stage"
+        className="sr-only rounded-full bg-foreground px-4 py-2 text-background focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+      >
+        Skip to work
+      </a>
       {bar && <GlassFilter width={bar[0]} height={bar[1]} />}
       <SpringLists value>
         <Side
           experiences={experiences}
           references={references}
-          staged={PROJECTS.map((p) => p.to)}
+          staged={STAGED}
           current={current}
-          pick={setCurrent}
+          pick={pick}
         />
       </SpringLists>
-      <main className="stg-main">
+      <main id="stage" tabIndex={-1} className="stg-main">
         <h1 className="sr-only">Leo Succar</h1>
         <Stage key={project.to} project={project} />
       </main>

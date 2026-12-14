@@ -5,14 +5,15 @@ import { NextTab } from "@/components/work/claude/next-tab"
 import { OtherProjects } from "@/components/work/next-project"
 import { Stage } from "@/components/work/plasmic/stage"
 import { YEARS, findYear } from "@/components/work/plasmic/years"
+import { YEAR_SLUGS } from "@/components/work/plasmic/year-slugs"
 
 // A year of /work/plasmic: its dives, played on the stage as the page
 // scrolls (src/components/work/plasmic/stage.tsx).
 export const Route = createFileRoute("/_site/work/plasmic/$year")({
   loader: ({ params }) => {
-    const year = findYear(params.year)
-    if (!year?.dives.length) throw notFound()
-    return year.slug
+    // Not findYear: see year-slugs.ts.
+    if (!YEAR_SLUGS.includes(params.year)) throw notFound()
+    return params.year
   },
   component: YearPage,
 })

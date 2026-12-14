@@ -3,11 +3,7 @@ import { Navigation } from "@/components/Navigation"
 import { ExperienceClient } from "@/components/projects/experience-client"
 import { ROW, RowContent } from "@/components/projects/list-row"
 import { ReferencesScroll } from "@/components/projects/references-scroll"
-import {
-  ShowMoreButton,
-  SpringLists,
-  useShowMore,
-} from "@/components/projects/show-more"
+import { ShowMoreButton, useShowMore } from "@/components/projects/show-more"
 import { cn } from "@/lib/utils"
 import { recentWork } from "@/lib/recent-work"
 import type { getHomePage } from "@/server/content"
@@ -52,7 +48,7 @@ export function Side({
       {work && (
         <>
           <div id="recent-work" ref={sectionRef} className="bg-background">
-            <div className="px-4 pb-6 font-semibold">Recent Work</div>
+            <h2 className="px-4 pb-6 font-semibold">Recent Work</h2>
             <div className="flex flex-col gap-1">
               {visible.map((row) => {
                 const content = (
@@ -125,22 +121,6 @@ export function Side({
       <ExperienceClient experiences={experiences} short />
       <hr className="stg-rule" />
       <ReferencesScroll references={references} first={1} />
-    </div>
-  )
-}
-
-/**
- * The home page: this column alone, in the Stage page's grid, where the
- * column is on /work (Leo, 2026-12-09: "update / with the same styling as
- * the new left 4 cols"), so the lists stand in one place on both pages.
- * No Recent Work list, which only /work has.
- */
-export function StageHome({ experiences, references }: PageData) {
-  return (
-    <div className="stg stg-home">
-      <SpringLists value>
-        <Side experiences={experiences} references={references} work={false} />
-      </SpringLists>
     </div>
   )
 }
