@@ -33,7 +33,7 @@ import { Board, Matrix, Reel, States, pop } from "@/components/stage/reel"
 // eight tiles, on Claude.com's plan (./claude-basics.tsx; Leo, 2026-12-09:
 // "do this entire redesign for the anthropic project also"): color,
 // typography, and layout; the buttons and the form controls, with the menu
-// beside them down two rows; tabs and pagination, and the system's marks.
+// beside them down two rows; tabs and pagination, and the system's mark.
 // The tiles are drawn from the docs' own lists and components
 // (src/components/work/anthropic), a little of each and not the docs' full
 // figures. One demo cursor tries the molecules in turn; the atoms have
@@ -95,7 +95,7 @@ export function AnthropicBasics() {
         <GroupTile className="stg-m-group" />
         <TabsTile className="stg-m-tabs" />
         <PagesTile className="stg-m-pages" />
-        <MarksTile className="stg-span-4 stg-a-art" />
+        <MarkTile className="stg-span-4 stg-a-art" />
         <TopicTile className="stg-x-topic" />
         <SelectTile className="stg-x-select" />
       </DemoCursor>
@@ -364,15 +364,6 @@ function LayoutTile({ className }: { className: string }) {
 }
 
 const title = (name: string) => name[0].toUpperCase() + name.slice(1)
-const row = (things: Array<React.ReactNode>, gap = "gap-3") => (
-  <div className={`flex items-center justify-center ${gap}`}>
-    {things.map((thing, i) => (
-      <span key={i} className="stg-pop" style={pop(i * 3)}>
-        {thing}
-      </span>
-    ))}
-  </div>
-)
 
 function ButtonsTile({ className }: { className: string }) {
   return (
@@ -424,20 +415,42 @@ function ButtonsTile({ className }: { className: string }) {
               view: (
                 <Matrix
                   cols={["Default", "Hover", "Focus"]}
-                  rows={VARIANTS.map((name) => [
-                    title(name),
-                    ([undefined, "hover", "focus"] as const).map((state) => (
-                      <>
-                        <Button variant={name} size="small" state={state} />
-                        <Button
-                          variant={name}
+                  rows={[
+                    ...VARIANTS.map(
+                      (name): [string, Array<React.ReactNode>] => [
+                        title(name),
+                        ([undefined, "hover", "focus"] as const).map(
+                          (state) => (
+                            <>
+                              <Button
+                                variant={name}
+                                size="small"
+                                state={state}
+                              />
+                              <Button
+                                variant={name}
+                                size="small"
+                                icon="only"
+                                state={state}
+                              />
+                            </>
+                          )
+                        ),
+                      ]
+                    ),
+                    // (The play button is a button, as in the docs; it was
+                    // in the Marks tile.)
+                    [
+                      "Play",
+                      ([undefined, "hover", "focus"] as const).map((state) => (
+                        <PlayButton
+                          key={state ?? "default"}
                           size="small"
-                          icon="only"
                           state={state}
                         />
-                      </>
-                    )),
-                  ])}
+                      )),
+                    ],
+                  ]}
                 />
               ),
             },
@@ -810,31 +823,12 @@ function PagesTile({ className }: { className: string }) {
   )
 }
 
-function MarksTile({ className }: { className: string }) {
+function MarkTile({ className }: { className: string }) {
   return (
     <Specimen className={className}>
-      <span className="stg-tile-cap">Marks</span>
+      <span className="stg-tile-cap">Mark</span>
       <div className="stg-bento-tile">
-        <Board
-          lay="row"
-          gap={24}
-          scenes={[
-            {
-              name: "Powered by Claude",
-              view: row([<PoweredByClaude key="p" />]),
-            },
-            {
-              name: "Play button",
-              view: (
-                <div className="stg-forms-line" data-fixed>
-                  <PlayButton size="small" />
-                  <PlayButton size="small" state="hover" />
-                  <PlayButton size="small" state="focus" />
-                </div>
-              ),
-            },
-          ]}
-        />
+        <PoweredByClaude />
       </div>
     </Specimen>
   )
