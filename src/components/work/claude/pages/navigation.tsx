@@ -120,7 +120,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Mobile menu",
-      text: "The mobile menu has variants of its own, and I drew each one.",
+      text: "I drew the mobile menu’s variants, and prototyped the menu with Claude Code.",
       on: ".cds-nav-panel",
     },
   },

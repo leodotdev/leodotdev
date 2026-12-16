@@ -6,13 +6,9 @@
  * first thing under the docs' bar, before the tab's strip or first chapter.
  *
  * The words are a draft in Leo's voice, for him to correct. Of his part
- * they say only what he has said of it: on the two design systems, that he
- * was the third designer, brought in to build and fine-tune the system;
- * that he standardized layouts, assembled templates, and accounted for
- * device sizes and accessibility practice; that he helped build the type
- * ramps and spacing scales, and contrast tested the colors the team chose;
- * that he prototyped motion as options; that he addressed the clients'
- * comments; and, on Claude.com only, Quality Assurance. (The Sticker Tool
+ * they say only what he has said of it; on the two design systems that is
+ * the list in CLAUDE.md, under "Privacy & content rules", as he corrected
+ * it on 2026-12-16. (The Sticker Tool
  * was a rapid design sprint: he was very briefly dispatched to an internal
  * team that had no designer.) The palettes, the
  * typefaces, the icons, and the illustrations were not his. A choice is
@@ -21,43 +17,43 @@
 const INTROS: Partial<Record<string, { title: string; text: string }>> = {
   "claude/overview": {
     title: "Overview",
-    text: "I joined as the third designer on the team, brought in to build and fine-tune the system, assemble its templates, and see the pages through Quality Assurance.",
+    text: "I joined as the third designer, once the lead designers and the client had settled the creative direction. My part was to turn the layouts into a system, assemble the templates, and see the built pages through Quality Assurance.",
   },
   "claude/atoms": {
     title: "Atoms",
-    text: "The smallest parts of the system: color, typography, layout, and iconography. The palette, the typefaces, and the icons came from the client. Our part was to make a system of them: I helped build the type ramps and the spacing scales, and I contrast tested the colors we chose for each theme.",
+    text: "The smallest parts of the system: color, typography, layout, and iconography. The palette, the typefaces, and the icons came from the client. I set up the spacing variables and replaced the raw values with them, fine-tuned and documented the type ramp, and adjusted a color’s step wherever it looked off on one of the themes.",
   },
   "claude/molecules": {
     title: "Molecules",
-    text: "Atoms put together into the small components a page is made of: buttons and links, forms, menus, and the tooltip. I laid each one out in flexbox and grid, worked out its colors across the five themes with the team, and accounted for device sizes and accessibility practice.",
+    text: "Atoms put together into the small components a page is made of: buttons and links, forms, menus, and the tooltip. I built them in auto layout, fleshed out their states, and went over them with the other designers until they were right.",
   },
   "claude/organisms": {
     title: "Organisms",
-    text: "Whole sections of a page, built from the molecules. I improved and standardized their layouts so that a section holds up from a desktop to a phone, and I prototyped reveals, transitions, and motion as options for the team to choose from.",
+    text: "Whole sections of a page, built from the molecules. I rebuilt them in auto layout on the system’s spacing and grid, keeping the look they were given, so that a section holds up from a desktop to a phone. I also prototyped the header’s menus and a footer with Claude Code, as side explorations.",
   },
   "claude/templates": {
     title: "Templates",
-    text: "I put these pages together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments. Once they were implemented, I did extensive QA with the team, testing across browsers and devices.",
+    text: "I put most of these pages together from the system’s parts. Once a desktop page was approved, I designed its phone version, and a tablet version where it needed one, and addressed the client’s comments. Once the pages were built, I logged around a hundred issues in Quality Assurance, and updated the designs where one led back to the system.",
   },
   "anthropic/overview": {
     title: "Overview",
-    text: "The finished site in clips and stills, then the system behind it, group by group. I was the third designer on the team, brought in to build and fine-tune the system and to assemble its page templates.",
+    text: "The finished site in clips and stills, then the system behind it, group by group. I joined as the third designer, once the lead designers and the client had settled the creative direction. My part was to turn the layouts into a system and assemble the page templates.",
   },
   "anthropic/atoms": {
     title: "Atoms",
-    text: "The foundations and the smallest parts built on them: color, typography, grids and spacing, and effects, then captions, headlines, and media. The palette and the typefaces came from the client. I helped build the type ramps and the spacing scales and applied them, and I contrast tested the colors we chose for each theme.",
+    text: "The foundations and the smallest parts built on them: color, typography, grids and spacing, and effects, then captions, headlines, and media. The palette and the typefaces came from the client. I set up the spacing variables and replaced the raw values with them, fine-tuned and documented the type ramps, and adjusted a color’s step wherever it looked off on one of the themes.",
   },
   "anthropic/molecules": {
     title: "Molecules",
-    text: "Atoms put together into small components: buttons, fields, menus, tabs, pagination, and the pieces of a post. I laid each one out in flexbox and grid, worked out its colors across the five themes with the team, and accounted for device sizes and accessibility practice.",
+    text: "Atoms put together into small components: buttons, fields, menus, tabs, pagination, and the pieces of a post. I built them in auto layout, fleshed out their states, and went over them with the other designers until they were right.",
   },
   "anthropic/organisms": {
     title: "Organisms",
-    text: "Whole sections of a page, built from the molecules: the header and footer, heroes, cards and lists, the parts of a long article, tables, quotes, and media. I improved and standardized their layouts across device sizes, and I prototyped reveals, transitions, and motion as options for the team to choose from.",
+    text: "Whole sections of a page, built from the molecules: the header and footer, heroes, cards and lists, the parts of a long article, tables, quotes, and media. I rebuilt them in auto layout on the system’s spacing and grid, keeping the look they were given, so that a section holds up across device sizes.",
   },
   "anthropic/templates": {
     title: "Templates",
-    text: "I put pages like these together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments.",
+    text: "I put most of these pages together from the system’s parts. Once a desktop page was approved, I designed its phone version, and a tablet version where it needed one, and addressed the client’s comments.",
   },
   "amo/overview": {
     title: "Overview",

@@ -107,7 +107,7 @@ export const ANTHROPIC: StageProject = {
         </>
       ),
       text: [
-        "A redesign of Anthropic’s site, designed with Design Business Company in 2026. I was the third designer on the team, brought in to build and fine-tune the design system and to assemble its page templates.",
+        "A redesign of Anthropic’s site, designed with Design Business Company in 2026. The lead designers and the client had settled the creative direction before I joined as the third designer. My job was to carry it out: turn the layouts into a system, and make every page hold up on a phone.",
         "Like Claude.com’s, the system is atomic. It goes from color and type up through buttons and fields, whole sections of a page, and the pages themselves.",
       ],
       parts: [
@@ -125,7 +125,7 @@ export const ANTHROPIC: StageProject = {
       title: "Atoms & Molecules",
       text: [
         "The foundations and the small components built on them: color, typography, and layout, then buttons, fields, menus, tabs, and pagination. The palette and the typefaces came from the client. Our part was to make a system of them.",
-        "I helped build the type ramps and the spacing scales and applied them, and I contrast tested the colors we chose for each of the five themes. I laid each component out in flexbox and grid.",
+        "Spacing varied from section to section when I started. I set up the spacing variables, replaced the raw values by hand, and rebuilt the sections in auto layout without changing their look. I also fine-tuned and documented the type ramps, and adjusted a color’s step wherever it looked off on one of the five themes.",
       ],
       parts: [
         { slug: "basics", name: "Basics", view: AnthropicBasics, time: 24000 },
@@ -137,7 +137,7 @@ export const ANTHROPIC: StageProject = {
       text: [
         "Much of the site is long reading, so the system has parts made for it, shown here in one post: a table of contents that stays under the header, who wrote a piece and when, a player to listen to it, and the cover that plays a video.",
         "Then the text itself, with its drop caps, citations, footnotes, and quotes, code to read, Claude at work in a terminal, the notes that open from the text, and a narrator held in the corner.",
-        "I worked out their colors across the five themes with the team, and accounted for device sizes and accessibility practice. The type ramps I helped build are what these pages are set in.",
+        "I accounted for device sizes, focus states, and reduced motion. These pages are set in the type ramps I fine-tuned.",
       ],
       parts: [
         // One figure, a skeleton post with every piece in it, the subnav
@@ -213,7 +213,7 @@ export const ANTHROPIC: StageProject = {
       title: "Organisms: Table, Form & Accordion",
       text: [
         "The research table, an index of posts to filter, sort, and open, then the form, the accordion, and a case study in a panel that slides in from the side.",
-        "Reveals, transitions, and motion like the panel’s are things I prototyped as options for the team to choose from.",
+        "For text too long for its cell in the table, I prototyped a marquee with Claude Code as a side exploration.",
       ],
       parts: [
         {
@@ -245,7 +245,7 @@ export const ANTHROPIC: StageProject = {
       slug: "company",
       title: "Company",
       text: [
-        "The About and Careers pages. I put pages like these together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments.",
+        "The About and Careers pages. I put most of the templates together from the system’s parts. Once a desktop page was approved, I designed its phone version, and a tablet version where it needed one, and addressed the client’s comments.",
       ],
       parts: [
         { slug: "about", name: "About", view: template("about") },

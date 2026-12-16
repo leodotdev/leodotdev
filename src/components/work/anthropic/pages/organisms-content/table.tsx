@@ -637,7 +637,7 @@ export const TABLE_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Cell overflow",
-      text: "For text too long for its cell, we explored a marquee. I prototyped it to see how it felt.",
+      text: "For text too long for its cell, we explored a marquee. I prototyped it with Claude Code to see how it felt.",
     },
   },
   { on: ".ads-related-card", nth: 0, at: [0.6, 0.6], rest: 900 },

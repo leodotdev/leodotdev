@@ -89,7 +89,7 @@ const STATES_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "At rest",
-      text: "Which colors a button takes on each theme was ours to decide. I contrast tested every one.",
+      text: "Where a color looked off on one theme, I moved it up or down its scale and updated the system.",
     },
   },
   {
@@ -98,8 +98,8 @@ const STATES_DEMO: Array<DemoStep> = [
     rest: 900,
     note: {
       kind: "concept",
-      title: "Hover",
-      text: "I prototyped hover options so the team could compare them in motion.",
+      title: "States",
+      text: "I fleshed out the states, showed them to the other designers, and adjusted until they were right.",
     },
   },
   { on: "[data-col='rest'] .ads-btn", nth: 2, rest: 900 },

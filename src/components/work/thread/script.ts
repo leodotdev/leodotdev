@@ -113,7 +113,7 @@ const layout = piece(
   "layout",
   "Layout",
   "The grid, the breakpoints, and the spacing scale.",
-  "I helped build the spacing scale, then applied it."
+  "I set up the spacing variables, then applied them."
 )
 const iconography = piece(
   "iconography",
@@ -286,13 +286,13 @@ export const THREAD: Array<Item> = [
   say("sam", "Nice. What was your part?"),
   say(
     "leo",
-    "I helped design the whole atomic ⚛️ design system and page templates for the [Claude.com](https://claude.com/) marketing website.",
+    "I helped build the atomic ⚛️ design system and the page templates for the [Claude.com](https://claude.com/) marketing website.",
     sam("👏")
   ),
   say("sam", "When was this?"),
   say(
     "leo",
-    "2025–’26, with [Jordan Egstad](https://x.com/jordanegstad) and [Stewart Scott-Curran](https://x.com/stewartsc). I was the third designer, brought in to build out and fine-tune the system."
+    "2025–’26, with [Jordan Egstad](https://x.com/jordanegstad) and [Stewart Scott-Curran](https://x.com/stewartsc). They’d settled the creative direction with the client before I joined. I came in third, to turn it into a system."
   ),
   say("sam", "What do you mean by atomic? 🤔"),
   say(
@@ -307,7 +307,7 @@ export const THREAD: Array<Item> = [
   works(color),
   say(
     "leo",
-    "Color and themes: there are five, White, Ivory, Neutral 1, Dark 2, and Dark 3. We decided what every component wears on each, and I contrast tested them ✅",
+    "Color and themes: there are five, White, Ivory, Neutral 1, Dark 2, and Dark 3. When a color looked off on one of them, I moved it up or down its scale and updated the system ✅",
     sam("👏")
   ),
   say("leo", "Tap these, by the way. They’re live 👆"),
@@ -325,13 +325,13 @@ export const THREAD: Array<Item> = [
   works(typography),
   say(
     "leo",
-    "Type and size: I helped build the type ramp. Every size is fluid, so it follows the width of the page.",
+    "Type and size: I fine-tuned and documented the type ramp. Every size is fluid, so it follows the width of the page.",
     sam("‼️")
   ),
   works(layout),
   say(
     "leo",
-    "Units, spacing, and corners: same idea. I helped build the spacing scale, then applied it everywhere 📏"
+    "Units, spacing, and corners: these were all raw numbers at first. I set up the variables and swapped them in by hand 📏"
   ),
   say("sam", "OK, and molecules? 🧪"),
   say(
@@ -366,12 +366,12 @@ export const THREAD: Array<Item> = [
   ),
   say(
     "leo",
-    "I flexboxed and gridded everything, so it all folds down properly. The header folds into a menu on a phone 📱",
+    "I rebuilt the sections in auto layout, so it all folds down properly. The header folds into a menu on a phone 📱",
     sam("👍")
   ),
   say(
     "leo",
-    "The prompt box in the footer is my own design 🥹 Pick a chip and it writes an example prompt into the field.",
+    "The prompt box in the footer isn’t my design, but I made it a component, documented it, and tested it. Pick a chip and it writes an example prompt into the field.",
     sam("❤️")
   ),
   say("leo", "Then templates: whole pages made of all of the above 📄"),
@@ -397,12 +397,12 @@ export const THREAD: Array<Item> = [
   say("sam", "Did you design those pages too?"),
   say(
     "leo",
-    "I assembled templates from the organisms, standardized the layouts, and accounted for device sizes and accessibility. Click into one to scroll it yourself."
+    "I assembled most of the templates from the organisms. Once a desktop page was approved, I designed the phone version. Click into one to scroll it yourself."
   ),
   say("sam", "What about the motion? ✨"),
   say(
     "leo",
-    "I prototyped reveals, transitions, and motion as options for the team."
+    "I prototyped the header’s menus and a footer that stayed folded up, with Claude Code. None of it shipped. We went with showing the whole footer at once 🤷"
   ),
   say("sam", "And then you handed it off?"),
   say(
@@ -411,7 +411,7 @@ export const THREAD: Array<Item> = [
   ),
   say(
     "leo",
-    "After that I did quality assurance on the built site and filed a lot of tickets for them 🎟️",
+    "After that I did quality assurance on the built site and filed around a hundred tickets 🎟️",
     sam("😂")
   ),
   say("sam", "It came out really good 👏", leo("❤️")),

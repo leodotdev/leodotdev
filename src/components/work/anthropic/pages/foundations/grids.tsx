@@ -137,7 +137,7 @@ const BREAKPOINT_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Section spacing",
       on: ":scope > :nth-child(2)",
-      text: "I helped the team build the spacing scale, then applied it across the system.",
+      text: "I set these spacings up as variables, then replaced the raw values with them across the system.",
     },
   },
   { on: ".ads-breakpoint", nth: 0, click: true, rest: 1200 },

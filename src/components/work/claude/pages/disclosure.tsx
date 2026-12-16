@@ -311,7 +311,7 @@ const ACCORDION_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Accordion",
-      text: "The space between these rows comes off the spacing scale I helped the team build.",
+      text: "The space between these rows is a variable. I set those up, and replaced the raw values with them across the system.",
       on: ".cds-accordion",
     },
   },

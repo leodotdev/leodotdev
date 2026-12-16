@@ -114,7 +114,7 @@ const SCALE_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Serif",
-      text: "I helped the team build this type ramp, and then set the system’s text on it.",
+      text: "I fine-tuned and documented this type ramp with the team, then applied it across the system.",
     },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 900 },

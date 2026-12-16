@@ -376,12 +376,6 @@ export const CODE_DEMO: Array<DemoStep> = [
     at: [0.3, 0.5],
     rest: 600,
     spot: "[data-part=terminal]",
-    note: {
-      kind: "concept",
-      title: "Claude Terminal",
-      on: ".ads-terminal",
-      text: "The terminal has colors of its own on each theme. I set them, and contrast tested the mono text.",
-    },
   },
   {
     on: "[data-part=terminal] .ads-code-body",

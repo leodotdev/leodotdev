@@ -124,12 +124,6 @@ const MEDIA_DEMO: Array<DemoStep> = [
     click: true,
     rest: 900,
     spot: ".cds-video-wide",
-    note: {
-      kind: "concept",
-      title: "Darkened background",
-      text: "The page darkens behind the video, so I checked the controls’ contrast against that too.",
-      on: ".cds-lightbox",
-    },
   },
   { on: ".cds-lightbox .cds-video", rest: 1400 },
   { on: ".cds-lightbox-close", click: true, rest: 700 },
@@ -138,11 +132,6 @@ const MEDIA_DEMO: Array<DemoStep> = [
     click: true,
     rest: 900,
     spot: ".cds-reel",
-    note: {
-      kind: "concept",
-      title: "Video: Playhead",
-      text: "How the playhead follows the pointer is something I prototyped for the team.",
-    },
   },
   { on: ".cds-reel", at: [0.5, 0.88], rest: 1800, spot: ".cds-reel" },
 ]

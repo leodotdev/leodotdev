@@ -29,8 +29,8 @@ const DEMO: Array<DemoStep> = [
     click: true,
     note: {
       kind: "concept",
-      title: "Hover",
-      text: "I prototyped a few hovers as options for the team. This is the one they chose.",
+      title: "Component",
+      text: "I applied auto layout throughout, the buttons included, so the system is easier to update and maintain.",
     },
   },
   {
@@ -45,7 +45,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Label sizes",
-      text: "The label sizes come from the type ramp I helped the team build.",
+      text: "The label sizes come from the type ramp, which I fine-tuned and documented with the team.",
     },
   },
   {
@@ -67,7 +67,7 @@ const DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "At rest",
-      text: "The same button on every theme. Which colors it takes on each was ours to decide.",
+      text: "The same button on every theme. Where a color looked off on one, I moved it up or down its scale and updated the system.",
     },
   },
   {

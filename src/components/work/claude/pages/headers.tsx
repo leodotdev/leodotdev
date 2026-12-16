@@ -490,7 +490,7 @@ const FOOTER_DEMO: Array<DemoStep> = [
     note: {
       kind: "direction",
       title: "Examples",
-      text: "This prompt input is my own design. I made it in two sizes and refined it with the team’s feedback.",
+      text: "The prompt input came to me designed. I made it a component, then documented and tested it.",
       on: ".cds-footer-prompt .cds-menu",
     },
   },

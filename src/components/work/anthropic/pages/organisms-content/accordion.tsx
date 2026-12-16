@@ -118,12 +118,6 @@ const CARD_DEMO: Array<DemoStep> = [
     on: ".ads-accordion-row",
     nth: 0,
     rest: 700,
-    note: {
-      kind: "direction",
-      title: "Dim siblings",
-      on: ".ads-accordion",
-      text: "We explored two hovers here, and both are on show. I prototyped each so the team could choose.",
-    },
   },
   { on: ".ads-accordion-row", nth: 1, rest: 700 },
   { on: ".ads-accordion-row", nth: 0, click: "open", rest: 500 },

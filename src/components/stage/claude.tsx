@@ -105,7 +105,7 @@ export const CLAUDE: StageProject = {
         </>
       ),
       text: [
-        "A new marketing site for Claude, designed with Design Business Company in 2025–'26. I joined as the third designer on the team, brought in to build and fine-tune the design system, assemble its page templates, and see the built pages through Quality Assurance.",
+        "A new marketing site for Claude, designed with Design Business Company in 2025–'26. The lead designers and the client had settled the creative direction before I joined as the third designer. My job was to carry it out: turn the layouts into a system, make every page hold up on a phone, and see the built site through Quality Assurance.",
         "The system is atomic: atoms make molecules, molecules make organisms, and organisms make the templates every page is built from. The rest of this goes up through it a level at a time.",
       ],
       parts: [
@@ -123,8 +123,8 @@ export const CLAUDE: StageProject = {
       title: "Atoms & Molecules",
       text: [
         "The smallest parts of the system: color, typography, layout, and iconography. The palette, the typefaces, the icons, and the illustrations came from the client, Anthropic. Our part was to make a system of them.",
-        "There are five themes, and what every component wears on each was ours to decide. I contrast tested those choices. I helped build the type ramp, whose sizes are fluid between a phone and a wide desktop, and the spacing scale, and then applied both across the system.",
-        "Atoms put together make the small components a page is made of: buttons and links, forms, menus, and the tooltip. I laid each one out in flexbox and grid and drew every state of every control, focus included, so the build never had to guess. The button’s hover is one of a few I prototyped as options for the team to choose from.",
+        "Spacing varied from section to section when I started. I set up the spacing variables, replaced the raw values by hand, and rebuilt the sections in auto layout without changing their look. I also fine-tuned and documented the type ramp, and adjusted a color’s step wherever it looked off on one of the five themes.",
+        "Atoms put together make the small components a page is made of: buttons and links, forms, menus, and the tooltip. I fleshed out the states of each one, went over them with the other designers, and adjusted until they were right. Focus states and reduced motion were part of my accessibility testing.",
       ],
       parts: [
         { slug: "basics", name: "Basics", view: BasicsBento, time: 24000 },
@@ -135,7 +135,7 @@ export const CLAUDE: StageProject = {
       title: "Organisms: Navigation & Footer",
       text: [
         "The site header and the footer that ends every page. The header’s menus are all built one way, which I standardized, and each is laid out on the page’s grid. Narrow the window and it folds into a mobile menu with variants of its own. Some templates take a second bar under it and some don’t, and I assembled both kinds.",
-        "The prompt input in the footer is my own design: a field over a few chips, each opening example prompts that write themselves into the field. I made it in two sizes and refined it with the team’s feedback.",
+        "With Claude Code, I prototyped the header’s menus, on desktop and on a phone, and a footer that kept its links folded away until you reached for them. We chose to show everything at once. The prompt input isn’t my design; I made it a component, then documented and tested it.",
       ],
       caption: "A page, top to foot",
       parts: [{ slug: "nav", name: "Navigation", view: NavPage, time: 30000 }],
@@ -168,7 +168,7 @@ export const CLAUDE: StageProject = {
       title: "Organisms: Controls, Proof & Media",
       text: [
         "Controls that show one thing at a time, then customers’ words and logos, and video. The tabs fold their extras into a menu as they narrow. The space between the accordion’s rows comes off the spacing scale. The testimonial holds up with a logo or without one.",
-        "The video lightbox darkens the page behind it, so I checked the controls’ contrast against that too, and how the reel’s playhead follows the pointer is something I prototyped for the team.",
+        "The video opens in a lightbox that darkens the page behind it, and the reel’s playhead follows the pointer.",
       ],
       caption: "A support page",
       parts: [
@@ -184,7 +184,7 @@ export const CLAUDE: StageProject = {
       slug: "home",
       title: "Home",
       text: [
-        "The home page, built from the organisms. I put the templates together from the system’s parts, carried each one down to a tablet and a phone, and addressed the client’s comments.",
+        "The home page, built from the organisms. I put most of the templates together from the system’s parts. Once a desktop page was approved, I designed its phone version, and a tablet version where it needed one, and addressed the client’s comments.",
       ],
       parts: [part("home", "Home")],
     },
@@ -192,7 +192,7 @@ export const CLAUDE: StageProject = {
       slug: "products",
       title: "Products",
       text: [
-        "The Claude Code and API pages. Once the templates were implemented in Webflow, I did extensive Quality Assurance with the team, testing across browsers and devices, and got to know the system from the built side too.",
+        "The Claude Code and API pages. Once the templates were implemented in Webflow, I did Quality Assurance on the built pages and logged around a hundred issues, from small visual slips to slow loading and broken phone layouts. Some led back to the system, so I updated the designs there too.",
       ],
       parts: [part("claude-code", "Claude Code"), part("api", "API")],
     },

@@ -31,7 +31,7 @@ const INPUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Focus",
-      text: "Every control has a focus state, part of the accessibility practice I worked to.",
+      text: "Focus states were part of my accessibility testing, along with reduced motion.",
     },
   },
   { on: ".cds-input", nth: 6, type: "A haiku about fog", rest: 600 },
@@ -42,12 +42,6 @@ const INPUT_THEMES_DEMO: Array<DemoStep> = [
     on: ".cds-input",
     nth: 0,
     type: "Hello",
-    note: {
-      kind: "direction",
-      title: "Themes",
-      text: "I contrast tested the field on every theme: its text, its placeholder, and its stroke.",
-      on: "[data-figure]",
-    },
   },
   { on: ".cds-input", nth: 2, type: "Hello" },
   { on: ".cds-input", nth: 4, type: "Hello", rest: 600 },
@@ -67,7 +61,7 @@ const CHECK_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Selected",
-      text: "I drew every state of every control, so the build never had to guess.",
+      text: "I fleshed out each control’s states, showed them to the other designers, and adjusted until they were right.",
     },
   },
   { on: checkbox, nth: 0, click: true, rest: 300 },
