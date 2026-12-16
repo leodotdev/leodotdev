@@ -648,8 +648,6 @@ export const TABLE_DEMO: Array<DemoStep> = [
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
 ]
 
-// Its notes are the "Table Card" component's layouts and switches, and
-// the label of its phone board.
 export const CARD_DEMO: Array<DemoStep> = [
   {
     on: ".ads-table-card .ads-btn",
@@ -659,12 +657,6 @@ export const CARD_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 560,
-    note: {
-      kind: "direction",
-      title: "Nested card scroll",
-      on: ".ads-table-card-scroll",
-      text: "On a phone the table scrolls inside its card. The team and I settled on that together.",
-    },
   },
   { on: ".ads-table-card-scroll", scroll: 100, rest: 900 },
   { on: ".ads-table-card-scroll", scroll: 0, rest: 600 },

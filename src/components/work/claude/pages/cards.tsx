@@ -111,11 +111,6 @@ const LINKS_DEMO: Array<DemoStep> = [
     at: [0.5, 1.08],
     idle: true,
     rest: 1200,
-    note: {
-      kind: "concept",
-      title: "Width limits",
-      text: "A card like this has a least and a most width. Limits like those are among the heuristics I standardized.",
-    },
   },
   {
     on: ".cds-card-link",
@@ -138,12 +133,6 @@ const ADAPT_DEMO: Array<DemoStep> = [
     on: ".cds-resize-grip",
     nth: 1,
     drag: 400,
-    note: {
-      kind: "concept",
-      title: "Row to column",
-      text: "Catching behavior like this, a card changing its layout as it narrows, was part of my quality assurance on the built site.",
-      on: ".cds-card-link",
-    },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 326 },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
@@ -155,12 +144,6 @@ const VIDEO_DEMO: Array<DemoStep> = [
   {
     on: ".cds-play",
     click: true,
-    note: {
-      kind: "concept",
-      title: "Video card",
-      text: "Nothing here is new. I assembled the video card from atoms the system already had.",
-      on: ".cds-card-video",
-    },
   },
   { on: ".cds-card-video .cds-btn", click: true, rest: 700 },
   {

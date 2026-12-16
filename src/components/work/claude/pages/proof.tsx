@@ -180,20 +180,13 @@ const PROOF_DEMO: Array<DemoStep> = [
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },
 ]
 
-// And on the testimonial: it narrows it until the logo goes above the
-// quote, and lets it out again. The notes are the Testimonial Blurb's own
-// properties and variants in the file.
+// And on the testimonial: it narrows it until the logo goes above the quote,
+// and lets it out again.
 const TESTIMONIAL_DEMO: Array<DemoStep> = [
   {
     on: ".cds-testimonial blockquote",
     idle: true,
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Logo",
-      text: "I built the card to hold up with a logo or without one.",
-      on: ".cds-testimonial-logo",
-    },
   },
   {
     on: ".cds-resize-grip",

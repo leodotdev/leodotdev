@@ -289,12 +289,6 @@ export const MEDIA_DEMO: Array<DemoStep> = [
     click: true,
     rest: 1400,
     spot: CAROUSEL,
-    note: {
-      kind: "concept",
-      title: "Tabs",
-      on: ".ads-media-tabs",
-      text: "I reused the system’s tabs here, so the carousel adds nothing new to learn.",
-    },
   },
   { on: tab, text: "Four", click: true, rest: 1400, spot: CAROUSEL },
   { on: tab, text: "Tab One", click: true, rest: 1400, spot: CAROUSEL },

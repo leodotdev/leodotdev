@@ -84,12 +84,6 @@ const DEMO: Array<DemoStep> = [
     on: ".cds-nav-link",
     text: "Meet Claude",
     rest: 600,
-    note: {
-      kind: "concept",
-      title: "Menus",
-      text: "The menus are all built one way. I standardized that, and laid each out on the page’s grid.",
-      on: ".cds-nav-links .cds-menu",
-    },
   },
   { on: ".cds-menu-item", text: "Claude Code" },
   { on: ".cds-menu-item", text: "Sonnet" },
@@ -101,12 +95,6 @@ const DEMO: Array<DemoStep> = [
   {
     on: ".cds-nav-sub .cds-nav-link",
     rest: 600,
-    note: {
-      kind: "concept",
-      title: "Sub-navigation",
-      text: "Some templates take this second bar and some don’t. I assembled both kinds.",
-      on: ".cds-nav-sub",
-    },
   },
   { on: ".cds-menu-item", text: "Download pitch-worthy PDF" },
   { on: ".cds-nav-sub a", rest: 600 },

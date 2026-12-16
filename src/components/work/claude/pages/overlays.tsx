@@ -108,7 +108,7 @@ const MENU_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Navigation Menu",
-      text: "All three kinds of menu are one component underneath. I built them that way.",
+      text: "All three kinds of menu are one component underneath.",
       on: '[aria-label="Navigation menu"]',
     },
   },
@@ -133,9 +133,7 @@ const MENU_DEMO: Array<DemoStep> = [
 ]
 
 // It rests on the dotted word, which opens the tooltip, reads it, and moves
-// off down the paragraph, which closes it. Its notes are from the Tooltip's
-// three boards in the file: the component's description, "Tooltips on
-// mobile", and "Using tooltips in Webflow".
+// off down the paragraph, which closes it.
 const TOOLTIP_DEMO: Array<DemoStep> = [
   {
     on: ".cds-tip",
@@ -145,23 +143,11 @@ const TOOLTIP_DEMO: Array<DemoStep> = [
     on: ".cds-tip-text",
     at: [0.8, 0.9],
     rest: 1600,
-    note: {
-      kind: "concept",
-      title: "On mobile",
-      text: "There is no hover on a phone. I accounted for touch in every component.",
-      on: ".cds-tip",
-    },
   },
   {
     on: ".cds-tip-text",
     at: [0.8, 0.9],
     idle: true,
-    note: {
-      kind: "concept",
-      title: "Webflow token",
-      text: "Doing quality assurance on the built site, I got to know the system from the Webflow side too.",
-      on: ".cds-tip",
-    },
   },
 ]
 

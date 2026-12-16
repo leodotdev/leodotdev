@@ -138,7 +138,6 @@ export function FlyOutPage() {
 }
 
 // It opens a case study, reads down it, and sends it back with the arrow.
-// Its notes are the "Fly-out" component's two parts and its sample words.
 export const FLYOUT_DEMO: Array<DemoStep> = [
   { on: ".ads-case .ads-btn", nth: 1, rest: 500 },
   {
@@ -146,12 +145,6 @@ export const FLYOUT_DEMO: Array<DemoStep> = [
     nth: 0,
     click: true,
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Fly-out",
-      on: ".ads-flyout",
-      text: "I built the fly-out as a shell that other content drops into.",
-    },
   },
   { on: ".ads-flyout-play", rest: 900 },
   {

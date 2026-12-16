@@ -192,7 +192,7 @@ export const NARRATOR_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Mobile XS",
       on: ".ads-narrator",
-      text: "I checked that the controls stay large enough to press on a phone.",
+      text: "I made sure that all controls stay large enough to press on a phone.",
     },
   },
   { on: ".ads-narrator-play", click: true, rest: 2400 },

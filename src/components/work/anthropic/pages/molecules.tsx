@@ -50,9 +50,7 @@ export {
 
 const LABELS = Array.from({ length: 8 }, () => "Label")
 
-// Across the three menus, resting on an item of each. Its notes are the
-// file's: the Menu's two properties and its variants, and its helpers Menu
-// Item and Menu Group.
+// Across the three menus, resting on an item of each.
 const MENU_DEMO: Array<DemoStep> = [
   {
     on: ".ads-menu-item",
@@ -64,12 +62,6 @@ const MENU_DEMO: Array<DemoStep> = [
     on: '.ads-menu[data-device="mobile"] .ads-menu-item',
     nth: 2,
     rest: 900,
-    note: {
-      kind: "concept",
-      title: "Device",
-      on: '.ads-menu[data-device="mobile"]',
-      text: "Desktop and phone are two layouts here. I laid the phone’s out on its own, not as the desktop shrunk down.",
-    },
   },
   { on: '.ads-menu[data-device="mobile"] .ads-menu-item', nth: 5, rest: 700 },
   {
@@ -115,10 +107,8 @@ function MenuDoc() {
   )
 }
 
-// It opens the menu, looks down it and picks, then opens it again and
-// leaves it with Escape's equal, a press on the button.
-// Its note is the file's component, "Menu, Topic, Date": its layers and its
-// two boolean properties.
+// It opens the menu, looks down it and picks, then opens it again and leaves
+// it with Escape's equal, a press on the button.
 const TOPIC_DEMO: Array<DemoStep> = [
   {
     on: ".ads-menu-btn",
@@ -152,9 +142,7 @@ function MenuButtonDoc() {
 const VARIANTS = ["secondary", "tertiary"] as const
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-// Along each group, so the hover and the dimmed siblings show. Its notes
-// are the designers' note on hover beside the Button Group in the file, and
-// the component's two properties.
+// Along each group, so the hover and the dimmed siblings show.
 const GROUP_DEMO: Array<DemoStep> = [
   {
     on: ".ads-btn-group .ads-btn",
@@ -290,7 +278,6 @@ function TabsFigure() {
   )
 }
 
-// Its note is the file's Tabs component: one variant, made of five Buttons.
 const TABS_DEMO: Array<DemoStep> = [
   {
     on: ".ads-tab",
@@ -347,19 +334,11 @@ function PaginationFigure() {
   )
 }
 
-// Its note is the file's Pagination component: two Buttons and its sample
-// count.
 const PAGINATION_DEMO: Array<DemoStep> = [
   {
     on: '[aria-label="Next"]',
     click: true,
     rest: 600,
-    note: {
-      kind: "concept",
-      title: "Count",
-      on: ".ads-pagination-count",
-      text: "Nothing new was drawn for this. I assembled it from atoms already in the system.",
-    },
   },
   { on: '[aria-label="Next"]', click: true, rest: 600 },
   { on: '[aria-label="Next"]', click: true, rest: 900 },
@@ -383,8 +362,6 @@ function PaginationDoc() {
   )
 }
 
-// Its notes are the Audio Player's variants in the file: Version 1 in two
-// devices and two states, Version 2 in its Claude state in two devices.
 const AUDIO_DEMO: Array<DemoStep> = [
   {
     on: ".ads-audio-play",
@@ -397,12 +374,6 @@ const AUDIO_DEMO: Array<DemoStep> = [
     on: '.ads-audio[data-version="2"] .ads-audio-play',
     click: true,
     rest: 2400,
-    note: {
-      kind: "concept",
-      title: "Version 2",
-      on: '.ads-audio[data-version="2"]',
-      text: "I kept both versions in the file, side by side, so the team could compare them.",
-    },
   },
   {
     on: '.ads-audio[data-version="2"] .ads-audio-play',
@@ -421,20 +392,11 @@ const PLAYERS: Array<[version: 1 | 2, width: number]> = [
   [2, 295],
 ]
 
-// Its notes are the file's own use of the player beside the component: in
-// an article's text, Wide under the label "desktop LG" and Narrow under
-// "mobile xs".
 const ARTICLE_AUDIO_DEMO: Array<DemoStep> = [
   {
     on: ".ads-audio-play",
     click: true,
     rest: 1600,
-    note: {
-      kind: "concept",
-      title: "Wide",
-      on: ".ads-audio",
-      text: "I tested components where they would really sit, in a page’s layout, not only on their own.",
-    },
   },
   {
     on: ".cds-resize-grip",
@@ -584,8 +546,6 @@ export function MetadataPage() {
   )
 }
 
-// Its notes are the component's two properties in the file, Value and
-// Direction, and their twelve variants.
 const META_DEMO: Array<DemoStep> = [
   {
     on: ".ads-meta-icon",
@@ -630,8 +590,7 @@ function AnalysisMetadataDoc() {
 }
 
 // It presses play, watches a while, and stops the video, which brings the
-// cover back. Its note is the file's Video component, which is one instance
-// of Media at 16:9 and nothing else.
+// cover back.
 const VIDEO_DEMO: Array<DemoStep> = [
   {
     on: ".ads-video .ads-play",
@@ -663,8 +622,6 @@ function VideoDoc() {
 
 // It reads down the piece, opens the contents and goes to a section, then
 // does the same at a phone's width.
-// Its note is the file's Article Subnav component: an instance of Analysis
-// metadata (Value=Table of Contents) and a small caret.
 const SUBNAV_DEMO: Array<DemoStep> = [
   { on: ".ads-article-window", scroll: 0, idle: true, at: [0.5, 0.5] },
   {

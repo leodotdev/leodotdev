@@ -110,9 +110,8 @@ export function AccordionCard({ hover }: { hover?: "row" | "dim" }) {
   )
 }
 
-// It looks down the card's rows (each hover as the figure has it), opens
-// the first, and opens the third again. Its note is the label of the
-// file's board for this hover.
+// It looks down the card's rows (each hover as the figure has it), opens the
+// first, and opens the third again.
 const CARD_DEMO: Array<DemoStep> = [
   {
     on: ".ads-accordion-row",
@@ -151,12 +150,6 @@ export const RESIZE_DEMO: Array<DemoStep> = [
     nth: 2,
     click: "open",
     rest: 500,
-    note: {
-      kind: "concept",
-      title: "Long titles",
-      on: ".ads-accordion-item[data-open] .ads-accordion-title",
-      text: "I planned for the awkward case, a long title on a phone, not the tidy one.",
-    },
   },
   { on: ".ads-accordion-item[data-open] .ads-btn", rest: 900 },
   { on: ".cds-resize-grip", nth: 1, drag: 4000 },

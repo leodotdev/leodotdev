@@ -224,9 +224,6 @@ export function Carousel() {
 // tabs with the same names, so a step says which set it means (`nth`): the
 // first, the medium and large ones, and the last, whose overflow menu it
 // opens to pick a tab from. It ends with every set back on its first tab.
-// Its notes are from the Tabs' boards on the file's Organisms page: the
-// component's description, its "Show overflow" property, and the states
-// its variants board names.
 const TABS_DEMO: Array<DemoStep> = [
   { on: '[aria-expanded="true"]', click: "close", rest: 200 },
   {
@@ -325,9 +322,7 @@ const ACCORDION_DEMO: Array<DemoStep> = [
 ]
 
 // Through the deck to its last card, where the arrow has nowhere to go, and
-// back to the first by its bullets and its other arrow. Its notes are the
-// file's description of the Carousel and its two components, "Carousel: UI"
-// and "Marginalia Desktop Carousel".
+// back to the first by its bullets and its other arrow.
 const CAROUSEL_DEMO: Array<DemoStep> = [
   {
     on: '[aria-label="Next"]',
@@ -337,12 +332,6 @@ const CAROUSEL_DEMO: Array<DemoStep> = [
   {
     on: ".cds-deck-slide[data-active] .cds-btn",
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Marginalia",
-      text: "This is the carousel again. I reused it here instead of adding a new pattern.",
-      on: ".cds-deck-cards",
-    },
   },
   { on: '[aria-label="Next"]', click: true, rest: 500 },
   { on: ".cds-deck-slide[data-active] .cds-btn", rest: 700 },

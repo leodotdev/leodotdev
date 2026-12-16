@@ -205,9 +205,6 @@ function TypeScale() {
   )
 }
 
-// Its notes are the file's: the Drop Cap component's one property, and the
-// boards the two styles are drawn on (Drop Cap and Small Caps, each with a
-// Desktop and a Mobile board, at Body 1, Body 2, and Body 3).
 const CAP_DEMO: Array<DemoStep> = [
   {
     on: ".ads-type-switch .ads-btn",
@@ -321,7 +318,7 @@ const PAIRS_DEMO: Array<DemoStep> = [
       kind: "concept",
       title: "Body sizes",
       on: ".ads-type-page",
-      text: "Pairings like these kept the type consistent across the templates I assembled.",
+      text: "Pairings like these kept the type consistent across templates.",
     },
   },
   { on: ".ads-type-switch .ads-btn", text: "Heading 2", click: true },

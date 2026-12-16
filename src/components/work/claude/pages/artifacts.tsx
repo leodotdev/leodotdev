@@ -412,7 +412,7 @@ const ARTIFACT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Tabs",
-      text: "Five device sizes, each laid out on its own. I didn’t shrink the largest to get the rest.",
+      text: "Five device sizes, each laid out on its own.",
       on: ".cds-tabs",
     },
   },
@@ -456,12 +456,6 @@ const GUTTERS_DEMO: Array<DemoStep> = [
     on: ".cds-gutters .cds-btn",
     text: "Read more",
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Beside the text",
-      text: "These cards live in the page’s gutters. I gridded the page so there would be room for them.",
-      on: '.cds-margin[data-gutter="right"]',
-    },
   },
   { on: ".cds-resize-grip", nth: 1, drag: 390 },
   { on: `${ROW} [aria-label="Next"]`, click: true },

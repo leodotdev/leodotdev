@@ -158,18 +158,16 @@ function ArticleDoc() {
 }
 
 // Article Typography is one figure (Leo, 2026-12-04: "lets consolidate
-// Article Typography into 1 figure with realistic skeletons, but
-// showcasing each current subsection"; it was four, the Long Read, the
-// drop caps, the quotes, and the citation, footnote, and link, each on its
-// own): a piece's page in a window, its header, headline, and running text
-// as a skeleton, and in the text, for real, a paragraph opening with a
-// drop cap in small caps, the citation, footnotes, and links, a part's
-// heading over a list, the spotlight quote, and the blockquote. The demo cursor goes down the page
-// to each in turn, and each is picked out as it gets there (`spot`). The
-// page is shown whole, with nothing scrolling in it, and its skeleton text
-// is short, only spacing the real parts. The notes are the two the
-// figures had: the contextual footnote's and the
-// blockquote's.
+// Article Typography into 1 figure with realistic skeletons, but showcasing
+// each current subsection"; it was four, the Long Read, the drop caps, the
+// quotes, and the citation, footnote, and link, each on its own): a piece's
+// page in a window, its header, headline, and running text as a skeleton,
+// and in the text, for real, a paragraph opening with a drop cap in small
+// caps, the citation, footnotes, and links, a part's heading over a list,
+// the spotlight quote, and the blockquote. The demo cursor goes down the
+// page to each in turn, and each is picked out as it gets there (`spot`).
+// The page is shown whole, with nothing scrolling in it, and its skeleton
+// text is short, only spacing the real parts.
 export const TYPOGRAPHY_DEMO: Array<DemoStep> = [
   {
     on: ".ads-lr-drop",
@@ -197,12 +195,6 @@ export const TYPOGRAPHY_DEMO: Array<DemoStep> = [
     click: "open",
     rest: 2000,
     spot: ".ads-lr-refs, .ads-lr-card",
-    note: {
-      kind: "concept",
-      title: "Contextual footnote",
-      on: ".ads-lr-card[data-kind='note']",
-      text: "Both kinds of footnote are the same tooltip underneath. I built them that way to keep the system small.",
-    },
   },
   {
     on: ".ads-lr-card-close",
@@ -326,8 +318,6 @@ function ArticleTypographyDoc() {
   )
 }
 
-// Its notes are the "Stats" component's properties and the two boards of
-// the file's "Stats" section.
 export const STATS_DEMO: Array<DemoStep> = [
   {
     on: ".ads-stats .ads-btn",
@@ -396,12 +386,6 @@ export const FORM_DEMO: Array<DemoStep> = [
     click: "open",
     rest: 600,
     spot: DROP,
-    note: {
-      kind: "concept",
-      title: "External - Dropdown",
-      on: DROP,
-      text: "The form turns up in four places, and I laid it out for each.",
-    },
   },
   {
     on: `${DROP} .ads-input:not(.ads-select)`,

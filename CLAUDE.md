@@ -238,7 +238,7 @@ Stage:
 
 ## Unread / unconfirmed
 
-- `/work/claude`, `/work/anthropic`: the regrouped chapters' names and overview lines; the 53 notes; all `TabIntro` copy.
+- `/work/claude`, `/work/anthropic`: the regrouped chapters' names and overview lines; all `TabIntro` copy. (Leo went through the figure notes on 2026-12-16: 23 are left. Do not add back the ones he cut, or write new ones without his word.)
 - `/work/claude-thread`: the whole page; lines past his guide.
 - Stage: Anthropic.com's segments and paragraphs; the Sticker Tool segments and bentos; the three one-page Anthropic segments; much motion was never watched (see history). Mine: each Atoms & Molecules row's tiles, columns, and sizes (Claude's Tabs, Select, and Carousel Controls are from Organisms); the 520px no-hover width; the notes' yellow, gutters, and overlap; the 1920px breakpoint; where Cards & Lists places things the site has no page for.
 - `/work/stickers`: fifteen notes; people's photos; made-up sticker names; icon stand-ins.

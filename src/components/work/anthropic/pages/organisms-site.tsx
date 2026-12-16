@@ -56,12 +56,6 @@ export const NAV_DEMO: Array<DemoStep> = [
     on: ".ads-nav-pill",
     text: "Try Claude",
     rest: 600,
-    note: {
-      kind: "concept",
-      title: "Open menus",
-      on: ".ads-nav-menu",
-      text: "The open menus sit on the page’s grid. I laid them out there, and standardized them with the team.",
-    },
   },
   { on: ".ads-nav-menu-item", text: "Console" },
   { on: ".ads-nav-search", click: true },
@@ -147,9 +141,7 @@ function NavigationDoc() {
 // The demo: it tries the calls above the footer, scrolls down to the footer,
 // looks down its groups (the others dim) and opens two, narrows the figure
 // to a tablet and a phone opening a group each time, and goes back up and
-// lets the figure out again. Its notes are the file's component sets:
-// "Prefooter/Media" and "Prefooter/Signoff", the ".footer/ Link Group" and
-// its states, and the "Footer" and its open states.
+// lets the figure out again.
 export const FOOTER_DEMO: Array<DemoStep> = [
   {
     on: ".ads-contact",
@@ -233,20 +225,11 @@ function FooterDoc() {
   )
 }
 
-// Its notes: the file's work page "Carousel and Feature Alignment", whose
-// own Hero Carousel has a Style property (Full Bleed and Inset), and the
-// component's five breakpoints.
 const CAROUSEL_DEMO: Array<DemoStep> = [
   {
     on: ".ads-hero-carousel-next",
     click: true,
     rest: 1400,
-    note: {
-      kind: "direction",
-      title: "Two styles",
-      on: ".ads-hero-carousel",
-      text: "We explored full bleed and inset. I set the two side by side so the choice was easy to see.",
-    },
   },
   { on: ".ads-hero-carousel-read", rest: 600 },
   { on: ".ads-hero-carousel-prev", click: true, rest: 1400 },
@@ -291,8 +274,7 @@ function HeroCarouselDoc() {
   )
 }
 
-// The cursor opens each kind in turn. Its notes are the file's "Tooltip"
-// component: its six types and its two switches.
+// The cursor opens each kind in turn.
 export const TOOLTIP_DEMO: Array<DemoStep> = [
   {
     on: ".ads-tip-anchor[data-type='max'] .ads-tip-trigger",
@@ -305,11 +287,6 @@ export const TOOLTIP_DEMO: Array<DemoStep> = [
     on: ".ads-tip-citation",
     nth: 0,
     rest: 700,
-    note: {
-      kind: "concept",
-      title: "Citation Inner Hover",
-      text: "I drew the small states too. They are the ones that get missed.",
-    },
   },
   {
     on: ".ads-tip-anchor[data-type='footnote'] .ads-tip-trigger",

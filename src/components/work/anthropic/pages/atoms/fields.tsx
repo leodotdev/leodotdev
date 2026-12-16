@@ -36,22 +36,15 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const muted = { color: "var(--ads-fg-3)" }
 
 // The live column of each selection grid: the cursor presses each control
-// and presses it back, so it ends as its label says. On its way it points
-// at a drawn state (a cell of the grid, counted from the grid's first: the
+// and presses it back, so it ends as its label says. On its way it points at
+// a drawn state (a cell of the grid, counted from the grid's first: the
 // Small row's are its 7th to 10th children, the Medium row's its 12th to
-// 15th). The notes are the file's: each component's properties, and the
-// designers' notes on its "Interactive States" board.
+// 15th).
 const RADIO_DEMO: Array<DemoStep> = [
   {
     on: '[data-live] input[name="radio-small"]',
     nth: 1,
     click: true,
-    note: {
-      kind: "concept",
-      title: "Radio button",
-      on: ":scope > :nth-child(7)",
-      text: "The form controls are one family. I built them with the team to share the same states and properties.",
-    },
   },
   { on: '[data-live] input[name="radio-small"]', nth: 0, click: true },
   { on: '[data-live] input[name="radio-medium"]', nth: 1, click: true },
@@ -188,7 +181,7 @@ const INPUT_DEMO: Array<DemoStep> = [
     note: {
       kind: "concept",
       title: "Focus",
-      text: "Focus looks the same on every control. I held it to one treatment, following accessibility practice.",
+      text: "Focus looks the same on every control, I held it to one treatment.",
     },
   },
   { on: "[data-live] .ads-input", nth: 1, type: "Input value" },
@@ -196,8 +189,7 @@ const INPUT_DEMO: Array<DemoStep> = [
   { on: "[data-live] .ads-input", nth: 3, type: "Input value", rest: 800 },
 ]
 
-// The two fields with their other parts. The notes are the file's: the Text
-// Field component's description, and the designers' note on its error.
+// The two fields with their other parts.
 const PARTS_DEMO: Array<DemoStep> = [
   {
     on: ".ads-input",
@@ -284,8 +276,7 @@ function InputParts() {
 
 const OPTIONS = ["Value", "Option two", "Option three", "Option four"]
 
-// The cursor opens the live select, picks a choice, and opens it again. Its
-// notes are the Dropdown component's description in the file.
+// The cursor opens the live select, picks a choice, and opens it again.
 const SELECT_DEMO: Array<DemoStep> = [
   {
     on: "[data-live] .ads-select",
@@ -353,8 +344,7 @@ export function InputsDoc() {
   )
 }
 
-// The cursor drags the single knob and the range's two. Its note is the
-// component's properties in the file.
+// The cursor drags the single knob and the range's two.
 const SLIDER_DEMO: Array<DemoStep> = [
   {
     on: "[role='slider']",
