@@ -134,7 +134,7 @@ export const CLAUDE: StageProject = {
       slug: "navigation",
       title: "Organisms: Navigation & Footer",
       text: [
-        "The site header and the footer that ends every page. The header’s menus are all built one way, which I standardized, and each is laid out on the page’s grid. Narrow the window and it folds into a mobile menu with variants of its own. Some templates take a second bar under it and some don’t, and I assembled both kinds.",
+        "The site header and the footer that ends every page. Narrow the window and the header folds into a mobile menu with variants of its own. Some templates take a second bar under it and some don’t.",
         "With Claude Code, I prototyped the header’s menus, on desktop and on a phone, and a footer that kept its links folded away until you reached for them. We chose to show everything at once. The prompt input isn’t my design; I made it a component, then documented and tested it.",
       ],
       caption: "A page, top to foot",
@@ -157,8 +157,7 @@ export const CLAUDE: StageProject = {
       slug: "cards",
       title: "Organisms: Cards & Prompts",
       text: [
-        "Link and video cards, the prompt box, the artifact viewer, and the cards that sit in a long page’s margins. A card has a least and a most width, and limits like those are among the heuristics I standardized. The video card is nothing new: I assembled it from atoms the system already had. The artifact viewer has five device sizes, each laid out on its own and not shrunk from the largest.",
-        "The margin cards live in the page’s gutters, so I gridded the page to leave room for them, and where several share a gutter they reuse the carousel instead of adding a new pattern.",
+        "Link and video cards, the prompt box, the artifact viewer, and the cards that sit in a long page’s margins. The artifact viewer has five device sizes, each laid out on its own.",
       ],
       caption: "A product page",
       parts: [{ slug: "cards", name: "Cards", view: CardsPage, time: 24000 }],
@@ -222,9 +221,7 @@ export const CLAUDE: StageProject = {
     {
       slug: "solutions",
       title: "Solutions",
-      text: [
-        "A page per solution, six in all. Catching what only shows on the built page, like a card changing its layout as it narrows, was part of my Quality Assurance.",
-      ],
+      text: ["A page per solution, six in all."],
       parts: [
         part("solutions-ai-agents", "AI Agents"),
         part("solutions-coding", "Coding"),
