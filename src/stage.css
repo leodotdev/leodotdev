@@ -893,7 +893,9 @@ html.show-grid:has(.stg) body::after {
      shows at the row's one scale (Leo, 2026-12-11: "components should all
      be scaled the same in tiles, i think 80%", and "dont be afraid to
      resize tiles to best fit things"): columns as wide as their widest
-     tile's contents, each cut on the 24 rows at its tiles' heights. */
+     tile's contents, each cut on the 24 rows at its tiles' heights. No tile
+     is a column by itself: every column holds two or three (Leo,
+     2026-12-17). */
   .stg-view .stg-basics.stg-basics-a {
     grid-template-columns: 440px 480px 690px 635px 436px 440px;
   }
@@ -919,22 +921,22 @@ html.show-grid:has(.stg) body::after {
     grid-area: 16 / 2 / span 9 / span 1;
   }
   .stg-basics-a > .stg-m-menu {
-    grid-area: 1 / 5 / span 24 / span 1;
+    grid-area: 1 / 5 / span 17 / span 1;
   }
   .stg-basics-a > .stg-m-pages {
-    grid-area: 18 / 6 / span 7 / span 1;
+    grid-area: 18 / 5 / span 7 / span 1;
   }
   .stg-basics-a > .stg-x-select {
-    grid-area: 8 / 6 / span 10 / span 1;
+    grid-area: 11 / 6 / span 14 / span 1;
   }
   .stg-basics-a > .stg-a-art {
     grid-area: 20 / 1 / span 5 / span 1;
   }
   .stg-basics-a > .stg-x-topic {
-    grid-area: 1 / 6 / span 7 / span 1;
+    grid-area: 1 / 6 / span 10 / span 1;
   }
   .stg-view .stg-basics.stg-basics-c {
-    grid-template-columns: 440px 325px 682px 615px 300px 325px;
+    grid-template-columns: 440px 325px 682px 615px 325px;
   }
   .stg-basics-c > .stg-m-buttons {
     grid-area: 1 / 4 / span 12 / span 1;
@@ -946,7 +948,7 @@ html.show-grid:has(.stg) body::after {
     grid-area: 19 / 4 / span 6 / span 1;
   }
   .stg-basics-c > .stg-a-type {
-    grid-area: 1 / 1 / span 24 / span 1;
+    grid-area: 1 / 1 / span 16 / span 1;
   }
   .stg-basics-c > .stg-m-forms {
     grid-area: 9 / 3 / span 16 / span 1;
@@ -958,16 +960,16 @@ html.show-grid:has(.stg) body::after {
     grid-area: 1 / 2 / span 15 / span 1;
   }
   .stg-basics-c > .stg-x-select {
-    grid-area: 1 / 6 / span 12 / span 1;
+    grid-area: 1 / 5 / span 6 / span 1;
   }
   .stg-basics-c > .stg-x-carousel {
-    grid-area: 13 / 6 / span 12 / span 1;
+    grid-area: 17 / 1 / span 8 / span 1;
   }
   .stg-basics-c > .stg-a-art {
     grid-area: 16 / 2 / span 9 / span 1;
   }
   .stg-basics-c > .stg-m-menu {
-    grid-area: 1 / 5 / span 24 / span 1;
+    grid-area: 7 / 5 / span 18 / span 1;
   }
 }
 /* In one column the view's side padding is 16px, which the row reaches
@@ -996,6 +998,20 @@ html.show-grid:has(.stg) body::after {
   }
   .stg-view .stg-basics .cds-headline-5 {
     display: none;
+  }
+}
+/* In a small Stage (beside the lists, from a window of 1100px) the row is
+   too short for its tiles at 80%, which cut their contents: the whole row
+   is drawn a step smaller there, its tiles still all at one scale. */
+@container stg-view (min-width: 421px) and (max-width: 590px) {
+  .stg-zoom:has(> .stg-basics) {
+    --stg-z: 0.64;
+    --cds-hair: 1.5625px;
+    --cds-unscale: 1.5625;
+    zoom: 0.64;
+  }
+  .stg-view .stg-basics {
+    height: calc(var(--scr-h) / 0.64);
   }
 }
 .stg-view .fig-pager {
@@ -1218,6 +1234,10 @@ html:root:has(.stg) {
      example isnt working right"). */
   z-index: 2;
   overflow: visible;
+}
+/* (A post's menu opens over the select under it.) */
+.stg-view .stg-bento > .stg-x-topic {
+  z-index: 3;
 }
 /* And what it opens is over the tile's own ring, which crossed it. */
 .stg-view
@@ -1999,7 +2019,7 @@ html:not(.dark) .stg {
   min-width: 0;
 }
 
-/* Claude.com's menu is two pixels taller than its fifteen rows. */
+/* Claude.com's menu is nearly as tall as its tile in a small Stage. */
 .stg-view .stg-basics-c > .stg-m-menu > .stg-bento-tile {
   padding-bottom: 16px;
 }

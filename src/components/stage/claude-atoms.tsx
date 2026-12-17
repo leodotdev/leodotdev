@@ -132,44 +132,6 @@ export function TypeTile({
           gap={28}
           scenes={[
             {
-              name: "Families",
-              view: (
-                <div className="grid grid-cols-[repeat(3,auto)] items-center gap-x-12">
-                  {FAMILIES.map((family, i) => (
-                    <div
-                      key={family.name}
-                      className="stg-pop flex flex-col items-center gap-3 text-center"
-                      style={pop(i * 3)}
-                    >
-                      {/* Set in the sans for all three, the sample adding
-                          no height, so the three baselines line up. */}
-                      <div
-                        style={{
-                          fontFamily: "var(--cds-sans)",
-                          // (Smaller where the tiles are stacked on a phone.)
-                          fontSize: "var(--stg-aa, 56px)",
-                          lineHeight: "var(--stg-aa, 56px)",
-                        }}
-                      >
-                        <span
-                          style={{
-                            fontFamily: family.stack,
-                            fontWeight: family.weight,
-                            lineHeight: 0,
-                          }}
-                        >
-                          Aa
-                        </span>
-                      </div>
-                      <div className="cds-caption">
-                        {family.name.replace("Anthropic ", "")}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ),
-            },
-            {
               name: "Samples",
               view: (
                 <div className="flex flex-col items-center gap-5 text-center">
